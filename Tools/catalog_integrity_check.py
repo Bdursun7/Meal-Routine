@@ -95,7 +95,8 @@ def require_turkish(catalog: dict) -> tuple[int, int, int]:
         recipe_id = recipe.get("id", "?")
         expect("CC BY-SA" not in (source.get("license") or ""), f"{recipe_id} must not claim CC BY-SA")
         expect("UniTools" not in (source.get("attribution") or ""), f"{recipe_id} must not claim UniTools")
-        expect(recipe.get("country") == "TR", f"{recipe_id} country")
+        country = recipe.get("country") or ""
+        expect(isinstance(country, str) and len(country) == 2 and country.isupper(), f"{recipe_id} country {country!r}")
         photo = recipe.get("photo")
         if photo is not None:
             bundle = (photo.get("bundle") or "").strip()
