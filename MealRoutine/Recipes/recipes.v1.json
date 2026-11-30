@@ -51890,7 +51890,10 @@
           "quantity": 400,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "sliced",
+            "tr": "dilimlenmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -51902,7 +51905,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "peeled and diced small",
+            "tr": "soyulmuş, küçük küp"
+          },
           "trAliasCurated": true
         },
         {
@@ -51914,7 +51920,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -51962,11 +51971,14 @@
           "quantity": 700,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -51993,29 +52005,36 @@
       "steps": [
         {
           "text": {
-            "en": "Cook onion and sliced mushrooms in butter until they give up their liquid.",
-            "tr": "Soğan ve dilim mantarı tereyağında suyunu salıp çekene kadar pişirin."
+            "en": "Wipe and slice the mushrooms. Peel the potato and dice it small. Finely chop the onion.",
+            "tr": "Mantarları silip dilimleyin. Patatesi soyup küçük küp doğrayın. Soğanı ince doğrayın."
           },
-          "minutes": 8
+          "minutes": 6
         },
         {
           "text": {
-            "en": "Stir in flour, then potato, water and milk.",
-            "tr": "Unu karıştırın, ardından patates, su ve sütü ekleyin."
+            "en": "Melt the butter in a saucepan over medium heat and soften the onion 4 minutes. Add the mushrooms and a pinch of salt and cook 6–8 minutes, until they have given up their liquid and started to colour.",
+            "tr": "Tereyağını bir sos tenceresinde orta ateşte eritip soğanı 4 dakika yumuşatın. Mantarları ve bir tutam tuzu ekleyip 6–8 dakika, sularını bırakıp renk almaya başlayana kadar pişirin."
           },
-          "minutes": 4
+          "minutes": 12
         },
         {
           "text": {
-            "en": "Simmer until the potato is soft. Mash a few pieces into the broth if you want it thicker.",
-            "tr": "Patates yumuşayana kadar pişirin. Daha koyu olsun isterseniz birkaç parçayı çorbanın içinde ezip karıştırın."
+            "en": "Stir in the flour and cook 1 minute. Add the potato, the 700 ml of hot water, and the black pepper. Simmer 10–12 minutes, until the potato is tender when pierced.",
+            "tr": "Unu katıp 1 dakika çevirin. Patates, 700 ml sıcak su ve karabiberi ekleyin. 10–12 dakika, patates bıçakla yumuşayana kadar kaynatın."
           },
-          "minutes": 16
+          "minutes": 13
         },
         {
           "text": {
-            "en": "Season with salt and pepper.",
-            "tr": "Tuz ve karabiberle tatlandırın."
+            "en": "Pour in the milk, taste for salt, and warm 2–3 minutes more — do not let it boil hard, or the milk can split. The soup should be loose enough to ladle, not a mash.",
+            "tr": "Sütü ekleyip tuzunu tadın, 2–3 dakika daha ısıtın — sert kaynatmayın, süt ayrılabilir. Çorba kepçelenecek kadar açık olmalı, püre değil."
+          },
+          "minutes": 3
+        },
+        {
+          "text": {
+            "en": "Serve hot from the saucepan. Tip: the milk goes in at the end, after the potato is already tender; if you add it earlier the soup can catch and taste heavy.",
+            "tr": "Tencereden sıcak servis edin. İpucu: süt, patates yumuşadıktan sonra, en sonda girer; erken eklenirse çorba tutabilir ve ağırlaşır."
           },
           "minutes": 1
         }
@@ -52024,6 +52043,10 @@
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "mantar-corbasi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -52040,7 +52063,7 @@
       },
       "nativeName": "Kabak çorbası",
       "summary": {
-        "en": "Courgette, rice and dill in a short simmer. Yoghurt on the side.",
+        "en": "Courgette, rice and dill in a short simmer. Yogurt on the side.",
         "tr": "Kabak, pirinç ve dereotu kısa bir kaynamada birleşir. Yanında yoğurt."
       },
       "country": "TR",
@@ -52076,7 +52099,10 @@
           "quantity": 3,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "grated or finely diced",
+            "tr": "rendelenmiş veya ince küp"
+          },
           "trAliasCurated": true
         },
         {
@@ -52088,7 +52114,10 @@
           "quantity": 40,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "rinsed",
+            "tr": "yıkanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -52100,7 +52129,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -52124,13 +52156,16 @@
           "quantity": 15,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped, some reserved to finish",
+            "tr": "doğranmış, bir kısmı sona"
+          },
           "trAliasCurated": true
         },
         {
-          "id": "yoghurt",
+          "id": "yogurt",
           "name": {
-            "en": "Yoghurt",
+            "en": "Yogurt",
             "tr": "Yoğurt"
           },
           "quantity": 150,
@@ -52167,37 +52202,48 @@
       "steps": [
         {
           "text": {
-            "en": "Soften the onion in olive oil. Add grated courgette and cook until it slumps.",
-            "tr": "Soğanı zeytinyağında yumuşatın. Rendelenmiş kabağı ekleyip çökene kadar pişirin."
+            "en": "Grate the courgettes or dice them finely. Finely chop the onion, rinse the rice, and chop the dill.",
+            "tr": "Kabakları rendeleyin veya ince küp doğrayın. Soğanı ince doğrayın, pirinci yıkayın, dereotunu doğrayın."
           },
-          "minutes": 8
+          "minutes": 6
         },
         {
           "text": {
-            "en": "Add rice and water. Simmer until the rice is done.",
-            "tr": "Pirinç ve suyu ekleyin. Pirinç pişene kadar kaynatın."
+            "en": "Warm the olive oil in a pot over medium heat and soften the onion 4 minutes, until translucent. Add the courgette and a pinch of salt and cook 4–5 minutes, until it has loosened and given off some juice.",
+            "tr": "Zeytinyağını bir tencerede orta ateşte ısıtıp soğanı 4 dakika, camlaşana kadar yumuşatın. Kabağı ve bir tutam tuzu ekleyip 4–5 dakika, yumuşayıp su bırakana kadar pişirin."
           },
-          "minutes": 18
+          "minutes": 9
         },
         {
           "text": {
-            "en": "Stir in most of the dill and salt.",
-            "tr": "Dereotunun çoğunu ve tuzu karıştırın."
+            "en": "Add the rice and the 1.2 litres of water. Bring to a simmer and cook 12–15 minutes, until the rice is tender and the courgette has almost melted into the broth, leaving a light green pot.",
+            "tr": "Pirinç ve 1,2 litre suyu ekleyin. Kaynama noktasına getirip 12–15 dakika, pirinç yumuşayana ve kabak neredeyse suya karışıp tencere açık yeşil kalana kadar pişirin."
           },
-          "minutes": 2
+          "minutes": 15
         },
         {
           "text": {
-            "en": "Serve with yoghurt and the remaining dill.",
-            "tr": "Yoğurt ve kalan dereotuyla servis edin."
+            "en": "Stir in most of the dill, taste for salt, and take the pot off the heat. The yogurt stays on the side — do not boil it in the soup.",
+            "tr": "Dereotunun çoğunu karıştırıp tuzunu tadın, tencereyi ateşten alın. Yoğurt yanına konur — çorbada kaynatılmaz."
           },
-          "minutes": 2
+          "minutes": 1
+        },
+        {
+          "text": {
+            "en": "Ladle the soup, add a spoon of yogurt to each bowl, and finish with the remaining dill. Tip: a short simmer keeps the soup bright; a long one turns it dull, and yogurt boiled in the pot can split.",
+            "tr": "Çorbayı kepçeleyip her kaseye bir kaşık yoğurt ve kalan dereotunu ekleyin. İpucu: kısa kaynama çorbayı canlı tutar; uzun süreni donuklaştırır, tencerede kaynayan yoğurt ayrılabilir."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "kabak-corbasi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -52251,7 +52297,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "peeled and diced",
+            "tr": "soyulmuş, küp"
+          },
           "trAliasCurated": true
         },
         {
@@ -52263,7 +52312,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "peeled and diced",
+            "tr": "soyulmuş, küp"
+          },
           "trAliasCurated": true
         },
         {
@@ -52275,7 +52327,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -52315,7 +52370,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -52342,37 +52397,48 @@
       "steps": [
         {
           "text": {
-            "en": "Peel and cube the celeriac and potato. Soften the onion in olive oil.",
-            "tr": "Kereviz ve patatesi soyup küp doğrayın. Soğanı zeytinyağında yumuşatın."
+            "en": "Peel the celeriac thickly, cutting away the brown skin and any hollow bits, and dice the white flesh. Peel and dice the potatoes. Finely chop the onion. Work quickly — raw celeriac browns in the air; a squeeze of lemon in a bowl of water keeps the dice pale if you need to pause.",
+            "tr": "Kerevizi kalın soyup kahverengi kabuk ve boşlukları ayırın, beyaz etini küp doğrayın. Patatesleri soyup küp doğrayın. Soğanı ince doğrayın. Çiğ kereviz havada kararır; duraksarsanız bir kase sudaki limon suyu dilimleri açık tutar."
           },
-          "minutes": 12
+          "minutes": 10
         },
         {
           "text": {
-            "en": "Add the vegetables and water. Simmer until a cube crushes easily.",
-            "tr": "Sebzeleri ve suyu ekleyin. Bir küp kolay ezilene kadar pişirin."
+            "en": "Warm the olive oil in a pot over medium heat and soften the onion 4–5 minutes. Add the celeriac, potato, a pinch of salt, and the 1.2 litres of water. Bring to a simmer and cook 20–25 minutes, until a knife slips into both the celeriac and the potato with no resistance.",
+            "tr": "Zeytinyağını bir tencerede orta ateşte ısıtıp soğanı 4–5 dakika yumuşatın. Kereviz, patates, bir tutam tuz ve 1,2 litre suyu ekleyin. Kaynama noktasına getirip 20–25 dakika, bıçak hem kerevize hem patatese dirençsiz girene kadar pişirin."
           },
           "minutes": 25
         },
         {
           "text": {
-            "en": "Blend until smooth. Loosen with a splash of the cooking water if it is stiff.",
-            "tr": "Pürüzsüz olana kadar çekin. Katıysa pişirme suyundan bir miktar ekleyin."
+            "en": "Take the pot off the heat and blend until completely smooth, either in the pot with a stick blender or in batches. Return it to a gentle heat, add the black pepper, and taste for salt. If it is thicker than a ladleable soup, loosen with a splash of hot water.",
+            "tr": "Tencereyi ateşten alıp, çubuk blenderle veya partiler halinde, tamamen pürüzsüz olana kadar çekin. Kısık ateşe alıp karabiber ekleyin, tuzunu tadın. Kepçelenemeyecek kadar koyuysa bir yudum sıcak suyla açın."
           },
-          "minutes": 4
+          "minutes": 5
         },
         {
           "text": {
-            "en": "Season with salt, pepper and lemon juice.",
-            "tr": "Tuz, karabiber ve limon suyuyla tatlandırın."
+            "en": "Squeeze in enough lemon to brighten the soup — start with half and add more if it still tastes flat. A thin thread of olive oil on top is enough.",
+            "tr": "Çorbayı canlandıracak kadar limon sıkın — yarısıyla başlayın, hâlâ yavan duruyorsa ekleyin. Üzerine ince bir zeytinyağı yeter."
           },
           "minutes": 2
+        },
+        {
+          "text": {
+            "en": "Serve hot. Tip: if the celeriac is not fully tender before you blend, the soup stays grainy; the lemon goes in at the end, not in the simmer, or the flavour dulls.",
+            "tr": "Sıcak servis edin. İpucu: kereviz çekilmeden önce tam yumuşamazsa çorba taneli kalır; limon kaynamaya değil en sona girer, yoksa tadı donuklaşır."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "kereviz-corbasi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -52425,7 +52491,10 @@
           "quantity": 500,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into large chunks",
+            "tr": "iri parça"
+          },
           "trAliasCurated": true
         },
         {
@@ -52437,7 +52506,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -52449,7 +52521,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "peeled and diced",
+            "tr": "soyulmuş, küp"
+          },
           "trAliasCurated": true
         },
         {
@@ -52461,7 +52536,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -52509,7 +52587,10 @@
           "quantity": 15,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -52540,37 +52621,48 @@
       "steps": [
         {
           "text": {
-            "en": "Soften the onion in olive oil, stir in tomato paste and chopped tomato.",
-            "tr": "Soğanı zeytinyağında yumuşatın, salça ve doğranmış domatesi kavurun."
+            "en": "Cut the fish into large chunks and salt them lightly. Peel and dice the potatoes, finely chop the onion and tomatoes, and chop the parsley.",
+            "tr": "Balığı iri parçalar doğrayıp hafifçe tuzlayın. Patatesleri soyup küp, soğan ve domatesi ince doğrayın, maydanozu doğrayın."
           },
-          "minutes": 8
+          "minutes": 10
         },
         {
           "text": {
-            "en": "Add potato and water. Simmer until the potato is nearly tender.",
-            "tr": "Patates ve suyu ekleyin. Patates neredeyse yumuşayana kadar pişirin."
+            "en": "Warm the olive oil in a pot over medium heat and soften the onion 4 minutes. Stir in the tomato paste and cook 1 minute, then add the tomato and a pinch of salt and cook 4 minutes, until the tomato has loosened.",
+            "tr": "Zeytinyağını bir tencerede orta ateşte ısıtıp soğanı 4 dakika yumuşatın. Salçayı katıp 1 dakika çevirin, sonra domates ve bir tutam tuzu ekleyip 4 dakika, domates açılasın diye pişirin."
+          },
+          "minutes": 9
+        },
+        {
+          "text": {
+            "en": "Add the potato and the 1.2 litres of water. Bring to a simmer and cook 12–15 minutes, until the potato is just tender.",
+            "tr": "Patates ve 1,2 litre suyu ekleyin. Kaynama noktasına getirip 12–15 dakika, patates yeni yumuşayana kadar pişirin."
           },
           "minutes": 15
         },
         {
           "text": {
-            "en": "Slide in the fish pieces and cook just until they turn opaque.",
-            "tr": "Balık parçalarını bırakın, rengi opak olana kadar pişirin."
+            "en": "Slip the fish chunks into the pot and simmer gently 5–6 minutes, until the flesh has turned opaque and flakes when nudged, but the pieces still hold. Do not stir hard. Taste for salt.",
+            "tr": "Balık parçalarını tencereye kaydırıp 5–6 dakika, eti opaklaşıp hafifçe dokununca liflensin ama parçalar bütün kalsın diye kısık pişirin. Sert karıştırmayın. Tuzunu tadın."
           },
-          "minutes": 8
+          "minutes": 6
         },
         {
           "text": {
-            "en": "Finish with salt, lemon and parsley.",
-            "tr": "Tuz, limon ve maydanozla bitirin."
+            "en": "Ladle into bowls, add lemon and parsley at the table. Tip: the fish goes in only after the potato is tender; if it simmers from the start it breaks into shreds and the broth turns cloudy.",
+            "tr": "Kaselere kepçeleyip limon ve maydanozu sofrada ekleyin. İpucu: balık ancak patates yumuşadıktan sonra girer; baştan kaynarsa didik didik olur, su bulanır."
           },
-          "minutes": 2
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "balik-corbasi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -52624,7 +52716,10 @@
           "quantity": 500,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "heads removed, guts cleaned; bones left on",
+            "tr": "başları ayrılmış, içi temizlenmiş; kılçık bırakılır"
+          },
           "trAliasCurated": true
         },
         {
@@ -52636,7 +52731,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "peeled and diced",
+            "tr": "soyulmuş, küp"
+          },
           "trAliasCurated": true
         },
         {
@@ -52648,7 +52746,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "diced",
+            "tr": "küp"
+          },
           "trAliasCurated": true
         },
         {
@@ -52660,7 +52761,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -52676,7 +52780,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -52715,37 +52819,48 @@
       "steps": [
         {
           "text": {
-            "en": "Pinch off the heads, rinse the anchovies and pull the backbone if it comes away easily.",
-            "tr": "Başları koparın, hamsileri yıkayın, kılçık kolay geliyorsa ayıklayın."
+            "en": "Clean the anchovies: pinch off the heads, slit and discard the guts, and rinse quickly in cold water. Leave the bones in — they flavour the broth and soften as it simmers. Peel and dice the potatoes, dice the carrot, and finely chop the onion.",
+            "tr": "Hamsileri ayıklayın: başlarını koparın, karnını yarıp içini atın, soğuk suda hızlıca durulayın. Kılçıkları bırakın — suya lezzet verir, kaynayınca yumuşar. Patatesleri soyup küp, havucu küp, soğanı ince doğrayın."
           },
           "minutes": 15
         },
         {
           "text": {
-            "en": "Soften onion and carrot in olive oil. Add potato and water.",
-            "tr": "Soğan ve havucu zeytinyağında yumuşatın. Patates ve suyu ekleyin."
+            "en": "Warm the olive oil in a pot over medium heat and soften the onion 4 minutes. Add the potato, carrot, a pinch of salt, the black pepper, and the 1.4 litres of water. Bring to a simmer and cook 12–15 minutes, until the vegetables are just tender.",
+            "tr": "Zeytinyağını bir tencerede orta ateşte ısıtıp soğanı 4 dakika yumuşatın. Patates, havuç, bir tutam tuz, karabiber ve 1,4 litre suyu ekleyin. Kaynama noktasına getirip 12–15 dakika, sebzeler yeni yumuşayana kadar pişirin."
+          },
+          "minutes": 16
+        },
+        {
+          "text": {
+            "en": "Slip the cleaned anchovies into the pot and simmer gently 6–8 minutes, until the flesh is opaque and the bones have softened. Do not stir hard, or the fish breaks up. Taste for salt — anchovies already carry some.",
+            "tr": "Ayıklanmış hamsileri tencereye kaydırıp 6–8 dakika, eti opaklaşıp kılçıklar yumuşayana kadar kısık pişirin. Sert karıştırmayın, balık dağılır. Tuzunu tadın — hamsinin kendisinde tuz vardır."
           },
           "minutes": 8
         },
         {
           "text": {
-            "en": "When the potato is soft, add the anchovies and simmer five minutes.",
-            "tr": "Patates yumuşayınca hamsileri ekleyip beş dakika kaynatın."
+            "en": "Ladle carefully so each bowl gets fish, potato, and carrot. Leave any last fine bones in the pot if you prefer a cleaner spoonful.",
+            "tr": "Her kaseye balık, patates ve havuç düşecek şekilde dikkatle kepçeleyin. Daha temiz bir kaşık isterseniz en ince kılçıkları tencerede bırakın."
           },
-          "minutes": 12
+          "minutes": 2
         },
         {
           "text": {
-            "en": "Season with salt and pepper. Do not stir hard or the fish turns to paste.",
-            "tr": "Tuz ve karabiber ekleyin. Sert karıştırmayın, balık lapa olur."
+            "en": "Serve hot. Tip: the heads come off before the fish goes in, but the bones stay; if the anchovies go in at the start they fall apart and the broth turns muddy. Fresh hamsi, not tinned, is what this pot wants.",
+            "tr": "Sıcak servis edin. İpucu: başlar balık girmeden ayrılır, kılçıklar kalır; hamsi baştan girerse dağılır, su bulanır. Bu tencere konserve değil, taze hamsi ister."
           },
-          "minutes": 2
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "hamsi-corbasi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -52798,7 +52913,10 @@
           "quantity": 300,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "stems stripped, leaves sliced into ribbons",
+            "tr": "sapları ayrılmış, yapraklar şerit"
+          },
           "trAliasCurated": true
         },
         {
@@ -52834,7 +52952,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -52889,37 +53010,48 @@
       "steps": [
         {
           "text": {
-            "en": "Strip the cabbage ribs and chop the leaves. Soften the onion in olive oil.",
-            "tr": "Lahananın damarlarını ayıklayıp yaprakları doğrayın. Soğanı zeytinyağında yumuşatın."
+            "en": "Strip the thick stems from the black cabbage and slice the leaves into ribbons. Rinse them well — Karadeniz cabbage can hold grit. Finely chop the onion. Drain the cooked beans.",
+            "tr": "Karalahananın kalın saplarını ayırıp yaprakları şerit doğrayın. İyice yıkayın — Karadeniz lahanası kum tutabilir. Soğanı ince doğrayın. Haşlanmış fasulyeyi süzün."
           },
           "minutes": 10
         },
         {
           "text": {
-            "en": "Add cabbage, beans, paprika and water. Simmer until the leaves are sweet.",
-            "tr": "Lahanayı, fasulyeyi, toz biberi ve suyu ekleyin. Yapraklar tatlanana kadar pişirin."
-          },
-          "minutes": 25
-        },
-        {
-          "text": {
-            "en": "Whisk the cornmeal with a cup of cold water and stir it in.",
-            "tr": "Mısır ununu bir su bardağı soğuk suyla açıp çorbaya karıştırın."
-          },
-          "minutes": 5
-        },
-        {
-          "text": {
-            "en": "Cook ten more minutes, stirring, until the soup thickens. Salt at the end.",
-            "tr": "Koyulaşana kadar karıştırarak on dakika daha pişirin. Tuzu sonda ekleyin."
+            "en": "Warm the olive oil in a pot over medium heat and soften the onion 4–5 minutes. Stir in the paprika for 20 seconds, then add the cabbage and a pinch of salt and cook 5 minutes, turning, until the leaves have darkened and collapsed a little.",
+            "tr": "Zeytinyağını bir tencerede orta ateşte ısıtıp soğanı 4–5 dakika yumuşatın. Toz biberi 20 saniye çevirin, sonra lahanayı ve bir tutam tuzu ekleyip 5 dakika, yapraklar koyulaşıp biraz çökene kadar çevirerek pişirin."
           },
           "minutes": 10
+        },
+        {
+          "text": {
+            "en": "Add the 1.4 litres of water and the beans. Bring to a simmer and cook 20 minutes, until the cabbage is tender.",
+            "tr": "1,4 litre suyu ve fasulyeyi ekleyin. Kaynama noktasına getirip 20 dakika, lahana yumuşayana kadar pişirin."
+          },
+          "minutes": 20
+        },
+        {
+          "text": {
+            "en": "Whisk the cornmeal with a ladle of cold water so it is lump-free, then stir it into the pot. Simmer 8–10 minutes more, stirring often so it does not catch, until the soup is thick enough that a spoon stands briefly in the middle. Taste for salt.",
+            "tr": "Mısır ununu bir kepçe soğuk suyla topak kalmayacak şekilde açıp tencereye karıştırın. 8–10 dakika, tutmasın diye sık sık karıştırarak kaynatın; kaşık ortada kısa süre dik duracak kadar koyulaşsın. Tuzunu tadın."
+          },
+          "minutes": 10
+        },
+        {
+          "text": {
+            "en": "Serve hot, with a thread of olive oil on top if you like. Tip: the cornmeal must be loosened in cold water first, or it lumps; this is a thick Black Sea pot, not a thin broth — add a splash of hot water only if it sets too firm.",
+            "tr": "Sıcak servis edin, isterseniz üzerine ince zeytinyağı gezin. İpucu: mısır unu önce soğuk suda açılmalı, yoksa topaklanır; bu koyu bir Karadeniz tenceresidir, ince bir su değil — fazla sıkılaşırsa bir yudum sıcak su yeter."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "karalahana-corbasi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -52972,7 +53104,10 @@
           "quantity": 250,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "soaked ahead if very hard",
+            "tr": "çok sertse önceden ıslatılmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -53008,7 +53143,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -53039,29 +53177,36 @@
       "steps": [
         {
           "text": {
-            "en": "Rinse the corn and simmer it in water until the kernels are tender. Soak ahead if they are very hard.",
-            "tr": "Mısırı yıkayıp taneler yumuşayana kadar suda haşlayın. Çok sertse önceden ıslatın."
+            "en": "If the dried corn is very hard, soak it in plenty of water for a few hours or overnight, then drain. Finely chop the onion.",
+            "tr": "Kuru mısır çok sertse birkaç saat veya bir gece bol suda ıslatıp süzün. Soğanı ince doğrayın."
+          },
+          "minutes": 5
+        },
+        {
+          "text": {
+            "en": "Melt the butter in a pot over medium heat and soften the onion 4 minutes, until translucent. Add the corn, a pinch of salt, and the 1.4 litres of water.",
+            "tr": "Tereyağını bir tencerede orta ateşte eritip soğanı 4 dakika, camlaşana kadar yumuşatın. Mısır, bir tutam tuz ve 1,4 litre suyu ekleyin."
+          },
+          "minutes": 5
+        },
+        {
+          "text": {
+            "en": "Bring to a simmer and cook, partly covered, 30–35 minutes, stirring now and then, until the kernels are tender and some have started to burst, clouding the broth and making it creamy. Add a splash of hot water if the pot looks dry before the corn is done.",
+            "tr": "Kaynama noktasına getirip kapağı aralık 30–35 dakika, ara sıra karıştırarak pişirin; taneler yumuşasın, bir kısmı patlayıp suyu bulandırıp kremamsı yapsın. Mısır bitmeden tencere kuru duruyorsa bir yudum sıcak su ekleyin."
           },
           "minutes": 35
         },
         {
           "text": {
-            "en": "Soften the onion in butter in the soup pot, then add the corn and its liquid.",
-            "tr": "Soğanı çorba tenceresinde tereyağında yumuşatın, mısırı ve suyunu ekleyin."
+            "en": "Pour in the milk, taste for salt, and warm 3–4 minutes more over low heat — do not let it boil hard. The soup should be creamy around whole kernels, not a smooth purée.",
+            "tr": "Sütü ekleyip tuzunu tadın, kısık ateşte 3–4 dakika daha ısıtın — sert kaynatmayın. Çorba bütün tanelerin çevresinde kremamsı olmalı, püre değil."
           },
-          "minutes": 8
+          "minutes": 4
         },
         {
           "text": {
-            "en": "Stir in the milk and simmer five minutes. Mash some kernels against the side for body.",
-            "tr": "Sütü karıştırıp beş dakika pişirin. Gövde için bir kısım taneyi tencere kenarında ezip karıştırın."
-          },
-          "minutes": 6
-        },
-        {
-          "text": {
-            "en": "Salt and serve hot.",
-            "tr": "Tuzlayıp sıcak servis edin."
+            "en": "Serve hot. Tip: this is dried corn, not sweetcorn from a tin; if the kernels are still chalky after 35 minutes, give them more time before the milk goes in, or the soup tastes raw and the milk can split on a long boil.",
+            "tr": "Sıcak servis edin. İpucu: bu kuru mısırdır, konserveden tatlı mısır değil; 35 dakika sonra taneler hâlâ tebeşirimsiyse süt girmeden süre tanıyın, yoksa çorba çiğ kalır, uzun kaynamada süt ayrılabilir."
           },
           "minutes": 1
         }
@@ -53070,6 +53215,10 @@
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "misir-corbasi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -53134,7 +53283,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -53162,10 +53314,10 @@
           "trAliasCurated": true
         },
         {
-          "id": "driedmint",
+          "id": "mint",
           "name": {
             "en": "Dried mint",
-            "tr": "Kuru nane"
+            "tr": "Nane"
           },
           "quantity": 1,
           "unit": "tsp",
@@ -53201,29 +53353,36 @@
       "steps": [
         {
           "text": {
-            "en": "Cook the onion in half the butter, then stir in the tomato paste until it darkens a shade.",
-            "tr": "Soğanı tereyağının yarısında pişirin, salçayı bir ton koyulaşana kadar kavurun."
+            "en": "Finely chop the onion. Have the noodles ready.",
+            "tr": "Soğanı ince doğrayın. Erişteyi hazır tutun."
           },
-          "minutes": 6
+          "minutes": 3
         },
         {
           "text": {
-            "en": "Add water, salt and the noodles. Boil until the noodles are tender and the soup is still soupy.",
-            "tr": "Su, tuz ve erişteyi ekleyin. Erişte yumuşayana ve çorba çorba kalana kadar kaynatın."
+            "en": "Melt half the butter in a pot over medium heat and soften the onion 4 minutes, until translucent. Stir in the tomato paste and cook 1 minute, until it smells toasted.",
+            "tr": "Tereyağının yarısını bir tencerede orta ateşte eritip soğanı 4 dakika, camlaşana kadar yumuşatın. Salçayı katıp 1 dakika, kavrulmuş kokana kadar çevirin."
           },
-          "minutes": 12
+          "minutes": 5
         },
         {
           "text": {
-            "en": "Warm the remaining butter with mint.",
-            "tr": "Kalan tereyağını naneyle ısıtın."
+            "en": "Add the 1.4 litres of water and a pinch of salt. Bring to a simmer, add the noodles, and cook 8–10 minutes, until they are just tender. Taste for salt. The broth should stay light, not starchy-thick.",
+            "tr": "1,4 litre suyu ve bir tutam tuzu ekleyin. Kaynama noktasına getirip erişteyi katın, 8–10 dakika, yeni yumuşayana kadar pişirin. Tuzunu tadın. Su hafif kalmalı, nişastadan koyu olmamalı."
           },
-          "minutes": 2
+          "minutes": 10
         },
         {
           "text": {
-            "en": "Pour the mint butter over the bowls.",
-            "tr": "Nane yağını kaselerin üzerine dökün."
+            "en": "Melt the remaining butter in a small pan over medium heat, stir in the dried mint, and cook 15–20 seconds, until it smells fragrant.",
+            "tr": "Kalan tereyağını küçük bir tavada orta ateşte eritip kuru naneyi katın, 15–20 saniye, kokusu açılana kadar pişirin."
+          },
+          "minutes": 1
+        },
+        {
+          "text": {
+            "en": "Ladle the soup and spoon the mint butter over each bowl. Serve at once. Tip: the noodles go into already simmering broth, or they clump; do not cook them much past tender, or they swell and the soup turns heavy.",
+            "tr": "Çorbayı kepçeleyip her kaseye nane yağını gezin. Hemen servis edin. İpucu: erişte zaten kaynayan suya girmeli, yoksa topaklanır; yumuşadıktan sonra fazla tutmayın, şişer, çorba ağırlaşır."
           },
           "minutes": 1
         }
@@ -53232,6 +53391,10 @@
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "eriste-corbasi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -53308,7 +53471,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -53320,7 +53486,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -53375,42 +53544,48 @@
       "steps": [
         {
           "text": {
-            "en": "Soften the onion in olive oil. Add tomato paste and chopped tomato and cook until the raw smell leaves.",
-            "tr": "Soğanı zeytinyağında yumuşatın. Salça ve doğranmış domatesi çiğ kokusu gidene kadar pişirin."
+            "en": "Finely chop the onion and tomatoes. Drain the cooked chickpeas.",
+            "tr": "Soğan ve domatesi ince doğrayın. Haşlanmış nohutu süzün."
           },
-          "minutes": 8
+          "minutes": 4
         },
         {
           "text": {
-            "en": "Add chickpeas and water. Bring to a boil.",
-            "tr": "Nohut ve suyu ekleyip kaynatın."
+            "en": "Warm the olive oil in a pot over medium heat and soften the onion 4 minutes. Stir in the tomato paste and cook 1 minute, then add the tomato and a pinch of salt and cook 4–5 minutes, until the tomato has loosened into the paste.",
+            "tr": "Zeytinyağını bir tencerede orta ateşte ısıtıp soğanı 4 dakika yumuşatın. Salçayı katıp 1 dakika çevirin, sonra domates ve bir tutam tuzu ekleyip 4–5 dakika, domates salçaya açılasın diye pişirin."
+          },
+          "minutes": 10
+        },
+        {
+          "text": {
+            "en": "Add the chickpeas and the 1.4 litres of water. Bring to a simmer and cook 5 minutes, so the chickpeas take on the tomato.",
+            "tr": "Nohut ve 1,4 litre suyu ekleyin. Kaynama noktasına getirip 5 dakika, nohut domatesi çeksin diye pişirin."
           },
           "minutes": 5
         },
         {
           "text": {
-            "en": "Stir in the pasta and cook until it is tender, adding a splash of water if it drinks the broth.",
-            "tr": "Makarnayı ekleyip yumuşayana kadar pişirin. Suyu çekerse bir miktar daha ekleyin."
+            "en": "Add the pasta rings and cook 8–10 minutes, until they are just tender and the broth has a little body from the starch. Taste for salt.",
+            "tr": "Yüksük makarnayı ekleyip 8–10 dakika, yeni yumuşayana ve su nişastadan biraz gövde alıncaya kadar pişirin. Tuzunu tadın."
           },
-          "minutes": 14
+          "minutes": 10
         },
         {
           "text": {
-            "en": "Salt and rest five minutes before serving.",
-            "tr": "Tuzlayıp servisten önce beş dakika dinlendirin."
+            "en": "Serve hot. Tip: this is a cupboard pot — cooked chickpeas and a small bag of rings are enough; if the pasta sits in the soup after it is done it swells and drinks the broth, so serve it at once.",
+            "tr": "Sıcak servis edin. İpucu: bu bir kiler tenceresidir — haşlanmış nohut ve küçük bir paket yüksük yeter; makarna bitince suda beklerse şişer, suyu içer, hemen servis edin."
           },
-          "minutes": 5
+          "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Yuksuk_soup.jpg",
-        "author": "E4024",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "yuksuk-corbasi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -53427,7 +53602,7 @@
       },
       "nativeName": "Toyga çorbası",
       "summary": {
-        "en": "Yoghurt soup with chickpeas and rice, finished with mint. Keep the heat low once the yoghurt is in.",
+        "en": "Yogurt soup with chickpeas and rice, finished with mint. Keep the heat low once the yogurt is in.",
         "tr": "Nohut ve pirinçli yoğurt çorbası, naneyle biter. Yoğurt girince ateş kısık kalır."
       },
       "country": "TR",
@@ -53475,13 +53650,16 @@
           "quantity": 50,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "rinsed",
+            "tr": "yıkanmış"
+          },
           "trAliasCurated": true
         },
         {
-          "id": "yoghurt",
+          "id": "yogurt",
           "name": {
-            "en": "Yoghurt",
+            "en": "Yogurt",
             "tr": "Yoğurt"
           },
           "quantity": 400,
@@ -53527,10 +53705,10 @@
           "trAliasCurated": true
         },
         {
-          "id": "driedmint",
+          "id": "mint",
           "name": {
             "en": "Dried mint",
-            "tr": "Kuru nane"
+            "tr": "Nane"
           },
           "quantity": 1,
           "unit": "tsp",
@@ -53566,42 +53744,48 @@
       "steps": [
         {
           "text": {
-            "en": "Simmer chickpeas and rice in salted water until the rice is cooked.",
-            "tr": "Nohut ve pirinci tuzlu suda pirinç pişene kadar kaynatın."
+            "en": "Rinse the rice and drain the cooked chickpeas.",
+            "tr": "Pirinci yıkayın, haşlanmış nohutu süzün."
+          },
+          "minutes": 3
+        },
+        {
+          "text": {
+            "en": "Bring the 1 litre of water to a simmer with a pinch of salt. Add the chickpeas and rice and cook 15–18 minutes, until the rice is tender.",
+            "tr": "1 litre suyu bir tutam tuzla kaynama noktasına getirin. Nohut ve pirinci ekleyip 15–18 dakika, pirinç yumuşayana kadar pişirin."
           },
           "minutes": 18
         },
         {
           "text": {
-            "en": "Whisk yoghurt, egg and flour. Temper with hot broth and return it to the pot on low heat.",
-            "tr": "Yoğurt, yumurta ve unu çırpın. Sıcak suyla ılıtıp kısık ateşte tencereye alın."
-          },
-          "minutes": 8
-        },
-        {
-          "text": {
-            "en": "Stir for a few minutes until the soup thickens slightly. Do not let it boil hard.",
-            "tr": "Hafif koyulaşana kadar birkaç dakika karıştırın. Sert kaynatmayın."
+            "en": "Whisk the yogurt with the flour and the egg until completely smooth. Temper the mixture with a ladle of hot broth, whisking, then stir it back into the pot over very low heat.",
+            "tr": "Yoğurdu un ve yumurtayla tamamen pürüzsüz çırpın. Bir kepçe sıcak suyla, çırparak ılıtıp çok kısık ateşte tencereye geri karıştırın."
           },
           "minutes": 5
         },
         {
           "text": {
-            "en": "Spoon mint butter over each bowl.",
-            "tr": "Her kaseye nane yağı gezdirin."
+            "en": "Warm the soup 3–4 minutes, stirring, until it thickens slightly — do not let it boil hard after the yogurt goes in, or it splits. Taste for salt.",
+            "tr": "Çorbayı 3–4 dakika, karıştırarak, hafif koyulaşana kadar ısıtın — yoğurt girdikten sonra sert kaynatmayın, ayrılır. Tuzunu tadın."
           },
-          "minutes": 3
+          "minutes": 4
+        },
+        {
+          "text": {
+            "en": "Melt the butter in a small pan over medium heat, stir in the dried mint for 15–20 seconds, and spoon it over each bowl. Tip: keep the heat low once the yogurt is in; a hard boil is what splits this soup, and the rice must be tender before the yogurt goes in, because you cannot boil it hard afterwards.",
+            "tr": "Tereyağını küçük bir tavada orta ateşte eritip kuru naneyi 15–20 saniye çevirin, her kaseye gezin. İpucu: yoğurt girince ateş kısık kalmalı; bu çorbayı ayıran şey sert kaynamadır, pirinç yoğurt girmeden yumuşamalıdır, çünkü sonra sert kaynatamazsınız."
+          },
+          "minutes": 2
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Toyga.jpg",
-        "author": "E4024",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "toyga-corbasi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
