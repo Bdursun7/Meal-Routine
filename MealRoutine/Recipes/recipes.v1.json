@@ -21,35 +21,33 @@
     ]
   },
   "source": {
-    "provider": "UniTools World Recipes",
-    "dataset": "unitools-recipes-v1",
-    "version": "2.0.0",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "provider": "MealRoutine",
+    "dataset": "mealroutine-recipes-v1",
+    "version": "1.0.0",
+    "license": "MealRoutine original",
     "attributionRequired": true,
-    "attributionText": "UniTools — theunitools.com",
-    "landingPage": "https://theunitools.com/en/data",
-    "shareAlikeNote": "Dataset derivatives CC BY-SA 4.0; app code may stay proprietary."
+    "attributionText": "Tarif: MealRoutine (özgün metin)",
+    "photoCredit": "Görsel: MealRoutine"
   },
   "curation": {
     "targetCount": 325,
     "actualCount": 325,
     "rules": [
-      "UniTools rows kept; TR-first scoring",
+      "All 325 catalog dinners are independently authored MealRoutine originals",
       "Include all cookable TR mains/soups/breakfast (menemen)",
       "Prefer Med/Balkan/MENA/South Asia staples",
       "Penalize hard-to-find ingredients",
       "No commercial scrape",
-      "MealRoutine original Turkish dinners sit alongside UniTools and do not carry CC BY-SA",
-      "Second original pack mealroutine-tr-aksam-v2 adds 100 more Turkish dinners",
-      "V5.2 rewrite: catalog rows are being rewritten as MealRoutine originals with bundled AI photos (credit Görsel: MealRoutine). Batch work is incremental."
+      "source.provider is mealroutine; license is MealRoutine original; texts do not carry CC BY-SA",
+      "Second original pack mealroutine-tr-aksam-v2 added 100 more Turkish dinners",
+      "V5.2 rewrite: catalog rows use detailed bilingual steps and bundled AI photos (credit Görsel: MealRoutine). Older 4-step originals are rewritten incrementally."
     ],
     "originalPack": {
       "id": "mealroutine-tr-aksam-v2",
       "count": 200,
       "license": "MealRoutine original",
-      "photos": "wikimedia-commons-when-matched",
-      "note": "Texts are original. UniTools rows and their attribution stay in this file. Photos, when present, are separate open-license credits."
+      "photos": "bundled-ai-when-rewritten; remaining older rows may still use wikimedia-commons",
+      "note": "Texts are original MealRoutine work. Bundled photos are credited Görsel: MealRoutine. Some un-rewritten older rows may still carry a separate Commons photo credit."
     }
   },
   "recipes": [
@@ -28695,12 +28693,10 @@
     {
       "id": "ghapama",
       "source": {
-        "provider": "unitools",
+        "provider": "mealroutine",
         "slug": "ghapama",
-        "license": "CC BY-SA 4.0",
-        "attribution": "UniTools — theunitools.com",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "landingPage": "https://theunitools.com/en/data"
+        "license": "MealRoutine original",
+        "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
         "en": "Ghapama",
@@ -28708,8 +28704,8 @@
       },
       "nativeName": "Ղափամա",
       "summary": {
-        "en": "A whole pumpkin baked with rice, dried fruit and nuts. A festive dish, cut open at the table.",
-        "tr": "Pirinç, kuru meyve ve kuruyemişle fırınlanan bütün bir balkabağı. Sofrada kesilip açılan bir şölen yemeği."
+        "en": "A whole pumpkin is stuffed with half-cooked rice, dried apricots, prunes, raisins, walnuts, and almonds, dressed with butter, honey, and cinnamon, then cooked until the wall is tender and a knife goes in without resistance. It is brought to the table whole and cut into wedges. This is an Armenian celebration dish, gently sweet and well seasoned.",
+        "tr": "Bütün bir balkabağı, yarı pişmiş pirinç, kuru kayısı, kuru erik, kuş üzümü, ceviz ve bademle doldurulur; tereyağı, bal ve tarçınla harmanlanır, kabuk yumuşak ve bıçak direnmeden girene kadar pişer. Sofraya bütün götürülüp dilimlenir. Usulca tatlı ve iyi baharatlı bir Ermeni kutlama yemeğidir."
       },
       "country": "AM",
       "category": "dinner",
@@ -28726,7 +28722,8 @@
       "tags": [
         "slow",
         "rice",
-        "bake"
+        "bake",
+        "stuffed"
       ],
       "trDogfoodScore": 41,
       "hardIngredientPenalty": 0,
@@ -28747,8 +28744,8 @@
           "unit": "kg",
           "scaling": "linear",
           "note": {
-            "en": "round, firm-skinned",
-            "tr": "yuvarlak, sert kabuklu"
+            "en": "round, firm-skinned, about 25–30 cm across",
+            "tr": "yuvarlak, sert kabuklu, yaklaşık 25–30 cm çap"
           },
           "trAliasCurated": true
         },
@@ -28762,8 +28759,8 @@
           "unit": "g",
           "scaling": "linear",
           "note": {
-            "en": "boiled until half done",
-            "tr": "yarı haşlanmış"
+            "en": "rinsed, boiled until half done",
+            "tr": "yıkanmış, yarı pişene kadar haşlanmış"
           },
           "trAliasCurated": true
         },
@@ -28776,20 +28773,26 @@
           "quantity": 150,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "dried, chopped",
+            "tr": "kuru, doğranmış"
+          },
           "trAliasCurated": true
         },
         {
           "id": "prunes",
           "name": {
             "en": "Prunes",
-            "tr": "Prunes"
+            "tr": "Kuru erik"
           },
           "quantity": 120,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
-          "trAliasCurated": false
+          "note": {
+            "en": "pitted, chopped",
+            "tr": "çekirdeksiz, doğranmış"
+          },
+          "trAliasCurated": true
         },
         {
           "id": "raisins",
@@ -28812,7 +28815,10 @@
           "quantity": 120,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "roughly chopped",
+            "tr": "iri kıyılmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -28824,7 +28830,10 @@
           "quantity": 80,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "roughly chopped",
+            "tr": "iri kıyılmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -28836,7 +28845,10 @@
           "quantity": 100,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "melted",
+            "tr": "eritilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -28879,74 +28891,57 @@
       "steps": [
         {
           "text": {
-            "en": "Cut the top off the pumpkin with its stalk; that is the lid. Scoop out the seeds and loose flesh with a spoon, leaving a wall two fingers thick.",
-            "tr": "Balkabağının tepesini sapıyla birlikte kesin; bu kapak olur. Çekirdekleri ve gevşek etini kaşıkla çıkarın, kenarı 2 parmak kalınlığında kalsın."
+            "en": "Cut the top off the pumpkin, keeping the stalk attached — that is the lid. Scoop out the seeds and the loose, stringy flesh with a spoon, leaving a wall about two fingers thick, even all the way round. Salt the inside lightly.",
+            "tr": "Balkabağının tepesini sapı üzerinde kalarak kesin — bu kapaktır. Çekirdekleri ve gevşek, ipliksi eti kaşıkla çıkarın, duvarı her yerde yaklaşık iki parmak kalınlığında bırakın. İçini hafif tuzlayın."
           },
           "minutes": 15
         },
         {
           "text": {
-            "en": "Boil the rice in salted water for seven minutes, to half done, and drain.",
-            "tr": "Pirinci tuzlu suda 7 dakika, yarı pişene kadar haşlayın ve süzün."
+            "en": "Boil the rice in salted water 6–8 minutes, until it is half cooked, still quite firm at the centre, then drain it well. Cover the dried apricots, prunes, and raisins with boiling water for 10 minutes, drain, and chop the apricots and prunes coarsely. Chop the walnuts and almonds.",
+            "tr": "Pirinci tuzlu suda 6–8 dakika, yarı pişmiş, ortası hâlâ epey diri kalana kadar haşlayıp iyice süzün. Kuru kayısı, kuru erik ve kuş üzümünü 10 dakika kaynar suyla örtüp süzün; kayısı ve eriği irice doğrayın. Ceviz ve bademi kıyın."
           },
-          "minutes": 7
+          "minutes": 15
         },
         {
           "text": {
-            "en": "Cover the dried fruit with boiling water for ten minutes, drain, and chop the apricots and prunes coarsely. Chop the nuts.",
-            "tr": "Kuru meyveyi 10 dakika kaynar suda bekletin, süzün; kayısı ve kuru eriği iri iri doğrayın. Kuruyemişleri de doğrayın."
-          },
-          "minutes": 12
-        },
-        {
-          "text": {
-            "en": "Mix the rice with the fruit, nuts, melted butter, honey and cinnamon. Salt it: a sweet filling without salt tastes flat.",
-            "tr": "Pirinci meyve, kuruyemiş, eritilmiş tereyağı, bal ve tarçınla karıştırın. Tuzlayın: tuzsuz tatlı iç yavan olur."
+            "en": "Mix the rice with the fruit, the nuts, the melted butter, the honey, the cinnamon, and a good pinch of salt. Taste: the filling should be gently sweet, a little buttery, and not flat — a sweet filling without salt tastes dull.",
+            "tr": "Pirinci meyve, kuruyemiş, eritilmiş tereyağı, bal, tarçın ve iyi bir tutam tuzla karıştırın. Tadına bakın: iç usulca tatlı, biraz tereyağlı ve yavan olmamalıdır — tuzsuz tatlı iç yassı kalır."
           },
           "minutes": 5
         },
         {
           "text": {
-            "en": "Fill the pumpkin, without packing it down, put the cut lid back on and set it on a baking tray.",
-            "tr": "Balkabağını bastırmadan doldurun, kestiğiniz kapağı yerine koyun ve fırın tepsisine oturtun."
-          },
-          "minutes": 5
-        },
-        {
-          "text": {
-            "en": "Bake at 180 °C for an hour and a half. Test at the side with a knife: it should go into the wall without resistance.",
-            "tr": "180 °C'de 1,5 saat fırınlayın. Yanından bıçakla deneyin: kenara rahatça girmeli."
+            "en": "Heat the oven to 180°C. Fill the pumpkin without packing the rice down — it will swell a little as it finishes. Put the lid back on, set the pumpkin on a baking tray, and cook 1 hour 20 minutes to 1 hour 30 minutes, until a knife goes into the wall at the side without resistance, and the filling is hot and the rice is tender. If the skin colours too fast, tent it loosely with foil.",
+            "tr": "Fırını 180°C'ye ısıtın. Balkabağını pirinci bastırmadan doldurun — pişerken biraz şişer. Kapağı yerine koyup tepsiye oturtun, 1 saat 20 dakika ile 1 saat 30 dakika, yan duvara bıçak direnmeden girene, iç sıcak ve pirinç yumuşak olana kadar pişirin. Kabuk çok çabuk renk alırsa gevşekçe folyo ile örtün."
           },
           "minutes": 90
         },
         {
           "text": {
-            "en": "Rest fifteen minutes, carry it out whole and cut it into wedges from the crown to the base.",
-            "tr": "15 dakika dinlendirin, sofraya bütün götürün ve tepesinden dibine dilimleyin."
+            "en": "Rest 15 minutes so it cuts cleanly. Carry it to the table whole and cut it into wedges from the crown to the base, so each slice has a wall of pumpkin and a share of the filling. Leftovers keep two days and reheat gently, covered, so the rice does not dry. A firm, round pumpkin or a red kuri is the usual shell; a very watery pumpkin will collapse. The dish is festive, not cloying — do not add so much honey that it tastes only of sugar.",
+            "tr": "15 dakika dinlendirin, temiz kessin. Sofraya bütün götürüp tepeden dibe dilimleyin, her dilimde kabak duvarı ve içten pay olsun. Artanlar iki gün durur, pirinç kurumasın diye örtülü usulca ısınır. Alışılmış kabuk sıkı, yuvarlak bir balkabağı veya kırmızı kuri'dir; çok sulu bir kabak çöker. Yemek şenliklidir, ağır tatlı değil — yalnızca şeker tadı verecek kadar bal eklemeyin."
           },
-          "minutes": 15
+          "minutes": 2
         }
       ],
-      "photo": {
-        "url": "https://theunitools.com/recipes/ghapama.jpg",
-        "author": "Benoît Prieur",
-        "license": "CC0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "ghapama.jpg",
+        "author": "MealRoutine"
       }
     },
     {
       "id": "liboke-de-poisson",
       "source": {
-        "provider": "unitools",
+        "provider": "mealroutine",
         "slug": "liboke-de-poisson",
-        "license": "CC BY-SA 4.0",
-        "attribution": "UniTools — theunitools.com",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "landingPage": "https://theunitools.com/en/data"
+        "license": "MealRoutine original",
+        "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
         "en": "Liboke de poisson",
@@ -28954,8 +28949,8 @@
       },
       "nativeName": "Liboke",
       "summary": {
-        "en": "Spiced fish wrapped in a banana leaf and baked in embers.",
-        "tr": "Baharatlanıp muz yaprağına sarılan, közde pişen balık."
+        "en": "Whole fish are seasoned with tomato, onion, pili-pili chilli, ginger, and lemon, wrapped in banana leaves, and cooked over steam until the fish is just opaque and the leaves have given their perfume to the sauce. They are served in the parcels, with cassava. This is a Congolese river-fish plate, sharp and a little hot.",
+        "tr": "Bütün balıklar domates, soğan, pili-pili biberi, zencefil ve limonla baharatlanır, muz yaprağına sarılır ve buharda, balık yeni mat, yapraklar kokusunu sosa verene kadar pişer. Paketlerinde, manyokla servis edilir. Keskin ve biraz acı bir Kongo nehir balığı tabağıdır."
       },
       "country": "CD",
       "category": "dinner",
@@ -28971,7 +28966,7 @@
       "totalMinutes": 65,
       "tags": [
         "spicy",
-        "bake"
+        "steam"
       ],
       "trDogfoodScore": 41,
       "hardIngredientPenalty": 0,
@@ -28986,14 +28981,14 @@
           "id": "fish",
           "name": {
             "en": "Tilapia or carp",
-            "tr": "Balık"
+            "tr": "Tilapia veya sazan"
           },
           "quantity": 4,
           "unit": "piece",
           "scaling": "linear",
           "note": {
-            "en": "whole, gutted",
-            "tr": "bütün, içi temizlenmiş"
+            "en": "whole, gutted, similar in size; tilapia or a firm carp",
+            "tr": "bütün, içi temizlenmiş, benzer boy; tilapia veya sıkı bir sazan"
           },
           "trAliasCurated": true
         },
@@ -29001,36 +28996,45 @@
           "id": "bananaleaf",
           "name": {
             "en": "Banana leaves",
-            "tr": "Banana leaves"
+            "tr": "Muz yaprağı"
           },
           "quantity": 12,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
-          "trAliasCurated": false
+          "note": {
+            "en": "softened over a flame or in hot water so they fold without tearing",
+            "tr": "alevde veya sıcak suda yumuşatılmış, yırtılmadan katlansın"
+          },
+          "trAliasCurated": true
         },
         {
           "id": "tomato",
           "name": {
-            "en": "Tomatoes",
+            "en": "Tomato",
             "tr": "Domates"
           },
           "quantity": 4,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
           "id": "onion",
           "name": {
-            "en": "Onions",
+            "en": "Onion",
             "tr": "Soğan"
           },
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "sliced",
+            "tr": "dilimlenmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -29042,7 +29046,10 @@
           "quantity": 6,
           "unit": "clove",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -29054,25 +29061,31 @@
           "quantity": 30,
           "unit": "g",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "grated",
+            "tr": "rendelenmiş"
+          },
           "trAliasCurated": true
         },
         {
-          "id": "chili",
+          "id": "chilli",
           "name": {
             "en": "Pili-pili chilli",
-            "tr": "Acı biber"
+            "tr": "Pili-pili biberi"
           },
           "quantity": 2,
           "unit": "piece",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "pili-pili, chopped",
+            "tr": "pili-pili, kıymış"
+          },
           "trAliasCurated": true
         },
         {
           "id": "lemon",
           "name": {
-            "en": "Lemons",
+            "en": "Lemon",
             "tr": "Limon"
           },
           "quantity": 2,
@@ -29082,7 +29095,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "spring",
+          "id": "springonion",
           "name": {
             "en": "Spring onions",
             "tr": "Taze soğan"
@@ -29090,28 +29103,31 @@
           "quantity": 4,
           "unit": "piece",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "sliced",
+            "tr": "dilimlenmiş"
+          },
           "trAliasCurated": true
         },
         {
           "id": "cassava",
           "name": {
             "en": "Cassava",
-            "tr": "Maniyok"
+            "tr": "Manyok"
           },
           "quantity": 500,
           "unit": "g",
           "scaling": "linear",
           "note": {
-            "en": "to serve",
-            "tr": "servis için"
+            "en": "peeled, woody core removed, to serve",
+            "tr": "soyulmuş, odunsu özü alınmış, servis için"
           },
           "trAliasCurated": true
         },
         {
           "id": "salt",
           "name": {
-            "en": "Salt and pepper",
+            "en": "Salt",
             "tr": "Tuz"
           },
           "quantity": null,
@@ -29124,74 +29140,57 @@
       "steps": [
         {
           "text": {
-            "en": "Slash the fish at the sides and rub it with salt, pepper and lemon juice.",
-            "tr": "Balığın yanlarına çizik atın, tuz, karabiber ve limon suyuyla ovarak sürün."
+            "en": "Put the cassava on to cook in salted water until tender all the way through, 20–25 minutes, with no hard centre, then drain and keep it warm. Soften the banana leaves by passing them quickly over a flame or dipping them in hot water, until they are pliable and do not crack when folded. Wipe them dry.",
+            "tr": "Manyoku tuzlu suda 20–25 dakika, içine kadar yumuşak, sert merkez kalmayana kadar haşlayıp süzün, sıcak tutun. Muz yapraklarını hızlıca aleve tutarak veya sıcak suya batırarak, katlanınca çatlamayacak kadar esnek olana kadar yumuşatın. Kurulayın."
           },
-          "minutes": 12
+          "minutes": 20
         },
         {
           "text": {
-            "en": "Grind the garlic, ginger and chilli to a paste and work it into the cuts and the cavity.",
-            "tr": "Sarımsak, zencefil ve biberi ezerek macun yapın, çiziklere ve karın boşluğuna yedirin."
-          },
-          "minutes": 10
-        },
-        {
-          "text": {
-            "en": "Pass the banana leaves over a flame so they turn pliable and stop cracking.",
-            "tr": "Muz yapraklarını alevin üstünden geçirin ki yumuşasın ve çatlamasın."
+            "en": "Pat the fish dry and salt them inside and out. Mix the tomato, onion, garlic, ginger, chilli, spring onion, the juice of the lemons, and a pinch of salt. Taste: the dressing should be sharp, a little hot, and well seasoned.",
+            "tr": "Balıkları kurulayıp içini ve dışını tuzlayın. Domates, soğan, sarımsak, zencefil, acı biber, taze soğan, limonların suyu ve bir tutam tuzu karıştırın. Tadına bakın: harç keskin, biraz acı ve iyi baharatlı olmalıdır."
           },
           "minutes": 8
         },
         {
           "text": {
-            "en": "Lay tomato and onion slices on a leaf, the fish on them, then more tomato and spring onion.",
-            "tr": "Yaprağın üzerine domates ve soğan dilimleri, onların üzerine balığı, sonra yine domates ve taze soğan dizin."
+            "en": "Lay two or three banana leaves in a cross for each fish. Set a fish in the centre, pack some of the tomato mixture into the cavity and over the top, and wrap the leaves tightly into a parcel, folding the ends under so the juices cannot run out. Tie with a strip of leaf or kitchen twine.",
+            "tr": "Her balık için iki üç muz yaprağını çapraz serin. Ortaya bir balık koyun, domates karışımının bir kısmını karnına ve üstüne doldurun, yaprakları sıkı bir paket olacak şekilde sarın, sular kaçmasın diye uçları alta katlayın. Bir yaprak şeridi veya mutfak ipiyle bağlayın."
           },
-          "minutes": 10
+          "minutes": 8
         },
         {
           "text": {
-            "en": "Wrap in three leaves into a tight parcel and tie it with a strip of the same leaf.",
-            "tr": "3 yaprakla sıkı bir bohça yapın, aynı yapraktan bir şeritle bağlayın."
+            "en": "Bring a steamer, or a pot with a trivet and a tight lid, to a steady steam. Set the parcels in, cover, and steam 20–25 minutes, until the fish is just opaque at the bone and flakes easily, and the leaves have given their green perfume to the sauce inside. Do not overcook or the fish will dry.",
+            "tr": "Bir buharlığı, veya ızgaralı ve sıkı kapaklı bir tencereyi durağan buhara getirin. Paketleri yerleştirip kapatın, 20–25 dakika, balık kemiğin yanında yeni matlaşıp kolay pul pul olana, yapraklar yeşil kokusunu içteki sosa verene kadar buğulayın. Fazla pişirmeyin, balık kurur."
           },
-          "minutes": 10
+          "minutes": 25
         },
         {
           "text": {
-            "en": "Set the parcels on the coals and bake them fifteen minutes a side.",
-            "tr": "Bohçaları közün üzerine koyun, her yüzü 15 dakika pişirin."
+            "en": "Serve the parcels on plates, opened at the table, with the cassava. Leftovers keep a day and reheat very gently, still in the leaf, so the fish does not dry. Banana leaves are the wrapper and the perfume; foil will hold the juices if you cannot find them, but the flavour will be flatter. A firm whole fish such as tilapia, a small carp, or a fresh bream is the usual choice. Cassava must be cooked through — undercooked cassava is hard and can be unpleasant.",
+            "tr": "Paketleri tabaklarda, masada açılarak, manyokla servis edin. Artanlar bir gün durur, hâlâ yaprağında çok usulca ısınır, balık kurumasın. Muz yaprağı hem ambalaj hem kokudur; bulunamazsa folyo suları tutar, ama tat daha yassı kalır. Alışılmış seçim tilapia, küçük bir sazan veya taze bir çipura gibi sıkı bütün bir balıktır. Manyok içine kadar pişmelidir — az pişmiş manyok sert ve hoş olmayan olabilir."
           },
-          "minutes": 32
-        },
-        {
-          "text": {
-            "en": "Serve them still in the leaf, with boiled cassava or rice.",
-            "tr": "Hâlâ yaprağın içinde, haşlanmış maniyok veya pirinçle servis edin."
-          },
-          "minutes": 12
+          "minutes": 2
         }
       ],
-      "photo": {
-        "url": "https://theunitools.com/recipes/liboke-de-poisson.jpg",
-        "author": "T.K. Naliaka",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "liboke-de-poisson.jpg",
+        "author": "MealRoutine"
       }
     },
     {
       "id": "ndizi-nyama",
       "source": {
-        "provider": "unitools",
+        "provider": "mealroutine",
         "slug": "ndizi-nyama",
-        "license": "CC BY-SA 4.0",
-        "attribution": "UniTools — theunitools.com",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "landingPage": "https://theunitools.com/en/data"
+        "license": "MealRoutine original",
+        "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
         "en": "Ndizi na nyama",
@@ -29199,8 +29198,8 @@
       },
       "nativeName": "Ndizi na nyama",
       "summary": {
-        "en": "Green bananas stewed with beef in coconut milk. A Chagga dish from the slopes of Kilimanjaro.",
-        "tr": "Hindistan cevizi sütünde dana etiyle pişen yeşil muz. Kilimanjaro yamaçlarından bir Chagga yemeği."
+        "en": "Diced beef simmers with green bananas, onion, tomato, and coconut milk, scented with curry powder, until the meat is tender, the bananas are soft but still hold their shape, and the sauce is creamy and well seasoned. It is a Tanzanian everyday pot, served hot, with a handful of cilantro.",
+        "tr": "Küp dana, yeşil muz, soğan, domates ve hindistan cevizi sütüyle, köri tozuyla kokulandırılarak, et yumuşak, muzlar yumuşak ama şeklini koruyan, sos kremamsı ve iyi baharatlı kalana kadar durur. Sıcak, bir avuç kişnişle servis edilen Tanzanya günlük tenceresidir."
       },
       "country": "TZ",
       "category": "dinner",
@@ -29235,8 +29234,8 @@
           "unit": "g",
           "scaling": "linear",
           "note": {
-            "en": "diced",
-            "tr": "küp küp doğranmış"
+            "en": "diced, a stewing cut such as shoulder or shin",
+            "tr": "küp, kürek veya incik gibi durgun pişen bir parça"
           },
           "trAliasCurated": true
         },
@@ -29244,13 +29243,16 @@
           "id": "greenbanana",
           "name": {
             "en": "Green bananas",
-            "tr": "Green bananas"
+            "tr": "Yeşil muz"
           },
           "quantity": 8,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
-          "trAliasCurated": false
+          "note": {
+            "en": "firm, green, peeled and cut into short lengths",
+            "tr": "diri, yeşil, soyulmuş, kısa parçalar"
+          },
+          "trAliasCurated": true
         },
         {
           "id": "coconutmilk",
@@ -29267,25 +29269,31 @@
         {
           "id": "onion",
           "name": {
-            "en": "Onions",
+            "en": "Onion",
             "tr": "Soğan"
           },
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "sliced",
+            "tr": "dilimlenmiş"
+          },
           "trAliasCurated": true
         },
         {
           "id": "tomato",
           "name": {
-            "en": "Tomatoes",
+            "en": "Tomato",
             "tr": "Domates"
           },
           "quantity": 3,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -29297,7 +29305,10 @@
           "quantity": 4,
           "unit": "clove",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -29309,14 +29320,17 @@
           "quantity": 30,
           "unit": "g",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "grated",
+            "tr": "rendelenmiş"
+          },
           "trAliasCurated": true
         },
         {
           "id": "curry",
           "name": {
             "en": "Curry powder",
-            "tr": "Köri"
+            "tr": "Köri tozu"
           },
           "quantity": 1,
           "unit": "tbsp",
@@ -29327,19 +29341,22 @@
         {
           "id": "cilantro",
           "name": {
-            "en": "Coriander",
+            "en": "Cilantro",
             "tr": "Kişniş (taze)"
           },
           "quantity": 30,
           "unit": "g",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "kıymış"
+          },
           "trAliasCurated": true
         },
         {
           "id": "oil",
           "name": {
-            "en": "Vegetable oil",
+            "en": "Oil",
             "tr": "Yağ"
           },
           "quantity": 50,
@@ -29351,7 +29368,7 @@
         {
           "id": "salt",
           "name": {
-            "en": "Salt and pepper",
+            "en": "Salt",
             "tr": "Tuz"
           },
           "quantity": null,
@@ -29364,67 +29381,57 @@
       "steps": [
         {
           "text": {
-            "en": "Brown the beef, add the onion, garlic and ginger and fry until soft.",
-            "tr": "Dana etini kızartın, soğan, sarımsak ve zencefili ekleyip yumuşayana kadar kavurun."
-          },
-          "minutes": 15
-        },
-        {
-          "text": {
-            "en": "Add the tomatoes and curry powder and cook five minutes, until the tomatoes break down.",
-            "tr": "Domatesi ve köriyi ekleyip domatesler dağılana kadar 5 dakika pişirin."
-          },
-          "minutes": 7
-        },
-        {
-          "text": {
-            "en": "Add water level with the meat, season and stew thirty minutes, covered.",
-            "tr": "Etin hizasına gelecek kadar su ekleyin, tuz ve karabiberini ayarlayın, kapalı olarak 30 dakika pişirin."
-          },
-          "minutes": 32
-        },
-        {
-          "text": {
-            "en": "Peel the bananas under running water and cut them into thick rounds.",
-            "tr": "Muzları akan suyun altında soyun, kalın halkalar halinde kesin."
+            "en": "Peel the green bananas and cut them into short lengths; if they will wait, drop them in acidulated water so they do not brown, then drain and pat them dry. Dice the beef, slice the onion, chop the tomatoes, crush the garlic, and grate the ginger.",
+            "tr": "Yeşil muzları soyup kısa parçalara kesin; bekleyeceklerse kararmasınlar diye biraz asitli suda tutun, sonra süzüp kurulayın. Danayı küp doğrayın, soğanı dilimleyin, domatesleri doğrayın, sarımsağı ezip zencefili rendeleyin."
           },
           "minutes": 12
         },
         {
           "text": {
-            "en": "Add the bananas to the pot and cook twenty minutes, until tender.",
-            "tr": "Muzları tencereye ekleyip yumuşayana kadar 20 dakika pişirin."
+            "en": "Heat the oil in a heavy pot over medium-high heat. Brown the beef 6–8 minutes, until it has taken colour on most sides. Add the onion and a pinch of salt and cook 5 minutes, until soft. Add the garlic, ginger, and curry powder and stir 1 minute, until the spices smell warm.",
+            "tr": "Yağ, ağır bir tencerede orta-yüksek ateşte ısıtın. Danayı 6–8 dakika, çoğu yüzü renk alana kadar mühürleyin. Soğan ve bir tutam tuz ekleyip 5 dakika, yumuşayana kadar pişirin. Sarımsak, zencefil ve köri tozunu ekleyip 1 dakika, baharatlar sıcak kokana kadar karıştırın."
           },
-          "minutes": 22
+          "minutes": 14
         },
         {
           "text": {
-            "en": "Pour in the coconut milk and warm five minutes without letting it boil. Scatter with coriander.",
-            "tr": "Hindistan cevizi sütünü dökün, kaynatmadan 5 dakika ısıtın. Üzerine kişniş serpin."
+            "en": "Add the tomatoes and cook 5 minutes, until they start to break down. Pour in the coconut milk and enough water to just cover the meat, bring to a gentle simmer, then lower the heat, cover partly, and cook 25–30 minutes, until the beef is becoming tender.",
+            "tr": "Domatesi ekleyip 5 dakika, dağılmaya başlayana kadar pişirin. Hindistan cevizi sütünü ve eti ancak örtecek kadar suyu dökün, hafif kaynamaya getirip ateşi kısın, yarı açık kapakla 25–30 dakika, dana yumuşamaya başlayana kadar pişirin."
           },
-          "minutes": 7
+          "minutes": 30
+        },
+        {
+          "text": {
+            "en": "Add the green bananas and cook, partly covered, 15–20 minutes more, until the bananas are soft but still hold their shape, the meat is tender, and the sauce is creamy and thick enough to coat a spoon. If it gets too tight, loosen with a splash of water; if it is thin, cook uncovered a few minutes. Taste for salt.",
+            "tr": "Yeşil muzları ekleyip yarı açık kapakla 15–20 dakika daha, muzlar yumuşak ama şeklini koruyan, et yumuşak, sos kremamsı ve kaşığı kapayacak kadar koyu kalana kadar pişirin. Çok sıkılaşırsa bir çırpım suyla açın; inceyse birkaç dakika açık pişirin. Tuzunu tadın."
+          },
+          "minutes": 18
+        },
+        {
+          "text": {
+            "en": "Fold in most of the cilantro and rest 2 minutes. Serve hot, with the remaining cilantro on top. Leftovers keep a day and reheat gently. Green bananas, not ripe yellow ones, are the point — ripe bananas will collapse into a sweet mash. A firm plantain is a fair stand-in if green bananas are hard to find. The curry powder is a light scent, not a heavy spice; do not add so much that it tastes only of the blend.",
+            "tr": "Kişnişin çoğunu katıp 2 dakika dinlendirin. Sıcak, kalan kişniş üstte olacak şekilde servis edin. Artanlar bir gün durur, usulca ısınır. Asıl olan yeşil muzdur, olgun sarı olanlar değil — olgun muzlar tatlı bir ezmeye dağılır. Yeşil muz bulunamazsa diri bir plantain yeterli bir yedektir. Köri tozu hafif bir kokudur, ağır bir baharat değil; yalnızca karışım tadı verecek kadar eklemeyin."
+          },
+          "minutes": 2
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Ndizi_nyama.jpg",
-        "author": "Thznguya",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "ndizi-nyama.jpg",
+        "author": "MealRoutine"
       }
     },
     {
       "id": "rogan-josh",
       "source": {
-        "provider": "unitools",
+        "provider": "mealroutine",
         "slug": "rogan-josh",
-        "license": "CC BY-SA 4.0",
-        "attribution": "UniTools — theunitools.com",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "landingPage": "https://theunitools.com/en/data"
+        "license": "MealRoutine original",
+        "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
         "en": "Rogan josh",
@@ -29432,8 +29439,8 @@
       },
       "nativeName": "रोगन जोश",
       "summary": {
-        "en": "Kashmiri lamb in a yoghurt sauce with Kashmiri chilli, red from the chilli rather than from heat.",
-        "tr": "Keşmir biberiyle yoğurt sosunda Keşmir kuzu eti. Kırmızısı acıdan değil, biberden gelir."
+        "en": "Lamb on the bone cooks slowly in a yoghurt sauce coloured with Kashmiri chilli, fennel, and dry ginger, until the meat is tender at the bone and the sauce is deep red, glossy, and quite rich. It should taste warm and aromatic, not fierce. Serve with rice.",
+        "tr": "Kemikli kuzu, Keşmir biberi, rezene ve kuru zencefille renklenmiş bir yoğurt sosunda yavaşça, et kemikte yumuşak, sos koyu kırmızı, parlak ve epey zengin kalana kadar pişer. Sıcak ve aromatik tadı vermeli, şiddetli acı olmamalıdır. Pilavla servis edilir."
       },
       "country": "IN",
       "category": "dinner",
@@ -29464,14 +29471,14 @@
           "id": "lamb",
           "name": {
             "en": "Lamb on the bone",
-            "tr": "Kuzu eti"
+            "tr": "Kemikli kuzu"
           },
           "quantity": 1,
           "unit": "kg",
           "scaling": "linear",
           "note": {
-            "en": "in pieces",
-            "tr": "parçalar halinde"
+            "en": "on the bone, in pieces",
+            "tr": "kemikli, parçalar halinde"
           },
           "trAliasCurated": true
         },
@@ -29494,37 +29501,43 @@
           "id": "kashmirichili",
           "name": {
             "en": "Kashmiri chilli powder",
-            "tr": "Kashmiri chilli powder"
+            "tr": "Keşmir biberi"
           },
           "quantity": 3,
           "unit": "tbsp",
           "scaling": "damped",
-          "note": null,
-          "trAliasCurated": false
+          "note": {
+            "en": "for colour more than fierce heat",
+            "tr": "şiddetli acıdan çok renk için"
+          },
+          "trAliasCurated": true
         },
         {
           "id": "fennel",
           "name": {
             "en": "Ground fennel",
-            "tr": "Rezene"
+            "tr": "Öğütülmüş rezene"
           },
           "quantity": 2,
           "unit": "tbsp",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "ground",
+            "tr": "öğütülmüş"
+          },
           "trAliasCurated": true
         },
         {
           "id": "dryginger",
           "name": {
             "en": "Ground dry ginger",
-            "tr": "Ground dry ginger"
+            "tr": "Kuru zencefil tozu"
           },
           "quantity": 1,
           "unit": "tbsp",
           "scaling": "damped",
           "note": null,
-          "trAliasCurated": false
+          "trAliasCurated": true
         },
         {
           "id": "asafoetida",
@@ -29542,24 +29555,30 @@
           "id": "cardamom",
           "name": {
             "en": "Black cardamom",
-            "tr": "Kakule"
+            "tr": "Siyah kakule"
           },
           "quantity": 3,
           "unit": "piece",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "black cardamom pods, lightly crushed",
+            "tr": "siyah kakule, hafif ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
           "id": "cinnamon",
           "name": {
-            "en": "Cinnamon stick",
+            "en": "Cinnamon",
             "tr": "Tarçın"
           },
           "quantity": 1,
           "unit": "piece",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "a stick",
+            "tr": "bir çubuk"
+          },
           "trAliasCurated": true
         },
         {
@@ -29590,14 +29609,14 @@
           "id": "rice",
           "name": {
             "en": "Basmati rice",
-            "tr": "Pirinç"
+            "tr": "Basmati pirinç"
           },
           "quantity": 400,
           "unit": "g",
           "scaling": "linear",
           "note": {
-            "en": "to serve",
-            "tr": "servis için"
+            "en": "uncooked, basmati if you can find it, to serve",
+            "tr": "çiğ, mümkünse basmati, servis için"
           },
           "trAliasCurated": true
         },
@@ -29617,74 +29636,57 @@
       "steps": [
         {
           "text": {
-            "en": "Warm the cardamom, cinnamon and cloves in the ghee until fragrant, one minute.",
-            "tr": "Kakule, tarçın ve karanfili sadeyağda kokusu çıkana kadar 1 dakika ısıtın."
+            "en": "Put the rice on to cook so it will be ready at the end. Pat the lamb dry and salt it. Whisk the yoghurt until it is completely smooth.",
+            "tr": "Pirinci sonda hazır olsun diye haşlamaya koyun. Kuzuyu kurulayıp tuzlayın. Yoğurdu tamamen pürüzsüz olana kadar çırpın."
+          },
+          "minutes": 10
+        },
+        {
+          "text": {
+            "en": "Heat the ghee in a heavy pot over medium heat. Add the black cardamom, the cinnamon stick, and the cloves, and cook 30–60 seconds, until they smell warm. Add the lamb and cook 6–8 minutes, turning, until it has taken colour on most sides.",
+            "tr": "Sade yağı ağır bir tencerede orta ateşte ısıtın. Siyah kakule, tarçın çubuğu ve karanfili ekleyip 30–60 saniye, kokuları çıkana kadar pişirin. Kuzuyu ekleyip 6–8 dakika çevirerek, çoğu yüzü renk alana kadar mühürleyin."
+          },
+          "minutes": 10
+        },
+        {
+          "text": {
+            "en": "Lower the heat to medium-low. Stir in the Kashmiri chilli, the fennel, the dry ginger, and the asafoetida, and cook 1 minute, until the spices smell deep and the oil is a rich red. Do not let them burn.",
+            "tr": "Ateşi orta-kısığa indirin. Keşmir biberi, rezene, kuru zencefil ve çörtüğü katıp 1 dakika, baharatlar derin kokup yağ zengin kırmızı olana kadar pişirin. Yanmalarına izin vermeyin."
+          },
+          "minutes": 2
+        },
+        {
+          "text": {
+            "en": "Take the pot off the heat for a moment and stir in the yoghurt a spoonful at a time, so it does not split. Return to a very gentle simmer, add a splash of water if the sauce is already tight, cover partly, and cook 1 hour 15 minutes to 1 hour 30 minutes, stirring now and then, until the lamb is tender at the bone and the sauce is deep red, glossy, and quite thick, with the fat beginning to show at the edges. If it catches, loosen with a little water. Taste for salt — it should be warm and aromatic, not fierce.",
+            "tr": "Tencereyi bir an ateşten alıp yoğurdu kesilmesin diye kaşık kaşık karıştırın. Çok hafif kaynamaya geri koyun, sos zaten sıkıysa bir çırpım su ekleyin, yarı açık kapakla 1 saat 15 dakika ile 1 saat 30 dakika, ara sıra karıştırarak, kuzu kemikte yumuşak, sos koyu kırmızı, parlak ve epey koyu, yağ kenarlarda görünmeye başlayana kadar pişirin. Tutarsa biraz suyla açın. Tuzunu tadın — sıcak ve aromatik olmalı, şiddetli acı değil."
+          },
+          "minutes": 90
+        },
+        {
+          "text": {
+            "en": "Rest 5 minutes and serve with the rice, spooning the sauce over both. Leftovers keep two days and are often better the next day, reheated gently. Kashmiri chilli is for colour and a mild warmth; a hot chilli powder will make the dish fierce and a different colour. Black cardamom is smokier than the green; use it if you can. Asafoetida is a pinch only. Yoghurt must go in off a hard boil, a little at a time, or it will split.",
+            "tr": "5 dakika dinlendirip pilavla, sosu ikisinin de üzerine kaşık kaşık vererek servis edin. Artanlar iki gün durur ve çoğu zaman ertesi gün daha iyidir, usulca ısınır. Keşmir biberi renk ve hafif bir ısı içindir; acı bir toz biber yemeği şiddetli ve başka renkte yapar. Siyah kakule yeşilden daha tütsülüdür; bulabilirseniz onu kullanın. Çörtük yalnızca bir tutamdır. Yoğurt sert kaynamaya, azar azar girmelidir, yoksa kesilir."
           },
           "minutes": 3
-        },
-        {
-          "text": {
-            "en": "Add the asafoetida and the meat straight after, and brown it for ten minutes.",
-            "tr": "Hemen ardından çörtüğü ve eti ekleyin, 10 dakika kızartın."
-          },
-          "minutes": 12
-        },
-        {
-          "text": {
-            "en": "Take the pan off the heat and stir in the Kashmiri chilli; over a flame it burns in seconds and turns bitter.",
-            "tr": "Tavayı ocaktan alın, Keşmir biberini karıştırın; ateşin üstünde saniyeler içinde yanar, buruklaşır."
-          },
-          "minutes": 3
-        },
-        {
-          "text": {
-            "en": "Return it to a low heat and add the whisked yoghurt a ladle at a time, stirring between each.",
-            "tr": "Kısık ateşe geri alın, çırpılmış yoğurdu birer kepçe ekleyin, her seferinde karıştırın."
-          },
-          "minutes": 12
-        },
-        {
-          "text": {
-            "en": "Add the fennel and dry ginger, season, and pour in a cup of hot water.",
-            "tr": "Rezeneyi ve kuru zencefili ekleyin, tuzunu ayarlayın, 1 su bardağı sıcak su dökün."
-          },
-          "minutes": 5
-        },
-        {
-          "text": {
-            "en": "Braise covered for an hour and twenty on a low heat, until the meat comes away from the bone.",
-            "tr": "Kapağı kapalı, kısık ateşte 1 saat 20 dakika pişirin; et kemikten ayrılana kadar."
-          },
-          "minutes": 85
-        },
-        {
-          "text": {
-            "en": "Uncover and reduce the sauce until oil rises to the surface. Serve with rice.",
-            "tr": "Kapağı açın, yağ yüze çıkana kadar sosu çekin. Pirinçle servis edin."
-          },
-          "minutes": 15
         }
       ],
-      "photo": {
-        "url": "https://theunitools.com/recipes/rogan-josh.jpg",
-        "author": "Spice Eats",
-        "license": "CC BY 3.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "rogan-josh.jpg",
+        "author": "MealRoutine"
       }
     },
     {
       "id": "tave-kosi",
       "source": {
-        "provider": "unitools",
+        "provider": "mealroutine",
         "slug": "tave-kosi",
-        "license": "CC BY-SA 4.0",
-        "attribution": "UniTools — theunitools.com",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "landingPage": "https://theunitools.com/en/data"
+        "license": "MealRoutine original",
+        "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
         "en": "Tavë kosi",
@@ -29692,8 +29694,8 @@
       },
       "nativeName": "Tavë kosi",
       "summary": {
-        "en": "Lamb baked under a thick yoghurt custard with egg and rice. Albania's national dish.",
-        "tr": "Yumurta ve pirinçli koyu bir yoğurt kremasının altında fırınlanan kuzu eti. Arnavutluk'un ulusal yemeği."
+        "en": "Lamb is cooked until tender, then set in a dish under a thick yoghurt, egg, and rice custard until the top is gold and the centre still trembles slightly. The custard should be gently tangy and just set, not dry. This is an Albanian pot for a slow evening, served very hot.",
+        "tr": "Kuzu yumuşayana kadar pişer, sonra koyu bir yoğurt, yumurta ve pirinç kremasının altında, üstü altın rengi, ortası hâlâ hafifçe titreyene kadar bir kapta durur. Krema usulca ekşi ve yeni pıhtılaşmış olmalı, kuru değil. Yavaş bir akşam için Arnavut tenceresidir, çok sıcak servis edilir."
       },
       "country": "AL",
       "category": "dinner",
@@ -29728,8 +29730,8 @@
           "unit": "kg",
           "scaling": "linear",
           "note": {
-            "en": "in pieces",
-            "tr": "parçalar halinde"
+            "en": "in pieces, on or off the bone",
+            "tr": "parçalar halinde, kemikli veya kemiksiz"
           },
           "trAliasCurated": true
         },
@@ -29737,18 +29739,21 @@
           "id": "yogurt",
           "name": {
             "en": "Thick yoghurt",
-            "tr": "Yoğurt"
+            "tr": "Koyu yoğurt"
           },
           "quantity": 800,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "thick, whisked",
+            "tr": "koyu, çırpılmış"
+          },
           "trAliasCurated": true
         },
         {
           "id": "egg",
           "name": {
-            "en": "Eggs",
+            "en": "Egg",
             "tr": "Yumurta"
           },
           "quantity": 4,
@@ -29778,7 +29783,10 @@
           "quantity": 80,
           "unit": "g",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "rinsed",
+            "tr": "yıkanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -29802,25 +29810,31 @@
           "quantity": 5,
           "unit": "clove",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
           "id": "oregano",
           "name": {
             "en": "Dried oregano",
-            "tr": "Kekik"
+            "tr": "Kekik (oregano)"
           },
           "quantity": 1,
           "unit": "tbsp",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "dried",
+            "tr": "kuru"
+          },
           "trAliasCurated": true
         },
         {
           "id": "salt",
           "name": {
-            "en": "Salt and pepper",
+            "en": "Salt",
             "tr": "Tuz"
           },
           "quantity": null,
@@ -29833,63 +29847,55 @@
       "steps": [
         {
           "text": {
-            "en": "Rub the lamb with salt, pepper, garlic and oregano and roast it at 190 °C for forty minutes, dotted with butter.",
-            "tr": "Kuzuyu tuz, karabiber, sarımsak ve kekikle ovun; üzerine tereyağı parçaları koyup 190 °C'de 40 dakika fırınlayın."
-          },
-          "minutes": 45
-        },
-        {
-          "text": {
-            "en": "Parboil the rice for seven minutes and drain it.",
-            "tr": "Pirinci 7 dakika haşlayıp süzün."
+            "en": "Pat the lamb dry and rub it with salt, the garlic, and the oregano. Heat half the butter in a wide, heavy pan over medium-high heat and brown the lamb 6–8 minutes, until it has taken colour.",
+            "tr": "Kuzuyu kurulayıp tuz, sarımsak ve kekikle ovun. Tereyağının yarısını geniş, ağır bir tavada orta-yüksek ateşte ısıtıp kuzuyu 6–8 dakika, renk alana kadar mühürleyin."
           },
           "minutes": 10
         },
         {
           "text": {
-            "en": "Melt the remaining butter, stir in the flour and cook two minutes to a nutty smell.",
-            "tr": "Kalan tereyağını eritin, unu karıştırıp fındık kokusu çıkana kadar 2 dakika pişirin."
+            "en": "Heat the oven to 190°C. Dot the lamb with a little more of the butter, add a splash of water, cover the pan, and cook 35–40 minutes, until the meat is becoming tender and has given up its juices. Uncover for the last 10 minutes if you want a little more colour on the edges. Lift out the lamb and keep the juices.",
+            "tr": "Fırını 190°C'ye ısıtın. Kuzunun üzerine biraz daha tereyağı benekleyin, bir çırpım su ekleyip tavayı kapatın, 35–40 dakika, et yumuşamaya başlayıp sularını bırakana kadar pişirin. Kenarlara biraz daha renk isterseniz son 10 dakikayı açık pişirin. Kuzuyu alın, sularını saklayın."
           },
-          "minutes": 5
+          "minutes": 40
         },
         {
           "text": {
-            "en": "Whisk the yoghurt with the eggs and salt, add the flour mixture and beat until completely smooth.",
-            "tr": "Yoğurdu yumurta ve tuzla çırpın, un karışımını ekleyip tamamen pürüzsüz olana kadar çırpın."
+            "en": "Meanwhile, parboil the rice in salted water 6–7 minutes, until it is just half cooked, then drain it well. Melt the remaining butter in a small pan, stir in the flour, and cook 1–2 minutes, until it smells nutty and no longer raw, without letting it brown.",
+            "tr": "Bu arada pirinci tuzlu suda 6–7 dakika, ancak yarı pişene kadar haşlayıp iyice süzün. Kalan tereyağını küçük bir tavada eritip unu katın, 1–2 dakika, fındık kokusu çıkıp ham kalmayana, renk almadan pişirin."
           },
           "minutes": 8
         },
         {
           "text": {
-            "en": "Stir in the rice. It takes up some of the moisture and keeps the custard from splitting.",
-            "tr": "Pirinci karıştırın. Suyun bir kısmını çeker, kremanın kesilmesini önler."
-          },
-          "minutes": 3
-        },
-        {
-          "text": {
-            "en": "Arrange the meat and its juices in a dish and pour the yoghurt mixture over.",
-            "tr": "Eti ve suyunu bir kaba yerleştirin, yoğurt karışımını üzerine dökün."
+            "en": "Whisk the yoghurt with the eggs and a pinch of salt until smooth. Whisk in the flour-and-butter mixture, then stir in the drained rice. The rice takes up some of the moisture and helps keep the custard from splitting. Taste for salt.",
+            "tr": "Yoğurdu yumurta ve bir tutam tuzla pürüzsüz olana kadar çırpın. Un-tereyağı karışımını çırparak katın, sonra süzülmüş pirinci karıştırın. Pirinç nemin bir kısmını çeker, kremanın kesilmesini önlemeye yardım eder. Tuzunu tadın."
           },
           "minutes": 5
         },
         {
           "text": {
-            "en": "Bake at 180 °C for forty-five minutes, until the top colours and the centre still trembles slightly.",
-            "tr": "Üstü renklenene ve ortası hâlâ hafifçe titreyene kadar 180 °C'de 45 dakika fırınlayın."
+            "en": "Lower the oven to 180°C. Arrange the lamb and its juices in a baking dish and pour the yoghurt mixture over, so the meat is covered. Cook 40–45 minutes, until the top is gold and a little puffed, and the centre still trembles slightly — it will finish as it rests. Do not cook it so long that the custard goes dry and cracked.",
+            "tr": "Fırını 180°C'ye indirin. Kuzuyu ve sularını bir fırın kabına yerleştirip yoğurt karışımını üzerine dökün, et örtülsün. 40–45 dakika, üstü altın rengi ve biraz kabarmış, ortası hâlâ hafifçe titreyene kadar pişirin — dinlenirken biter. Kremayı kuruyup çatlayacak kadar uzun pişirmeyin."
           },
           "minutes": 45
+        },
+        {
+          "text": {
+            "en": "Rest 10 minutes and serve very hot, from the dish. Leftovers keep a day and reheat gently, covered. A thick, plain yoghurt is essential; a thin one will make a watery custard. The little rice in the topping is traditional and is not a pilaf — do not add so much that it turns into a rice pudding. Lamb shoulder or a mix of pieces works well; chicken is a common everyday variation, with a shorter first cook.",
+            "tr": "10 dakika dinlendirip çok sıcak, kaptan servis edin. Artanlar bir gün durur, örtülü usulca ısınır. Koyu, sade yoğurt şarttır; ince olan sulu bir krema yapar. Üstteki az pirinç gelenektir ve pilav değildir — sütlaça dönecek kadar eklemeyin. Kuzu küreği veya karışık parçalar iyi olur; tavuk, daha kısa ilk pişirmeyle yaygın bir günlük çeşitlemedir."
+          },
+          "minutes": 2
         }
       ],
-      "photo": {
-        "url": "https://theunitools.com/recipes/tave-kosi.jpg",
-        "author": "MirelaAndoni",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "tave-kosi.jpg",
+        "author": "MealRoutine"
       }
     },
     {

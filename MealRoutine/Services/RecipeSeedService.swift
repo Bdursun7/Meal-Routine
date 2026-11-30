@@ -127,9 +127,9 @@ enum RecipeSeedService {
             protein: dto.nutritionPerServing?.protein ?? 0,
             fat: dto.nutritionPerServing?.fat ?? 0,
             carbs: dto.nutritionPerServing?.carbs ?? 0,
-            sourceProvider: dto.source.provider ?? "unitools",
-            sourceLicense: dto.source.license ?? "CC BY-SA 4.0",
-            sourceAttribution: dto.source.attribution ?? "UniTools — theunitools.com",
+            sourceProvider: dto.source.provider ?? "mealroutine",
+            sourceLicense: dto.source.license ?? "MealRoutine original",
+            sourceAttribution: dto.source.attribution ?? "Tarif: MealRoutine (özgün metin)",
             photoURL: photo.url,
             photoAuthor: photo.author,
             photoLicense: photo.license

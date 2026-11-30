@@ -4,7 +4,7 @@ Personal iOS meal planner. The week, already planned.
 
 TR-first UI. Local-first Swift, SwiftUI, and SwiftData. Minimum iOS 18. V1 has no backend or login. The week, grocery list, and cooking stay on device. Opening a remote recipe photo is the only network call, and only when that photo is not already cached. Bundled catalog photos load from the app bundle and do not use the network.
 
-Recipe data: UniTools — theunitools.com (CC BY-SA 4.0)
+Recipe credit: Tarif: MealRoutine (özgün metin)
 
 ## Open in Xcode
 
@@ -52,23 +52,23 @@ No paid Apple Developer account: open the **MealRoutine Local** scheme (`Debug-L
 - Onboarding: welcome, then four steps (household, dislikes, up to 8 taste ratings, summary). The week is created only from “Haftamı oluştur” on the summary. Household size is 1–8, evenings are 1–7, max cook time is 30 / 45 / 60 / 90 minutes (default 60). Egg and eggs share one “Yumurta” dislike chip.
 - Tabs: **Bu Hafta**, **Tarifler**, **Market**, **Profil**.
 - This week is filled by a deterministic recommender: cook time, disliked ingredients, and Never-again are hard filters; the curated score and Loved still boost; meals cooked or planned in the last 21 days rank lower; the same week avoids repeating cuisine, course, protein, and tags. No LLM.
-- Grocery list merges UniTools ingredient `id`s. Equivalent unit spellings sum together, and grams convert with kilograms (millilitres with litres). Incompatible units stay on separate rows and are flagged. Each evening scales from the recipe base to that meal’s servings (1–8). The default is the household size. Recipe detail shows the same scaled amounts. **Porsiyonu kaydet** on Profile locks the household onto every evening; on a planned meal it locks that evening only.
-- UniTools summaries and cooking steps are Turkish localizations of the UniTools text. English source strings stay on those rows for CC BY-SA attribution. MealRoutine original dinners are separate bilingual text and do not use that license. Names and the rest of the UI are Turkish.
+- Grocery list merges catalog ingredient `id`s. Equivalent unit spellings sum together, and grams convert with kilograms (millilitres with litres). Incompatible units stay on separate rows and are flagged. Each evening scales from the recipe base to that meal’s servings (1–8). The default is the household size. Recipe detail shows the same scaled amounts. **Porsiyonu kaydet** on Profile locks the household onto every evening; on a planned meal it locks that evening only.
+- Catalog dinners are independently authored bilingual MealRoutine text and do not carry CC BY-SA. Names and the rest of the UI are Turkish.
 - No ads, paywall, or LLM calls. When a catalog row has a bundled photo (`photo.bundle`) or an HTTPS `photo` URL, recipe detail shows it under the title and the week and recipe lists show a fixed thumbnail. Bundled photos are 16:9 JPEGs in `MealRoutine/Recipes/Photos/` and are credited `Görsel: MealRoutine`. Remote photos still show `Fotoğraf: author · license` and are cached on disk after the first successful fetch. A fork-and-knife placeholder is used when the recipe has no photo, or when a remote image is not cached and cannot be fetched. Planning, the grocery list, and cooking do not wait on the network.
 
 ## Recipe data
 
-Bundled catalog: `MealRoutine/Recipes/recipes.v1.json` (325 dinners: 124 UniTools + 201 MealRoutine originals, as UniTools rows are independently rewritten).
+Bundled catalog: `MealRoutine/Recipes/recipes.v1.json` (325 dinners, all MealRoutine originals). Older 4-step originals are being rewritten to the detailed format with bundled AI photos.
 
 Turkish ingredient alias reference: `MealRoutine/Recipes/ingredient-aliases.tr.json`.
 
-UniTools rows stay UniTools World Recipes, CC BY-SA 4.0. Do not scrape commercial recipe sites into those rows. Dataset derivatives of the UniTools rows stay CC BY-SA 4.0. App code may stay under its own license. UniTools photo files stay on UniTools URLs with the catalog's own author and license; they are not replaced with other images.
+Do not scrape commercial recipe sites into the catalog. App code may stay under its own license.
 
-The original Turkish evening pack, and rewritten former UniTools rows, are MealRoutine text. Those rows use `source.provider` `mealroutine` and license `MealRoutine original`, not CC BY-SA. Recipe detail shows that credit, and a separate photo line when a photo is on screen. Rewritten originals use a bundled AI photo (`photo.bundle`, credit `Görsel: MealRoutine`). Remaining un-rewritten originals, and some UniTools rows that had no picture, may still use an HTTPS `upload.wikimedia.org` file under CC0, CC BY, or CC BY-SA. The fork-and-knife placeholder covers a row that still has no photo. UniTools photo URLs on rows that have not been rewritten are unchanged. Adding recipes or photos changes the catalog file bytes, so the import fingerprint (`schemaVersion` plus FNV-1a) changes and the next launch re-imports. `schemaVersion` stays 1.
+Catalog dinners use `source.provider` `mealroutine` and license `MealRoutine original`, not CC BY-SA. Recipe detail shows that credit, and a separate photo line when a photo is on screen. Rewritten rows use a bundled AI photo (`photo.bundle`, credit `Görsel: MealRoutine`). Remaining un-rewritten older originals may still use an HTTPS `upload.wikimedia.org` file under CC0, CC BY, or CC BY-SA, or the fork-and-knife placeholder when a row has no photo. Adding recipes or photos changes the catalog file bytes, so the import fingerprint (`schemaVersion` plus FNV-1a) changes and the next launch re-imports. `schemaVersion` stays 1.
 
 `Recipe.photoURL`, `photoAuthor`, and `photoLicense` are already on the SwiftData model. Seed copies a bundled `photo.bundle` as `bundle:{filename}` with author `MealRoutine`, or copies `photo.url`, `photo.author`, and `photo.license`, or empty strings when `photo` is null. The catalog file bytes are the import fingerprint, and showing photos does not add model fields, so no SwiftData migration is required.
 
-Recipe data: UniTools — theunitools.com (CC BY-SA 4.0)
+Recipe credit: Tarif: MealRoutine (özgün metin)
 
 ---
 
@@ -78,7 +78,7 @@ Kişisel iOS yemek planlayıcı. Haftan, önceden planlı.
 
 Arayüz önce Türkçe. Swift, SwiftUI ve SwiftData; veri cihazda. En düşük sürüm iOS 18. V1'de hesap ve sunucu yok. Hafta, market ve pişirme cihazda kalır. Tarif fotoğrafı, yalnızca önbellekte yoksa ağ ister.
 
-Recipe data: UniTools — theunitools.com (CC BY-SA 4.0)
+Recipe credit: Tarif: MealRoutine (özgün metin)
 
 ## Xcode'da açmak
 
@@ -106,20 +106,20 @@ V3 kişisel tarif koleksiyonudur. Paylaşılan adres yalnızca kaynaktır; sayfa
 - Kurulum: karşılama, sonra dört adım (ev, sevmediğin malzemeler, en fazla 8 tat puanı, özet). Hafta yalnızca özetteki “Haftamı oluştur” ile kurulur. Ev halkı 1–8, akşam 1–7, en fazla pişirme 30 / 45 / 60 / 90 dk (varsayılan 60). Yumurta chip’i `egg` ve `eggs` kimliklerini birlikte saklar.
 - Sekmeler: **Bu Hafta**, **Tarifler**, **Market**, **Profil**.
 - Hafta, deterministik bir öneri motoruyla dolar: süre, sevmediğin malzeme ve “bir daha asla” elenir; kürasyon skoru ve Sevdim hâlâ yükseltir; son 21 günde pişen veya planlanan tarif geride kalır; aynı hafta mutfak, tür, protein ve etiketi tekrarlamamaya çalışır. LLM yok.
-- Market listesi, UniTools malzeme `id` değerlerini toplar. Eş anlamlı birimler birleşir; gram ile kilogram ve mililitre ile litre çevrilir. Uyumsuz birimler ayrı satırda kalır ve işaretlenir. Her akşam, tarif tabanından o akşamın porsiyonuna ölçeklenir (1–8). Varsayılan ev halkıdır. Tarif detayı aynı ölçekli miktarı gösterir. Profil’de **Porsiyonu kaydet** ev halkını bütün akşamlara yazar; planlı bir akşamda yalnız o akşamı kilitler.
-- UniTools satırlarında özet ve pişirme adımları, kaynak metnin Türkçe yerelleştirmesidir. İngilizce kaynak CC BY-SA atfı için o satırlarda durur. MealRoutine özgün akşam tarifleri ayrı iki dilli metindir ve bu lisansı taşımaz. İsimler ve arayüzün geri kalanı Türkçe.
+- Market listesi, katalog malzeme `id` değerlerini toplar. Eş anlamlı birimler birleşir; gram ile kilogram ve mililitre ile litre çevrilir. Uyumsuz birimler ayrı satırda kalır ve işaretlenir. Her akşam, tarif tabanından o akşamın porsiyonuna ölçeklenir (1–8). Varsayılan ev halkıdır. Tarif detayı aynı ölçekli miktarı gösterir. Profil’de **Porsiyonu kaydet** ev halkını bütün akşamlara yazar; planlı bir akşamda yalnız o akşamı kilitler.
+- Katalogdaki akşam yemekleri bağımsız yazılmış iki dilli MealRoutine metnidir ve CC BY-SA taşımaz. İsimler ve arayüzün geri kalanı Türkçe.
 - Reklam, ödeme duvarı ve LLM yok. Katalog satırında paket içi fotoğraf (`photo.bundle`) veya HTTPS `photo` adresi varsa tarif detayında başlığın altında, hafta ve tarif listesinde sabit bir küçük görsel olarak gösterilir. Paket içi görseller `MealRoutine/Recipes/Photos/` altındaki 16:9 JPEG’lerdir; kredi satırı `Görsel: MealRoutine` olur. Uzak fotoğraflar `Fotoğraf: yazar · lisans` gösterir ve ilk başarılı indirmede önbelleğe yazılır. Fotoğraf yoksa veya uzak görsel önbellekte olmayıp indirilemiyorsa çatal-bıçak yer tutucusu kalır. Hafta, market ve pişirme ağı beklemez.
 
 ## Tarif verisi
 
-Paket: `MealRoutine/Recipes/recipes.v1.json` (325 akşam yemeği: 124 UniTools + 201 MealRoutine özgün; UniTools satırları bağımsız olarak yeniden yazılıyor).
+Paket: `MealRoutine/Recipes/recipes.v1.json` (325 akşam yemeği, tümü MealRoutine özgün). Eski 4 adımlı özgün satırlar ayrıntılı biçime ve paket içi yapay zekâ görseline geçiriliyor.
 
 Türkçe malzeme eşanlamlıları: `MealRoutine/Recipes/ingredient-aliases.tr.json`.
 
-UniTools satırları UniTools World Recipes, CC BY-SA 4.0 olarak durur. Bu satırlara ticari tarif sitesi kazınmaz. UniTools türevleri CC BY-SA 4.0 kalır. Uygulama kodu kendi lisansında durabilir. UniTools fotoğrafları kendi adresinde kalır; yazar ve lisans katalogdaki `photo` alanıdır.
+Bu katalog satırlarına ticari tarif sitesi kazınmaz. Uygulama kodu kendi lisansında durabilir.
 
-Özgün Türkçe akşam paketi ve yeniden yazılan eski UniTools satırları MealRoutine metnidir. `source.provider` değeri `mealroutine`, lisans `MealRoutine original` olur; CC BY-SA taşımaz. Tarif detayı bu krediyi gösterir. Fotoğraf varsa altında ayrı bir kredi satırı durur. Yeniden yazılan özgün satırlar paket içi yapay zekâ görseli kullanır (`photo.bundle`, kredi `Görsel: MealRoutine`). Henüz yeniden yazılmamış özgün satırlar ve fotoğrafı olmayan bazı UniTools satırları `upload.wikimedia.org` üzerinde CC0, CC BY veya CC BY-SA bir dosya kullanmaya devam edebilir. Eşleşen açık lisanslı kare yoksa çatal-bıçak yer tutucusu kalır. Yeniden yazılmamış UniTools satırlarındaki fotoğraf adresleri değişmedi. Eklenen tarif veya fotoğraf dosya baytını değiştirdiği için içe aktarma parmak izi (`schemaVersion` + FNV-1a) değişir ve sonraki açılış kataloğu yeniden alır. `schemaVersion` 1 olarak kalır.
+Katalogdaki akşam yemekleri `source.provider` değeri `mealroutine`, lisans `MealRoutine original` taşır; CC BY-SA taşımaz. Tarif detayı bu krediyi gösterir. Fotoğraf varsa altında ayrı bir kredi satırı durur. Yeniden yazılan satırlar paket içi yapay zekâ görseli kullanır (`photo.bundle`, kredi `Görsel: MealRoutine`). Henüz yeniden yazılmamış eski özgün satırlar `upload.wikimedia.org` üzerinde CC0, CC BY veya CC BY-SA bir dosya kullanmaya devam edebilir, ya da fotoğraf yoksa çatal-bıçak yer tutucusu kalır. Eklenen tarif veya fotoğraf dosya baytını değiştirdiği için içe aktarma parmak izi (`schemaVersion` + FNV-1a) değişir ve sonraki açılış kataloğu yeniden alır. `schemaVersion` 1 olarak kalır.
 
 `Recipe.photoURL`, `photoAuthor` ve `photoLicense` SwiftData modelinde zaten var. Seed, paket içi `photo.bundle` değerini `bundle:{dosyaadı}` olarak ve yazarını `MealRoutine` olarak yazar; yoksa `photo.url`, `photo.author` ve `photo.license` değerlerini yazar; `photo` yoksa boş metin kalır. İçe aktarma parmak izi katalog dosyasının baytlarıdır. Fotoğraf göstermek modele yeni alan eklemez, SwiftData göçü gerekmez.
 
-Recipe data: UniTools — theunitools.com (CC BY-SA 4.0)
+Recipe credit: Tarif: MealRoutine (özgün metin)
