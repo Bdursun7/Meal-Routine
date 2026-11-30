@@ -43841,13 +43841,16 @@
           "quantity": 250,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crumbled",
+            "tr": "ufalanmış"
+          },
           "trAliasCurated": true
         },
         {
-          "id": "eggs",
+          "id": "egg",
           "name": {
-            "en": "Eggs",
+            "en": "Egg",
             "tr": "Yumurta"
           },
           "quantity": 2,
@@ -43877,7 +43880,10 @@
           "quantity": 40,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "melted, for the tray and brushing",
+            "tr": "eritilmiş, tepsi ve sürme için"
+          },
           "trAliasCurated": true
         },
         {
@@ -43889,7 +43895,10 @@
           "quantity": 15,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -43908,37 +43917,55 @@
       "steps": [
         {
           "text": {
-            "en": "Crumble the cheese and mix it with parsley and one egg.",
-            "tr": "Peyniri ufalayın, maydanoz ve bir yumurtayla harç yapın."
+            "en": "Crumble the cheese and mix it with the parsley, a pinch of salt, and one beaten egg. Melt the butter. Beat the second egg with the milk for brushing.",
+            "tr": "Peyniri ufalayıp maydanoz, bir tutam tuz ve bir çırpılmış yumurtayla karıştırın. Tereyağını eritin. İkinci yumurtayı sütle, sürmek üzere çırpın."
           },
           "minutes": 8
         },
         {
           "text": {
-            "en": "Boil each sheet for a few seconds and pass it through cold water.",
-            "tr": "Geniş suda her yufkayı birkaç saniye haşlayıp soğuk sudan geçirin."
+            "en": "Bring a wide, shallow pan of salted water to a gentle simmer, and set a bowl of cold water beside it. Have a clean cloth ready. Slip one yufka sheet into the simmering water for 20–30 seconds, until it softens but does not tear, then lift it into the cold water, then onto the cloth and pat it dry. Repeat with the remaining sheets, stacking them so they do not stick.",
+            "tr": "Geniş, sığ bir tavada tuzlu suyu hafif kaynatın, yanına bir kase soğuk su koyun. Temiz bir bez hazırlayın. Her yufkayı 20–30 saniye, yumuşayıp yırtılmayana kadar kaynar suya daldırın, sonra soğuk suya alın, bezin üstünde kurulayın. Kalan yufkalarla tekrarlayın, yapışmasınlar diye üst üste dizin."
           },
           "minutes": 20
         },
         {
           "text": {
-            "en": "Oil the tray, layer sheets and filling, and brush the top with the remaining egg and milk.",
-            "tr": "Tepsiyi yağlayın, yufkaları ve harcı sıra sıra dizin. Kalan yumurta ve sütü üstüne sürün."
+            "en": "Heat the oven to 180°C. Butter a baking dish. Lay down two or three boiled sheets, letting them overlap, and brush lightly with butter. Repeat until you have used about half the sheets.",
+            "tr": "Fırını 180 dereceye ısıtın. Fırın kabını tereyağıyla yağlayın. İki üç haşlanmış yufkayı bindirerek serip hafifçe yağlayın. Yufkaların yaklaşık yarısını bitirene kadar tekrarlayın."
           },
-          "minutes": 15
+          "minutes": 8
         },
         {
           "text": {
-            "en": "Bake at 180°C until the layers set and the top colours.",
-            "tr": "180 derecede katlar ayrışıp üstü kızarana kadar fırınlayın."
+            "en": "Spread the cheese filling evenly over the layers. Cover with the remaining boiled sheets, brushing with butter as you go, and tuck in the edges. Pour the egg-milk mixture over the top and brush it into the corners.",
+            "tr": "Peynir harcını katların üzerine eşit yayın. Kalan haşlanmış yufkaları, aralarına tereyağı sürerek, üstüne serin, kenarları içeri tıkın. Yumurta-süt karışımını yüzeye döküp köşelere yayın."
           },
-          "minutes": 40
+          "minutes": 8
+        },
+        {
+          "text": {
+            "en": "Bake 40–50 minutes, until the top is deep gold, the layers have set, and a knife in the centre comes out hot. The pastry should be tender, not dry and flaky like an unboiled filo pie.",
+            "tr": "40–50 dakika pişirin; üst koyu altın, katlar oturmuş, ortaya giren bıçak sıcak çıksın. Hamur yumuşak olmalı, haşlanmamış yufka böreği gibi kuru ve pul pul değil."
+          },
+          "minutes": 50
+        },
+        {
+          "text": {
+            "en": "Rest 15 minutes before cutting into squares, so the layers settle. Tip: rushing the boil tears the sheets, and skipping the cold shock makes them stick; work one sheet at a time and keep the water at a simmer, not a hard boil.",
+            "tr": "Katmanlar otursun diye kare kare kesmeden önce 15 dakika dinlendirin. İpucu: acele haşlamak yufkayı yırtar, soğuk suyu atlamak yapıştırır; yufkaları tek tek işleyin, suyu şiddetle değil hafif kaynatın."
+          },
+          "minutes": 15
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "su-boregi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -43990,7 +44017,10 @@
           "quantity": 200,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crumbled",
+            "tr": "ufalanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -44014,7 +44044,10 @@
           "quantity": 15,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -44026,7 +44059,10 @@
           "quantity": 20,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "for brushing after cooking",
+            "tr": "piştikten sonra sürmek için"
+          },
           "trAliasCurated": true
         },
         {
@@ -44057,37 +44093,48 @@
       "steps": [
         {
           "text": {
-            "en": "Knead flour, salt and water into a dough that does not stick, and rest the balls for 10 minutes.",
-            "tr": "Un, tuz ve suyla ele yapışmayan hamur yoğurun, bezelerin içini 10 dakika dinlendirin."
+            "en": "Put the flour and a pinch of salt in a bowl, add the water, and knead 6–8 minutes, until the dough is smooth and no longer sticky. Divide into 4 balls, cover, and rest 10 minutes.",
+            "tr": "Un ve bir tutam tuzu bir kaseye alıp suyu katın, 6–8 dakika, hamur pürüzsüz ve yapışmaz olana kadar yoğurun. 4 bezeye bölüp üstünü kapatın, 10 dakika dinlendirin."
           },
           "minutes": 15
         },
         {
           "text": {
-            "en": "Crumble the cheese with parsley.",
-            "tr": "Peyniri maydanozla ufalayın."
+            "en": "Crumble the cheese and mix it with the parsley. Do not add much salt — the cheese is already salty.",
+            "tr": "Peyniri ufalayıp maydanozla karıştırın. Tuzu kaçırmayın — peynir zaten tuzludur."
           },
-          "minutes": 4
+          "minutes": 3
         },
         {
           "text": {
-            "en": "Roll the dough thin, put the filling on one half and fold it.",
-            "tr": "Hamuru ince açın, harcı bir yarısına koyup kapatın."
+            "en": "On a lightly floured surface, roll one ball into a thin round, about 2 mm thick. Scatter a quarter of the filling over one half, leaving a 1 cm border, and fold the other half over. Press the edge closed.",
+            "tr": "Hafif unlanmış tezgahta bir bezeyi yaklaşık 2 mm kalınlığında ince bir yuvarlak açın. Harcın dörtte birini bir yarısına, 1 cm kenar bırakarak, serip diğer yarısını kapatın. Kenarı bastırarak yapıştırın."
           },
           "minutes": 8
         },
         {
           "text": {
-            "en": "Cook both sides on a dry pan until spotted, then brush with oil.",
-            "tr": "Kuru tavada iki yüzü benek benek olana kadar pişirin, yağla yağlayın."
+            "en": "Heat a dry sac or a heavy, dry pan over medium heat — no oil yet. Cook each gözleme 3–4 minutes a side, until the dough has rust-brown spots and no raw, pale patches remain, and the cheese inside has softened.",
+            "tr": "Kuru bir sacı veya ağır, kuru bir tavayı orta ateşte ısıtın — henüz yağ yok. Her gözlemeyi her yüzünde 3–4 dakika pişirin; hamurda pas rengi benekler olsun, çiğ soluk yer kalmasın, içindeki peynir yumuşasın."
           },
-          "minutes": 10
+          "minutes": 14
+        },
+        {
+          "text": {
+            "en": "Brush the hot gözleme lightly with olive oil and serve at once. Tip: oil in the pan steams the dough; a dry surface is what gives the spotted crust, and the oil goes on after, not before.",
+            "tr": "Sıcak gözlemeyi zeytinyağıyla hafifçe sürüp hemen servis edin. İpucu: tavaya yağ koymak hamuru buharlaştırır; benekli kabuğu kuru yüzey verir, yağ sonda sürülür, başta değil."
+          },
+          "minutes": 2
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "peynirli-gozleme.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -44161,7 +44208,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -44173,7 +44223,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -44185,7 +44238,10 @@
           "quantity": 10,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -44225,7 +44281,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -44240,42 +44296,48 @@
       "steps": [
         {
           "text": {
-            "en": "Knead the dough with flour, salt and water and let it rest.",
-            "tr": "Hamuru un, tuz ve suyla yoğurup dinlendirin."
-          },
-          "minutes": 15
-        },
-        {
-          "text": {
-            "en": "Cook the mince with onion and pepper until dry, then add parsley.",
-            "tr": "Soğan ve biberle kıymayı suyunu çekene kadar pişirin. Maydanozu katın."
+            "en": "Knead the flour, a pinch of salt, and the water 6–8 minutes, until smooth. Divide into 4 balls, cover, and rest 10 minutes while you cook the filling.",
+            "tr": "Un, bir tutam tuz ve suyu 6–8 dakika, pürüzsüz olana kadar yoğurun. 4 bezeye bölüp üstünü kapatın; harcı pişirirken 10 dakika dinlendirin."
           },
           "minutes": 12
         },
         {
           "text": {
-            "en": "Roll the dough thin and fold the filling inside.",
-            "tr": "Hamuru ince açıp harcı kapatın."
+            "en": "Warm a spoon of the olive oil in a pan over medium-high heat. Cook the onion and pepper 3–4 minutes, then add the mince, salt, and black pepper, and cook 8–10 minutes, breaking it up, until the meat is no longer pink and the juices have dried. Stir in the parsley and let the filling cool until it is only just warm.",
+            "tr": "Bir kaşık zeytinyağını bir tavada orta-yüksek ateşte ısıtın. Soğan ve biberi 3–4 dakika pişirin, sonra kıyma, tuz ve karabiberi ekleyip 8–10 dakika, dağıtarak pişirin; et pembe kalmasın, suları kurusun. Maydanozu karıştırıp harcı sadece ılık kalana kadar soğutun."
+          },
+          "minutes": 14
+        },
+        {
+          "text": {
+            "en": "Roll each ball into a thin round about 2 mm thick. Spoon the filling over one half, leaving a border, fold it over, and press the edge closed.",
+            "tr": "Her bezeyi yaklaşık 2 mm kalınlığında ince bir yuvarlak açın. Harcı bir yarısına, kenar bırakarak, kaşıklayıp kapatın, kenarı bastırın."
           },
           "minutes": 8
         },
         {
           "text": {
-            "en": "Cook both sides on a dry pan.",
-            "tr": "Kuru tavada iki yüzünü de pişirin."
+            "en": "Cook on a dry sac or a heavy, dry pan over medium heat, 3–4 minutes a side, until rust-brown spots appear and no raw, pale patches remain.",
+            "tr": "Kuru sacda veya ağır, kuru tavada orta ateşte, her yüzünde 3–4 dakika pişirin; pas rengi benekler çıksın, çiğ soluk yer kalmasın."
           },
-          "minutes": 10
+          "minutes": 14
+        },
+        {
+          "text": {
+            "en": "Brush lightly with the remaining olive oil and serve hot. Tip: the mince must be cooked and fairly dry before it meets the dough, or the gözleme stays sodden in the middle.",
+            "tr": "Kalan zeytinyağıyla hafifçe sürüp sıcak servis edin. İpucu: kıyma hamurla buluşmadan pişmiş ve oldukça kuru olmalı, yoksa gözlemenin ortası ıslak kalır."
+          },
+          "minutes": 2
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Wasserweltfest_2012_-_Backen_eines_K%C4%B1ymal%C4%B1_G%C3%B6zleme_auf_einem_Sac.jpg/960px-Wasserweltfest_2012_-_Backen_eines_K%C4%B1ymal%C4%B1_G%C3%B6zleme_auf_einem_Sac.jpg",
-        "author": "Haeferl",
-        "license": "CC BY-SA 3.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "kiymali-gozleme.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -44328,7 +44390,10 @@
           "quantity": 3,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "boiled and mashed",
+            "tr": "haşlanmış, ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -44340,7 +44405,10 @@
           "quantity": 100,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crumbled",
+            "tr": "ufalanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -44364,7 +44432,10 @@
           "quantity": 10,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -44404,7 +44475,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -44419,37 +44490,48 @@
       "steps": [
         {
           "text": {
-            "en": "Boil and mash the potato with cheese, parsley, salt and pepper.",
-            "tr": "Patatesi haşlayıp ezip peynir, maydanoz, tuz ve karabiberle harç yapın."
+            "en": "Boil the potatoes in salted water until a knife slides through with no resistance, 12–15 minutes. Drain, peel while they are just cool enough to handle, and mash them. Mix in the crumbled cheese, parsley, a little salt, and the black pepper. Let the filling cool.",
+            "tr": "Patatesleri tuzlu suda, bıçak dirençsiz girene kadar, 12–15 dakika haşlayın. Süzüp elde tutulacak kadar ılıkken soyun ve ezin. Ufalanmış peynir, maydanoz, az tuz ve karabiberi karıştırın. Harcı soğutun."
           },
-          "minutes": 15
+          "minutes": 18
         },
         {
           "text": {
-            "en": "Knead a dough with flour and water and let it rest.",
-            "tr": "Un ve suyla hamur yoğurun, dinlendirin."
+            "en": "Knead the flour, a pinch of salt, and the water 6–8 minutes, until smooth. Divide into 4 balls, cover, and rest 10 minutes.",
+            "tr": "Un, bir tutam tuz ve suyu 6–8 dakika, pürüzsüz olana kadar yoğurun. 4 bezeye bölüp üstünü kapatın, 10 dakika dinlendirin."
           },
           "minutes": 12
         },
         {
           "text": {
-            "en": "Roll it thin and fold the filling inside.",
-            "tr": "İnce açıp harcı kapatın."
+            "en": "Roll each ball into a thin round about 2 mm thick. Spread the potato filling over one half, fold it over, and press the edge closed.",
+            "tr": "Her bezeyi yaklaşık 2 mm kalınlığında ince bir yuvarlak açın. Patates harcını bir yarısına yayıp kapatın, kenarı bastırın."
           },
           "minutes": 8
         },
         {
           "text": {
-            "en": "Cook both sides on a dry pan until spotted.",
-            "tr": "Kuru tavada iki yüzünü de beneklenene kadar pişirin."
+            "en": "Cook on a dry sac or a heavy, dry pan over medium heat, 3–4 minutes a side, until rust-brown spots appear and the filling is hot in the centre.",
+            "tr": "Kuru sacda veya ağır, kuru tavada orta ateşte, her yüzünde 3–4 dakika pişirin; pas rengi benekler çıksın, harç ortada sıcak olsun."
           },
-          "minutes": 10
+          "minutes": 14
+        },
+        {
+          "text": {
+            "en": "Brush lightly with olive oil and serve hot. Tip: mash the potato fairly dry — leftover cooking water in the filling steams the dough from the inside and leaves pale, soft patches.",
+            "tr": "Zeytinyağıyla hafifçe sürüp sıcak servis edin. İpucu: patatesi oldukça kuru ezin — harçtaki haşlama suyu hamuru içeriden buharlaştırır, soluk, yumuşak lekeler bırakır."
+          },
+          "minutes": 2
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "patatesli-gozleme.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -44466,7 +44548,7 @@
       },
       "nativeName": "Sigara böreği",
       "summary": {
-        "en": "Thin filo is rolled around cheese and fried, then eaten with yoghurt as the evening plate.",
+        "en": "Thin filo is rolled around cheese and cooked in hot oil, then eaten with yogurt as the evening plate.",
         "tr": "İnce yufka peynirle sarılır, kızgın yağda çevrilir. Akşam tabağı olarak yoğurtla yenir."
       },
       "country": "TR",
@@ -44481,8 +44563,7 @@
       "cookMinutes": 15,
       "totalMinutes": 35,
       "tags": [
-        "bake",
-        "pie"
+        "fry"
       ],
       "trDogfoodScore": 82,
       "hardIngredientPenalty": 0,
@@ -44514,7 +44595,10 @@
           "quantity": 200,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crumbled",
+            "tr": "ufalanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -44526,11 +44610,14 @@
           "quantity": 15,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
-          "id": "eggs",
+          "id": "egg",
           "name": {
             "en": "Egg",
             "tr": "Yumurta"
@@ -44556,7 +44643,7 @@
         {
           "id": "yogurt",
           "name": {
-            "en": "Yoghurt",
+            "en": "Yogurt",
             "tr": "Yoğurt"
           },
           "quantity": 200,
@@ -44581,42 +44668,48 @@
       "steps": [
         {
           "text": {
-            "en": "Mash the cheese with parsley and egg.",
-            "tr": "Peyniri maydanoz ve yumurtayla ezin."
+            "en": "Mash the cheese with the parsley, a pinch of salt, and half the beaten egg, until the filling is loose but holds together. Keep the rest of the egg for sealing the rolls.",
+            "tr": "Peyniri maydanoz, bir tutam tuz ve çırpılmış yumurtanın yarısıyla, harç gevşek ama bir arada durana kadar ezin. Kalan yumurtayı ruloları kapatmak için ayırın."
           },
           "minutes": 5
         },
         {
           "text": {
-            "en": "Cut the sheets into triangles, put filling on the wide edge and roll them into cigars.",
-            "tr": "Yufkayı üçgen kesin, harcı geniş kenara koyup sigara biçiminde sarın."
+            "en": "Cut each yufka sheet into long triangles about 8–10 cm wide at the base. Put a teaspoon of filling on the wide edge, fold the sides in, and roll tightly toward the tip into a cigar. Seal the tip with a dab of egg. Repeat with the rest, keeping the finished rolls under a cloth so they do not dry out.",
+            "tr": "Her yufkayı tabanı 8–10 cm genişliğinde uzun üçgenler halinde kesin. Geniş kenara bir çay kaşığı harç koyup yanları içe kıvırın, uca doğru sıkı bir sigara gibi sarın. Ucu bir damla yumurtayla yapıştırın. Kalanıyla tekrarlayın, biten rulolar kurumasın diye bez altında dursun."
           },
           "minutes": 15
         },
         {
           "text": {
-            "en": "Turn them in hot oil until gold.",
-            "tr": "Kızgın yağda altın rengi olana kadar çevirin."
+            "en": "Heat the sunflower oil in a wide pan over medium-high heat, until a scrap of yufka sizzles at once. Cook the rolls in batches, turning, 3–4 minutes, until they are deep gold on every side. Do not crowd the pan.",
+            "tr": "Ayçiçek yağını geniş bir tavada orta-yüksek ateşte, bir yufka parçası hemen cızırdayana kadar ısıtın. Ruloları partiler halinde, çevirerek, 3–4 dakika, her yanı koyu altın olana kadar pişirin. Tavayı doldurmayın."
           },
-          "minutes": 10
+          "minutes": 12
         },
         {
           "text": {
-            "en": "Serve hot with yoghurt.",
-            "tr": "Yoğurtla sıcak servis edin."
+            "en": "Lift them onto paper to drain for a minute. Serve at once, while they are still crisp, with the yogurt beside them.",
+            "tr": "Bir dakika süzülmeleri için kağıt havluya alın. Hâlâ çıtırken, yanında yoğurtla, hemen servis edin."
           },
           "minutes": 2
+        },
+        {
+          "text": {
+            "en": "Tip: rolls that sit after filling soften and split in the oil; shape them, then cook them promptly, and a second hot batch is better than one crowded pan. These are the cheese rolls, separate from paçanga.",
+            "tr": "İpucu: doldurulup bekleyen rulolar yumuşar ve yağda yarılır; sarıp hemen pişirin, kalabalık bir tava yerine ikinci, sıcak bir parti daha iyidir. Bunlar peynirli sigara böreğidir, paçangadan ayrıdır."
+          },
+          "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Dost_Evi_Sigara_B%C3%B6re%C4%9Fi_-_panoramio.jpg/960px-Dost_Evi_Sigara_B%C3%B6re%C4%9Fi_-_panoramio.jpg",
-        "author": "Aziz Akbiyik",
-        "license": "CC BY-SA 3.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "sigara-boregi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -44633,7 +44726,7 @@
       },
       "nativeName": "Paçanga böreği",
       "summary": {
-        "en": "Filo is rolled around pastırma and kasar and fried. It is separate from the cheese rolls.",
+        "en": "Filo is rolled around pastırma and kasar and cooked in hot oil. It is separate from the cheese rolls.",
         "tr": "Yufka pastırma ve kaşarla sarılır, tavada çevrilir. Sigara böreğinden ayrıdır; pastırmalıdır."
       },
       "country": "TR",
@@ -44646,8 +44739,7 @@
       "cookMinutes": 15,
       "totalMinutes": 35,
       "tags": [
-        "bake",
-        "pie"
+        "fry"
       ],
       "trDogfoodScore": 78,
       "hardIngredientPenalty": 0,
@@ -44667,7 +44759,10 @@
           "quantity": 150,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "sliced thin, trimmed of excess çemen",
+            "tr": "ince dilim, fazla çemeni alınmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -44691,7 +44786,10 @@
           "quantity": 100,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "coarsely grated",
+            "tr": "iri rendelenmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -44703,7 +44801,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "seeded, finely chopped",
+            "tr": "çekirdeği alınmış, ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -44715,11 +44816,14 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
-          "id": "eggs",
+          "id": "egg",
           "name": {
             "en": "Egg",
             "tr": "Yumurta"
@@ -44758,42 +44862,48 @@
       "steps": [
         {
           "text": {
-            "en": "Warm the pastırma briefly, mix it with tomato and pepper, and add the cheese.",
-            "tr": "Pastırmayı kısaca tavada ısıtın, domates ve biberle karıştırın, kaşarı ekleyin."
+            "en": "Trim any thick çemen from the pastırma and cut it into small strips. Warm a dry pan over medium heat and turn the pastırma 1–2 minutes, just until the fat loosens — do not brown it hard. Mix it with the tomato, pepper, and grated kasar. Taste before adding salt; pastırma is already salty.",
+            "tr": "Pastırmanın kalın çemenini alıp ince şeritler doğrayın. Kuru bir tavayı orta ateşte ısıtıp pastırmayı 1–2 dakika, yağı çözülene kadar çevirin — sertçe kızartmayın. Domates, biber ve rendelenmiş kaşarla karıştırın. Tuz eklemeden tadın; pastırma zaten tuzludur."
           },
           "minutes": 8
         },
         {
           "text": {
-            "en": "Cut the sheets into triangles, roll the filling and seal the ends with egg.",
-            "tr": "Yufkayı üçgen kesip harcı sarın. Uçları yumurtayla kapatın."
+            "en": "Cut the yufka into triangles about 10–12 cm wide at the base — a little wider than for sigara böreği, because the filling is bulkier. Put a spoon of filling on the wide edge, fold the sides in, and roll toward the tip. Seal the end with beaten egg.",
+            "tr": "Yufkayı tabanı 10–12 cm, sigara böreğinden biraz daha geniş, üçgenler halinde kesin; harç daha dolgundur. Geniş kenara bir kaşık harç koyup yanları kıvırın, uca doğru sarın. Ucu çırpılmış yumurtayla yapıştırın."
           },
           "minutes": 12
         },
         {
           "text": {
-            "en": "Turn them in hot oil until gold.",
-            "tr": "Kızgın yağda altın rengi olana kadar çevirin."
+            "en": "Heat the sunflower oil in a wide pan over medium-high heat, until a scrap of yufka sizzles at once. Cook the rolls in batches, turning, 3–4 minutes, until they are deep gold and the cheese inside has melted.",
+            "tr": "Ayçiçek yağını geniş bir tavada orta-yüksek ateşte, bir yufka parçası hemen cızırdayana kadar ısıtın. Ruloları partiler halinde, çevirerek, 3–4 dakika, koyu altın olana ve içindeki kaşar eriyene kadar pişirin."
           },
-          "minutes": 10
+          "minutes": 12
         },
         {
           "text": {
-            "en": "Drain them and serve hot.",
-            "tr": "Kağıt havluya alıp sıcak servis edin."
+            "en": "Drain on paper for a minute and serve at once, while the pastry is still crisp.",
+            "tr": "Bir dakika kağıt havluda süzüp, hamur hâlâ çıtırken, hemen servis edin."
           },
           "minutes": 2
+        },
+        {
+          "text": {
+            "en": "Tip: this is separate from the cheese rolls — pastırma and kasar are the point. If the filling is wet, drain a spoon of tomato juice or the rolls split in the oil.",
+            "tr": "İpucu: bu, peynirli sigara böreğinden ayrıdır — pastırma ve kaşar yemeğin aslıdır. Harç suluysa bir kaşık domates suyunu alın, yoksa rulolar yağda yarılır."
+          },
+          "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Pa%C3%A7anga_-_1.jpg",
-        "author": "E4024",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "pacanga-boregi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -44858,7 +44968,10 @@
           "quantity": 250,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crumbled",
+            "tr": "ufalanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -44870,11 +44983,14 @@
           "quantity": 15,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
-          "id": "eggs",
+          "id": "egg",
           "name": {
             "en": "Egg",
             "tr": "Yumurta"
@@ -44925,37 +45041,48 @@
       "steps": [
         {
           "text": {
-            "en": "Crumble the cheese with parsley.",
-            "tr": "Peyniri maydanozla ufalayın."
+            "en": "Crumble the cheese and mix it with the parsley and a pinch of salt. Beat the egg with the milk and the olive oil for brushing.",
+            "tr": "Peyniri ufalayıp maydanoz ve bir tutam tuzla karıştırın. Yumurtayı süt ve zeytinyağıyla, sürmek üzere çırpın."
           },
-          "minutes": 5
+          "minutes": 6
         },
         {
           "text": {
-            "en": "Oil a sheet, spread the filling and roll it.",
-            "tr": "Yufkayı yağlayıp harcı serin ve rulo yapın."
+            "en": "Heat the oven to 180°C. Oil a baking dish. Lay out a yufka sheet, brush it lightly with the egg mixture, and scatter a line of filling along the long edge. Roll it into a loose log — not tight, or the pastry splits as it bakes. Repeat with the remaining sheets.",
+            "tr": "Fırını 180 dereceye ısıtın. Fırın kabını yağlayın. Bir yufkayı açıp karışımla hafifçe sürün, uzun kenarına bir hat harç serpin. Gevşek bir rulo yapın — sıkı sarılırsa pişerken hamur yarılır. Kalan yufkalarla tekrarlayın."
           },
           "minutes": 15
         },
         {
           "text": {
-            "en": "Lay the rolls in a tray and brush with egg and milk.",
-            "tr": "Ruloları tepsiye dizin, yumurta ve süt sürün."
+            "en": "Lay the rolls side by side in the dish, or coil one long roll into a spiral if the dish is round. Brush the tops generously with the remaining egg mixture.",
+            "tr": "Ruloları kaba yan yana dizin, veya kap yuvarlaksa uzun bir ruloyu helezon gibi kıvırın. Üstlerini kalan karışımla bolca sürün."
           },
           "minutes": 5
         },
         {
           "text": {
-            "en": "Bake at 180°C until browned.",
-            "tr": "180 derecede kızarana kadar fırınlayın."
+            "en": "Bake 28–32 minutes, until the pastry is deep gold and crisp and the cheese in the centre is hot, with no pale, soft patches on top.",
+            "tr": "28–32 dakika pişirin; hamur koyu altın ve çıtır olsun, ortadan peynir sıcak çıksın, üstte soluk, yumuşak lekeler kalmasın."
           },
-          "minutes": 28
+          "minutes": 30
+        },
+        {
+          "text": {
+            "en": "Rest 10 minutes before cutting, so the rolls settle. Tip: a loose roll bakes more evenly than a tight one; if the top colours too fast, cover the dish loosely for the last 10 minutes.",
+            "tr": "Rulolar otursun diye kesmeden önce 10 dakika dinlendirin. İpucu: gevşek rulo, sıkıdan daha eşit pişer; üst erken renk alırsa son 10 dakika kabı gevşek kapatın."
+          },
+          "minutes": 10
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "kol-boregi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -44967,12 +45094,12 @@
         "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
-        "en": "Pan-fried anchovies",
+        "en": "Hamsi tava",
         "tr": "Hamsi tava"
       },
       "nativeName": "Hamsi tava",
       "summary": {
-        "en": "Cleaned anchovies are floured and fried briefly. Cornmeal is common too; this version uses wheat flour.",
+        "en": "Cleaned anchovies are floured and cooked briefly in a pan. Cornmeal is common too; this version uses wheat flour.",
         "tr": "Temizlenmiş hamsi una bulanır, kızgın yağda kısa süre çevrilir. Mısır unu da olur, burada buğday unu var."
       },
       "country": "TR",
@@ -45047,7 +45174,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into wedges",
+            "tr": "dilim"
+          },
           "trAliasCurated": true
         },
         {
@@ -45059,7 +45189,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "sliced thin, to serve",
+            "tr": "ince dilim, servis için"
+          },
           "trAliasCurated": true
         },
         {
@@ -45075,7 +45208,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -45090,42 +45223,48 @@
       "steps": [
         {
           "text": {
-            "en": "Clean the anchovies, pat them dry and season with salt and pepper.",
-            "tr": "Hamsilerin kafasını ve kılçığını ayıklayın, kurulayın, tuz ve karabiber serpin."
+            "en": "Clean the anchovies if they are not already done: pull off the heads and innards, and run a thumb along the belly to ease out the spine if you prefer them boneless. Rinse quickly, then pat them thoroughly dry — wet fish will not take the flour. Season lightly with salt and black pepper.",
+            "tr": "Hamsiler temiz değilse başını ve içini alın; kemiksiz tercihte başparmağınızla karından kılçığı sıyırın. Çabuk durulayıp iyice kurulayın — ıslak balık un tutmaz. Hafifçe tuz ve karabiber serpin."
           },
           "minutes": 15
         },
         {
           "text": {
-            "en": "Coat them in flour.",
-            "tr": "Una bulayın."
+            "en": "Spread the flour on a plate and coat the anchovies on both sides, shaking off the excess so only a thin film remains.",
+            "tr": "Unu bir tabağa yayın, hamsileri iki yüzünden bulayıp fazlasını silkin; ince bir film kalsın."
           },
-          "minutes": 4
+          "minutes": 3
         },
         {
           "text": {
-            "en": "Fry both sides for about two minutes.",
-            "tr": "Kızgın yağda iki yüzünü de ikişer dakika çevirin."
+            "en": "Heat the sunflower oil in a wide pan over medium-high heat, until a pinch of flour sizzles at once. Lay the anchovies in a single layer, in batches if needed, and cook about 2 minutes a side, until the coating is golden and the flesh is just opaque. Do not crowd the pan or they steam.",
+            "tr": "Ayçiçek yağını geniş bir tavada orta-yüksek ateşte, bir tutam un hemen cızırdayana kadar ısıtın. Hamsileri tek kat, gerekirse partiler halinde, dizin ve her yüzünü yaklaşık 2 dakika, kaplama altın, et yeni matlaşana kadar pişirin. Tavayı doldurmayın, yoksa buharlanırlar."
           },
           "minutes": 8
         },
         {
           "text": {
-            "en": "Serve at once with lemon and onion.",
-            "tr": "Limon ve soğanla hemen servis edin."
+            "en": "Lift them onto a warm plate as soon as they are done. Serve at once with lemon wedges and the sliced raw onion.",
+            "tr": "Biter bitmez ılık bir tabağa alın. Limon dilimi ve çiğ soğan dilimiyle hemen servis edin."
           },
           "minutes": 2
+        },
+        {
+          "text": {
+            "en": "Tip: leftover anchovies go soft if they sit; this is a last-minute plate, and a second hot batch is better than one crowded pan. Cornmeal can stand in for the wheat flour if you prefer that Black Sea habit.",
+            "tr": "İpucu: bekleyen hamsi yumuşar; bu son anda yapılan bir tabaktır ve kalabalık bir tava yerine ikinci, sıcak bir parti daha iyidir. Karadeniz alışkanlığıyla buğday unu yerine mısır unu da kullanılabilir."
+          },
+          "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Hamsi_tava.jpg",
-        "author": "E4024",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "hamsi-tava.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -45194,19 +45333,25 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "sliced thin",
+            "tr": "ince dilim"
+          },
           "trAliasCurated": true
         },
         {
           "id": "tomato",
           "name": {
-            "en": "Tomatoes",
+            "en": "Tomato",
             "tr": "Domates"
           },
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "sliced or roughly chopped",
+            "tr": "dilim veya iri doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -45218,7 +45363,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "sliced into rings",
+            "tr": "halka"
+          },
           "trAliasCurated": true
         },
         {
@@ -45242,7 +45390,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "juice, plus a wedge to serve",
+            "tr": "suyu, serviste dilim"
+          },
           "trAliasCurated": true
         },
         {
@@ -45258,7 +45409,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -45273,37 +45424,48 @@
       "steps": [
         {
           "text": {
-            "en": "Clean the anchovies and lay them side by side in a tray.",
-            "tr": "Hamsileri temizleyip tepsiye yan yana dizin."
+            "en": "Clean the anchovies if needed and pat them dry. Slice the onion thin, slice or roughly chop the tomatoes, and cut the pepper into rings.",
+            "tr": "Gerekirse hamsileri temizleyip kurulayın. Soğanı ince dilimleyin, domatesi dilimleyin veya irice doğrayın, biberi halka kesin."
           },
           "minutes": 12
         },
         {
           "text": {
-            "en": "Scatter onion, pepper and tomato over them.",
-            "tr": "Soğan, biber ve domatesi üzerine yayın."
+            "en": "Lay the anchovies side by side, tightly, in a shallow tray or a wide, lidded pan, in a single layer if they will fit. Scatter the onion, pepper, and tomato over them.",
+            "tr": "Hamsileri sığ bir tepsiye veya kapaklı geniş bir tavaya, sığarlarsa tek kat, sıkı sıkı yan yana dizin. Soğan, biber ve domatesi üzerine serpin."
           },
-          "minutes": 5
+          "minutes": 4
         },
         {
           "text": {
-            "en": "Add oil, salt, pepper and lemon juice and cover.",
-            "tr": "Yağ, tuz, karabiber ve limon suyu gezdirip kapağı kapatın."
+            "en": "Season with salt and black pepper, drizzle over the olive oil and the lemon juice, and cover tightly with a lid or foil so the steam stays in.",
+            "tr": "Tuz ve karabiber serpip zeytinyağı ve limon suyunu gezdirin, buhar kaçmasın diye kapağı veya folyo ile sıkı kapatın."
           },
-          "minutes": 3
+          "minutes": 2
         },
         {
           "text": {
-            "en": "Cook covered, gently, for 15 minutes until the juices settle.",
-            "tr": "Kısık ateşte veya 180 derecede 15 dakika, suyu çekilene kadar pişirin."
+            "en": "Cook on low heat, or in a 180°C oven, 12–15 minutes, until the flesh is just opaque and the juices around the fish have settled into a light, oily sauce. Do not turn the fish — they will break.",
+            "tr": "Kısık ateşte, veya 180 derece fırında, 12–15 dakika pişirin; et yeni matlaşsın, etraftaki sular hafif, yağlı bir sosa insin. Balığı çevirmeyin — dağılır."
           },
           "minutes": 15
+        },
+        {
+          "text": {
+            "en": "Rest 3 minutes, still covered, and serve with a little more lemon. Tip: this is a moist plate, not a crisp one; if the tray looks dry at 10 minutes, add a spoon of hot water, not more oil.",
+            "tr": "Kapağı kapalı 3 dakika dinlendirip biraz daha limonla servis edin. İpucu: bu nemli bir tabaktır, çıtır değil; 10. dakikada tepsi kuru duruyorsa bir kaşık sıcak su ekleyin, yağ değil."
+          },
+          "minutes": 3
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "hamsi-bugulama.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -45373,7 +45535,10 @@
           "quantity": 300,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "rinsed until the water runs clearer",
+            "tr": "suyu berraklaşana kadar yıkanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -45385,7 +45550,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -45397,7 +45565,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into small dice",
+            "tr": "küçük doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -45433,7 +45604,10 @@
           "quantity": 450,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -45449,7 +45623,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -45464,42 +45638,48 @@
       "steps": [
         {
           "text": {
-            "en": "Rinse the rice and toast it in butter with onion and carrot.",
-            "tr": "Pirinci yıkayıp tereyağında soğan ve havuçla çevirin."
+            "en": "Clean the anchovies if needed and pat them dry. Rinse the rice until the water runs clearer. Finely chop the onion and dice the carrot small.",
+            "tr": "Gerekirse hamsileri temizleyip kurulayın. Pirinci suyu berraklaşana kadar yıkayın. Soğanı ince, havucu küçük doğrayın."
+          },
+          "minutes": 12
+        },
+        {
+          "text": {
+            "en": "Melt the butter in a saucepan over medium heat and soften the onion and carrot 4–5 minutes. Add the rice and the currants and stir 2–3 minutes, until the grains look translucent at the edges. Pour in the 450 ml of hot water, add salt and black pepper, bring to a simmer, then cover and steam on low 12–15 minutes, until the liquid is absorbed and steam holes appear. Rest 5 minutes off the heat.",
+            "tr": "Tereyağını bir sos tenceresinde orta ateşte eritip soğan ve havucu 4–5 dakika yumuşatın. Pirinç ve kuş üzümünü ekleyip 2–3 dakika, tanelerin kenarı yarı saydam olana kadar çevirin. 450 ml sıcak suyu, tuz ve karabiberi katıp kaynama noktasına getirin, sonra kapağı kapatıp kısık ateşte 12–15 dakika demleyin; su çekilsin, yüzeyde buhar delikleri açılsın. Ateşten alıp 5 dakika dinlendirin."
+          },
+          "minutes": 22
+        },
+        {
+          "text": {
+            "en": "Heat the oven to 190°C. Butter a baking tray. Fluff the rice and spread it in an even layer. Lay the anchovies tightly, side by side, over the whole surface, slightly overlapping so the rice is covered.",
+            "tr": "Fırını 190 dereceye ısıtın. Tepsiyi tereyağıyla yağlayın. Pilavı kabartıp eşit bir katman halinde yayın. Hamsileri pirinci örtecek şekilde, biraz binerrek, sıkı sıkı yan yana dizin."
           },
           "minutes": 8
         },
         {
           "text": {
-            "en": "Steam it with hot water, currants and salt.",
-            "tr": "Sıcak su, üzüm ve tuzla demleyin."
+            "en": "Bake 15–20 minutes, until the anchovies have coloured and just dried at the edges, and the rice underneath is hot. Do not overbake or the fish go dry.",
+            "tr": "15–20 dakika pişirin; hamsilerin rengi dönsün, kenarları yeni kurusun, alttaki pilav sıcak olsun. Fazla tutmayın, balık kurur."
           },
-          "minutes": 15
+          "minutes": 18
         },
         {
           "text": {
-            "en": "Spread the rice in an oiled tray and lay the anchovies tightly on top.",
-            "tr": "Pilavı yağlı tepsiye yayın, hamsileri üstüne sıkı dizin."
+            "en": "Rest 5 minutes and serve from the tray, lifting a portion of anchovy with the rice beneath it. Tip: the rice should be almost cooked before it goes under the fish; raw rice in the tray stays chalky in the middle.",
+            "tr": "5 dakika dinlendirip tepside, her porsiyonda üstteki hamsiyle alttaki pilavı birlikte alarak servis edin. İpucu: pirinç balığın altına girmeden neredeyse pişmiş olmalı; tepsideki çiğ pirinç ortada tebeşirimsi kalır."
           },
-          "minutes": 10
-        },
-        {
-          "text": {
-            "en": "Bake at 190°C until the anchovies colour.",
-            "tr": "190 derecede hamsi rengi dönene kadar fırınlayın."
-          },
-          "minutes": 20
+          "minutes": 5
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Hamsili_pilav.jpg",
-        "author": "E4024",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "hamsili-pilav.jpg",
+        "author": "MealRoutine"
       }
     },
     {
