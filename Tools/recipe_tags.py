@@ -275,6 +275,10 @@ ADD = {
     "tavuk-ciger-sote": frozenset({"fry"}),
     # Çiğ börek is cooked in hot oil; summary avoids "fried". Dough is flour, not filo.
     "cig-borek": frozenset({"fry"}),
+    # Tava plates cooked in hot oil; summaries avoid "fried".
+    "kalamar-tava": frozenset({"fry"}),
+    "balik-koftesi": frozenset({"fry"}),
+    "midye-tava": frozenset({"fry"}),
 }
 
 

@@ -67443,13 +67443,13 @@
         "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
-        "en": "Fried squid",
+        "en": "Kalamar tava",
         "tr": "Kalamar tava"
       },
       "nativeName": "Kalamar tava",
       "summary": {
-        "en": "Squid rings floured and fried until just crisp. Lemon at the table.",
-        "tr": "Halka kalamar una bulanıp yeni kıtır olana kadar kızartılır. Limon sofrada."
+        "en": "Squid rings floured and cooked in hot oil until just crisp. Lemon at the table.",
+        "tr": "Unlanmış kalamar halkaları, yeni çıtır olana kadar kızgın yağda pişer. Sofada limon."
       },
       "country": "TR",
       "category": "dinner",
@@ -67484,7 +67484,10 @@
           "quantity": 500,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cleaned, cut into rings",
+            "tr": "ayıklanmış, halka"
+          },
           "trAliasCurated": true
         },
         {
@@ -67508,7 +67511,10 @@
           "quantity": 8,
           "unit": "tbsp",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "for cooking",
+            "tr": "pişirmek için"
+          },
           "trAliasCurated": true
         },
         {
@@ -67524,7 +67530,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -67551,42 +67557,48 @@
       "steps": [
         {
           "text": {
-            "en": "Cut the squid into rings and pat very dry. Salt and pepper.",
-            "tr": "Kalamarı halka kesin, iyice kurulayın. Tuz ve karabiberleyin."
-          },
-          "minutes": 12
-        },
-        {
-          "text": {
-            "en": "Toss with flour just before frying.",
-            "tr": "Kızartmadan hemen önce una bulayın."
-          },
-          "minutes": 2
-        },
-        {
-          "text": {
-            "en": "Fry in small batches in hot oil until pale gold. Do not crowd the pan.",
-            "tr": "Kızgın yağda azar azar, soluk altın olana kadar kızartın. Tavayı doldurmayın."
+            "en": "Cut the squid into rings about 1 cm wide, pat them very dry, and season with salt and black pepper.",
+            "tr": "Kalamarı yaklaşık 1 cm halkalar doğrayıp iyice kurulayın, tuz ve karabiberle baharatlayın."
           },
           "minutes": 8
         },
         {
           "text": {
-            "en": "Drain and serve at once with lemon.",
-            "tr": "Süzüp hemen limonla servis edin."
+            "en": "Heat the sunflower oil in a wide pan over medium-high heat until a pinch of flour sizzles at once.",
+            "tr": "Ayçiçek yağını geniş bir tavada orta-yüksek ateşte, bir tutam un hemen cızırdayana kadar ısıtın."
           },
-          "minutes": 2
+          "minutes": 3
+        },
+        {
+          "text": {
+            "en": "Toss the rings with the flour just before they go in, shake off the excess, and cook in small batches 1–2 minutes, until they are pale gold and just crisp. Do not crowd the pan or they stew in their own juice and turn tough.",
+            "tr": "Halkaları tavadan hemen önce una bulayıp fazlasını silkin, küçük partilerde 1–2 dakika, açık altın ve yeni çıtır olana kadar pişirin. Tavayı doldurmayın, yoksa kendi suyunda haşlanır ve sertleşir."
+          },
+          "minutes": 8
+        },
+        {
+          "text": {
+            "en": "Drain on paper and serve at once, with lemon. Tip: flour at the last second or the coating turns pasty; a long cook makes squid rubbery — pale gold is done, deep brown is late.",
+            "tr": "Kâğıtta süzdürüp limonla hemen servis edin. İpucu: un son saniyede olmazsa kaplama hamurlaşır; uzun pişirmek kalamarı lastik yapar — açık altın yeter, koyu kahverengi geç kalmıştır."
+          },
+          "minutes": 1
+        },
+        {
+          "text": {
+            "en": "Salt again at the table only if needed, after the lemon.",
+            "tr": "Limonun ardından, gerekirse sofrada bir kez daha tuzlayın."
+          },
+          "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Kalamar_tava%2C_tartar_sauce_and_salad.jpg",
-        "author": "E4024",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "kalamar-tava.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -67603,8 +67615,8 @@
       },
       "nativeName": "Balık köftesi",
       "summary": {
-        "en": "Mashed cooked fish mixed with potato and herbs, then fried as patties.",
-        "tr": "Haşlanmış balık, patates ve otla ezilip köfte biçiminde kızartılır."
+        "en": "Mashed cooked fish mixed with potato and herbs, shaped as patties.",
+        "tr": "Haşlanmış balık, patates ve otla karışıp köfte biçiminde şekillenir."
       },
       "country": "TR",
       "category": "dinner",
@@ -67639,7 +67651,10 @@
           "quantity": 400,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "poached and flaked",
+            "tr": "haşlanmış, didiklenmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -67651,7 +67666,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "boiled and mashed",
+            "tr": "haşlanmış, ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -67663,7 +67681,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "grated, moisture squeezed out",
+            "tr": "rende, suyu sıkılmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -67675,7 +67696,10 @@
           "quantity": 15,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -67687,7 +67711,10 @@
           "quantity": 10,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -67711,7 +67738,10 @@
           "quantity": 40,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "some for binding, some for dusting",
+            "tr": "bir kısmı bağlamak, bir kısmı bulamak için"
+          },
           "trAliasCurated": true
         },
         {
@@ -67742,37 +67772,48 @@
       "steps": [
         {
           "text": {
-            "en": "Boil the fish and potato until both are soft. Flake the fish and mash the potato.",
-            "tr": "Balık ve patatesi yumuşayana kadar haşlayın. Balığı didin, patatesi ezin."
+            "en": "Poach the fish in barely simmering salted water 6–8 minutes, until it flakes. Boil the potatoes until a knife slips in. Drain both. Flake the fish, discarding bones, and mash the potatoes. Cool until just warm.",
+            "tr": "Balığı tuzlu, zar zor kaynayan suda 6–8 dakika, pul pul ayrılana kadar haşlayın. Patatesleri bıçak girene kadar haşlayın. İkisini de süzün. Balığı didikleyip kılçıklarını ayıklayın, patatesleri ezip yalnızca ılık kalana kadar soğutun."
           },
-          "minutes": 18
+          "minutes": 16
         },
         {
           "text": {
-            "en": "Mix with grated onion, herbs, egg, salt and enough crumbs to bind.",
-            "tr": "Rendelenmiş soğan, ot, yumurta, tuz ve tutacak kadar galetayla karıştırın."
+            "en": "Mix the fish and potato with the grated, squeezed onion, parsley, dill, the egg, a pinch of salt and just enough breadcrumbs to bind. The mixture should hold, not feel pasty.",
+            "tr": "Balık ve patatesi, suyu sıkılmış rende soğan, maydanoz, dereotu, yumurta, bir tutam tuz ve tutması için yetecek kadar galeta unuyla karıştırın. Harç tutulmalı, hamur gibi olmamalı."
           },
-          "minutes": 6
+          "minutes": 5
         },
         {
           "text": {
-            "en": "Shape patties and dust with the remaining crumbs.",
-            "tr": "Köfte biçin, kalan galetaya bulayın."
+            "en": "Shape into patties about 2 cm thick and dust them with the remaining breadcrumbs.",
+            "tr": "Yaklaşık 2 cm kalınlığında köfteler yapıp kalan galeta ununa bulayın."
           },
-          "minutes": 6
+          "minutes": 4
         },
         {
           "text": {
-            "en": "Fry until both sides are brown and hot in the centre.",
-            "tr": "İki yüzü kızarıp ortası ısınıncaya kadar kızartın."
+            "en": "Warm the sunflower oil in a wide pan over medium heat and cook the patties 3–4 minutes a side, until both sides are brown and the centres are hot. Drain briefly.",
+            "tr": "Ayçiçek yağını geniş bir tavada orta ateşte ısıtıp köfteleri her yüzünü 3–4 dakika, iki yüzü kızarana ve ortası ısınana kadar pişirin. Kısa süzdürün."
           },
-          "minutes": 8
+          "minutes": 10
+        },
+        {
+          "text": {
+            "en": "Serve at once. Tip: squeeze the onion or the cakes fall apart; a gentle heat browns them through, and a hard boil of the fish leaves it dry and woolly.",
+            "tr": "Hemen servis edin. İpucu: soğanı sıkmazsanız köfteler dağılır; orta ateş içini de kızartır, balığı sert kaynatmak onu kuru ve yün gibi bırakır."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "balik-koftesi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -67789,8 +67830,8 @@
       },
       "nativeName": "Hamsili ekmek",
       "summary": {
-        "en": "Anchovies laid in cornmeal batter and baked in the oven. A Black Sea tray.",
-        "tr": "Mısır unu hamuruna dizilen hamsi, fırın tepsisinde pişer. Karadeniz tepsisi."
+        "en": "Anchovies laid in cornmeal batter and baked until the top is firm and brown. A Black Sea tray.",
+        "tr": "Mısır unu hamuruna dizilen hamsi, üstü sert ve kızarana kadar pişer. Karadeniz tepsisi."
       },
       "country": "TR",
       "category": "dinner",
@@ -67826,7 +67867,10 @@
           "quantity": 500,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cleaned, left whole",
+            "tr": "ayıklanmış, bütün"
+          },
           "trAliasCurated": true
         },
         {
@@ -67850,7 +67894,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -67862,7 +67909,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -67905,37 +67955,48 @@
       "steps": [
         {
           "text": {
-            "en": "Clean the anchovies and lay them in one direction.",
-            "tr": "Hamsileri temizleyip aynı yöne dizin."
+            "en": "Clean the anchovies, leaving them whole, and pat them dry. Lay them facing one direction so they will sit in even layers. Finely chop the onion and pepper.",
+            "tr": "Hamsileri bütün ayıklayıp kurulayın. Eşit katman olsun diye hepsini aynı yöne dizin. Soğan ve biberi ince doğrayın."
           },
-          "minutes": 20
+          "minutes": 12
         },
         {
           "text": {
-            "en": "Stir cornmeal, water, salt and half the oil into a thick batter. Fold in chopped onion and pepper.",
-            "tr": "Mısır unu, su, tuz ve yağın yarısını koyu bir hamur yapın. Doğranmış soğan ve biberi katın."
+            "en": "Heat the oven to 190°C. Stir the cornmeal with the 350 ml of water, a pinch of salt and half the olive oil into a thick, pourable batter. Fold in the onion and pepper.",
+            "tr": "Fırını 190 dereceye ısıtın. Mısır ununu 350 ml su, bir tutam tuz ve zeytinyağının yarısıyla koyu, dökülebilir bir hamur olana kadar karıştırın. Soğan ve biberi katın."
+          },
+          "minutes": 6
+        },
+        {
+          "text": {
+            "en": "Oil a rectangular tray with some of the remaining oil. Spread half the batter, lay the anchovies in a tight layer, and cover with the rest of the batter. Drizzle the last of the oil over the top.",
+            "tr": "Dikdörtgen bir tepsiyi kalan yağın bir kısmıyla yağlayın. Hamurun yarısını yayın, hamsileri sıkı bir katman dizin, kalan hamurla örtün. Son yağı üste gezin."
           },
           "minutes": 8
         },
         {
           "text": {
-            "en": "Spread half the batter in an oiled tray, lay the anchovies on it and cover with the rest.",
-            "tr": "Yağlanmış tepsiye hamurun yarısını yayın, hamsileri dizin, kalan hamurla örtün."
+            "en": "Bake 35–40 minutes, until the top is firm and brown and a knife in the centre comes out clean of wet batter. Rest 10 minutes, then cut into squares.",
+            "tr": "35–40 dakika pişirin; üstü sert ve kızarmış, ortadan bir bıçak ıslak hamursuz çıksın. 10 dakika dinlendirip karelere kesin."
           },
-          "minutes": 8
+          "minutes": 40
         },
         {
           "text": {
-            "en": "Bake in the oven at 190 °C until the top is firm and brown.",
-            "tr": "Üstü sertleşip kızarana kadar 190 °C fırında pişirin."
+            "en": "Serve warm. Tip: this is a cornmeal tray, not a wheat loaf — the batter should be thick enough to hold the fish, and a loose layer of anchovies leaves wet pockets.",
+            "tr": "Ilık servis edin. İpucu: bu bir mısır unu tepsisidir, buğday ekmeği değil — hamur balığı tutacak kadar koyu olmalı, gevşek hamsi katmanı ıslak cepler bırakır."
           },
-          "minutes": 35
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "hamsili-ekmek.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -67947,13 +68008,13 @@
         "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
-        "en": "Fried mussels",
+        "en": "Midye tava",
         "tr": "Midye tava"
       },
       "nativeName": "Midye tava",
       "summary": {
-        "en": "Mussels shelled, floured and fried. A different plate from the French mussel pot.",
-        "tr": "Kabuğundan çıkarılmış midye una bulanıp kızartılır. Buharda pişen Fransız midyesinden ayrı bir tabak."
+        "en": "Mussels shelled, floured and cooked in hot oil. A different plate from the French mussel pot.",
+        "tr": "Kabuğundan çıkarılmış midye una bulanıp kızgın yağda pişer. Fransız midye tenceresinden ayrı bir tabak."
       },
       "country": "TR",
       "category": "dinner",
@@ -67987,7 +68048,10 @@
           "quantity": 1,
           "unit": "kg",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "scrubbed; meats picked after they open",
+            "tr": "ovulmuş; açılınca etleri çıkarılır"
+          },
           "trAliasCurated": true
         },
         {
@@ -68011,7 +68075,10 @@
           "quantity": 6,
           "unit": "tbsp",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "for cooking",
+            "tr": "pişirmek için"
+          },
           "trAliasCurated": true
         },
         {
@@ -68035,7 +68102,10 @@
           "quantity": 1,
           "unit": "clove",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crushed, for serving",
+            "tr": "ezilmiş, servis için"
+          },
           "trAliasCurated": true
         },
         {
@@ -68054,42 +68124,48 @@
       "steps": [
         {
           "text": {
-            "en": "Scrub the mussels and steam them in a covered pot with a splash of water until they open. Discard any that stay shut.",
-            "tr": "Midyeleri fırçalayın, kapalı tencerede az suyla açılana kadar pişirin. Açılmayanları atın."
-          },
-          "minutes": 12
-        },
-        {
-          "text": {
-            "en": "Pick the meats and pat them dry.",
-            "tr": "İçlerini çıkarıp kurulayın."
+            "en": "Scrub the mussels well. Put them in a covered pot with a splash of water over medium-high heat and cook 4–6 minutes, shaking once, until they open. Discard any that stay shut.",
+            "tr": "Midyeleri iyice ovun. Bir tutam suyla kapalı bir tencerede orta-yüksek ateşte 4–6 dakika, bir kez sallayarak, açılana kadar pişirin. Kapalı kalanları atın."
           },
           "minutes": 10
         },
         {
           "text": {
-            "en": "Toss with flour and fry in hot oil until golden.",
-            "tr": "Una bulayıp kızgın yağda altın rengine kızartın."
+            "en": "Pick the meats from the shells, pull off any beards, and pat them very dry. Salt lightly.",
+            "tr": "Etlerini kabuktan çıkarıp sakallarını alın, iyice kurulayın. Hafifçe tuzlayın."
           },
-          "minutes": 6
+          "minutes": 8
         },
         {
           "text": {
-            "en": "Serve at once with lemon and a hint of garlic.",
-            "tr": "Hemen limon ve az sarımsakla servis edin."
+            "en": "Heat the sunflower oil in a wide pan over medium-high heat until a pinch of flour sizzles. Toss the meats with the flour, shake off the excess, and cook in batches 1–2 minutes, until golden and just crisp.",
+            "tr": "Ayçiçek yağını geniş bir tavada orta-yüksek ateşte, bir tutam un cızırdayana kadar ısıtın. Etleri una bulayıp fazlasını silkin, partiler halinde 1–2 dakika, altın ve yeni çıtır olana kadar pişirin."
           },
-          "minutes": 2
+          "minutes": 8
+        },
+        {
+          "text": {
+            "en": "Drain on paper. Serve at once with lemon and a hint of crushed garlic. Tip: dry the meats well or the oil spatters and the coating slips; this is a shelled, floured plate, not a pot of mussels left in their shells.",
+            "tr": "Kâğıtta süzdürün. Limon ve bir dokunuş ezilmiş sarımsakla hemen servis edin. İpucu: etleri iyi kurulamazsanız yağ sıçrar, kaplama kayar; bu kabukta bırakılan bir tencere değil, çıkarılıp unlanmış bir tabaktır."
+          },
+          "minutes": 1
+        },
+        {
+          "text": {
+            "en": "Do not hold them in the pan — they toughen as they wait.",
+            "tr": "Tavada bekletmeyin — bekledikçe sertleşirler."
+          },
+          "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Midye_tava.jpg",
-        "author": "E4024",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "midye-tava.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -68101,13 +68177,13 @@
         "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
-        "en": "Grilled trout",
+        "en": "Izgara alabalık",
         "tr": "Izgara alabalık"
       },
       "nativeName": "Izgara alabalık",
       "summary": {
-        "en": "Trout grilled with butter and lemon. A riverside dinner.",
-        "tr": "Alabalık tereyağı ve limonla ızgara yapılır. Dere kenarı akşamı."
+        "en": "Trout cooked over coals with butter and lemon. A riverside dinner.",
+        "tr": "Alabalık, tereyağı ve limonla közde pişer. Dere kenarı akşamı."
       },
       "country": "TR",
       "category": "dinner",
@@ -68143,7 +68219,10 @@
           "quantity": 4,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cleaned, left whole",
+            "tr": "ayıklanmış, bütün"
+          },
           "trAliasCurated": true
         },
         {
@@ -68179,11 +68258,14 @@
           "quantity": 10,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -68210,37 +68292,48 @@
       "steps": [
         {
           "text": {
-            "en": "Pat the trout dry and season inside and out.",
-            "tr": "Alabalığı kurulayıp içini dışını tuzlayın."
+            "en": "Pat the trout dry and season inside and out with salt and black pepper.",
+            "tr": "Alabalıkları kurulayıp içini ve dışını tuz ve karabiberle baharatlayın."
           },
-          "minutes": 6
+          "minutes": 5
         },
         {
           "text": {
-            "en": "Grill, turning once, until the skin colours and the flesh flakes.",
-            "tr": "Deri renklenip et ayrılana kadar bir kez çevirerek ızgara yapın."
+            "en": "Set them over hot coals, turning once, 6–7 minutes a side, until the spotted skin has taken colour and the flesh flakes when you press near the backbone.",
+            "tr": "Kızgın közün üzerine koyup bir kez çevirerek her yüzünü 6–7 dakika pişirin; benekli deri renk alsın, omurgaya yakın basınca et pul pul ayrılsın."
           },
-          "minutes": 12
+          "minutes": 14
         },
         {
           "text": {
-            "en": "Melt the butter with lemon and pepper.",
-            "tr": "Tereyağını limon ve karabiberle eritin."
-          },
-          "minutes": 3
-        },
-        {
-          "text": {
-            "en": "Spoon the butter over the fish and finish with parsley.",
-            "tr": "Tereyağını balığın üzerine gezdirip maydanozla bitirin."
+            "en": "While the fish rest a minute, melt the butter in a small pan over low heat with a squeeze of lemon and a pinch of black pepper, just until it foams.",
+            "tr": "Balıklar bir dakika dinlenirken tereyağını küçük bir tavada kısık ateşte bir sıkım limon ve bir tutam karabiberle, köpürene kadar eritin."
           },
           "minutes": 2
+        },
+        {
+          "text": {
+            "en": "Spoon the butter over the trout and finish with the parsley. Serve at once, with the remaining lemon.",
+            "tr": "Tereyağını alabalıkların üzerine gezin, maydanozla tamamlayın. Kalan limonla hemen servis edin."
+          },
+          "minutes": 1
+        },
+        {
+          "text": {
+            "en": "Tip: alabalık is a spotted trout, not a striped mackerel or a sea bream; wait until the flesh flakes, and do not let the butter brown — it should stay a bright lemon butter.",
+            "tr": "İpucu: alabalık benekli bir balıktır, çizgili uskumru veya çipura değil; et pul pul ayrılana kadar bekleyin, tereyağının yanmasına izin vermeyin — parlak bir limonlu yağ kalmalı."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "izgara-alabalik.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -68289,12 +68382,15 @@
           "id": "rice",
           "name": {
             "en": "Baldo rice",
-            "tr": "Pirinç"
+            "tr": "Baldo pirinç"
           },
           "quantity": 300,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "rinsed",
+            "tr": "yıkanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -68312,13 +68408,16 @@
         {
           "id": "water",
           "name": {
-            "en": "Hot water",
-            "tr": "Sıcak su"
+            "en": "Water",
+            "tr": "Su"
           },
           "quantity": 450,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -68337,37 +68436,48 @@
       "steps": [
         {
           "text": {
-            "en": "Rinse the rice until the water runs clearer. Drain well.",
-            "tr": "Pirinci su daha duru akana kadar yıkayın. İyice süzün."
+            "en": "Rinse the rice in several changes of water until the water runs clearer. Drain it well, 2–3 minutes, so no extra water goes into the pot.",
+            "tr": "Pirinci suyu açılana kadar birkaç suyla yıkayın. Tencereye fazla su gitmesin diye 2–3 dakika iyice süzün."
           },
           "minutes": 5
         },
         {
           "text": {
-            "en": "Warm the butter, add the rice and stir until the grains look glossy.",
-            "tr": "Tereyağını ısıtın, pirinci ekleyip taneler parlayana kadar çevirin."
+            "en": "Melt the butter in a pot over medium heat, add the rice, and stir 3–4 minutes, until every grain looks glossy.",
+            "tr": "Tereyağını bir tencerede orta ateşte eritip pirinci ekleyin, 3–4 dakika, her tanesi parlaya kadar çevirin."
           },
           "minutes": 4
         },
         {
           "text": {
-            "en": "Add hot water and salt. Cover and cook on low until the water is gone.",
-            "tr": "Sıcak su ve tuzu ekleyin. Kapatıp su çekilene kadar kısık ateşte pişirin."
+            "en": "Add the 450 ml of hot water and a pinch of salt, stir once, and bring to a gentle simmer. Cover tightly and cook on the lowest heat 12–15 minutes, until the water is gone and small holes appear on the surface.",
+            "tr": "450 ml sıcak su ve bir tutam tuzu ekleyip bir kez karıştırın, hafif kaynamaya getirin. Sıkı kapatıp en kısık ateşte 12–15 dakika pişirin; su çekilsin, yüzeyde küçük delikler oluşsun."
           },
           "minutes": 15
         },
         {
           "text": {
-            "en": "Rest off the heat, then fluff with a fork.",
-            "tr": "Ateşten alıp dinlendirin, çatalla havalandırın."
+            "en": "Take the pot off the heat, lay a clean cloth under the lid, and rest 10 minutes. Fluff with a fork.",
+            "tr": "Tencereyi ateşten alıp kapağın altına temiz bir bez serin, 10 dakika dinlendirin. Çatalla taneleyin."
           },
-          "minutes": 8
+          "minutes": 10
+        },
+        {
+          "text": {
+            "en": "Serve warm. Tip: the cloth under the lid catches the last moisture so the grains stay separate; this is a plain butter pilaf, not a tomato or vermicelli pot.",
+            "tr": "Ilık servis edin. İpucu: kapağın altındaki bez son nemi tutar, taneler ayrı kalır; bu sade tereyağlı bir pilavdır, domatesli veya şehriyeli tencere değil."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "pirinc-pilavi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -68415,24 +68525,30 @@
           "id": "rice",
           "name": {
             "en": "Baldo rice",
-            "tr": "Pirinç"
+            "tr": "Baldo pirinç"
           },
           "quantity": 250,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "rinsed",
+            "tr": "yıkanmış"
+          },
           "trAliasCurated": true
         },
         {
           "id": "vermicelli",
           "name": {
             "en": "Vermicelli",
-            "tr": "Şehriye"
+            "tr": "Tel şehriye"
           },
           "quantity": 40,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "broken into short lengths",
+            "tr": "kısa parçalara kırılmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -68450,13 +68566,16 @@
         {
           "id": "water",
           "name": {
-            "en": "Hot water",
-            "tr": "Sıcak su"
+            "en": "Water",
+            "tr": "Su"
           },
           "quantity": 420,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -68475,37 +68594,48 @@
       "steps": [
         {
           "text": {
-            "en": "Rinse and drain the rice.",
-            "tr": "Pirinci yıkayıp süzün."
+            "en": "Rinse the rice until the water runs clearer and drain it well. Break the vermicelli into short lengths if it is still in nests.",
+            "tr": "Pirinci suyu açılana kadar yıkayıp iyice süzün. Şehriye hâlâ yumaksa kısa parçalara kırın."
           },
-          "minutes": 4
+          "minutes": 5
         },
         {
           "text": {
-            "en": "Toast the vermicelli in butter until it smells nutty and turns gold.",
-            "tr": "Şehriyeyi tereyağında fındık kokusu çıkıp altın olana kadar kavurun."
+            "en": "Melt the butter in a pot over medium heat and toast the vermicelli 2–3 minutes, stirring, until it smells nutty and turns an even gold — do not let it scorch.",
+            "tr": "Tereyağını bir tencerede orta ateşte eritip şehriyeyi 2–3 dakika, fındık kokana ve eşit altın olana kadar, yanmadan kavurun."
           },
-          "minutes": 4
+          "minutes": 3
         },
         {
           "text": {
-            "en": "Add the rice, stir, then add hot water and salt. Cover and cook on low.",
-            "tr": "Pirinci ekleyip çevirin, sıcak su ve tuzu koyun. Kapatıp kısık ateşte pişirin."
+            "en": "Add the rice and stir 1–2 minutes, until the grains look glossy. Add the 420 ml of hot water and a pinch of salt, bring to a gentle simmer, cover tightly, and cook on the lowest heat 12–15 minutes, until the water is gone.",
+            "tr": "Pirinci ekleyip 1–2 dakika, taneler parlaya kadar çevirin. 420 ml sıcak su ve bir tutam tuzu ekleyip hafif kaynatın, sıkı kapatıp en kısık ateşte 12–15 dakika, su çekilene kadar pişirin."
           },
           "minutes": 15
         },
         {
           "text": {
-            "en": "Rest, then fluff.",
-            "tr": "Dinlendirip havalandırın."
+            "en": "Rest off the heat, with a cloth under the lid, 10 minutes. Fluff with a fork so the golden threads show through the rice.",
+            "tr": "Ateşten alıp kapağın altında bezle 10 dakika dinlendirin. Çatalla taneleyin, altın şehriye ipleri pirincin arasında görünsün."
           },
-          "minutes": 8
+          "minutes": 10
+        },
+        {
+          "text": {
+            "en": "Serve warm. Tip: toast the vermicelli to gold before the rice goes in, or it stays pale and tastes raw; this is a butter-and-şehriye pot, not a plain white pilaf.",
+            "tr": "Ilık servis edin. İpucu: şehriyeyi pirinçten önce altına kavurun, yoksa soluk kalır ve çiğ kokar; bu tereyağlı şehriye tenceresidir, sade beyaz pilav değil."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "sehriyeli-pilav.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -68570,7 +68700,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -68600,13 +68733,16 @@
         {
           "id": "water",
           "name": {
-            "en": "Hot water",
-            "tr": "Sıcak su"
+            "en": "Water",
+            "tr": "Su"
           },
           "quantity": 450,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -68625,37 +68761,48 @@
       "steps": [
         {
           "text": {
-            "en": "Soften the onion in butter. Stir in the tomato paste.",
-            "tr": "Soğanı tereyağında yumuşatın. Salçayı kavurun."
+            "en": "Melt the butter in a pot over medium heat and soften the onion 4–5 minutes, until translucent. Stir in the tomato paste and cook 1 minute, until it smells toasted.",
+            "tr": "Tereyağını bir tencerede orta ateşte eritip soğanı 4–5 dakika camlaşana kadar yumuşatın. Salçayı katıp 1 dakika, kavrulmuş kokana kadar pişirin."
           },
           "minutes": 6
         },
         {
           "text": {
-            "en": "Add the bulgur and stir until it smells toasted.",
-            "tr": "Bulguru ekleyip kavrulmuş kokana kadar çevirin."
+            "en": "Add the coarse bulgur and stir 2 minutes, until the grains look coated and smell toasted.",
+            "tr": "Pilavlık bulguru ekleyip 2 dakika, taneler yağlanıp kavrulmuş kokana kadar çevirin."
           },
-          "minutes": 3
+          "minutes": 2
         },
         {
           "text": {
-            "en": "Add hot water and salt, cover and cook on low until the liquid is absorbed.",
-            "tr": "Sıcak su ve tuzu ekleyip kapatın, su çekilene kadar kısık ateşte pişirin."
+            "en": "Add the 450 ml of hot water and a pinch of salt. Bring to a simmer, cover tightly, and cook on the lowest heat 12–15 minutes, until the liquid is absorbed and the bulgur is tender.",
+            "tr": "450 ml sıcak su ve bir tutam tuzu ekleyin. Kaynamaya getirip sıkı kapatın, en kısık ateşte 12–15 dakika, suyu çekilene ve bulgur yumuşayana kadar pişirin."
           },
           "minutes": 15
         },
         {
           "text": {
-            "en": "Rest, then fluff.",
-            "tr": "Dinlendirip havalandırın."
+            "en": "Rest off the heat, covered, 10 minutes, then fluff with a fork.",
+            "tr": "Ateşten alıp kapağı kapalı 10 dakika dinlendirin, çatalla taneleyin."
           },
-          "minutes": 6
+          "minutes": 10
+        },
+        {
+          "text": {
+            "en": "Serve warm. Tip: use coarse, pilavlık bulgur — fine bulgur turns to mush in this pot; this is a tomato-butter bulgur, not rice and not the lentil version.",
+            "tr": "Ilık servis edin. İpucu: pilavlık iri bulgur kullanın — ince bulgur bu tencerede lapa olur; bu salçalı tereyağlı bulgurdur, pirinç veya mercimekli hali değil."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "bulgur-pilavi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -68708,7 +68855,10 @@
           "quantity": 200,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "rinsed",
+            "tr": "yıkanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -68732,7 +68882,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -68760,7 +68913,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -68780,7 +68933,10 @@
           "quantity": 900,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot, added in two stages",
+            "tr": "sıcak, iki aşamada"
+          },
           "trAliasCurated": true
         },
         {
@@ -68799,42 +68955,48 @@
       "steps": [
         {
           "text": {
-            "en": "Soften the onion in olive oil and stir in the tomato paste.",
-            "tr": "Soğanı zeytinyağında yumuşatın, salçayı kavurun."
+            "en": "Rinse the lentils. Warm the olive oil in a pot over medium heat and soften the onion 4–5 minutes. Stir in the tomato paste and cook 1 minute.",
+            "tr": "Mercimeği yıkayın. Zeytinyağını bir tencerede orta ateşte ısıtıp soğanı 4–5 dakika yumuşatın. Salçayı katıp 1 dakika pişirin."
           },
-          "minutes": 6
+          "minutes": 8
         },
         {
           "text": {
-            "en": "Add lentils and water. Simmer until the lentils are almost soft.",
-            "tr": "Mercimek ve suyu ekleyin. Mercimek neredeyse yumuşayana kadar pişirin."
+            "en": "Add the lentils and about 600 ml of the hot water. Simmer, partly covered, 15 minutes, until the lentils are almost tender but still hold their shape.",
+            "tr": "Mercimek ve yaklaşık 600 ml sıcak suyu ekleyin. Yarı kapalı 15 dakika, mercimek neredeyse yumuşak ama şeklini koruyana kadar kaynatın."
           },
-          "minutes": 22
+          "minutes": 15
         },
         {
           "text": {
-            "en": "Stir in the bulgur and more water if the pot looks dry. Cover.",
-            "tr": "Bulguru ekleyin, tencere kuru görünüyorsa su tamamlayın. Kapatın."
+            "en": "Stir in the coarse bulgur, the remaining hot water if the pot looks dry, a pinch of salt and the black pepper. Cover tightly and cook on low 12–15 minutes, until the bulgur is tender and the liquid is absorbed.",
+            "tr": "Pilavlık bulguru, tencere kuru duruyorsa kalan sıcak suyu, bir tutam tuz ve karabiberi karıştırın. Sıkı kapatıp kısık ateşte 12–15 dakika, bulgur yumuşayana ve suyu çekilene kadar pişirin."
           },
-          "minutes": 3
+          "minutes": 15
         },
         {
           "text": {
-            "en": "Cook until the bulgur is tender. Salt and pepper, then rest.",
-            "tr": "Bulgur yumuşayana kadar pişirin. Tuz ve karabiber ekleyip dinlendirin."
+            "en": "Rest off the heat, covered, 10 minutes, then fluff. Taste for salt.",
+            "tr": "Ateşten alıp kapağı kapalı 10 dakika dinlendirin, taneleyin. Tuzunu tadın."
           },
-          "minutes": 12
+          "minutes": 10
+        },
+        {
+          "text": {
+            "en": "Serve warm. Tip: the lentils go in first, or they stay hard while the bulgur turns soft; this is a green-lentil pot, not plain bulgur pilaf, and the oil stays olive, not butter.",
+            "tr": "Ilık servis edin. İpucu: mercimek önce girmezse bulgur yumuşarken onlar sert kalır; bu yeşil mercimekli bir tenceredir, sade bulgur pilavı değil, yağ da tereyağı değil zeytinyağıdır."
+          },
+          "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Antakya_Usul%C3%BC_Mercimekli_Bulgur_Pilav%C4%B1.png",
-        "author": "Fatih Sarsılmaz",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "mercimekli-bulgur.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -68883,12 +69045,15 @@
           "id": "rice",
           "name": {
             "en": "Baldo rice",
-            "tr": "Pirinç"
+            "tr": "Baldo pirinç"
           },
           "quantity": 300,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "rinsed",
+            "tr": "yıkanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -68900,7 +69065,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "grated",
+            "tr": "rende"
+          },
           "trAliasCurated": true
         },
         {
@@ -68912,7 +69080,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -68930,13 +69101,16 @@
         {
           "id": "water",
           "name": {
-            "en": "Hot water",
-            "tr": "Sıcak su"
+            "en": "Water",
+            "tr": "Su"
           },
           "quantity": 400,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -68955,37 +69129,48 @@
       "steps": [
         {
           "text": {
-            "en": "Rinse the rice. Grate the tomato.",
-            "tr": "Pirinci yıkayın. Domatesi rendeleyin."
+            "en": "Rinse the rice until the water runs clearer and drain it well. Grate the tomatoes, discarding the skins.",
+            "tr": "Pirinci suyu açılana kadar yıkayıp iyice süzün. Domatesleri, kabuklarını ayırarak, rendeleyin."
           },
           "minutes": 6
         },
         {
           "text": {
-            "en": "Soften the onion in butter, add tomato and cook until it thickens.",
-            "tr": "Soğanı tereyağında yumuşatın, domatesi ekleyip koyulaşana kadar pişirin."
+            "en": "Melt the butter in a pot over medium heat and soften the onion 4 minutes. Add the grated tomato and cook 4–5 minutes, until it thickens and the raw smell goes.",
+            "tr": "Tereyağını bir tencerede orta ateşte eritip soğanı 4 dakika yumuşatın. Rende domatesi ekleyip 4–5 dakika, koyulaşıp çiğ kokusu gidene kadar pişirin."
           },
-          "minutes": 8
+          "minutes": 9
         },
         {
           "text": {
-            "en": "Add the rice, stir, then add hot water and salt. Cover and cook on low.",
-            "tr": "Pirinci ekleyip çevirin, sıcak su ve tuzu koyun. Kapatıp kısık ateşte pişirin."
+            "en": "Add the rice and stir 1–2 minutes, until the grains look coated and pale red. Add the 400 ml of hot water and a pinch of salt, bring to a simmer, cover tightly, and cook on the lowest heat 12–15 minutes, until the water is gone.",
+            "tr": "Pirinci ekleyip 1–2 dakika, taneler kaplanıp soluk kırmızı olana kadar çevirin. 400 ml sıcak su ve bir tutam tuzu ekleyip kaynatın, sıkı kapatıp en kısık ateşte 12–15 dakika, su çekilene kadar pişirin."
           },
           "minutes": 15
         },
         {
           "text": {
-            "en": "Rest and fluff.",
-            "tr": "Dinlendirip havalandırın."
+            "en": "Rest off the heat, with a cloth under the lid, 10 minutes. Fluff with a fork.",
+            "tr": "Ateşten alıp kapağın altında bezle 10 dakika dinlendirin. Çatalla taneleyin."
           },
-          "minutes": 8
+          "minutes": 10
+        },
+        {
+          "text": {
+            "en": "Serve warm. Tip: use fresh tomato, not only paste, so the colour stays pale red and the grains stay separate; this is a rice pilaf, not the redder bulgur pot.",
+            "tr": "Ilık servis edin. İpucu: yalnız salça değil taze domates kullanın ki renk soluk kırmızı, taneler ayrı kalsın; bu bir pirinç pilavıdır, daha kırmızı bulgur tenceresi değil."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "domatesli-pirinc-pilavi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -69034,12 +69219,15 @@
           "id": "lamb",
           "name": {
             "en": "Boneless lamb",
-            "tr": "Kuşbaşı kuzu"
+            "tr": "Kemiksiz kuzu"
           },
           "quantity": 500,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into large chunks",
+            "tr": "iri parça"
+          },
           "trAliasCurated": true
         },
         {
@@ -69051,7 +69239,10 @@
           "quantity": 400,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "rinsed",
+            "tr": "yıkanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -69063,7 +69254,10 @@
           "quantity": 3,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into matchsticks",
+            "tr": "kibrit çöpü"
+          },
           "trAliasCurated": true
         },
         {
@@ -69075,7 +69269,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "sliced",
+            "tr": "dilimlenmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -69111,11 +69308,14 @@
           "quantity": 800,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot, added in two stages",
+            "tr": "sıcak, iki aşamada"
+          },
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -69142,37 +69342,48 @@
       "steps": [
         {
           "text": {
-            "en": "Brown the lamb in butter with onion. Add carrot matchsticks, chickpeas, pepper, salt and half the water. Braise until the lamb starts to soften.",
-            "tr": "Kuzuyu soğanla tereyağında renklendirin. Kibrit havuç, nohut, karabiber, tuz ve suyun yarısını ekleyip et yumuşamaya başlayana kadar pişirin."
+            "en": "Rinse the rice until the water runs clearer and drain it. Cut the lamb into large chunks and the carrots into matchsticks. Slice the onions.",
+            "tr": "Pirinci suyu açılana kadar yıkayıp süzün. Kuzuyu iri parçalar, havuçları kibrit çöpü doğrayın. Soğanları dilimleyin."
           },
-          "minutes": 35
+          "minutes": 12
         },
         {
           "text": {
-            "en": "Rinse the rice and spread it over the meat without stirring it in. Add the remaining hot water.",
-            "tr": "Pirinci yıkayıp ete karıştırmadan üzerine yayın. Kalan sıcak suyu ekleyin."
+            "en": "Melt the butter in a heavy pot over medium-high heat and brown the lamb 6–8 minutes. Add the onion and cook 4 minutes, then the carrot, chickpeas, black pepper, a pinch of salt and about 400 ml of the hot water. Cover and braise on medium-low 35–40 minutes, until the lamb is starting to soften.",
+            "tr": "Tereyağını ağır bir tencerede orta-yüksek ateşte eritip kuzuyu 6–8 dakika mühürleyin. Soğanı 4 dakika pişirin, sonra havuç, nohut, karabiber, bir tutam tuz ve yaklaşık 400 ml sıcak suyu ekleyin. Kapağı kapatıp orta-kısık ateşte 35–40 dakika, kuzu yumuşamaya başlayana kadar pişirin."
           },
-          "minutes": 8
+          "minutes": 50
         },
         {
           "text": {
-            "en": "Cover and cook on low until the rice has taken up the liquid.",
-            "tr": "Kapatıp pirinç suyu çekene kadar kısık ateşte pişirin."
+            "en": "Spread the drained rice over the meat in an even lid, without stirring it in. Pour in the remaining hot water so it sits just above the rice, taste the liquid for salt, and bring to a gentle simmer.",
+            "tr": "Süzülmüş pirinci, karıştırmadan, etin üzerine düz bir kapak gibi yayın. Kalan sıcak suyu pirincin hemen üstünü örtecek kadar ekleyin, suyunun tuzunu tadın, hafif kaynamaya getirin."
           },
-          "minutes": 25
+          "minutes": 5
         },
         {
           "text": {
-            "en": "Rest, then serve the rice with the lamb and carrots underneath.",
-            "tr": "Dinlendirip pirinci altındaki kuzu ve havuçla servis edin."
+            "en": "Cover tightly and cook on the lowest heat 20–25 minutes, until the rice has taken up the liquid and is tender. Rest off the heat, covered, 15 minutes. Turn the pot out, or spoon the rice first and lift the lamb, carrots and chickpeas from underneath.",
+            "tr": "Sıkı kapatıp en kısık ateşte 20–25 dakika pişirin; pirinç suyu çeksin ve yumuşak olsun. Ateşten alıp kapağı kapalı 15 dakika dinlendirin. Tencereyi ters çevirin, ya da önce pirinci alıp alttaki kuzu, havuç ve nohutu çıkarın."
           },
-          "minutes": 10
+          "minutes": 40
+        },
+        {
+          "text": {
+            "en": "Serve warm, from the pot. Tip: do not stir the rice into the meat or it turns sticky; the braise underneath and the rice lid are the whole method, and the chickpeas should already be cooked.",
+            "tr": "Tencereden, ılık servis edin. İpucu: pirinci ete karıştırmayın, yapışkan olur; alttaki pişirme ve üstteki pirinç kapağı yöntemin tamamıdır, nohut da hazır haşlanmış olmalıdır."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "ozbek-pilavi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
