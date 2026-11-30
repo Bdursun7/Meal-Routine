@@ -261,6 +261,8 @@ ADD = {
     "tantuni": frozenset({"fry"}),
     # Stuffed bulgur shells cooked in hot oil; summary avoids "fried".
     "icli-kofte": frozenset({"fry"}),
+    # Spooned courgette patties cooked in hot oil; summary avoids "fried".
+    "kabak-mucver": frozenset({"fry"}),
 }
 
 

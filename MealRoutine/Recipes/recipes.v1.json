@@ -49856,13 +49856,16 @@
         {
           "id": "potato",
           "name": {
-            "en": "Potatoes",
+            "en": "Potato",
             "tr": "Patates"
           },
           "quantity": 3,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "peeled, for the mash",
+            "tr": "soyulmuş, püre için"
+          },
           "trAliasCurated": true
         },
         {
@@ -49874,11 +49877,14 @@
           "quantity": 80,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "coarsely grated",
+            "tr": "iri rendelenmiş"
+          },
           "trAliasCurated": true
         },
         {
-          "id": "eggs",
+          "id": "egg",
           "name": {
             "en": "Egg",
             "tr": "Yumurta"
@@ -49898,7 +49904,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped or grated",
+            "tr": "ince doğranmış veya rendelenmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -49946,7 +49955,10 @@
           "quantity": 10,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -49962,7 +49974,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -49977,37 +49989,48 @@
       "steps": [
         {
           "text": {
-            "en": "Knead the mince with onion, breadcrumbs, parsley, salt and pepper. Shape rounds and brown both sides.",
-            "tr": "Kıymayı soğan, galeta, maydanoz, tuz ve karabiberle yoğurup yuvarlak köfteler yapın. Tavada iki yüzünü de mühürleyin."
+            "en": "Heat the oven to 190°C. Finely chop or grate the onion and chop the parsley. Knead the mince with the onion, breadcrumbs, egg, parsley, salt, and black pepper 3–4 minutes, until the mixture is smooth and holds together. Shape into 8 even rounds.",
+            "tr": "Fırını 190 dereceye ısıtın. Soğanı ince doğrayın veya rendeleyin, maydanozu doğrayın. Kıymayı soğan, galeta, yumurta, maydanoz, tuz ve karabiberle 3–4 dakika, pürüzsüz ve bir arada durana kadar yoğurun. 8 eşit yuvarlak köfte yapın."
           },
-          "minutes": 15
+          "minutes": 10
         },
         {
           "text": {
-            "en": "Boil the potato and mash it with butter, milk and salt.",
-            "tr": "Patatesi haşlayıp tereyağı, süt ve tuzla ezip püre yapın."
+            "en": "Peel the potatoes and boil them in salted water 15–18 minutes, until a knife slips in. Drain well, then mash with the butter, milk, and a pinch of salt until smooth but not watery. Grate the kasar.",
+            "tr": "Patatesleri soyup tuzlu suda 15–18 dakika, bıçak girene kadar haşlayın. İyice süzüp tereyağı, süt ve bir tutam tuzla pürüzsüz ama sulu olmayan bir püre yapın. Kaşarı rendeleyin."
           },
-          "minutes": 15
+          "minutes": 18
         },
         {
           "text": {
-            "en": "Set the meatballs in a tray and cover them with the mash and cheese.",
-            "tr": "Köfteleri tepsiye alın, püreyi ve kaşarı üzerine yayın."
+            "en": "Brown the meatballs in a lightly oiled pan over medium-high heat 2–3 minutes a side, until both faces have colour but the centres are still slightly soft — they will finish in the heat.",
+            "tr": "Köfteleri az yağlı bir tavada orta-yüksek ateşte her yüzünü 2–3 dakika, yüzeyleri renk alsın ama ortası biraz yumuşak kalsın diye mühürleyin — sıcaklıkta tamamlanacaktır."
+          },
+          "minutes": 8
+        },
+        {
+          "text": {
+            "en": "Set the meatballs in a baking dish. Spoon a dome of mash onto each one, then scatter the kasar over the tops.",
+            "tr": "Köfteleri bir fırın kabına dizin. Her birinin üzerine bir kubbe püre kaşıkla, kaşarı üstlerine serpin."
           },
           "minutes": 5
         },
         {
           "text": {
-            "en": "Bake at 190°C until the cheese melts.",
-            "tr": "190 derecede peynir eriyene kadar fırınlayın."
+            "en": "Bake 15–18 minutes, until the cheese is melted and spotted gold and the meatballs are cooked through. Rest 5 minutes before serving. Tip: a dry mash sits as a cap; a wet one slides off. The meatballs should be only browned, not cooked hard, before they go into the dish, or they dry out under the potato.",
+            "tr": "15–18 dakika pişirin; peynir eriyip yer yer altın beneklensin, köfteler içten pişsin. Servisten önce 5 dakika dinlendirin. İpucu: kuru püre bir kapak gibi durur, ıslak olanı kayar. Köfteler kaba girmeden yalnızca mühürlenmeli, sert pişmemeli, yoksa patatesin altında kurur."
           },
-          "minutes": 15
+          "minutes": 18
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "hasanpasa-kofte.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -50024,7 +50047,7 @@
       },
       "nativeName": "Elbasan tava",
       "summary": {
-        "en": "Poached lamb slices are laid in a yoghurt and egg sauce and baked.",
+        "en": "Poached lamb slices are laid in a yogurt and egg sauce and baked.",
         "tr": "Haşlanmış kuzu dilimleri yoğurt ve yumurtalı sosla tepsiye dizilir, fırınlanır."
       },
       "country": "TR",
@@ -50063,7 +50086,7 @@
         {
           "id": "yogurt",
           "name": {
-            "en": "Yoghurt",
+            "en": "Yogurt",
             "tr": "Yoğurt"
           },
           "quantity": 400,
@@ -50073,9 +50096,9 @@
           "trAliasCurated": true
         },
         {
-          "id": "eggs",
+          "id": "egg",
           "name": {
-            "en": "Eggs",
+            "en": "Egg",
             "tr": "Yumurta"
           },
           "quantity": 2,
@@ -50117,7 +50140,10 @@
           "quantity": 1,
           "unit": "clove",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -50133,7 +50159,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -50148,42 +50174,48 @@
       "steps": [
         {
           "text": {
-            "en": "Poach the lamb until tender, slice it and reserve a ladle of broth.",
-            "tr": "Kuzuyu suda yumuşayana kadar haşlayın, dilimleyin, suyundan bir kepçe ayırın."
+            "en": "Put the lamb shoulder in a pot, cover with salted water, and bring to a simmer, skimming any foam. Poach gently 40–45 minutes, until a knife slips in and the meat can be sliced. Lift it out, reserve a ladle of the broth, and slice the lamb across the grain about 1 cm thick.",
+            "tr": "Kuzu kolu bir tencereye alıp tuzlu suyla örtün, kaynama noktasına getirip köpüğünü alın. 40–45 dakika, bıçak girene ve et dilimlenecek kadar yumuşayana kadar kısık haşlayın. Eti çıkarıp bir kepçe suyunu ayırın, kuzuyu lifin tersine yaklaşık 1 cm kalınlığında dilimleyin."
           },
-          "minutes": 40
+          "minutes": 45
         },
         {
           "text": {
-            "en": "Whisk the yoghurt with the eggs, flour, garlic, salt and the hot broth.",
-            "tr": "Yoğurdu yumurta, un, sarımsak, tuz ve sıcak suyla çırpın."
-          },
-          "minutes": 5
-        },
-        {
-          "text": {
-            "en": "Tuck butter between the slices and pour the sauce over.",
-            "tr": "Dilimlerin arasına tereyağı koyup sosu üzerine dökün."
+            "en": "Heat the oven to 180°C. Whisk the yogurt with the eggs, flour, crushed garlic, salt, and black pepper until smooth. Temper the mixture by whisking in the hot reserved broth, a little at a time, so it does not split.",
+            "tr": "Fırını 180 dereceye ısıtın. Yoğurdu yumurta, un, ezilmiş sarımsak, tuz ve karabiberle pürüzsüz çırpın. Ayrılmaması için ayırdığınız sıcak suyu azar azar çırparak katıp ılıtın."
           },
           "minutes": 5
         },
         {
           "text": {
-            "en": "Bake at 180°C until the sauce thickens and spots.",
-            "tr": "180 derecede sos koyulaşıp beneklenene kadar fırınlayın."
+            "en": "Lay the slices in a baking dish, tucking small pieces of butter between them, and pour the sauce over so the meat is mostly covered.",
+            "tr": "Dilimleri bir fırın kabına dizin, aralarına küçük tereyağı parçaları koyun, eti büyük ölçüde örtecek şekilde sosu üzerine dökün."
+          },
+          "minutes": 5
+        },
+        {
+          "text": {
+            "en": "Bake 20–25 minutes, until the sauce has thickened, the surface is spotted gold, and the edges are bubbling.",
+            "tr": "20–25 dakika pişirin; sos koyulaşsın, yüzey altın beneklensin, kenarlar kabarsın."
           },
           "minutes": 25
+        },
+        {
+          "text": {
+            "en": "Rest 5 minutes, then serve from the dish. Tip: the sauce must be tempered with hot broth before it goes on the lamb, or the yogurt splits in the heat; do not let the poaching water boil hard, or the lamb tightens.",
+            "tr": "5 dakika dinlendirip kaptan servis edin. İpucu: sos kuzunun üzerine gitmeden sıcak suyla ılıtılmalı, yoksa yoğurt sıcakta ayrılır; haşlama suyu sert kaynamamalı, et sıkılaşır."
+          },
+          "minutes": 5
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Elbasan_tava.jpg",
-        "author": "E4024",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "elbasan-tava.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -50205,7 +50237,7 @@
       },
       "country": "TR",
       "category": "dinner",
-      "unitoolsCategory": "salad",
+      "unitoolsCategory": "main",
       "diets": [
         "vegetarian",
         "gluten-free"
@@ -50237,8 +50269,8 @@
           "unit": "g",
           "scaling": "linear",
           "note": {
-            "en": "soaked and boiled",
-            "tr": "ıslatılıp haşlanmış"
+            "en": "soaked and boiled until tender",
+            "tr": "ıslatılıp yumuşayana kadar haşlanmış"
           },
           "trAliasCurated": true
         },
@@ -50251,13 +50283,16 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "sliced thin",
+            "tr": "ince dilim"
+          },
           "trAliasCurated": true
         },
         {
-          "id": "eggs",
+          "id": "egg",
           "name": {
-            "en": "Eggs",
+            "en": "Egg",
             "tr": "Yumurta"
           },
           "quantity": 2,
@@ -50269,13 +50304,16 @@
         {
           "id": "tomato",
           "name": {
-            "en": "Tomatoes",
+            "en": "Tomato",
             "tr": "Domates"
           },
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into wedges",
+            "tr": "dilimlenmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -50287,7 +50325,10 @@
           "quantity": 15,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -50327,7 +50368,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -50342,37 +50383,48 @@
       "steps": [
         {
           "text": {
-            "en": "Boil the beans until soft, drain them and leave them warm.",
-            "tr": "Fasulyeyi yumuşayana kadar haşlayıp süzün, ılık bırakın."
+            "en": "If the beans are not already cooked, they should be soaked and boiled ahead until tender, then drained and left to cool until just warm. Boil the eggs 10–11 minutes, cool them under running water, peel, and cut into halves or wedges. Slice the onion thin, cut the tomatoes into wedges, and chop the parsley.",
+            "tr": "Fasulye henüz pişmemişse önceden ıslatılıp yumuşayana kadar haşlanmalı, süzülüp sadece ılık kalana kadar soğutulmalıdır. Yumurtaları 10–11 dakika haşlayıp akan suyun altında soğutun, soyun, yarı veya dilim kesin. Soğanı ince dilimleyin, domatesi dilimleyin, maydanozu doğrayın."
           },
-          "minutes": 20
+          "minutes": 12
         },
         {
           "text": {
-            "en": "Boil the eggs and cut them into quarters.",
-            "tr": "Yumurtaları haşlayıp dörde bölün."
+            "en": "Put the warm beans in a wide bowl with the onion, tomato, parsley, olive oil, vinegar, salt, and black pepper, and toss gently so the beans stay whole.",
+            "tr": "Ilık fasulyeyi geniş bir kaseye alıp soğan, domates, maydanoz, zeytinyağı, sirke, tuz ve karabiberle, taneler bütün kalsın diye nazikçe harmanlayın."
           },
-          "minutes": 10
+          "minutes": 3
         },
         {
           "text": {
-            "en": "Scrub the onion with salt and rinse it. Toss the beans with tomato, parsley, oil and vinegar.",
-            "tr": "Soğanı tuzla ovup yıkayın. Fasulye, domates, maydanoz, yağ ve sirkeyle harmanlayın."
+            "en": "Taste for salt and vinegar — the dressing should be bright, not sharp enough to hide the beans.",
+            "tr": "Tuz ve sirkeyi tadın; sos canlı olmalı, fasulyeyi bastıracak kadar keskin olmamalı."
           },
-          "minutes": 6
+          "minutes": 1
         },
         {
           "text": {
-            "en": "Set the eggs on top and add pepper.",
-            "tr": "Yumurtayı üzerine koyun, karabiber serpin."
+            "en": "Arrange the egg on top and spoon a little of the dressing over it.",
+            "tr": "Yumurtayı üzerine dizin, sosundan bir kaşık gezdirin."
           },
-          "minutes": 2
+          "minutes": 1
+        },
+        {
+          "text": {
+            "en": "Serve at once, at room temperature, as the evening salad plate. Tip: the beans should be tender and just warm when they meet the oil, so they take on the dressing; straight-from-the-fridge beans taste dull. This is a composed plate, not a long-simmered pot.",
+            "tr": "Oda sıcaklığında, akşam sofrasının salata tabağı olarak hemen servis edin. İpucu: fasulye yağla buluşurken yumuşak ve sadece ılık olmalı ki sosu çeksin; buzdolabından çıkan fasulye yavan kalır. Bu, uzun kaynatılmış bir tencere değil, kurulmuş bir tabaktır."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "fasulye-piyazi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -50384,13 +50436,13 @@
         "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
-        "en": "Courgette fritters",
+        "en": "Courgette mücver",
         "tr": "Kabak mücver"
       },
       "nativeName": "Kabak mücver",
       "summary": {
-        "en": "Grated courgette is mixed with egg, flour and dill and fried by the spoonful.",
-        "tr": "Rendelenmiş kabak yumurta, un ve dereotuyla kaşık kaşık kızartılır."
+        "en": "Grated courgette is mixed with egg, flour and dill and cooked as small patties in hot oil.",
+        "tr": "Rendelenmiş kabak yumurta, un ve dereotuyla karışır, kızgın yağda kaşık kaşık pişer."
       },
       "country": "TR",
       "category": "dinner",
@@ -50419,19 +50471,22 @@
         {
           "id": "courgette",
           "name": {
-            "en": "Courgettes",
+            "en": "Courgette",
             "tr": "Kabak"
           },
           "quantity": 3,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "coarsely grated",
+            "tr": "iri rendelenmiş"
+          },
           "trAliasCurated": true
         },
         {
-          "id": "eggs",
+          "id": "egg",
           "name": {
-            "en": "Eggs",
+            "en": "Egg",
             "tr": "Yumurta"
           },
           "quantity": 2,
@@ -50461,7 +50516,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped or grated",
+            "tr": "ince doğranmış veya rendelenmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -50473,7 +50531,10 @@
           "quantity": 10,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -50485,7 +50546,10 @@
           "quantity": 50,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crumbled",
+            "tr": "ufalanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -50513,7 +50577,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -50528,37 +50592,48 @@
       "steps": [
         {
           "text": {
-            "en": "Grate the courgette, salt it and squeeze out the liquid.",
-            "tr": "Kabağı rendeleyip tuzlayın, suyunu sıkın."
-          },
-          "minutes": 10
-        },
-        {
-          "text": {
-            "en": "Mix it with egg, flour, grated onion, dill, cheese and pepper.",
-            "tr": "Yumurta, un, rendelenmiş soğan, dereotu, peynir ve karabiberle harç yapın."
-          },
-          "minutes": 5
-        },
-        {
-          "text": {
-            "en": "Fry spoonfuls in hot oil on both sides.",
-            "tr": "Kızgın yağda kaşık kaşık iki yüzünü de kızartın."
+            "en": "Coarsely grate the courgettes, toss them with a pinch of salt, and leave 10 minutes in a colander. Squeeze them very firmly in your hands or a cloth until almost no liquid remains — a wet mix spatters and stays soft. Finely chop or grate the onion, chop the dill, and crumble the cheese.",
+            "tr": "Kabakları iri rendeleyip bir tutam tuzla harmanlayın, 10 dakika süzgeçte bekletin. Neredeyse suyu kalmayana kadar ellerinizle veya bir bezle sıkın — ıslak hamur sıçrar ve yumuşak kalır. Soğanı ince doğrayın veya rendeleyin, dereotunu doğrayın, peyniri ufalayın."
           },
           "minutes": 12
         },
         {
           "text": {
-            "en": "Drain them and serve hot.",
-            "tr": "Kağıt üzerinde fazla yağını bırakıp sıcak servis edin."
+            "en": "Mix the squeezed courgette with the onion, eggs, flour, dill, cheese, salt, and black pepper into a thick batter that just holds on a spoon. If it looks loose, add a spoon of flour; if it is stiff, it will be heavy.",
+            "tr": "Sıkılmış kabağı soğan, yumurta, un, dereotu, peynir, tuz ve karabiberle, kaşıkta duracak kadar koyu bir hamur olacak şekilde karıştırın. Gevşek duruyorsa bir kaşık un ekleyin; çok sert olursa ağırlaşır."
           },
-          "minutes": 2
+          "minutes": 3
+        },
+        {
+          "text": {
+            "en": "Heat the sunflower oil in a wide pan over medium-high heat, until a drop of batter sizzles at once. Spoon the mix into the oil, flattening each one slightly into a small patty, and cook 3–4 minutes a side, until deep gold and set in the middle. Do not crowd the pan.",
+            "tr": "Ayçiçek yağını geniş bir tavada orta-yüksek ateşte, bir damla hamur hemen cızırdayana kadar ısıtın. Hamuru kaşıkla yağa bırakıp her birini hafifçe yassı küçük bir köfte gibi ezip her yüzünü 3–4 dakika, koyu altın ve ortası oturana kadar pişirin. Tavayı doldurmayın."
+          },
+          "minutes": 12
+        },
+        {
+          "text": {
+            "en": "Drain on paper and cook the remaining batter in a second hot batch, adding a little oil if the pan looks dry.",
+            "tr": "Kağıt havluda süzün, kalan hamuru ikinci, sıcak bir partide pişirin; tava kuru duruyorsa biraz yağ ekleyin."
+          },
+          "minutes": 5
+        },
+        {
+          "text": {
+            "en": "Serve hot. Tip: squeezing the courgette dry is what keeps the patties crisp; if the oil is not hot enough they soak it up, and a second batch is better than one crowded pan.",
+            "tr": "Sıcak servis edin. İpucu: kabağı kuru sıkmak mücveri çıtır tutar; yağ yeterince sıcak değilse yağı çeker, kalabalık bir tava yerine ikinci parti daha iyidir."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "kabak-mucver.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -50610,7 +50685,10 @@
           "quantity": 300,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into 2–3 cm cubes",
+            "tr": "2–3 cm küp"
+          },
           "trAliasCurated": true
         },
         {
@@ -50622,7 +50700,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into medium florets",
+            "tr": "orta boy çiçek"
+          },
           "trAliasCurated": true
         },
         {
@@ -50634,19 +50715,25 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
           "id": "tomato",
           "name": {
-            "en": "Tomatoes",
+            "en": "Tomato",
             "tr": "Domates"
           },
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -50682,7 +50769,10 @@
           "quantity": 200,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -50698,7 +50788,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -50713,37 +50803,48 @@
       "steps": [
         {
           "text": {
-            "en": "Break the cauliflower into florets.",
-            "tr": "Karnabaharı çiçeklerine ayırın."
+            "en": "Cut the beef into 2–3 cm cubes. Cut the cauliflower into medium florets, rinse, and drain. Finely chop the onion and tomatoes.",
+            "tr": "Eti 2–3 cm küp doğrayın. Karnabaharı orta boy çiçeklerine ayırıp yıkayın, süzün. Soğan ve domatesi ince doğrayın."
           },
-          "minutes": 6
+          "minutes": 8
         },
         {
           "text": {
-            "en": "Brown the beef and onion in olive oil and add the paste.",
-            "tr": "Eti ve soğanı zeytinyağında çevirin, salçayı ekleyin."
+            "en": "Warm the olive oil in a pot over medium-high heat and brown the beef 6–8 minutes, until the surfaces have colour. Add the onion and a pinch of salt and cook 4 minutes, until the onion softens. Stir in the tomato paste and cook 1 minute, until it smells toasted.",
+            "tr": "Zeytinyağını bir tencerede orta-yüksek ateşte ısıtıp eti 6–8 dakika, yüzeyleri renk alana kadar mühürleyin. Soğanı ve bir tutam tuzu ekleyip 4 dakika, soğan yumuşayana kadar pişirin. Salçayı katıp 1 dakika, kavrulmuş kokana kadar çevirin."
+          },
+          "minutes": 13
+        },
+        {
+          "text": {
+            "en": "Add the tomato, black pepper, and the 200 ml of hot water. Bring to a simmer, cover, and cook on medium-low 10 minutes, until the beef is starting to yield.",
+            "tr": "Domates, karabiber ve 200 ml sıcak suyu ekleyin. Kaynama noktasına getirip kapağı kapatın, orta-kısık ateşte 10 dakika, et yumuşamaya başlayana kadar pişirin."
           },
           "minutes": 10
         },
         {
           "text": {
-            "en": "Add the tomato, cauliflower, water, salt and pepper.",
-            "tr": "Domates, karnabahar, su, tuz ve karabiberi katın."
+            "en": "Tuck the cauliflower florets into the sauce, cover again, and cook 12–15 minutes, until a knife slips into a floret but the pieces still hold their shape and the sauce has thickened around them. If the pot looks dry, add a splash of hot water; if it is watery, uncover for the last minutes.",
+            "tr": "Karnabahar çiçeklerini sosun içine yerleştirip kapağı yine kapatın, 12–15 dakika pişirin; bıçak çiçeğe girsin ama parçalar şeklini korusun, sos etraflarında koyulaşsın. Tencere kuru duruyorsa bir yudum sıcak su ekleyin; suluysa son dakikalarda kapağı açın."
           },
-          "minutes": 4
+          "minutes": 15
         },
         {
           "text": {
-            "en": "Cover and simmer until a knife enters the florets. Do not mash them.",
-            "tr": "Kapağı kapalı, çiçekler bıçağa gelene kadar pişirin. Ezmeyin."
+            "en": "Taste for salt and serve warm. Tip: add the cauliflower later than the beef, or the florets collapse into the sauce; they should still look like florets on the plate.",
+            "tr": "Tuzunu tadıp ılık servis edin. İpucu: karnabaharı etten sonra ekleyin, yoksa çiçekler sosa çöker; tabakta hâlâ çiçek gibi görünmelidir."
           },
-          "minutes": 25
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "karnabahar-yemegi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -50794,7 +50895,10 @@
           "quantity": 1200,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cleaned, split if large",
+            "tr": "temizlenmiş, iriyse yarılmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -50806,7 +50910,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "peeled, left whole",
+            "tr": "soyulmuş, bütün"
+          },
           "trAliasCurated": true
         },
         {
@@ -50818,7 +50925,10 @@
           "quantity": 6,
           "unit": "clove",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "4 for the pot, 2 crushed for the vinegar",
+            "tr": "4 tencereye, 2 ezilip sirkeye"
+          },
           "trAliasCurated": true
         },
         {
@@ -50834,7 +50944,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -50885,42 +50995,48 @@
       "steps": [
         {
           "text": {
-            "en": "Rinse the trotters, cover with cold water, bring to a boil and drain. This pulls off the first foam.",
-            "tr": "Paçayı yıkayın, soğuk suyla örtün, kaynatıp süzün. İlk köpük böyle gider."
+            "en": "Rinse the trotters well. If they still have loose scorch or hair, scrape them clean. Put them in a large pot, cover with the 2.5 litres of cold water, and bring slowly to a simmer, skimming the foam thoroughly for the first 10–15 minutes, until the surface is clear.",
+            "tr": "Paçaları iyice yıkayın. Üzerinde yanık veya kıl kaldıysa kazıyıp temizleyin. Geniş bir tencereye alıp 2,5 litre soğuk suyla örtün, yavaşça kaynama noktasına getirin, ilk 10–15 dakika köpüğü iyice alın; yüzey berraklaşsın."
           },
           "minutes": 20
         },
         {
           "text": {
-            "en": "Return them to the pot with onion, bay and fresh water. Simmer gently, skimming, until the meat leaves the bone.",
-            "tr": "Soğan, defne ve taze suyla tencereye alın. Eti kemikten ayrılana kadar hafif ateşte, köpüğünü alarak pişirin."
+            "en": "Add the whole onion, 4 garlic cloves, the bay leaf, black pepper, and a first pinch of salt. Cover partly and simmer very gently 1 hour 45 minutes to 2 hours, until the meat and skin pull from the bone and the broth looks slightly viscous and silky when you tilt the pot.",
+            "tr": "Bütün soğanı, 4 diş sarımsağı, defne yaprağını, karabiberi ve ilk tutam tuzu ekleyin. Kapağı aralık kapatıp çok kısık ateşte 1 saat 45 dakika ile 2 saat pişirin; et ve deri kemikten ayrılsın, tencereyi eğince su biraz yapışkan ve ipeksi görünsün."
           },
           "minutes": 110
         },
         {
           "text": {
-            "en": "Lift out the bones, tear the meat into the broth and season with salt and pepper.",
-            "tr": "Kemikleri çıkarın, eti suyuna didin, tuz ve karabiberle tatlandırın."
+            "en": "Lift out the trotters. Discard the onion, bay, and the pot garlic. Pull the meat and the soft gelatinous parts from the bones, cut them into bite-sized pieces, and return them to the broth. Taste and salt the soup — it should be savoury, not heavy.",
+            "tr": "Paçaları çıkarın. Soğan, defne ve tenceredeki sarımsağı atın. Eti ve yumuşak, jelatinli kısımları kemikten ayırıp lokmalık keserek suya geri koyun. Çorbayı tadıp tuzlayın; lezzetli olmalı, ağır değil."
           },
           "minutes": 10
         },
         {
           "text": {
-            "en": "Crush the garlic with vinegar and spoon it over each bowl.",
-            "tr": "Sarımsağı sirkeyle ezip her kaseye kaşık kaşık gezdirin."
+            "en": "Crush the remaining 2 garlic cloves into the vinegar. Keep this dressing at the table.",
+            "tr": "Kalan 2 diş sarımsağı ezip sirkeye karıştırın. Bu sosu sofrada tutun."
           },
-          "minutes": 5
+          "minutes": 2
+        },
+        {
+          "text": {
+            "en": "Ladle the hot soup into bowls and let each person add garlic vinegar to taste. Tip: a hard boil makes the broth cloudy and the meat tight; the long, quiet simmer is what turns the liquid silky. The vinegar goes on in the bowl, not in the pot, or the broth dulls.",
+            "tr": "Sıcak çorbayı kaselere kepçeleyin, herkes damak tadına göre sarımsaklı sirke eklesin. İpucu: sert kaynama suyu bulandırır, eti sıkılaştırır; sıvıyı ipeksi yapan şey uzun, sakin demdir. Sirke tencereye değil kaseye konur, yoksa su donuklaşır."
+          },
+          "minutes": 2
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Kelle_pa%C3%A7a_Hof.jpg/960px-Kelle_pa%C3%A7a_Hof.jpg",
-        "author": "Benreis",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "kelle-paca.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -50973,7 +51089,10 @@
           "quantity": 400,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into small pieces, or left in chunks to shred later",
+            "tr": "küçük parça, veya sonra tırızlamak için iri"
+          },
           "trAliasCurated": true
         },
         {
@@ -50985,7 +51104,10 @@
           "quantity": 80,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "rinsed",
+            "tr": "yıkanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -50997,7 +51119,10 @@
           "quantity": 4,
           "unit": "clove",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -51025,7 +51150,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -51064,42 +51189,48 @@
       "steps": [
         {
           "text": {
-            "en": "Cover the lamb with water, salt it lightly and simmer until a fork parts the meat.",
-            "tr": "Kuzuyu suyla örtün, az tuzlayıp et çatalla ayrılana kadar pişirin."
+            "en": "Put the lamb in a pot, cover with the 1.6 litres of water, and bring to a simmer, skimming the foam. Add a pinch of salt and simmer gently, partly covered, 50–55 minutes, until the lamb is tender enough to shred with a fork.",
+            "tr": "Kuzuyu bir tencereye alıp 1,6 litre suyla örtün, kaynama noktasına getirip köpüğünü alın. Bir tutam tuz ekleyip kapağı aralık, 50–55 dakika, et çatalla tırızlanacak kadar yumuşayana kadar kısık pişirin."
           },
-          "minutes": 50
+          "minutes": 55
         },
         {
           "text": {
-            "en": "Shred the lamb, return it to the broth and stir in the rinsed rice.",
-            "tr": "Eti didin, suyuna alın ve yıkanmış pirinci karıştırın."
+            "en": "Lift out the lamb and shred it into small pieces, discarding any large scraps of fat. Return the meat to the broth. Rinse the rice.",
+            "tr": "Kuzuyu çıkarıp küçük parçalara tırızlayın, iri yağları ayırın. Eti suya geri koyun. Pirinci yıkayın."
           },
           "minutes": 5
         },
         {
           "text": {
-            "en": "Cook until the rice swells and the soup is still loose enough to eat with a spoon.",
-            "tr": "Pirinç şişene ve çorba kaşıkla yenir kıvamda kalana kadar pişirin."
+            "en": "Add the rice and black pepper to the pot and simmer 12–15 minutes, until the rice is just tender and the broth still has some body. Taste for salt. The soup should be peppery and hot, not thick like a stew.",
+            "tr": "Pirinç ve karabiberi tencereye ekleyip 12–15 dakika, pirinç yeni yumuşayana ve su hâlâ biraz gövdeli kalana kadar kaynatın. Tuzunu tadın. Çorba biberli ve sıcak olmalı, yahni gibi koyu değil."
           },
-          "minutes": 18
+          "minutes": 15
         },
         {
           "text": {
-            "en": "Fry the garlic and pul biber in butter for a minute and pour that oil over the bowls.",
-            "tr": "Sarımsak ve pul biberi tereyağında bir dakika kızdırıp kaselerin üzerine dökün."
+            "en": "Crush the garlic. Melt the butter in a small pan over medium heat until it foams, then stir in the pul biber and cook 20–30 seconds, until the butter is deep red and smells toasted — do not let the flakes blacken. Stir the crushed garlic into the soup, then ladle the soup into bowls and spoon the hot chili butter over each one so it sizzles on the surface.",
+            "tr": "Sarımsağı ezin. Tereyağını küçük bir tavada orta ateşte köpürene kadar eritin, pul biberi katıp 20–30 saniye, yağ koyu kırmızı ve kavrulmuş kokana kadar pişirin — pul kararmasın. Ezilmiş sarımsağı çorbaya karıştırın, sonra çorbayı kaselere kepçeleyip kızgın acı tereyağını her birinin üzerine, yüzeyde cızırdasın diye gezin."
           },
-          "minutes": 3
+          "minutes": 4
+        },
+        {
+          "text": {
+            "en": "Serve at once, while the butter is still mottling the broth. Tip: the long simmer is for the lamb, not the rice; if the rice goes in too early it bursts and the soup turns heavy. The chili butter is the last thing on the bowl, not cooked into the pot.",
+            "tr": "Yağ hâlâ suyun üzerinde beneklenirken hemen servis edin. İpucu: uzun dem kuzu içindir, pirinç için değil; pirinç erken girerse patlar, çorba ağırlaşır. Acı tereyağı tencereye değil, en son kaseye konur."
+          },
+          "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Beyran.jpg",
-        "author": "E4024",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "beyran.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -51116,7 +51247,7 @@
       },
       "nativeName": "Tutmaç çorbası",
       "summary": {
-        "en": "Lentils and thin dough squares share one pot. Yoghurt and mint oil finish the bowl.",
+        "en": "Lentils and thin dough squares share one pot. Yogurt and mint oil finish the bowl.",
         "tr": "Mercimek ile ince hamur kareleri aynı tencerede pişer. Kase yoğurt ve nane yağıyla kapanır."
       },
       "country": "TR",
@@ -51149,7 +51280,10 @@
           "quantity": 150,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "rinsed",
+            "tr": "yıkanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -51185,13 +51319,16 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
-          "id": "yoghurt",
+          "id": "yogurt",
           "name": {
-            "en": "Yoghurt",
+            "en": "Yogurt",
             "tr": "Yoğurt"
           },
           "quantity": 200,
@@ -51213,10 +51350,10 @@
           "trAliasCurated": true
         },
         {
-          "id": "driedmint",
+          "id": "mint",
           "name": {
             "en": "Dried mint",
-            "tr": "Kuru nane"
+            "tr": "Nane"
           },
           "quantity": 1,
           "unit": "tsp",
@@ -51252,42 +51389,48 @@
       "steps": [
         {
           "text": {
-            "en": "Knead flour, egg, a spoon of water and salt into a firm dough. Rest it while the lentils start.",
-            "tr": "Un, yumurta, bir kaşık su ve tuzu sert bir hamur yapın. Mercimek başlarken dinlendirin."
+            "en": "Pile the flour in a bowl, make a well, add the egg, a pinch of salt, and a spoon or two of water, and knead 5–6 minutes into a firm dough. Rest it, covered, 10 minutes. Meanwhile rinse the lentils and finely chop the onion.",
+            "tr": "Unu bir kaseye alıp ortaya çukur açın, yumurta, bir tutam tuz ve bir iki kaşık su ekleyip 5–6 dakika, sıkı bir hamur olana kadar yoğurun. Üstünü kapatıp 10 dakika dinlendirin. Bu sırada mercimeği yıkayın, soğanı ince doğrayın."
           },
-          "minutes": 12
+          "minutes": 16
         },
         {
           "text": {
-            "en": "Simmer the lentils with chopped onion until they soften, then add more water.",
-            "tr": "Mercimeği doğranmış soğanla yumuşayana kadar pişirin, sonra su ekleyin."
+            "en": "Roll the dough very thin, almost translucent, and cut it into small squares about 1.5 cm across. Dust them lightly with flour so they do not stick.",
+            "tr": "Hamuru neredeyse saydam olacak kadar çok ince açıp yaklaşık 1,5 cm kareler kesin. Yapışmasın diye hafifçe unlayın."
           },
-          "minutes": 20
+          "minutes": 8
         },
         {
           "text": {
-            "en": "Roll the dough thin, cut small squares and drop them into the boiling soup. Cook until they float.",
-            "tr": "Hamuru ince açın, küçük kareler kesip kaynayan çorbaya bırakın. Yüzene kadar pişirin."
+            "en": "Put the lentils, onion, and the 1.5 litres of water in a pot with a pinch of salt. Bring to a simmer and cook 15–18 minutes, until the lentils are tender but still hold their shape. Add the dough squares and simmer 4–5 minutes more, until they are cooked through and float. Taste for salt.",
+            "tr": "Mercimek, soğan ve 1,5 litre suyu bir tutam tuzla tencereye alın. Kaynama noktasına getirip 15–18 dakika, mercimek yumuşasın ama şeklini korusun diye pişirin. Hamur karelerini ekleyip 4–5 dakika daha, pişip yüzeye çıkana kadar kaynatın. Tuzunu tadın."
           },
-          "minutes": 12
+          "minutes": 22
         },
         {
           "text": {
-            "en": "Serve with a spoon of yoghurt and mint warmed in butter.",
-            "tr": "Kaşık yoğurt ve tereyağında ısıtılmış naneyle servis edin."
+            "en": "In a bowl, whisk the yogurt until smooth. Temper it with a ladle of hot broth, then stir it back into the pot over very low heat. Warm through 2–3 minutes, stirring — do not let it boil hard, or the yogurt splits.",
+            "tr": "Bir kasede yoğurdu pürüzsüz çırpın. Bir kepçe sıcak suyla ılıtıp çok kısık ateşte tencereye geri karıştırın. 2–3 dakika, karıştırarak ısıtın — sert kaynatmayın, yoğurt ayrılır."
           },
           "minutes": 4
+        },
+        {
+          "text": {
+            "en": "Melt the butter in a small pan over medium heat, stir in the dried mint, and cook 15–20 seconds, until it smells fragrant. Ladle the soup and spoon the mint butter over each bowl. Tip: the dough must go in after the lentils are already tender, or the squares overcook and the lentils stay hard; keep the heat low once the yogurt is in.",
+            "tr": "Tereyağını küçük bir tavada orta ateşte eritip kuru naneyi katın, 15–20 saniye, kokusu açılana kadar pişirin. Çorbayı kepçeleyip her kaseye nane yağını gezin. İpucu: hamur, mercimek yumuşadıktan sonra girmeli, yoksa kareler fazla pişer, mercimek sert kalır; yoğurt girince ateş kısık kalmalı."
+          },
+          "minutes": 2
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Tutma%C3%A7_soup.jpg",
-        "author": "E4024",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "tutmac-corbasi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -51304,7 +51447,7 @@
       },
       "nativeName": "Lebeniye çorbası",
       "summary": {
-        "en": "A yoghurt soup with chickpeas and small meatballs. The pot must not boil hard after the yoghurt goes in.",
+        "en": "A yogurt soup with chickpeas and small meatballs. The pot must not boil hard after the yogurt goes in.",
         "tr": "Nohutlu, köfteli yoğurt çorbası. Yoğurt girdikten sonra tencere sert kaynamamalı."
       },
       "country": "TR",
@@ -51354,9 +51497,9 @@
           "trAliasCurated": true
         },
         {
-          "id": "yoghurt",
+          "id": "yogurt",
           "name": {
-            "en": "Yoghurt",
+            "en": "Yogurt",
             "tr": "Yoğurt"
           },
           "quantity": 400,
@@ -51398,7 +51541,10 @@
           "quantity": 40,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "rinsed",
+            "tr": "yıkanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -51414,10 +51560,10 @@
           "trAliasCurated": true
         },
         {
-          "id": "driedmint",
+          "id": "mint",
           "name": {
             "en": "Dried mint",
-            "tr": "Kuru nane"
+            "tr": "Nane"
           },
           "quantity": 1,
           "unit": "tsp",
@@ -51453,42 +51599,48 @@
       "steps": [
         {
           "text": {
-            "en": "Mix the mince with salt and roll walnut-sized balls.",
-            "tr": "Kıymayı tuzla yoğurup ceviz iriliğinde köfte yuvarlayın."
+            "en": "Season the mince with salt and knead briefly, then roll it into small meatballs, about the size of a hazelnut. Rinse the rice. Drain the cooked chickpeas.",
+            "tr": "Kıymayı tuzlayıp kısaca yoğurun, fındık büyüklüğünde küçük köfteler yuvarlayın. Pirinci yıkayın. Haşlanmış nohutu süzün."
           },
           "minutes": 10
         },
         {
           "text": {
-            "en": "Simmer the meatballs, chickpeas and rice in salted water until the rice is tender.",
-            "tr": "Köfte, nohut ve pirinci tuzlu suda pirinç yumuşayana kadar pişirin."
+            "en": "Bring the 1 litre of water to a simmer with a pinch of salt. Add the rice, chickpeas, and meatballs and cook 15–18 minutes, until the rice is tender, the meatballs are cooked through, and no longer pink in the middle.",
+            "tr": "1 litre suyu bir tutam tuzla kaynama noktasına getirin. Pirinç, nohut ve köfteleri ekleyip 15–18 dakika, pirinç yumuşayana, köfteler içten pişip ortası pembe kalmayana kadar pişirin."
           },
-          "minutes": 20
+          "minutes": 18
         },
         {
           "text": {
-            "en": "Whisk yoghurt, egg and flour smooth, temper with a ladle of hot broth, then stir it back into the pot over low heat.",
-            "tr": "Yoğurt, yumurta ve unu pürüzsüz çırpın, bir kepçe sıcak suyla ılın, kısık ateşte tencereye geri karıştırın."
+            "en": "Whisk the yogurt with the flour and the egg until completely smooth. Temper the mixture with a ladle of hot broth, whisking, then stir it back into the pot over very low heat.",
+            "tr": "Yoğurdu un ve yumurtayla tamamen pürüzsüz çırpın. Bir kepçe sıcak suyla, çırparak ılıtıp çok kısık ateşte tencereye geri karıştırın."
           },
-          "minutes": 8
+          "minutes": 5
         },
         {
           "text": {
-            "en": "Warm the mint in butter and spoon it on top.",
-            "tr": "Naneyi tereyağında ısıtıp üzerine kaşıklayın."
+            "en": "Warm the soup 3–4 minutes, stirring, until it thickens slightly — do not let it boil hard after the yogurt goes in, or it splits. Taste for salt.",
+            "tr": "Çorbayı 3–4 dakika, karıştırarak, hafif koyulaşana kadar ısıtın — yoğurt girdikten sonra sert kaynatmayın, ayrılır. Tuzunu tadın."
           },
-          "minutes": 3
+          "minutes": 4
+        },
+        {
+          "text": {
+            "en": "Melt the butter in a small pan over medium heat, stir in the dried mint for 15–20 seconds, and spoon it over each bowl. Tip: hazelnut-sized meatballs cook in the same time as the rice; larger ones stay raw in the middle. Keep the heat low once the yogurt is in.",
+            "tr": "Tereyağını küçük bir tavada orta ateşte eritip kuru naneyi 15–20 saniye çevirin, her kaseye gezin. İpucu: fındık büyüklüğündeki köfteler pirinçle aynı sürede pişer; daha irileri ortada çiğ kalır. Yoğurt girince ateş kısık kalmalı."
+          },
+          "minutes": 2
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/0/02/K7AU_Lebeniye_Soup.jpg",
-        "author": "Amacz12",
-        "license": "CC BY-SA 3.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "lebeniye-corbasi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -51505,7 +51657,7 @@
       },
       "nativeName": "Ispanak çorbası",
       "summary": {
-        "en": "Spinach and rice in a light pot, finished with yoghurt. A weeknight soup.",
+        "en": "Spinach and rice in a light pot, finished with yogurt. A weeknight soup.",
         "tr": "Pirinçli, hafif ıspanak çorbası. Yoğurtla kapanır. Hafta içi tenceresi."
       },
       "country": "TR",
@@ -51541,7 +51693,10 @@
           "quantity": 300,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "washed and roughly chopped",
+            "tr": "yıkanmış, iri doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -51553,7 +51708,10 @@
           "quantity": 50,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "rinsed",
+            "tr": "yıkanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -51565,7 +51723,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -51581,9 +51742,9 @@
           "trAliasCurated": true
         },
         {
-          "id": "yoghurt",
+          "id": "yogurt",
           "name": {
-            "en": "Yoghurt",
+            "en": "Yogurt",
             "tr": "Yoğurt"
           },
           "quantity": 150,
@@ -51601,7 +51762,10 @@
           "quantity": 1,
           "unit": "clove",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -51632,37 +51796,48 @@
       "steps": [
         {
           "text": {
-            "en": "Soften the onion in olive oil, then add chopped spinach and let it collapse.",
-            "tr": "Soğanı zeytinyağında yumuşatın, doğranmış ıspanağı ekleyip hacmi düşünceye kadar çevirin."
+            "en": "Wash the spinach thoroughly and roughly chop it. Finely chop the onion and rinse the rice. Crush the garlic.",
+            "tr": "Ispanağı iyice yıkayıp iri doğrayın. Soğanı ince doğrayın, pirinci yıkayın. Sarımsağı ezin."
           },
-          "minutes": 8
+          "minutes": 6
         },
         {
           "text": {
-            "en": "Add rice and water. Simmer until the rice is cooked and the soup is still green.",
-            "tr": "Pirinç ve suyu ekleyin. Pirinç pişene ve çorba yeşil kalana kadar kaynatın."
+            "en": "Warm the olive oil in a pot over medium heat and soften the onion 4–5 minutes, until translucent. Add the spinach and a pinch of salt and cook 3–4 minutes, stirring, until it has collapsed and turned deep green.",
+            "tr": "Zeytinyağını bir tencerede orta ateşte ısıtıp soğanı 4–5 dakika, camlaşana kadar yumuşatın. Ispanağı ve bir tutam tuzu ekleyip 3–4 dakika, karıştırarak, hacmi düşünceye ve rengi koyu yeşile insin diye pişirin."
           },
-          "minutes": 18
+          "minutes": 9
         },
         {
           "text": {
-            "en": "Stir garlic into the yoghurt.",
-            "tr": "Sarımsağı yoğurda karıştırın."
+            "en": "Add the rice and the 1.2 litres of water. Bring to a simmer and cook 12–15 minutes, until the rice is tender and the soup is still clearly green, not olive-dull.",
+            "tr": "Pirinç ve 1,2 litre suyu ekleyin. Kaynama noktasına getirip 12–15 dakika, pirinç yumuşayana ve çorba hâlâ belirgin yeşil, zeytin rengine dönmeden kalana kadar pişirin."
           },
-          "minutes": 2
+          "minutes": 15
         },
         {
           "text": {
-            "en": "Ladle the soup and add the yoghurt at the table so it stays bright.",
-            "tr": "Çorbayı kepçeleyin, rengi canlı kalsın diye yoğurdu sofrada ekleyin."
+            "en": "Stir the crushed garlic into the yogurt. Taste the soup for salt.",
+            "tr": "Ezilmiş sarımsağı yoğurda karıştırın. Çorbanın tuzunu tadın."
           },
-          "minutes": 2
+          "minutes": 1
+        },
+        {
+          "text": {
+            "en": "Ladle the soup into bowls and add the garlic yogurt at the table, so the pot stays bright green. Tip: long cooking after the spinach goes in turns the soup muddy; the yogurt is not boiled in the pot, it is stirred in the bowl.",
+            "tr": "Çorbayı kaselere kepçeleyip sarımsaklı yoğurdu sofrada ekleyin, tencere canlı yeşil kalsın. İpucu: ıspanak girdikten sonra uzun pişirmek çorbayı bulanık yeşile çevirir; yoğurt tencerede kaynatılmaz, kasede karıştırılır."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "ispanak-corbasi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
