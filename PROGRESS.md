@@ -9,25 +9,25 @@ Base of batch 1: `origin/V5.1-TestFlight` @ `b921872`. Never touch `V5.0`. Do no
 
 Batch 2 is the next 60 catalog rows after `spas` (all remaining UniTools in this window): `adobo` through `frango-piri-piri`. Five UniTools remain after this batch: `ghapama`, `liboke-de-poisson`, `ndizi-nyama`, `rogan-josh`, `tave-kosi`.
 
-## Texts rewritten (10 / 60)
+## Texts rewritten (20 / 60)
 
-adobo, attieke-poisson, barramundi-on-the-barbie, fattet-hummus, fish-and-chips, garudhiya, koshari, murgh-makhani, plokkfiskur, ratatouille.
+adobo, attieke-poisson, barramundi-on-the-barbie, fattet-hummus, fish-and-chips, garudhiya, koshari, murgh-makhani, plokkfiskur, ratatouille, seekh-kebab, silpancho, milanesa-a-la-napolitana, pad-thai, crni-rizot, miso-soup, spaghetti-carbonara, koettbullar, misir-wat, molokhia.
 
-Next text slug: **`seekh-kebab`**.
+Next text slug: **`stamppot`**.
 
-Split so far on this branch: 55 UniTools + 270 MealRoutine originals (batch 1 ended 65 + 260).
+Split so far on this branch: 45 UniTools + 280 MealRoutine originals.
 
-Barramundi EN name is “Barramundi with lemon myrtle” (slug still yields a grill tag via `barbie`). Fish-and-chips and ratatouille get `fry` / `stew` from `Tools/recipe_tags.py` ADD overrides, because the summaries correctly avoid those words. Garudhiya summary avoids the word “curry” (the leaves stay in the ingredients and steps) so it is not tagged curry. `pepper` (piece) → `peppers` for ratatouille via ID_FIX. Existing `trDogfoodScore` / `hardIngredientPenalty` kept.
+Tag-tool ADD overrides also cover silpancho and milanesa-a-la-napolitana (`fry`), because the summaries avoid "breaded" and "fried". Pad thai uses canonical `ricenoodles`. Carbonara `pepper` (tsp) is `blackpepper`. Existing `trDogfoodScore` / `hardIngredientPenalty` kept (pad-thai 2, carbonara 4, miso-soup 2).
 
-## Photos (10 / 60)
+## Photos (20 / 60)
 
-All 1280×720 JPEG q78 under `MealRoutine/Recipes/Photos/`. This chunk: adobo, attieke-poisson, barramundi-on-the-barbie, fattet-hummus, fish-and-chips, garudhiya, koshari, murgh-makhani, plokkfiskur, ratatouille.
+All 1280×720 JPEG q78 under `MealRoutine/Recipes/Photos/`.
 
-Next photo slug: **`seekh-kebab`**.
+Next photo slug: **`stamppot`**.
 
-## Remaining texts (50)
+## Remaining texts (40)
 
-seekh-kebab, silpancho, milanesa-a-la-napolitana, pad-thai, crni-rizot, miso-soup, spaghetti-carbonara, koettbullar, misir-wat, molokhia, stamppot, chilli-crab, kacamak, kibbeh-bil-sanieh, mchuzi-wa-samaki, schwaebischer-kartoffelsalat, shepherds-pie, shorshe-ilish, tacos-al-pastor, zuercher-geschnetzeltes, khinkali, machanka, poulet-dg, aji-de-gallina, musakhan, paella-valenciana, pierogi-ruskie, sabich, sri-lankan-fish-curry, stegt-flaesk, chorba-frik, encebollado, french-onion-soup, gundruk-soup, kavarma, kitfo, kulajda, lohikeitto, njeguski-steak, saltibarsciai, sate-ayam, selsko-meso, tempura, bhuna-khichuri, bibimbap, bobotie, casado, clam-chowder, dal-bhat, frango-piri-piri.
+stamppot, chilli-crab, kacamak, kibbeh-bil-sanieh, mchuzi-wa-samaki, schwaebischer-kartoffelsalat, shepherds-pie, shorshe-ilish, tacos-al-pastor, zuercher-geschnetzeltes, khinkali, machanka, poulet-dg, aji-de-gallina, musakhan, paella-valenciana, pierogi-ruskie, sabich, sri-lankan-fish-curry, stegt-flaesk, chorba-frik, encebollado, french-onion-soup, gundruk-soup, kavarma, kitfo, kulajda, lohikeitto, njeguski-steak, saltibarsciai, sate-ayam, selsko-meso, tempura, bhuna-khichuri, bibimbap, bobotie, casado, clam-chowder, dal-bhat, frango-piri-piri.
 
 Helper: `/tmp/batch2/lib.py` and `/tmp/batch2-meta.json` (not in git). Do not paraphrase UniTools. Run `assign_tags`. Set `photo.bundle={slug}.jpg`. Then integrity, commit, continue.
 

@@ -224,6 +224,9 @@ ADD = {
     "ratatouille": frozenset({"stew"}),
     # Beer-battered fish and twice-cooked potatoes; the summary avoids "fried".
     "fish-and-chips": frozenset({"fry"}),
+    # Coated and cooked cutlets; the summaries avoid "breaded" and "fried".
+    "silpancho": frozenset({"fry"}),
+    "milanesa-a-la-napolitana": frozenset({"fry"}),
 }
 
 
