@@ -41732,7 +41732,10 @@
           "quantity": 300,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into 2–3 cm cubes",
+            "tr": "2–3 cm küp"
+          },
           "trAliasCurated": true
         },
         {
@@ -41744,7 +41747,10 @@
           "quantity": 500,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "trimmed, cut into 4–5 cm pieces",
+            "tr": "uçları alınmış, 4–5 cm"
+          },
           "trAliasCurated": true
         },
         {
@@ -41756,19 +41762,25 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
           "id": "tomato",
           "name": {
-            "en": "Tomatoes",
+            "en": "Tomato",
             "tr": "Domates"
           },
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -41811,42 +41823,48 @@
       "steps": [
         {
           "text": {
-            "en": "Brown the beef in olive oil and add the onion.",
-            "tr": "Eti zeytinyağında çevirin, soğanı ekleyin."
+            "en": "Trim the beans and cut them into 4–5 cm pieces. Cut the beef into 2–3 cm cubes and finely chop the onion and tomatoes.",
+            "tr": "Fasulyelerin uçlarını alıp 4–5 cm doğrayın. Eti 2–3 cm küp, soğan ve domatesi ince doğrayın."
           },
           "minutes": 10
         },
         {
           "text": {
-            "en": "Cook the paste and tomato for a couple of minutes.",
-            "tr": "Salça ve domatesi bir iki dakika kavurun."
+            "en": "Warm the olive oil in a heavy pot over medium-high heat and brown the beef 6–8 minutes, turning, until the surfaces have colour. Add the onion and cook 3–4 minutes, until it softens.",
+            "tr": "Zeytinyağını ağır bir tencerede orta-yüksek ateşte ısıtıp eti 6–8 dakika, çevirerek, yüzeyleri renk alana kadar mühürleyin. Soğanı ekleyip 3–4 dakika yumuşatın."
+          },
+          "minutes": 12
+        },
+        {
+          "text": {
+            "en": "Stir in the tomato paste and cook 1 minute, until it smells toasted, then add the tomato and cook 3 minutes more, until it collapses into the paste.",
+            "tr": "Salçayı katıp 1 dakika, kavrulmuş kokana kadar pişirin, sonra domatesi ekleyip 3 dakika daha tutun; salçaya çöksün."
           },
           "minutes": 4
         },
         {
           "text": {
-            "en": "Add the beans and a little water and cover.",
-            "tr": "Fasulyeyi ve bir miktar suyu katıp kapağı kapatın."
+            "en": "Add the beans and about 200 ml of hot water — enough to moisten, not to cover. Bring to a simmer, then cover and cook on low 30–35 minutes, until a bean is tender and a beef cube yields to a fork.",
+            "tr": "Fasulyeyi ve yaklaşık 200 ml sıcak suyu ekleyin — ıslatacak kadar, örtmeyecek kadar. Kaynama noktasına getirip kapağı kapatın, kısık ateşte 30–35 dakika pişirin; fasulye yumuşasın, et küpü çatalla yayılsın."
           },
-          "minutes": 3
+          "minutes": 35
         },
         {
           "text": {
-            "en": "Simmer until the beans and beef are both tender. Salt at the end.",
-            "tr": "Fasulye ve et aynı anda yumuşayana kadar pişirin. Tuzu sona bırakın."
+            "en": "Salt at the end, stir once, and rest 5 minutes. Tip: salt early can keep the beans a little firm; this is the meat version, so do not treat it like the olive-oil beans, and add a splash of hot water if the pot looks dry at 20 minutes.",
+            "tr": "Tuzu sona bırakıp bir kez karıştırın, 5 dakika dinlendirin. İpucu: erken tuz fasulyeyi biraz diri tutabilir; bu etli tariftir, zeytinyağlı fasulye gibi davranmayın, 20. dakikada tencere kuru duruyorsa bir yudum sıcak su ekleyin."
           },
-          "minutes": 30
+          "minutes": 5
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Etli_taze_fasulye.jpg",
-        "author": "E4024",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "etli-taze-fasulye.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -41898,7 +41916,10 @@
           "quantity": 300,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into 2–3 cm cubes",
+            "tr": "2–3 cm küp"
+          },
           "trAliasCurated": true
         },
         {
@@ -41910,7 +41931,10 @@
           "quantity": 400,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "stems trimmed without opening the pod",
+            "tr": "sapı, bakla açılmadan alınmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -41922,7 +41946,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -41934,7 +41961,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -41946,7 +41976,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "juice",
+            "tr": "suyu"
+          },
           "trAliasCurated": true
         },
         {
@@ -41989,42 +42022,48 @@
       "steps": [
         {
           "text": {
-            "en": "Trim the okra and rub it with lemon as you wash it.",
-            "tr": "Bamyanın sapını kesin, limonla ovarak yıkayın."
-          },
-          "minutes": 8
-        },
-        {
-          "text": {
-            "en": "Brown the beef and onion in olive oil and add the paste.",
-            "tr": "Eti ve soğanı zeytinyağında çevirin, salçayı ekleyin."
+            "en": "Trim the okra stems carefully, shaving the cone without cutting into the pod. Toss the pods with the lemon juice and leave them 5 minutes. Cut the beef into 2–3 cm cubes and finely chop the onion and tomatoes.",
+            "tr": "Bamya saplarını dikkatle, baklanın içini açmadan, koni şeklinde itin. Baklaları limon suyuyla harmanlayıp 5 dakika bekletin. Eti 2–3 cm küp, soğan ve domatesi ince doğrayın."
           },
           "minutes": 10
         },
         {
           "text": {
-            "en": "Add tomato, okra, salt and a little water. Do not stir.",
-            "tr": "Domates, bamya, tuz ve az suyu katın. Karıştırmayın."
+            "en": "Warm the olive oil in a wide pot over medium-high heat and brown the beef 6–8 minutes, until the surfaces have colour. Add the onion and cook 3 minutes, then stir in the tomato paste and cook 1 minute more.",
+            "tr": "Zeytinyağını geniş bir tencerede orta-yüksek ateşte ısıtıp eti 6–8 dakika, yüzeyleri renk alana kadar mühürleyin. Soğanı ekleyip 3 dakika pişirin, sonra salçayı katıp 1 dakika daha kavurun."
           },
-          "minutes": 4
+          "minutes": 12
         },
         {
           "text": {
-            "en": "Cover and simmer until the okra loses its raw bite.",
-            "tr": "Kapağı kapalı, bamya diriliğini kaybedene kadar pişirin."
+            "en": "Add the tomato, then lay the okra in a single layer on top. Add about 200 ml of hot water and a pinch of salt. Do not stir — shaking the pot later is enough.",
+            "tr": "Domatesi ekleyin, bamyayı üstüne tek kat dizin. Yaklaşık 200 ml sıcak su ve bir tutam tuz katın. Karıştırmayın — sonra tencereyi sallamak yeter."
           },
-          "minutes": 25
+          "minutes": 3
+        },
+        {
+          "text": {
+            "en": "Cover and cook on low 25–30 minutes without stirring, until a beef cube yields to a fork and the okra is tender when pierced, with the sauce thickened around the pods.",
+            "tr": "Kapağı kapatıp kısık ateşte, karıştırmadan, 25–30 dakika pişirin; et küpü çatalla yayılsın, bamya delindiğinde yumuşak olsun, sos baklaların etrafında koyulaşsın."
+          },
+          "minutes": 28
+        },
+        {
+          "text": {
+            "en": "Rest 5 minutes and serve. Tip: stirring early is what makes okra slimy; if you need to move the pot, shake it, and salt lightly at the start, then taste at the end.",
+            "tr": "5 dakika dinlendirip servis edin. İpucu: erken karıştırmak bamyanın çamurlaşmasına yol açar; tencereyi oynatmanız gerekirse sallayın, tuzu başta hafif tutup sonda tadın."
+          },
+          "minutes": 5
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/7/75/Bamya_-_1.jpg",
-        "author": "E4024",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "etli-bamya.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -42077,7 +42116,10 @@
           "quantity": 300,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into 2–3 cm cubes",
+            "tr": "2–3 cm küp"
+          },
           "trAliasCurated": true
         },
         {
@@ -42089,7 +42131,10 @@
           "quantity": 700,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cored, thinly sliced",
+            "tr": "ortası alınmış, ince kıyılmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -42101,7 +42146,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -42180,42 +42228,48 @@
       "steps": [
         {
           "text": {
-            "en": "Brown the beef in butter and add the onion.",
-            "tr": "Eti tereyağında çevirin, soğanı ekleyin."
+            "en": "Core the cabbage and slice it thinly. Cut the beef into 2–3 cm cubes and finely chop the onion.",
+            "tr": "Lahananın ortasını alıp ince ince kıyın. Eti 2–3 cm küp, soğanı ince doğrayın."
           },
           "minutes": 10
         },
         {
           "text": {
-            "en": "Cook both pastes for a minute.",
-            "tr": "İki salçayı bir dakika kavurun."
+            "en": "Melt the butter in a heavy pot over medium-high heat and brown the beef 6–8 minutes, until the surfaces have colour. Add the onion and cook 3–4 minutes, until it softens.",
+            "tr": "Tereyağını ağır bir tencerede orta-yüksek ateşte eritip eti 6–8 dakika, yüzeyleri renk alana kadar mühürleyin. Soğanı ekleyip 3–4 dakika yumuşatın."
           },
-          "minutes": 2
+          "minutes": 12
         },
         {
           "text": {
-            "en": "Add the chopped cabbage, water and salt and cover.",
-            "tr": "Doğranmış lahanayı, suyu ve tuzu katıp kapağı kapatın."
+            "en": "Stir in the tomato paste and pepper paste and cook 1–2 minutes, until they smell toasted. Add the cabbage, pul biber, and salt, and turn for 3 minutes, until the cabbage starts to wilt and pick up the paste.",
+            "tr": "Domates ve biber salçasını katıp 1–2 dakika, kavrulmuş kokana kadar pişirin. Lahanayı, pul biberi ve tuzu ekleyip 3 dakika çevirin; lahana solmaya ve salçayı almaya başlasın."
           },
           "minutes": 5
         },
         {
           "text": {
-            "en": "When the cabbage is soft, sprinkle the pul biber.",
-            "tr": "Lahana yumuşayınca pul biberi serpin."
+            "en": "Pour in the 300 ml of water — it should moisten the pot, not turn it into a soup. Bring to a simmer, then cover and cook on low 35–40 minutes, stirring once or twice, until the cabbage is very soft and the beef yields to a fork, with a thick, spoon-coating sauce, not a broth.",
+            "tr": "300 ml suyu dökün — tencereyi ıslatmalı, çorbaya çevirmemelidir. Kaynama noktasına getirip kapağı kapatın, kısık ateşte 35–40 dakika, bir iki kez karıştırarak pişirin; lahana iyice yumuşasın, et çatalla yayılsın, sos koyu ve kaşığı kaplayan olsun, et suyu değil."
           },
-          "minutes": 35
+          "minutes": 40
+        },
+        {
+          "text": {
+            "en": "If the pot is still loose, uncover for 5 minutes so the juices reduce. Rest 5 minutes and serve. Tip: kapuska should sit on a plate, not in a bowl of broth; a little pul biber at the end wakes the paste without making it harsh.",
+            "tr": "Tencere hâlâ gevşekse kapağı 5 dakika açıp suların inmesini bekleyin. 5 dakika dinlendirip servis edin. İpucu: kapuska tabakta durmalı, kase kase suda değil; sonda bir tutam pul biber salçayı yakmadan uyandırır."
+          },
+          "minutes": 5
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Kapuska.jpg",
-        "author": "E4024",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "kapuska.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -42267,7 +42321,10 @@
           "quantity": 300,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into 2 cm cubes",
+            "tr": "2 cm küp"
+          },
           "trAliasCurated": true
         },
         {
@@ -42279,7 +42336,10 @@
           "quantity": 500,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "washed, thick stems picked",
+            "tr": "yıkanmış, kalın sapları alınmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -42291,7 +42351,10 @@
           "quantity": 80,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "rinsed",
+            "tr": "yıkanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -42303,7 +42366,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -42355,7 +42421,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -42370,37 +42436,48 @@
       "steps": [
         {
           "text": {
-            "en": "Wash and chop the spinach.",
-            "tr": "Ispanakları yıkayıp doğrayın."
-          },
-          "minutes": 8
-        },
-        {
-          "text": {
-            "en": "Brown the beef and onion in olive oil and add the paste.",
-            "tr": "Eti ve soğanı zeytinyağında çevirin, salçayı ekleyin."
+            "en": "Wash the spinach in several changes of water and pick off the thickest stems; leave the leaves whole or roughly chop them. Cut the beef into 2 cm cubes, finely chop the onion, and rinse the rice.",
+            "tr": "Ispanağı birkaç su değiştirerek yıkayıp en kalın saplarını ayıklayın; yaprakları bütün bırakın veya irice doğrayın. Eti 2 cm küp, soğanı ince doğrayın, pirinci yıkayın."
           },
           "minutes": 10
         },
         {
           "text": {
-            "en": "Add the spinach, rice, water, salt and pepper.",
-            "tr": "Ispanak, pirinç, su, tuz ve karabiberi katın."
+            "en": "Warm the olive oil in a wide pot over medium-high heat and brown the beef 6–8 minutes, until the surfaces have colour. Add the onion and cook 3 minutes, then stir in the tomato paste, salt, and black pepper and cook 1 minute more.",
+            "tr": "Zeytinyağını geniş bir tencerede orta-yüksek ateşte ısıtıp eti 6–8 dakika, yüzeyleri renk alana kadar mühürleyin. Soğanı ekleyip 3 dakika pişirin, sonra salça, tuz ve karabiberi katıp 1 dakika daha kavurun."
           },
-          "minutes": 3
+          "minutes": 12
         },
         {
           "text": {
-            "en": "Simmer until the rice swells and the spinach collapses.",
-            "tr": "Pirinç şişip ıspanak çökene kadar pişirin."
+            "en": "Add the spinach in handfuls and turn until it wilts and fits in the pot, 3–4 minutes. Stir in the rinsed rice and the 300 ml of water.",
+            "tr": "Ispanağı avuç avuç ekleyip 3–4 dakika, solup tencereye sığana kadar çevirin. Yıkanmış pirinç ve 300 ml suyu katın."
+          },
+          "minutes": 4
+        },
+        {
+          "text": {
+            "en": "Bring to a simmer, then cover and cook on low 15–18 minutes, until the rice is tender, the spinach has fully collapsed, and the beef yields to a fork. The pot should be moist, not soupy.",
+            "tr": "Kaynama noktasına getirip kapağı kapatın, kısık ateşte 15–18 dakika pişirin; pirinç yumuşasın, ıspanak tamamen çöksün, et çatalla yayılsın. Tencere nemli olmalı, çorba gibi değil."
           },
           "minutes": 18
+        },
+        {
+          "text": {
+            "en": "Rest 5 minutes off the heat and serve from the pot. Tip: a separate pilaf is unnecessary here; if the rice is still firm at 15 minutes, add a spoon of hot water and give it a few minutes more, without turning it into a soup.",
+            "tr": "Ateşten alıp 5 dakika dinlendirin, tencereden servis edin. İpucu: ayrı pilav gerekmez; 15. dakikada pirinç hâlâ sertse bir kaşık sıcak su ekleyip birkaç dakika daha tutun, çorbaya çevirmeden."
+          },
+          "minutes": 5
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "etli-ispanak.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -42455,7 +42532,10 @@
           "quantity": 600,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "washed, thick stems picked",
+            "tr": "yıkanmış, kalın sapları alınmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -42467,7 +42547,10 @@
           "quantity": 80,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "rinsed",
+            "tr": "yıkanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -42479,7 +42562,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -42503,7 +42589,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "juice, plus wedges to serve",
+            "tr": "suyu, serviste dilim"
+          },
           "trAliasCurated": true
         },
         {
@@ -42531,7 +42620,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -42546,37 +42635,48 @@
       "steps": [
         {
           "text": {
-            "en": "Soften the onion in olive oil.",
-            "tr": "Soğanı zeytinyağında pembeleştirin."
+            "en": "Wash the spinach in several changes of water and pick off the thickest stems. Finely chop the onion and rinse the rice.",
+            "tr": "Ispanağı birkaç su değiştirerek yıkayıp en kalın saplarını ayıklayın. Soğanı ince doğrayın, pirinci yıkayın."
           },
-          "minutes": 6
+          "minutes": 8
         },
         {
           "text": {
-            "en": "Add the chopped spinach and cook until it collapses.",
-            "tr": "Doğranmış ıspanağı çökene kadar çevirin."
+            "en": "Warm the olive oil in a wide pot over medium heat and soften the onion 4–5 minutes, until translucent, not browned. Add the spinach in handfuls and turn until it wilts, 3–4 minutes.",
+            "tr": "Zeytinyağını geniş bir tencerede orta ateşte ısıtıp soğanı 4–5 dakika, camlaşana kadar, kızarmadan yumuşatın. Ispanağı avuç avuç ekleyip 3–4 dakika, solana kadar çevirin."
           },
-          "minutes": 6
+          "minutes": 9
         },
         {
           "text": {
-            "en": "Add the rice, water and salt and cook until the rice swells.",
-            "tr": "Pirinç, su ve tuzu katıp pirinç şişene kadar pişirin."
+            "en": "Stir in the rinsed rice, salt, black pepper, and the 250 ml of water. Bring to a simmer.",
+            "tr": "Yıkanmış pirinç, tuz, karabiber ve 250 ml suyu katın. Kaynama noktasına getirin."
+          },
+          "minutes": 2
+        },
+        {
+          "text": {
+            "en": "Cover and cook on low 12–15 minutes, until the rice is tender and the spinach has collapsed into a moist, spoonable plate, not a soup.",
+            "tr": "Kapağı kapatıp kısık ateşte 12–15 dakika pişirin; pirinç yumuşasın, ıspanak nemli, kaşıkla alınan bir yemeğe çöksün, çorba olmasın."
           },
           "minutes": 15
         },
         {
           "text": {
-            "en": "Add lemon and pepper off the heat.",
-            "tr": "Limon ve karabiberi ocaktan alınca ekleyin."
+            "en": "Take the pot off the heat, squeeze in the lemon, and rest 3 minutes. Serve warm or at room temperature, with lemon wedges. Tip: this is the meatless plate, separate from the beef spinach; lemon at the end keeps the colour brighter than adding it at the start.",
+            "tr": "Tencereyi ateşten alıp limonu sıkın, 3 dakika dinlendirin. Ilık veya oda sıcaklığında, limon dilimiyle servis edin. İpucu: bu etsiz tabaktır, etli ıspanaktan ayrıdır; limon sonda rengi, başta eklenmesinden daha canlı tutar."
           },
-          "minutes": 2
+          "minutes": 3
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "ispanak-yemegi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -42663,19 +42763,25 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
           "id": "tomato",
           "name": {
-            "en": "Tomatoes",
+            "en": "Tomato",
             "tr": "Domates"
           },
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -42687,7 +42793,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -42699,7 +42808,10 @@
           "quantity": 10,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -42723,7 +42835,10 @@
           "quantity": 220,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "warm",
+            "tr": "ılık"
+          },
           "trAliasCurated": true
         },
         {
@@ -42739,7 +42854,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -42754,42 +42869,48 @@
       "steps": [
         {
           "text": {
-            "en": "Knead a soft dough from flour, yeast, salt, a spoon of oil and warm water. Rest it 20 minutes.",
-            "tr": "Un, maya, tuz, bir kaşık yağ ve ılık suyla yumuşak hamur yoğurun. 20 dakika dinlendirin."
+            "en": "Crumble the yeast into the warm water and let it stand 5 minutes. Put the flour and a pinch of salt in a bowl, add 20 ml of the olive oil and the yeast water, and knead 8–10 minutes, until the dough is smooth and slightly tacky. Cover and rest 15 minutes.",
+            "tr": "Mayayı ılık suya ufalayıp 5 dakika bekletin. Un ve bir tutam tuzu bir kaseye alın, 20 ml zeytinyağı ve mayalı suyu katıp 8–10 dakika, hamur pürüzsüz ve biraz yapışkan olana kadar yoğurun. Üstünü kapatıp 15 dakika dinlendirin."
           },
-          "minutes": 25
+          "minutes": 20
         },
         {
           "text": {
-            "en": "Mix the mince with onion, pepper, tomato, parsley, salt and pepper.",
-            "tr": "Kıymayı soğan, biber, domates, maydanoz, tuz ve karabiberle harç yapın."
-          },
-          "minutes": 10
-        },
-        {
-          "text": {
-            "en": "Roll the dough on an oiled tray, spread the filling and pinch the edges.",
-            "tr": "Hamuru yağlı tepside açın, harcı yayın, kenarlarını kapatın."
+            "en": "Meanwhile mix the mince with the onion, tomato, pepper, parsley, salt, black pepper, and the remaining olive oil, working it until the filling is loose and even, not a tight paste.",
+            "tr": "Bu sırada kıymayı soğan, domates, biber, maydanoz, tuz, karabiber ve kalan zeytinyağıyla, sıkı bir ezme değil, gevşek ve düzgün bir harç olana kadar yoğurun."
           },
           "minutes": 8
         },
         {
           "text": {
-            "en": "Bake at 220°C until the rim colours.",
-            "tr": "220 derecede kenar kızarana kadar fırınlayın."
+            "en": "Heat the oven to 220°C. Oil a tray. Divide the dough into 4 balls, roll each into a long oval about 5 mm thick, and pinch the edges up into a closed boat so the filling will stay inside — this is pide, not a thin lahmacun sheet.",
+            "tr": "Fırını 220 dereceye ısıtın. Tepsiyi yağlayın. Hamuru 4 bezeye bölüp her birini yaklaşık 5 mm kalınlığında uzun oval açın, kenarlarını iç kaçmasın diye kapalı bir kayık gibi sıkıştırın — bu pidedir, ince lahmacun yufkası değil."
           },
-          "minutes": 18
+          "minutes": 8
+        },
+        {
+          "text": {
+            "en": "Spread the filling evenly inside the boats, not over the rim. Bake 16–20 minutes, until the dough is golden at the edges and the mince has browned in spots, with no raw pink left.",
+            "tr": "Harçı kayıkların içine, kenarı taşmadan, eşit yayın. 16–20 dakika pişirin; hamurun kenarı altın, kıyma yer yer kızarmış, pembe kalmamış olsun."
+          },
+          "minutes": 20
+        },
+        {
+          "text": {
+            "en": "Rest 2 minutes on the tray, then serve hot. Tip: if the filling looks wet, drain a spoon of juice before topping or the centre stays pale; a very hot oven is what colours the dough before it dries out.",
+            "tr": "Tepside 2 dakika dinlendirip sıcak servis edin. İpucu: harç sulu duruyorsa üstüne koymadan bir kaşık suyunu alın, yoksa orta soluk kalır; hamuru kurumadan kızartan şey fırının çok sıcak olmasıdır."
+          },
+          "minutes": 2
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Kiymalipide2.jpg",
-        "author": "Sadikaltiparmak",
-        "license": "CC BY-SA 3.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "kiymali-pide.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -42840,7 +42961,10 @@
           "quantity": 350,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into 1–1.5 cm cubes",
+            "tr": "1–1.5 cm küp"
+          },
           "trAliasCurated": true
         },
         {
@@ -42876,7 +43000,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -42888,7 +43015,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into small dice",
+            "tr": "küçük doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -42900,7 +43030,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -42936,7 +43069,10 @@
           "quantity": 220,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "warm",
+            "tr": "ılık"
+          },
           "trAliasCurated": true
         },
         {
@@ -42952,7 +43088,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -42967,37 +43103,48 @@
       "steps": [
         {
           "text": {
-            "en": "Knead the dough with flour, yeast, salt, oil and warm water and let it rest.",
-            "tr": "Hamuru un, maya, tuz, yağ ve ılık suyla yoğurup dinlendirin."
+            "en": "Crumble the yeast into the warm water and let it stand 5 minutes. Knead the flour, a pinch of salt, 20 ml of the olive oil, and the yeast water 8–10 minutes, until smooth. Cover and rest 15 minutes while you cook the topping.",
+            "tr": "Mayayı ılık suya ufalayıp 5 dakika bekletin. Un, bir tutam tuz, 20 ml zeytinyağı ve mayalı suyu 8–10 dakika, pürüzsüz olana kadar yoğurun. Üstünü kapatıp, harcı pişirirken 15 dakika dinlendirin."
           },
-          "minutes": 25
+          "minutes": 20
         },
         {
           "text": {
-            "en": "Soften the beef in butter with onion and pepper, then add the tomato.",
-            "tr": "Eti tereyağında soğan ve biberle yumuşatın, domatesi katın."
+            "en": "Cut the beef into 1–1.5 cm cubes. Warm the remaining olive oil and the butter in a pan over medium-high heat and brown the cubes 5–6 minutes. Add the onion and pepper and cook 4 minutes, then the tomato, salt, and black pepper, and cook 5–6 minutes more, until the beef has softened at the edges and the juices have thickened around the cubes — they will finish in the heat of the tray.",
+            "tr": "Eti 1–1.5 cm küp doğrayın. Kalan zeytinyağı ve tereyağını bir tavada orta-yüksek ateşte ısıtıp küpleri 5–6 dakika mühürleyin. Soğan ve biberi ekleyip 4 dakika, sonra domates, tuz ve karabiberi katıp 5–6 dakika daha pişirin; etin kenarı yumuşasın, sular küplerin etrafında koyulaşsın — tepside pişerek tamamlanacaktır."
           },
-          "minutes": 15
+          "minutes": 16
         },
         {
           "text": {
-            "en": "Roll the dough on a tray, spread the beef and close the edge.",
-            "tr": "Hamuru tepside açın, eti yayın, kenarını kapatın."
+            "en": "Heat the oven to 220°C. Oil a tray. Divide the dough into 4, roll each into a long oval about 5 mm thick, and pinch the edges up into a boat.",
+            "tr": "Fırını 220 dereceye ısıtın. Tepsiyi yağlayın. Hamuru 4'e bölüp her birini yaklaşık 5 mm kalınlığında uzun oval açın, kenarlarını kayık gibi sıkıştırın."
           },
           "minutes": 8
         },
         {
           "text": {
-            "en": "Bake at 220°C until the dough and beef colour together.",
-            "tr": "220 derecede hamur ve et aynı anda kızarana kadar fırınlayın."
+            "en": "Spoon the warm beef cubes and their sauce into the boats. Bake 16–20 minutes, until the dough is golden and a cube in the centre is tender when pierced, with the edges of the meat a little darker.",
+            "tr": "Ilık kuşbaşı eti ve sosunu kayıklara kaşıklayın. 16–20 dakika pişirin; hamur altın olsun, ortadaki bir küp delindiğinde yumuşak, etin kenarları biraz daha koyu dursun."
           },
           "minutes": 18
+        },
+        {
+          "text": {
+            "en": "Rest 2 minutes and serve hot. Tip: raw cubes on raw dough stay tough in the middle; a short pan-cook first is what makes this pide different from the minced one.",
+            "tr": "2 dakika dinlendirip sıcak servis edin. İpucu: çiğ küpler çiğ hamurda ortada sert kalır; bu pideyi kıymalıdan ayıran şey, etin önce tavada kısa pişmesidir."
+          },
+          "minutes": 2
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "kusbasili-pide.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -43050,7 +43197,10 @@
           "quantity": 250,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "coarsely grated",
+            "tr": "iri rendelenmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -43078,9 +43228,9 @@
           "trAliasCurated": true
         },
         {
-          "id": "eggs",
+          "id": "egg",
           "name": {
-            "en": "Eggs",
+            "en": "Egg",
             "tr": "Yumurta"
           },
           "quantity": 2,
@@ -43098,7 +43248,10 @@
           "quantity": 20,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "melted, for brushing",
+            "tr": "eritilmiş, sürmek için"
+          },
           "trAliasCurated": true
         },
         {
@@ -43122,7 +43275,10 @@
           "quantity": 10,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -43134,7 +43290,10 @@
           "quantity": 220,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "warm",
+            "tr": "ılık"
+          },
           "trAliasCurated": true
         },
         {
@@ -43153,42 +43312,48 @@
       "steps": [
         {
           "text": {
-            "en": "Knead flour, yeast, salt, oil and warm water and let the dough rest.",
-            "tr": "Un, maya, tuz, yağ ve ılık suyla hamur yoğurun, dinlendirin."
+            "en": "Crumble the yeast into the warm water and let it stand 5 minutes. Knead the flour, a pinch of salt, the olive oil, and the yeast water 8–10 minutes, until smooth. Cover and rest 15 minutes.",
+            "tr": "Mayayı ılık suya ufalayıp 5 dakika bekletin. Un, bir tutam tuz, zeytinyağı ve mayalı suyu 8–10 dakika, pürüzsüz olana kadar yoğurun. Üstünü kapatıp 15 dakika dinlendirin."
           },
-          "minutes": 25
+          "minutes": 20
         },
         {
           "text": {
-            "en": "Grate the cheese and mix it with parsley.",
-            "tr": "Kaşarı rendeleyin, maydanozla harmanlayın."
+            "en": "Coarsely grate the kasar. Beat one egg and mix it with the cheese and parsley; keep the second egg for brushing and for cracking over the pides if you like a set yolk in the centre.",
+            "tr": "Kaşarı iri rendeleyin. Bir yumurtayı çırpıp peynir ve maydanozla karıştırın; ikinci yumurtayı sürmek ve, ortasına oturmuş bir sarı isterseniz, pidelerin üstüne kırmak için ayırın."
           },
           "minutes": 5
         },
         {
           "text": {
-            "en": "Roll the dough, spread the cheese, close the edge and brush with egg.",
-            "tr": "Hamuru açın, peyniri yayın, kenarını kapatın. Üstüne yumurta sürün."
+            "en": "Heat the oven to 220°C. Oil a tray. Divide the dough into 4, roll each into a long oval about 5 mm thick, and pinch the edges up into a boat. Spread the cheese filling inside, leaving a little well in the centre if you are adding the second egg.",
+            "tr": "Fırını 220 dereceye ısıtın. Tepsiyi yağlayın. Hamuru 4'e bölüp her birini yaklaşık 5 mm kalınlığında uzun oval açın, kenarlarını kayık gibi sıkıştırın. Peynir harcını içine yayın; ikinci yumurtayı ekleyecekseniz ortada küçük bir oyuk bırakın."
           },
           "minutes": 8
         },
         {
           "text": {
-            "en": "Bake at 210°C until the cheese melts.",
-            "tr": "210 derecede peynir eriyene kadar fırınlayın."
+            "en": "Bake 8 minutes, until the edges have just started to colour. If you are using the second egg, crack a little of it (or half a yolk) into each well, brush the rims with melted butter, and bake 8–10 minutes more, until the cheese is bubbling, the dough is golden, and any egg is just set.",
+            "tr": "Kenarlar yeni renk alana kadar 8 dakika pişirin. İkinci yumurtayı kullanacaksanız her oyuğa birazını (veya yarım sarı) kırın, kenarları eritilmiş tereyağıyla sürün ve 8–10 dakika daha pişirin; peynir kabarsın, hamur altın olsun, yumurta yeni tutsun."
           },
-          "minutes": 16
+          "minutes": 18
+        },
+        {
+          "text": {
+            "en": "Rest 2 minutes and serve hot. Tip: this is the meatless pide, separate from the minced one; kasar should be added in a generous layer or the dough tastes plain once it cools.",
+            "tr": "2 dakika dinlendirip sıcak servis edin. İpucu: bu etsiz pidedir, kıymalıdan ayrıdır; kaşar bol serilmezse hamur soğuyunca yavan kalır."
+          },
+          "minutes": 2
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/KA%C5%9EARL%C4%B0_A%C3%87%C4%B0K_-_panoramio.jpg",
-        "author": "kardeşler karadeniz …",
-        "license": "CC BY-SA 3.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "kasarli-pide.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -43253,7 +43418,10 @@
           "quantity": 400,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "washed, wilted, squeezed dry",
+            "tr": "yıkanmış, soldurulmuş, sıkılmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -43265,7 +43433,10 @@
           "quantity": 150,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crumbled",
+            "tr": "ufalanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -43277,11 +43448,14 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
-          "id": "eggs",
+          "id": "egg",
           "name": {
             "en": "Egg",
             "tr": "Yumurta"
@@ -43329,7 +43503,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -43344,42 +43518,48 @@
       "steps": [
         {
           "text": {
-            "en": "Chop the spinach and cook it with onion in olive oil until it collapses. Squeeze it and mix in the cheese, salt and pepper.",
-            "tr": "Ispanakları doğrayıp soğanla zeytinyağında çökertin, suyunu sıkın. Peynir, tuz ve karabiberi katın."
+            "en": "Wash the spinach, wilt it 3–4 minutes in a dry pan or with a splash of water, then squeeze it very dry and chop it. Soften the onion 4 minutes in a spoon of the olive oil, then mix it with the spinach, crumbled cheese, salt, and black pepper. Beat the egg with the milk and the remaining olive oil for brushing.",
+            "tr": "Ispanağı yıkayıp kuru bir tavada veya bir yudum suyla 3–4 dakika soldurun, iyice sıkıp doğrayın. Soğanı bir kaşık zeytinyağında 4 dakika yumuşatıp ıspanak, ufalanmış peynir, tuz ve karabiberle karıştırın. Yumurtayı süt ve kalan zeytinyağıyla, sürmek üzere çırpın."
           },
-          "minutes": 12
+          "minutes": 15
         },
         {
           "text": {
-            "en": "Oil the tray and lay half the sheets, oiling each one.",
-            "tr": "Tepsiyi yağlayın, yufkaların yarısını tek tek yağlayarak serin."
+            "en": "Heat the oven to 180°C. Oil a baking dish. Lay down a sheet of yufka, letting the edges overhang, and brush it lightly with the egg-milk mixture. Repeat until you have used about half the sheets.",
+            "tr": "Fırını 180 dereceye ısıtın. Fırın kabını yağlayın. Bir yufka serip kenarlarını taşırın, yumurta-süt karışımıyla hafifçe sürün. Yufkaların yaklaşık yarısını bitirene kadar tekrarlayın."
           },
           "minutes": 8
         },
         {
           "text": {
-            "en": "Spread the filling, cover with the remaining sheets and brush with egg and milk.",
-            "tr": "Harçı yayın, kalan yufkaları aynı şekilde kapatın. Yumurta ve sütü üstüne sürün."
+            "en": "Spread the spinach filling evenly over the layered sheets. Cover with the remaining yufka, brushing each sheet, then fold the overhanging edges in and brush the top.",
+            "tr": "Ispanaklı harcı katların üzerine eşit yayın. Kalan yufkaları, her birini sürerek, üstüne serin, taşan kenarları içeri kıvırıp yüzeyi de sürün."
           },
-          "minutes": 8
+          "minutes": 7
         },
         {
           "text": {
-            "en": "Bake at 180°C until the top colours.",
-            "tr": "180 derecede üstü kızarana kadar fırınlayın."
+            "en": "Score the top into portions with a sharp knife, so the steam can escape. Bake 28–32 minutes, until the top leaves are deep gold and a knife in the centre comes out hot, with the pastry crisp, not pale or soft.",
+            "tr": "Yüzeyi keskin bir bıçakla porsiyonlara çizerek buharın çıkmasını sağlayın. 28–32 dakika pişirin; üst katlar koyu altın olsun, ortaya giren bıçak sıcak çıksın, hamur çıtır dursun, soluk veya yumuşak kalmasın."
           },
-          "minutes": 28
+          "minutes": 30
+        },
+        {
+          "text": {
+            "en": "Rest 10 minutes before cutting, so the layers settle. Tip: spinach that is not squeezed dry makes the centre soggy; a thorough squeeze matters more than an extra sheet of yufka.",
+            "tr": "Katmanlar otursun diye kesmeden önce 10 dakika dinlendirin. İpucu: iyice sıkılmamış ıspanak ortayı ıslatır; iyi sıkmak fazladan bir yufkadan daha önemlidir."
+          },
+          "minutes": 10
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Ispanakl%C4%B1_tepsi_b%C3%B6re%C4%9Fi.jpg/960px-Ispanakl%C4%B1_tepsi_b%C3%B6re%C4%9Fi.jpg",
-        "author": "Satirdan kahraman",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "ispanakli-borek.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -43454,7 +43634,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -43466,11 +43649,14 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
-          "id": "eggs",
+          "id": "egg",
           "name": {
             "en": "Egg",
             "tr": "Yumurta"
@@ -43502,7 +43688,10 @@
           "quantity": 10,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -43530,7 +43719,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -43545,37 +43734,48 @@
       "steps": [
         {
           "text": {
-            "en": "Soften the onion and pepper in oil, cook the mince until dry, and add parsley, salt and pepper.",
-            "tr": "Soğan ve biberi yağda yumuşatın, kıymayı suyunu çekene kadar pişirin. Maydanoz, tuz ve karabiberi katın."
+            "en": "Warm a spoon of the olive oil in a pan over medium-high heat. Cook the onion and pepper 4 minutes, then add the mince, salt, and black pepper, and cook 8–10 minutes, breaking it up, until the meat is no longer pink and any juices have dried. Stir in the parsley and let the filling cool until it is only just warm.",
+            "tr": "Bir kaşık zeytinyağını bir tavada orta-yüksek ateşte ısıtın. Soğan ve biberi 4 dakika pişirin, sonra kıyma, tuz ve karabiberi ekleyip 8–10 dakika, dağıtarak pişirin; et pembe kalmasın, suları kurusun. Maydanozu karıştırıp harcı sadece ılık kalana kadar soğutun."
           },
           "minutes": 15
         },
         {
           "text": {
-            "en": "Lay half the sheets in the tray, oiling each one.",
-            "tr": "Yufkaların yarısını yağlayarak tepsiye serin."
+            "en": "Beat the egg with the milk and the remaining olive oil for brushing. Heat the oven to 180°C and oil a baking dish or a round tray.",
+            "tr": "Yumurtayı süt ve kalan zeytinyağıyla, sürmek üzere çırpın. Fırını 180 dereceye ısıtın, fırın kabını veya yuvarlak bir tepsiyi yağlayın."
           },
-          "minutes": 8
+          "minutes": 3
         },
         {
           "text": {
-            "en": "Spread the mince, cover with the remaining sheets and brush with egg and milk.",
-            "tr": "Kıymayı yayın, kalan yufkayla kapatın, yumurta ve süt sürün."
+            "en": "Lay a yufka sheet out, brush it lightly, and spoon a line of filling along one edge. Roll it into a loose log, then coil the logs into a spiral in the dish (or layer sheets and filling in a tray, as you prefer). Brush the top generously.",
+            "tr": "Bir yufkayı açıp hafifçe sürün, bir kenarına bir hat harç kaşıklayın. Gevşek bir rulo yapın, sonra ruloları kapta helezon gibi kıvırın (veya tercihen yufka ve harcı tepside katlayın). Üstünü bolca sürün."
           },
-          "minutes": 8
+          "minutes": 12
         },
         {
           "text": {
-            "en": "Bake at 180°C until browned. Rest a few minutes before slicing.",
-            "tr": "180 derecede kızarana kadar fırınlayın. Birkaç dakika dinlendirip dilimleyin."
+            "en": "Bake 28–32 minutes, until the pastry is deep gold and crisp and the filling in the centre is hot, with no pale, soft patches on top.",
+            "tr": "28–32 dakika pişirin; hamur koyu altın ve çıtır olsun, ortadan harç sıcak çıksın, üstte soluk, yumuşak lekeler kalmasın."
           },
-          "minutes": 28
+          "minutes": 30
+        },
+        {
+          "text": {
+            "en": "Rest 10 minutes before cutting. Tip: this is separate from the spinach börek; the mince must be cooked and fairly dry before it meets the yufka, or the spiral stays sodden in the middle.",
+            "tr": "Kesmeden önce 10 dakika dinlendirin. İpucu: bu, ıspanaklı börekten ayrıdır; kıyma yufkayla buluşmadan pişmiş ve oldukça kuru olmalı, yoksa helezonun ortası ıslak kalır."
+          },
+          "minutes": 10
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "kiymali-borek.jpg",
+        "author": "MealRoutine"
       }
     },
     {
