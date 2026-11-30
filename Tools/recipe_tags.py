@@ -231,6 +231,10 @@ ADD = {
     "poulet-dg": frozenset({"fry"}),
     # Crisp pork belly slices; the summary avoids "fried".
     "stegt-flaesk": frozenset({"fry"}),
+    # Pork and vegetables cooked in a pot; the summary avoids "stew".
+    "kavarma": frozenset({"stew"}),
+    # Coated pork stuffed with ham and cheese; the summary avoids "breaded" and "fried".
+    "njeguski-steak": frozenset({"fry"}),
 }
 
 

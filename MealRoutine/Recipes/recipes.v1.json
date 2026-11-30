@@ -23633,12 +23633,10 @@
     {
       "id": "chorba-frik",
       "source": {
-        "provider": "unitools",
+        "provider": "mealroutine",
         "slug": "chorba-frik",
-        "license": "CC BY-SA 4.0",
-        "attribution": "UniTools — theunitools.com",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "landingPage": "https://theunitools.com/en/data"
+        "license": "MealRoutine original",
+        "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
         "en": "Chorba frik",
@@ -23646,8 +23644,8 @@
       },
       "nativeName": "شوربة فريك",
       "summary": {
-        "en": "A soup of freekeh, the smoked green wheat, with lamb and mint. The first thing on the table in Ramadan.",
-        "tr": "Freekeh, tütsülenmiş yeşil buğday, kuzu eti ve naneyle yapılan bir çorba. Ramazan'da sofraya ilk gelen yemektir."
+        "en": "A lamb and tomato soup is cooked with freekeh and chickpeas until the lamb is tender, the grains are soft, and the broth is thick and well seasoned. It is finished with cilantro, dried mint, and a squeeze of lemon. This is a Maghrebi soup for a long, slow evening.",
+        "tr": "Kuzu ve domates çorbası, firik ve nohutla, kuzu yumuşak, taneler yumuşak, su koyu ve iyi baharatlı kalana kadar pişer. Kişniş, kuru nane ve bir sıkım limonla tamamlanır. Uzun, yavaş bir akşam için Mağrip çorbasıdır."
       },
       "country": "DZ",
       "category": "dinner",
@@ -23690,13 +23688,16 @@
           "id": "freekeh",
           "name": {
             "en": "Freekeh",
-            "tr": "Freekeh"
+            "tr": "Firik"
           },
           "quantity": 150,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
-          "trAliasCurated": false
+          "note": {
+            "en": "rinsed",
+            "tr": "yıkanmış"
+          },
+          "trAliasCurated": true
         },
         {
           "id": "chickpeas",
@@ -23708,8 +23709,8 @@
           "unit": "g",
           "scaling": "linear",
           "note": {
-            "en": "soaked overnight",
-            "tr": "bir gece önceden ıslatılmış"
+            "en": "soaked overnight, or a drained tin",
+            "tr": "bir gece önceden ıslatılmış, veya süzülmüş konserve"
           },
           "trAliasCurated": true
         },
@@ -23722,13 +23723,16 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
           "id": "tomato",
           "name": {
-            "en": "Tomatoes",
+            "en": "Tomato",
             "tr": "Domates"
           },
           "quantity": 400,
@@ -23761,19 +23765,25 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped, with the leaves if you have them",
+            "tr": "doğranmış, varsa yapraklarıyla"
+          },
           "trAliasCurated": true
         },
         {
           "id": "cilantro",
           "name": {
-            "en": "Coriander",
+            "en": "Cilantro",
             "tr": "Kişniş (taze)"
           },
           "quantity": 30,
           "unit": "g",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "kıymış"
+          },
           "trAliasCurated": true
         },
         {
@@ -23791,25 +23801,31 @@
         {
           "id": "cinnamon",
           "name": {
-            "en": "Cinnamon stick",
+            "en": "Cinnamon",
             "tr": "Tarçın"
           },
           "quantity": 1,
           "unit": "piece",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "a stick",
+            "tr": "bir çubuk"
+          },
           "trAliasCurated": true
         },
         {
           "id": "butter",
           "name": {
             "en": "Ghee",
-            "tr": "Tereyağı"
+            "tr": "Sade yağ"
           },
           "quantity": 50,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "ghee, or butter",
+            "tr": "sade yağ veya tereyağı"
+          },
           "trAliasCurated": true
         },
         {
@@ -23827,7 +23843,7 @@
         {
           "id": "salt",
           "name": {
-            "en": "Salt and pepper",
+            "en": "Salt",
             "tr": "Tuz"
           },
           "quantity": null,
@@ -23840,67 +23856,57 @@
       "steps": [
         {
           "text": {
-            "en": "Brown the meat with the onion and celery in ghee for ten minutes.",
-            "tr": "Eti soğan ve kerevizle sadeyağda 10 dakika kavurun."
+            "en": "Rinse the freekeh well and drain it. If you are using dried chickpeas, they should already have soaked overnight; drain them. Chop the onion and celery, grate the tomatoes, and dice the lamb quite small.",
+            "tr": "Firiki iyice yıkayıp süzün. Kuru nohut kullanıyorsanız bir gece önceden ıslanmış olmalıdır; süzün. Soğan ve kerevizi doğrayın, domatesleri rendeleyin, kuzuyu epey küçük küp doğrayın."
           },
-          "minutes": 12
+          "minutes": 10
         },
         {
           "text": {
-            "en": "Add the grated tomato, tomato paste, cinnamon, salt and pepper and cook five minutes.",
-            "tr": "Rendelenmiş domatesi, domates salçasını, tarçını, tuzu ve karabiberi ekleyip 5 dakika pişirin."
+            "en": "Heat the ghee in a heavy pot over medium-high heat. Add the lamb and a pinch of salt and cook 6–8 minutes, stirring, until it has lost its raw colour and taken a little gold. Add the onion and celery and cook 5 minutes, until they soften.",
+            "tr": "Sade yağı ağır bir tencerede orta-yüksek ateşte ısıtın. Kuzu ve bir tutam tuz ekleyip 6–8 dakika karıştırarak, çiğ rengini kaybedip biraz altın rengi alana kadar pişirin. Soğan ve kerevizi ekleyip 5 dakika, yumuşayana kadar pişirin."
           },
-          "minutes": 7
+          "minutes": 13
         },
         {
           "text": {
-            "en": "Pour in two litres of boiling water, add the chickpeas and simmer forty minutes.",
-            "tr": "2 litre kaynar su dökün, nohutu ekleyin ve 40 dakika kısık ateşte pişirin."
+            "en": "Stir in the tomato paste, the grated tomato, the cinnamon stick, and the dried mint, and cook 3–4 minutes, until the tomato smells sweet and has started to thicken. Add the chickpeas and enough water to cover generously, about 1.5–2 litres. Bring to a simmer, then lower the heat, cover partly, and cook 35–40 minutes, until the lamb is becoming tender and the chickpeas are soft.",
+            "tr": "Domates salçası, rendelenmiş domates, tarçın çubuğu ve kuru naneyi katıp 3–4 dakika, domates tatlı kokup koyulaşmaya başlayana kadar pişirin. Nohutu ve cömertçe örtecek kadar suyu ekleyin, yaklaşık 1,5–2 litre. Kaynayıp ateşi kısın, yarı açık kapakla 35–40 dakika, kuzu yumuşamaya, nohut yumuşak olana kadar pişirin."
           },
-          "minutes": 42
+          "minutes": 40
         },
         {
           "text": {
-            "en": "Rinse the freekeh, add it and cook twenty minutes more, stirring; the grain settles and catches.",
-            "tr": "Freekeh'i yıkayın, ekleyin ve karıştırarak 20 dakika daha pişirin; tane dibe oturur, tutar."
+            "en": "Add the freekeh and cook, partly covered, 20–25 minutes more, stirring now and then so the grains do not catch, until the freekeh is soft, the lamb is tender, and the soup is thick and slightly porridge-like, not thin and watery. Add water if it gets too tight. Taste for salt.",
+            "tr": "Firiki ekleyip yarı açık kapakla 20–25 dakika daha, taneler tutmasın diye ara sıra karıştırarak, firik yumuşak, kuzu yumuşak, çorba koyu ve hafif lapa gibi, ince ve sulu olmayana kadar pişirin. Çok sıkılaşırsa su ekleyin. Tuzunu tadın."
           },
-          "minutes": 22
+          "minutes": 25
         },
         {
           "text": {
-            "en": "Stir in the coriander five minutes before the end and loosen with water if the soup has gone too thick.",
-            "tr": "Bitimine 5 dakika kala kişnişi karıştırın; çorba fazla koyulaştıysa suyla açın."
+            "en": "Take out the cinnamon stick. Stir in most of the cilantro and a squeeze of lemon, and rest 2 minutes. Serve hot, with the remaining cilantro and more lemon at the table. Leftovers keep two days and thicken further; loosen with water when you reheat. Freekeh is green cracked wheat, toasted in the field — bulgur is a fair stand-in if you cannot find it, though the flavour will be less smoky. A drained tin of chickpeas can go in with the freekeh if you have not soaked dried ones.",
+            "tr": "Tarçın çubuğunu çıkarın. Kişnişin çoğunu ve bir sıkım limonu katıp 2 dakika dinlendirin. Sıcak, kalan kişniş ve masada daha fazla limonla servis edin. Artanlar iki gün durur, daha da koyulaşır; ısıtırken suyla açın. Firik tarlada kavrulmuş yeşil kırık buğdaydır — bulunamazsa bulgur yeterli bir yedektir, tat daha az tütsülü kalır. Kuru nohut ıslatmadıysanız süzülmüş konserve nohut firikle birlikte girebilir."
           },
-          "minutes": 6
-        },
-        {
-          "text": {
-            "en": "Ladle out, crumble dried mint over each bowl and add lemon juice.",
-            "tr": "Kepçeyle kaselere alın, her kasenin üzerine kuru nane ufalayın ve limon suyu ekleyin."
-          },
-          "minutes": 3
+          "minutes": 2
         }
       ],
-      "photo": {
-        "url": "https://theunitools.com/recipes/chorba-frik.jpg",
-        "author": "Gillgaramond",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "chorba-frik.jpg",
+        "author": "MealRoutine"
       }
     },
     {
       "id": "encebollado",
       "source": {
-        "provider": "unitools",
+        "provider": "mealroutine",
         "slug": "encebollado",
-        "license": "CC BY-SA 4.0",
-        "attribution": "UniTools — theunitools.com",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "landingPage": "https://theunitools.com/en/data"
+        "license": "MealRoutine original",
+        "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
         "en": "Encebollado",
@@ -23908,8 +23914,8 @@
       },
       "nativeName": "Encebollado",
       "summary": {
-        "en": "A tuna soup with cassava and pickled onion. Ecuadorians eat it for breakfast and treat it as a hangover cure.",
-        "tr": "Maniyok ve turşu soğanlı bir ton balığı çorbası. Ekvadorlular kahvaltıda yer, akşamdan kalmalığa da deva sayarlar."
+        "en": "Fresh tuna is poached with cassava, tomato, cumin, and garlic until the fish is just opaque and the cassava is tender, then served with a generous pile of red onion that has been softened in lime. It should taste sharp, clean, and well seasoned. This is Ecuador's great fish soup.",
+        "tr": "Taze ton, manyok, domates, kimyon ve sarımsakla, balık yeni mat, manyok yumuşak kalana kadar poşe edilir; limonda yumuşatılmış cömert bir kırmızı soğan yığınıyla servis edilir. Keskin, temiz ve iyi baharatlı tadı vermelidir. Bu, Ekvador'un büyük balık çorbasıdır."
       },
       "country": "EC",
       "category": "dinner",
@@ -23939,7 +23945,7 @@
           "id": "tuna",
           "name": {
             "en": "Tuna",
-            "tr": "Ton"
+            "tr": "Ton balığı"
           },
           "quantity": 700,
           "unit": "g",
@@ -23954,14 +23960,14 @@
           "id": "cassava",
           "name": {
             "en": "Cassava",
-            "tr": "Maniyok"
+            "tr": "Manyok"
           },
           "quantity": 700,
           "unit": "g",
           "scaling": "linear",
           "note": {
-            "en": "peeled, in batons",
-            "tr": "soyulmuş, çubuk doğranmış"
+            "en": "peeled, in thick batons, woody core removed",
+            "tr": "soyulmuş, kalın çubuk, odunsu özü alınmış"
           },
           "trAliasCurated": true
         },
@@ -23969,27 +23975,30 @@
           "id": "onion",
           "name": {
             "en": "Red onion",
-            "tr": "Soğan"
+            "tr": "Kırmızı soğan"
           },
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
           "note": {
-            "en": "thinly sliced",
-            "tr": "ince dilimlenmiş"
+            "en": "red, thinly sliced, for the topping",
+            "tr": "kırmızı, ince dilim, üst için"
           },
           "trAliasCurated": true
         },
         {
           "id": "tomato",
           "name": {
-            "en": "Tomatoes",
+            "en": "Tomato",
             "tr": "Domates"
           },
           "quantity": 3,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -24007,7 +24016,7 @@
         {
           "id": "cumin",
           "name": {
-            "en": "Ground cumin",
+            "en": "Cumin",
             "tr": "Kimyon"
           },
           "quantity": 2,
@@ -24019,13 +24028,16 @@
         {
           "id": "cilantro",
           "name": {
-            "en": "Coriander",
+            "en": "Cilantro",
             "tr": "Kişniş (taze)"
           },
           "quantity": 30,
           "unit": "g",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "kıymış"
+          },
           "trAliasCurated": true
         },
         {
@@ -24037,13 +24049,16 @@
           "quantity": 4,
           "unit": "clove",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
           "id": "oil",
           "name": {
-            "en": "Vegetable oil",
+            "en": "Oil",
             "tr": "Yağ"
           },
           "quantity": 40,
@@ -24055,7 +24070,7 @@
         {
           "id": "salt",
           "name": {
-            "en": "Salt and pepper",
+            "en": "Salt",
             "tr": "Tuz"
           },
           "quantity": null,
@@ -24068,76 +24083,66 @@
       "steps": [
         {
           "text": {
-            "en": "Cure the onion in the juice of two limes with salt and leave it at least fifteen minutes.",
-            "tr": "Soğanı 2 misket limonunun suyu ve tuzla terbiye edip en az 15 dakika bekletin."
+            "en": "Peel the cassava, cut it into thick batons, and cut out the woody core. Slice the red onions very thinly, toss them with the juice of 2 limes and a good pinch of salt, and leave them 15 minutes, until they are bright pink, softened, and sharp. Chop the tomatoes, crush the garlic, and cut the tuna into large chunks if it is not already in one piece you can lift out later.",
+            "tr": "Manyoku soyup kalın çubuklara kesin, odunsu özü çıkarın. Kırmızı soğanları çok ince dilimleyip 2 limonun suyu ve iyi bir tutam tuzla harmanlayın, 15 dakika, parlak pembe, yumuşak ve keskin olana kadar bekletin. Domatesleri doğrayın, sarımsağı ezin, tonu, sonra bütün çıkarabileceğiniz tek parça değilse iri parçalara kesin."
           },
-          "minutes": 16
+          "minutes": 15
         },
         {
           "text": {
-            "en": "Fry the garlic and tomatoes with the cumin for five minutes, add a litre and a half of water and bring it up.",
-            "tr": "Sarımsak ve domatesi kimyonla 5 dakika kavurun, 1,5 litre su ekleyip kaynamaya getirin."
+            "en": "Heat the oil in a pot over medium heat. Add the garlic and cumin and stir 30 seconds, until fragrant. Add the tomatoes and a pinch of salt and cook 5 minutes, until they start to break down. Add the cassava and enough water to cover it well, about 1.2 litres. Bring to a simmer and cook 20–25 minutes, until the cassava is tender all the way through, almost creamy, with no hard centre.",
+            "tr": "Yağ, tencerede orta ateşte ısıtın. Sarımsak ve kimyonu ekleyip 30 saniye, kokuları çıkana kadar karıştırın. Domates ve bir tutam tuz ekleyip 5 dakika, dağılmaya başlayana kadar pişirin. Manyoku ve iyice örtecek kadar suyu ekleyin, yaklaşık 1,2 litre. Kaynayıp 20–25 dakika, manyok içine kadar yumuşak, neredeyse kremamsı, sert merkez kalmayana kadar pişirin."
           },
-          "minutes": 5
+          "minutes": 25
         },
         {
           "text": {
-            "en": "Lower in the tuna whole and poach it fifteen minutes on a low heat. Fish does not tolerate a hard boil.",
-            "tr": "Ton balığını bütün olarak suya indirin, kısık ateşte 15 dakika poşe edin. Balık sert kaynamayı kaldırmaz."
-          },
-          "minutes": 17
-        },
-        {
-          "text": {
-            "en": "Lift out the fish, strain the broth and return it to the heat. Cook the cassava in it for twenty minutes, until soft.",
-            "tr": "Balığı çıkarın, suyu süzüp tekrar ocağa alın. Maniyoku bu suda 20 dakika, yumuşayana kadar pişirin."
-          },
-          "minutes": 22
-        },
-        {
-          "text": {
-            "en": "Flake the tuna coarsely, discarding the dark parts, and return it to the pot for two minutes.",
-            "tr": "Ton balığını iri iri didikleyin, koyu yerlerini ayıklayın ve 2 dakika tencereye geri koyun."
+            "en": "Lower the tuna into the pot and poach, at a gentle simmer, 6–8 minutes, until it is just opaque at the centre and still moist. Do not boil hard or it will dry and flake to nothing. Lift it out, break it into large, moist flakes, and return it to the soup, or flake it into the bowls as you serve. Taste the broth for salt and lime.",
+            "tr": "Tonu tencereye indirip hafif kaynamada 6–8 dakika, ortası yeni mat ve hâlâ nemli kalana kadar poşe edin. Sert kaynatmayın, kurur ve pul pul dağılır. Alıp iri, nemli parçalara ayırın ve çorbaya geri koyun, veya serviste kâselere pul pul ekleyin. Suyun tuzunu ve limonunu tadın."
           },
           "minutes": 8
         },
         {
           "text": {
-            "en": "Ladle it out and top with the cured onion and its juice and coriander. Serve with a wedge of lime.",
-            "tr": "Kepçeyle alın; üzerine terbiye ettiğiniz soğanı, suyunu ve kişnişi serpin. Yanında bir dilim misket limonuyla servis edin."
+            "en": "Serve in deep bowls, with a generous pile of the lime-softened onion on top, the remaining cilantro, and the last lime, cut into wedges. The onion is not a garnish — it is half the dish, and the soup should taste sharply of it and of lime.",
+            "tr": "Derin kâselerde, üstte cömert bir yığın limonla yumuşatılmış soğan, kalan kişniş ve son limon, dilimlenmiş olarak servis edin. Soğan süs değildir — yemeğin yarısıdır, çorba onu ve limonu keskin tadı vermelidir."
           },
-          "minutes": 4
+          "minutes": 2
+        },
+        {
+          "text": {
+            "en": "Leftovers keep a day; reheat the broth and cassava gently and add the tuna at the end so it does not dry. Fresh tuna is the point; a good, meaty fish such as bonito or a firm albacore is a fair stand-in, but canned tuna will not do. Cassava (yuca) must be cooked through — undercooked cassava is hard and can be unpleasant. If you cannot find it, a waxy potato is a rough everyday substitute, though the soup will be less distinctive.",
+            "tr": "Artanlar bir gün durur; su ve manyoku usulca ısıtıp tonu sonda ekleyin, kurumasın. Asıl olan taze tondur; bonito veya sıkı albakor gibi etli bir balık yeterli bir yedektir, ama konserveton olmaz. Manyok (yuka) içine kadar pişmelidir — az pişmiş manyok sert ve hoş olmayan olabilir. Bulunamazsa etli patates kaba günlük bir yedektir, çorba daha az belirgin kalır."
+          },
+          "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://theunitools.com/recipes/encebollado.jpg",
-        "author": "Ministerio de Turismo Ecuador from Ecuador",
-        "license": "CC BY-SA 2.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "encebollado.jpg",
+        "author": "MealRoutine"
       }
     },
     {
       "id": "french-onion-soup",
       "source": {
-        "provider": "unitools",
+        "provider": "mealroutine",
         "slug": "french-onion-soup",
-        "license": "CC BY-SA 4.0",
-        "attribution": "UniTools — theunitools.com",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "landingPage": "https://theunitools.com/en/data"
+        "license": "MealRoutine original",
+        "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
         "en": "French onion soup",
-        "tr": "French onion soup"
+        "tr": "Soğan çorbası"
       },
       "nativeName": "Soupe à l'oignon gratinée",
       "summary": {
-        "en": "Soup from onions, stock and cheese-topped bread. All of the flavour comes from caramelisation, which takes forty minutes rather than twenty.",
-        "tr": "Soğan, et suyu ve peynirle kaplı ekmekle yapılan bir çorba. Bütün lezzet karamelleşmekten gelir; bu iş 20 değil, 40 dakika sürer."
+        "en": "A great quantity of onion is cooked slowly in butter until it is deep brown and sweet, then simmered with beef stock, white wine, and thyme until the broth is dark and rich. It is served with toasted baguette and a thick layer of melted Gruyère. The onions are the work; do not rush them.",
+        "tr": "Bol soğan, tereyağında yavaşça koyu kahverengi ve tatlı olana kadar pişer; sonra et suyu, beyaz şarap ve kekikle, su koyu ve zengin kalana kadar durur. Kızarmış baget ve kalın bir erimiş Gruyère katmanıyla servis edilir. İş soğanlardadır; acele etmeyin."
       },
       "country": "FR",
       "category": "dinner",
@@ -24164,7 +24169,7 @@
         {
           "id": "onion",
           "name": {
-            "en": "Onions",
+            "en": "Onion",
             "tr": "Soğan"
           },
           "quantity": 1,
@@ -24204,24 +24209,30 @@
           "id": "wine",
           "name": {
             "en": "Dry white wine",
-            "tr": "Şarap"
+            "tr": "Sek beyaz şarap"
           },
           "quantity": 150,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "dry white",
+            "tr": "sek beyaz"
+          },
           "trAliasCurated": true
         },
         {
           "id": "stock",
           "name": {
-            "en": "Beef stock",
+            "en": "Stock",
             "tr": "Et suyu"
           },
           "quantity": 1.2,
           "unit": "l",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "beef stock",
+            "tr": "dana eti suyu"
+          },
           "trAliasCurated": true
         },
         {
@@ -24237,7 +24248,7 @@
             "en": "toasted",
             "tr": "kızartılmış"
           },
-          "trAliasCurated": false
+          "trAliasCurated": true
         },
         {
           "id": "gruyere",
@@ -24269,7 +24280,7 @@
         {
           "id": "salt",
           "name": {
-            "en": "Salt and pepper",
+            "en": "Salt",
             "tr": "Tuz"
           },
           "quantity": null,
@@ -24282,76 +24293,66 @@
       "steps": [
         {
           "text": {
-            "en": "Melt the butter in a heavy pot, add the onions and a pinch of salt, and keep them over medium heat, stirring every few minutes. For the first twenty minutes the onions give up water.",
-            "tr": "Tereyağını kalın dipli bir tencerede eritin, soğanları ve bir tutam tuzu ekleyin; orta ateşte tutun, birkaç dakikada bir karıştırın. İlk 20 dakikada soğanlar suyunu bırakır."
+            "en": "Slice the onions very thinly. Melt the butter in a heavy pot over medium-low heat, add the onions and a pinch of salt, and cook 35–45 minutes, stirring often, until they are a deep, even brown, sweet, and greatly reduced. Do not rush them on a high heat — they will scorch before they sweeten. If they start to catch, add a splash of water and scrape the base.",
+            "tr": "Soğanları çok ince dilimleyin. Tereyağını ağır bir tencerede orta-kısık ateşte eritip soğan ve bir tutam tuz ekleyin, 35–45 dakika sık sık karıştırarak, derin, eşit kahverengi, tatlı ve iyice çekilene kadar pişirin. Yüksek ateşte acele etmeyin — tatlanmadan yanarlar. Tutmaya başlarlarsa bir çırpım su ekleyip tabanı kazıyın."
           },
-          "minutes": 20
+          "minutes": 40
         },
         {
           "text": {
-            "en": "Then the caramelisation proper begins: another twenty-five minutes to take the onions to the colour of strong tea. If they catch, lower the heat and add a spoonful of water.",
-            "tr": "Asıl karamelleşme bundan sonra başlar: soğanlar demli çay rengine gelene kadar 25 dakika daha sürer. Tutarlarsa ateşi kısın, 1 kaşık su ekleyin."
+            "en": "Sprinkle in the flour and stir 1 minute. Pour in the wine and let it bubble and reduce for 2 minutes, scraping the base. Add the stock and the thyme, bring to a simmer, and cook 15–20 minutes, until the broth is dark, rich, and well seasoned. Taste for salt. Remove the thyme sprigs.",
+            "tr": "Unu serpip 1 dakika karıştırın. Şarabı döküp 2 dakika kabarıp kısalmasına bırakın, tabanı kazıyın. Et suyu ve kekiği ekleyip kaynatarak 15–20 dakika, su koyu, zengin ve iyi baharatlı olana kadar pişirin. Tuzunu tadın. Kekik dallarını çıkarın."
           },
-          "minutes": 25
+          "minutes": 18
         },
         {
           "text": {
-            "en": "Stir in the flour and cook it out for a couple of minutes so it loses its raw taste.",
-            "tr": "Unu karıştırıp çiğ tadı geçene kadar 2 dakika pişirin."
+            "en": "Toast the baguette slices until they are gold and dry. Heat the oven to 220°C, or heat a grill. Ladle the soup into ovenproof bowls, float a slice or two of baguette on each, and cover generously with the grated Gruyère.",
+            "tr": "Baget dilimlerini altın rengi ve kuru olana kadar kızartın. Fırını 220°C'ye ısıtın, veya bir ızgara ısıtın. Çorbayı fırına dayanıklı kâselere paylaştırın, her birine bir iki dilim baget yüzdürün, rendelenmiş Gruyère ile cömertçe örtün."
           },
-          "minutes": 2
+          "minutes": 5
         },
         {
           "text": {
-            "en": "Pour in the wine and scrape everything stuck to the bottom back into the pot. Let it reduce by half.",
-            "tr": "Şarabı dökün, dibe yapışanları kazıyıp tencereye alın. Yarıya inene kadar çekin."
+            "en": "Cook 4–6 minutes, until the cheese is melted, bubbling, and browned in spots. Serve immediately, very hot, warning that the bowls are fierce.",
+            "tr": "4–6 dakika, peynir erimiş, kabarcıklı ve yer yer kahverengi olana kadar pişirin. Hemen, çok sıcak servis edin, kâselerin çok sıcak olduğunu söyleyin."
           },
-          "minutes": 4
+          "minutes": 6
         },
         {
           "text": {
-            "en": "Add the stock and thyme, bring to the boil and simmer for twenty minutes. Season at the end, since the stock may already be salty.",
-            "tr": "Et suyunu ve kekiği ekleyin, kaynamaya getirip 20 dakika kısık ateşte pişirin. Tuz ve karabiberini en sonda ayarlayın; et suyu zaten tuzlu olabilir."
+            "en": "The soup itself keeps two days and is often better the next day; add the bread and cheese only when you serve. A good beef stock is worth it; a weak stock will taste thin under all that onion. Comté or a similar nutty alpine cheese can stand in for Gruyère. If you have no ovenproof bowls, melt the cheese on the toast separately and float it on the soup at the table.",
+            "tr": "Çorbanın kendisi iki gün durur ve çoğu zaman ertesi gün daha iyidir; ekmek ve peyniri yalnızca serviste ekleyin. İyi bir dana eti suyu değecektir; zayıf su bütün o soğanın altında ince kalır. Gruyère yerine Comté veya benzer cevizimsi bir alp peyniri olabilir. Fırına dayanıklı kâseniz yoksa peyniri tostun üzerinde ayrı eritip masada çorbanın üzerine yüzdürün."
           },
-          "minutes": 20
-        },
-        {
-          "text": {
-            "en": "Ladle into ovenproof bowls, top each with a slice of baguette, cover with cheese and put them under the grill until bubbling and browned, about three minutes.",
-            "tr": "Fırına girebilen kaselere kepçeyle alın, her birine bir dilim baguette koyun, peynirle kaplayın ve fırının ızgarasında köpürüp kızarana kadar tutun; yaklaşık 3 dakika."
-          },
-          "minutes": 3
+          "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://theunitools.com/recipes/french-onion-soup.jpg",
-        "author": "Ludovic Péron",
-        "license": "CC BY-SA 3.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "french-onion-soup.jpg",
+        "author": "MealRoutine"
       }
     },
     {
       "id": "gundruk-soup",
       "source": {
-        "provider": "unitools",
+        "provider": "mealroutine",
         "slug": "gundruk-soup",
-        "license": "CC BY-SA 4.0",
-        "attribution": "UniTools — theunitools.com",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "landingPage": "https://theunitools.com/en/data"
+        "license": "MealRoutine original",
+        "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
         "en": "Gundruk soup",
-        "tr": "Gundruk soup"
+        "tr": "Gundruk çorbası"
       },
       "nativeName": "Gundruk ko jhol",
       "summary": {
-        "en": "A sour soup of fermented dried greens with potato, soybeans and chilli.",
-        "tr": "Patates, soya fasulyesi ve acı biberle fermente kurutulmuş yeşillikten ekşi bir çorba."
+        "en": "Fermented leafy greens simmer with potato, soybeans, tomato, and a temper of mustard oil, dried chilli, fenugreek, and timur until the potatoes are tender and the broth is sour, earthy, and a little hot. It is a Nepali pot of greens, served very hot.",
+        "tr": "Fermente yapraklı yeşillikler, patates, soya fasulyesi, domates ve hardal yağı, kuru acı biber, çemen ve timur tavmasıyla, patatesler yumuşak, su ekşi, topraksı ve biraz acı kalana kadar durur. Nepal'in yeşillik tenceresidir, çok sıcak servis edilir."
       },
       "country": "NP",
       "category": "dinner",
@@ -24390,37 +24391,40 @@
           "unit": "g",
           "scaling": "linear",
           "note": {
-            "en": "or fermented greens",
-            "tr": "ya da fermente yeşillik"
+            "en": "dried fermented greens, or a jar of fermented greens, rinsed",
+            "tr": "kuru fermente yeşillik, veya kavanoz fermente yeşillik, yıkanmış"
           },
-          "trAliasCurated": false
+          "trAliasCurated": true
         },
         {
           "id": "potato",
           "name": {
-            "en": "Potatoes",
+            "en": "Potato",
             "tr": "Patates"
           },
           "quantity": 400,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "peeled, in chunks",
+            "tr": "soyulmuş, iri parça"
+          },
           "trAliasCurated": true
         },
         {
           "id": "soybeans",
           "name": {
             "en": "Soybeans",
-            "tr": "Soybeans"
+            "tr": "Soya fasulyesi"
           },
           "quantity": 100,
           "unit": "g",
           "scaling": "linear",
           "note": {
-            "en": "soaked overnight",
-            "tr": "bir gece önceden ıslatılmış"
+            "en": "soaked overnight, or cooked soybeans",
+            "tr": "bir gece önceden ıslatılmış, veya pişmiş soya"
           },
-          "trAliasCurated": false
+          "trAliasCurated": true
         },
         {
           "id": "onion",
@@ -24431,19 +24435,25 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "sliced",
+            "tr": "dilimlenmiş"
+          },
           "trAliasCurated": true
         },
         {
           "id": "tomato",
           "name": {
-            "en": "Tomatoes",
+            "en": "Tomato",
             "tr": "Domates"
           },
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -24455,7 +24465,10 @@
           "quantity": 5,
           "unit": "clove",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -24467,7 +24480,10 @@
           "quantity": 20,
           "unit": "g",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "grated",
+            "tr": "rendelenmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -24483,46 +24499,55 @@
           "trAliasCurated": true
         },
         {
-          "id": "driedchili",
+          "id": "driedchilli",
           "name": {
             "en": "Dried chillies",
-            "tr": "Dried chillies"
+            "tr": "Kuru acı biber"
           },
           "quantity": 3,
           "unit": "piece",
           "scaling": "damped",
-          "note": null,
-          "trAliasCurated": false
+          "note": {
+            "en": "whole",
+            "tr": "bütün"
+          },
+          "trAliasCurated": true
         },
         {
           "id": "fenugreek",
           "name": {
-            "en": "Fenugreek seeds",
+            "en": "Fenugreek",
             "tr": "Çemen otu"
           },
           "quantity": 1,
           "unit": "tsp",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "seeds",
+            "tr": "tohum"
+          },
           "trAliasCurated": true
         },
         {
           "id": "timur",
           "name": {
             "en": "Timur pepper",
-            "tr": "Timur pepper"
+            "tr": "Timur biberi"
           },
           "quantity": 1,
           "unit": "tsp",
           "scaling": "damped",
-          "note": null,
-          "trAliasCurated": false
+          "note": {
+            "en": "ground, or a few whole berries",
+            "tr": "öğütülmüş, veya birkaç bütün tane"
+          },
+          "trAliasCurated": true
         },
         {
           "id": "oil",
           "name": {
             "en": "Mustard oil",
-            "tr": "Yağ"
+            "tr": "Hardal yağı"
           },
           "quantity": 50,
           "unit": "ml",
@@ -24546,74 +24571,57 @@
       "steps": [
         {
           "text": {
-            "en": "Soak the gundruk in warm water for ten minutes and squeeze it out, keeping the water.",
-            "tr": "Gundruk'u ılık suda 10 dakika ıslatın, sıkın ve suyunu saklayın."
+            "en": "If the gundruk is dried, soak it in warm water 10 minutes, then drain and squeeze it, and chop it roughly. If you are using dried soybeans, they should already have soaked overnight; drain them, or use cooked soybeans. Peel the potatoes and cut them into chunks.",
+            "tr": "Gundruk kuruysa 10 dakika ılık suda ıslatıp süzün, sıkın ve irice kıyın. Kuru soya kullanıyorsanız bir gece önceden ıslanmış olmalıdır; süzün, veya pişmiş soya kullanın. Patatesleri soyup iri parçalara kesin."
           },
           "minutes": 12
         },
         {
           "text": {
-            "en": "Toast the soybeans in a dry pan until they darken in patches and crack.",
-            "tr": "Soya fasulyesini kuru tavada yer yer kararana ve çatlayana kadar kavurun."
+            "en": "Heat the mustard oil in a pot over medium heat until it just shimmers (if it is very pungent, warm it gently until the raw edge softens). Add the fenugreek and the dried chillies and cook 20–30 seconds, until the seeds darken a little and the chillies are fragrant, not burnt. Add the onion and a pinch of salt and cook 4–5 minutes, until soft. Add the garlic, ginger, turmeric, and timur and stir 1 minute.",
+            "tr": "Hardal yağını bir tencerede orta ateşte, yeni parlayana kadar ısıtın (çok keskinse, ham kenarı yumuşayana kadar usulca ısıtın). Çemen tohumu ve kuru acı biberleri ekleyip 20–30 saniye, tohumlar biraz kararip biberler kokulu, yanmamış olana kadar pişirin. Soğan ve bir tutam tuz ekleyip 4–5 dakika, yumuşayana kadar pişirin. Sarımsak, zencefil, zerdeçal ve timuru ekleyip 1 dakika karıştırın."
           },
-          "minutes": 10
+          "minutes": 8
         },
         {
           "text": {
-            "en": "Heat the mustard oil until it smokes, take it off and let it cool a minute; raw mustard oil is acrid.",
-            "tr": "Hardal yağını tütene kadar ısıtın, ocaktan alıp 1 dakika soğutun; çiğ hardal yağı yakıcıdır."
-          },
-          "minutes": 5
-        },
-        {
-          "text": {
-            "en": "Fry the onion, garlic, ginger and turmeric, add the tomatoes and cook five minutes.",
-            "tr": "Soğan, sarımsak, zencefil ve zerdeçalı kavurun, domatesi ekleyip 5 dakika pişirin."
-          },
-          "minutes": 5
-        },
-        {
-          "text": {
-            "en": "Add the gundruk, soybeans and potato, and pour in the soaking water and a litre of water.",
-            "tr": "Gundruk'u, soya fasulyesini ve patatesi ekleyin; ıslatma suyunu ve 1 litre suyu dökün."
-          },
-          "minutes": 6
-        },
-        {
-          "text": {
-            "en": "Cook twenty-five minutes, until the potato and beans are soft, and season.",
-            "tr": "Patates ve fasulye yumuşayana kadar 25 dakika pişirin, tuzunu ayarlayın."
+            "en": "Add the tomato and cook 3 minutes, until it starts to break down. Add the gundruk, the potatoes, the soybeans, and enough water to cover, about 1 litre. Bring to a simmer and cook 20–25 minutes, until the potatoes are tender, the soybeans are soft, and the broth is sour, earthy, and a little hot. Taste for salt and heat.",
+            "tr": "Domatesi ekleyip 3 dakika, dağılmaya başlayana kadar pişirin. Gundruk, patates, soya ve örtecek kadar suyu ekleyin, yaklaşık 1 litre. Kaynayıp 20–25 dakika, patatesler yumuşak, soya yumuşak, su ekşi, topraksı ve biraz acı kalana kadar pişirin. Tuzunu ve acısını tadın."
           },
           "minutes": 25
         },
         {
           "text": {
-            "en": "Sizzle the dried chillies, fenugreek and timur in a spoon of oil and pour it into the soup.",
-            "tr": "Kuru biberleri, çemeni ve timuru 1 kaşık yağda cızırdatıp çorbanın içine dökün."
+            "en": "Serve very hot, in bowls. The broth should taste sour and earthy, with a little heat from the chilli and a citrusy numbness from the timur.",
+            "tr": "Çok sıcak, kâselerde servis edin. Su ekşi ve topraksı tadı vermeli, acı biberden biraz ısı, timurdan narenciyemsi bir uyuşma olmalıdır."
           },
-          "minutes": 6
+          "minutes": 1
+        },
+        {
+          "text": {
+            "en": "Leftovers keep two days and are often sharper the next day. Gundruk is fermented mustard or leafy greens, dried, and is the sour heart of the dish; a jar of fermented greens, or even a little sauerkraut rinsed and chopped, is a rough stand-in if you cannot find it, though the flavour will be different. Timur is a Nepali Sichuan-like pepper, citrusy and numbing; a small pinch of Sichuan pepper can stand in. Mustard oil is traditional; a neutral oil will carry the temper if you cannot use it.",
+            "tr": "Artanlar iki gün durur ve çoğu zaman ertesi gün daha keskindir. Gundruk fermente hardal veya yapraklı yeşilliklerin kurusudur ve yemeğin ekşi kalbidir; bulunamazsa kavanoz fermente yeşillik, hatta yıkanıp kıyılmış biraz lahana turşusu kaba bir yedektir, tat farklı kalır. Timur, narenciye ve uyuşturucu, Sichuan benzeri Nepal biberidir; küçük bir tutam Sichuan biberi yerini tutabilir. Hardal yağı gelenektir; kullanamazsanız nötr yağ tavmayı taşır."
+          },
+          "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Gundruk_soup_at_Nepal_House_in_Baltimore.jpg/960px-Gundruk_soup_at_Nepal_House_in_Baltimore.jpg",
-        "author": "Ser Amantio di Nicolao",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "gundruk-soup.jpg",
+        "author": "MealRoutine"
       }
     },
     {
       "id": "kavarma",
       "source": {
-        "provider": "unitools",
+        "provider": "mealroutine",
         "slug": "kavarma",
-        "license": "CC BY-SA 4.0",
-        "attribution": "UniTools — theunitools.com",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "landingPage": "https://theunitools.com/en/data"
+        "license": "MealRoutine original",
+        "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
         "en": "Kavarma",
@@ -24621,8 +24629,8 @@
       },
       "nativeName": "Каварма",
       "summary": {
-        "en": "Pork with mushrooms and peppers, stewed in a clay pot under an egg.",
-        "tr": "Mantar ve biberle toprak kapta, yumurtanın altında pişen domuz eti."
+        "en": "Diced pork cooks slowly with mushrooms, peppers, tomato, paprika, and summer savory until the meat is tender and the vegetables have made a thick sauce, then eggs and a brined white cheese go on top until the whites are just set. It is a Bulgarian pot for a slow evening, served very hot.",
+        "tr": "Küp domuz, mantar, biber, domates, toz biber ve yayla kekiğiyle yavaşça, et yumuşak, sebzeler koyu bir sos olana kadar pişer; sonra yumurta ve salamura beyaz peynir, beyazlar yeni pıhtılaşana kadar üste konur. Yavaş bir akşam için Bulgar tenceresidir, çok sıcak servis edilir."
       },
       "country": "BG",
       "category": "dinner",
@@ -24652,14 +24660,14 @@
           "id": "pork",
           "name": {
             "en": "Pork shoulder",
-            "tr": "Domuz eti"
+            "tr": "Domuz küreği"
           },
           "quantity": 700,
           "unit": "g",
           "scaling": "linear",
           "note": {
-            "en": "diced",
-            "tr": "küp küp doğranmış"
+            "en": "shoulder, diced",
+            "tr": "kürek, küp doğranmış"
           },
           "trAliasCurated": true
         },
@@ -24672,49 +24680,61 @@
           "quantity": 300,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "sliced",
+            "tr": "dilimlenmiş"
+          },
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "peppers",
           "name": {
             "en": "Bell peppers",
-            "tr": "Karabiber"
+            "tr": "Kapya / dolmalık biber"
           },
           "quantity": 3,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "mixed colours, sliced",
+            "tr": "karışık renk, dilimlenmiş"
+          },
           "trAliasCurated": true
         },
         {
           "id": "onion",
           "name": {
-            "en": "Onions",
+            "en": "Onion",
             "tr": "Soğan"
           },
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "sliced",
+            "tr": "dilimlenmiş"
+          },
           "trAliasCurated": true
         },
         {
           "id": "tomato",
           "name": {
-            "en": "Tomatoes",
+            "en": "Tomato",
             "tr": "Domates"
           },
           "quantity": 3,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
           "id": "egg",
           "name": {
-            "en": "Eggs",
+            "en": "Egg",
             "tr": "Yumurta"
           },
           "quantity": 4,
@@ -24727,12 +24747,15 @@
           "id": "cheese",
           "name": {
             "en": "Brined white cheese",
-            "tr": "Peynir"
+            "tr": "Salamura beyaz peynir"
           },
           "quantity": 150,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "a brined white cheese, crumbled",
+            "tr": "salamura beyaz peynir, ufalanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -24751,18 +24774,21 @@
           "id": "savory",
           "name": {
             "en": "Summer savory",
-            "tr": "Summer savory"
+            "tr": "Yayla kekiği"
           },
           "quantity": 1,
           "unit": "tbsp",
           "scaling": "damped",
-          "note": null,
-          "trAliasCurated": false
+          "note": {
+            "en": "summer savory, or a mix of thyme and a little mint",
+            "tr": "yayla kekiği, veya kekik ve biraz nane"
+          },
+          "trAliasCurated": true
         },
         {
           "id": "whitewine",
           "name": {
-            "en": "Dry white wine",
+            "en": "White wine",
             "tr": "Beyaz şarap"
           },
           "quantity": 150,
@@ -24774,7 +24800,7 @@
         {
           "id": "oil",
           "name": {
-            "en": "Vegetable oil",
+            "en": "Oil",
             "tr": "Yağ"
           },
           "quantity": 60,
@@ -24792,13 +24818,16 @@
           "quantity": 20,
           "unit": "g",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "kıymış"
+          },
           "trAliasCurated": true
         },
         {
           "id": "salt",
           "name": {
-            "en": "Salt and pepper",
+            "en": "Salt",
             "tr": "Tuz"
           },
           "quantity": null,
@@ -24811,69 +24840,57 @@
       "steps": [
         {
           "text": {
-            "en": "Brown the diced pork in oil on all sides.",
-            "tr": "Küp küp doğranmış domuz etini yağda her yanından kızartın."
+            "en": "Dice the pork, slice the onion, peppers, and mushrooms, and chop the tomatoes.",
+            "tr": "Domuzu küp doğrayın, soğan, biber ve mantarı dilimleyin, domatesleri doğrayın."
           },
-          "minutes": 12
+          "minutes": 10
         },
         {
           "text": {
-            "en": "Add the onion and peppers and fry seven minutes, until soft.",
-            "tr": "Soğanı ve biberleri ekleyip yumuşayana kadar 7 dakika kavurun."
+            "en": "Heat the oil in a wide, heavy pot or a deep ovenproof pan over medium-high heat. Brown the pork 6–8 minutes, until it has taken colour on most sides. Add the onion and a pinch of salt and cook 5 minutes, until soft. Add the mushrooms and peppers and cook 5 minutes more, until they start to give up their liquid.",
+            "tr": "Yağ, geniş, ağır bir tencerede veya derin, fırına dayanıklı bir tavada orta-yüksek ateşte ısıtın. Domuzu 6–8 dakika, çoğu yüzü renk alana kadar mühürleyin. Soğan ve bir tutam tuz ekleyip 5 dakika, yumuşayana kadar pişirin. Mantar ve biberi ekleyip 5 dakika daha, sularını bırakmaya başlayana kadar pişirin."
           },
-          "minutes": 9
+          "minutes": 16
         },
         {
           "text": {
-            "en": "Add the mushrooms and cook over a high flame until their water has gone.",
-            "tr": "Mantarları ekleyin, suları çekilene kadar yüksek ateşte pişirin."
-          },
-          "minutes": 8
-        },
-        {
-          "text": {
-            "en": "Take it off the heat, stir in the paprika and savory, add the wine and return it to the heat for three minutes.",
-            "tr": "Ocaktan alın, toz biber ve sater otunu karıştırın, şarabı ekleyip 3 dakika tekrar ocağa alın."
-          },
-          "minutes": 6
-        },
-        {
-          "text": {
-            "en": "Add the chopped tomatoes, season, and divide everything between the pots.",
-            "tr": "Doğranmış domatesi ekleyin, tuz ve karabiberini ayarlayın, hepsini kaplara paylaştırın."
-          },
-          "minutes": 8
-        },
-        {
-          "text": {
-            "en": "Bake at 180 °C for forty-five minutes, covered.",
-            "tr": "Kapakları kapalı, 180 °C'de 45 dakika fırınlayın."
+            "en": "Stir in the paprika and the savory for 30 seconds, then add the tomatoes and the wine. Bring to a simmer, lower the heat, cover partly, and cook 40–45 minutes, stirring now and then, until the pork is tender and the vegetables have made a thick, glossy sauce. If it gets too dry, add a splash of water. Taste for salt.",
+            "tr": "Toz biber ve yayla kekiğini 30 saniye karıştırın, sonra domates ve şarabı ekleyin. Kaynayıp ateşi kısın, yarı açık kapakla 40–45 dakika, ara sıra karıştırarak, domuz yumuşak, sebzeler koyu, parlak bir sos olana kadar pişirin. Çok kurursa bir çırpım su ekleyin. Tuzunu tadın."
           },
           "minutes": 45
         },
         {
           "text": {
-            "en": "Take the lids off, break an egg into each pot, scatter the cheese and give them eight minutes more.",
-            "tr": "Kapakları açın, her kaba bir yumurta kırın, peyniri serpin ve 8 dakika daha verin."
+            "en": "Heat the oven to 200°C. Make four wells in the sauce, crack an egg into each, and scatter the cheese over the top. Cook 8–10 minutes, until the whites are just set, the yolks are still a little soft, and the cheese has melted and taken a little colour. (You can also cover the pot and finish the eggs on the hob, over low heat, 6–8 minutes.)",
+            "tr": "Fırını 200°C'ye ısıtın. Sosta dört kuyu açıp her birine bir yumurta kırın, peyniri üste serpin. 8–10 dakika, beyazlar yeni pıhtılaşmış, sarılar hâlâ biraz yumuşak, peynir eriyip biraz renk alana kadar pişirin. (Tencereyi kapatıp yumurtaları ocakta, kısık ateşte 6–8 dakikada da bitirebilirsiniz.)"
           },
-          "minutes": 12
+          "minutes": 10
+        },
+        {
+          "text": {
+            "en": "Scatter the parsley over and serve immediately, very hot, from the pot. Leftovers keep a day and reheat gently; the eggs will firm further. Summer savory (chubritsa) is the Bulgarian herb of this dish; thyme with a pinch of mint is a fair stand-in. A brined white cheese such as beyaz peynir or feta is the usual topping. The pot is traditionally a clay güveç, but any heavy pot will do.",
+            "tr": "Maydanozu serpip hemen, çok sıcak, tencereden servis edin. Artanlar bir gün durur, usulca ısınır; yumurtalar daha da sıkılaşır. Yayla kekiği (chubritsa) bu yemeğin Bulgar otudur; bir tutam naneli kekik yeterli bir yedektir. Üst için alışılmış peynir beyaz peynir veya feta gibi salamura bir beyaz peynirdir. Tencere geleneksel olarak toprak güveçtir, ama her ağır tencere olur."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "kavarma.jpg",
+        "author": "MealRoutine"
       }
     },
     {
       "id": "kitfo",
       "source": {
-        "provider": "unitools",
+        "provider": "mealroutine",
         "slug": "kitfo",
-        "license": "CC BY-SA 4.0",
-        "attribution": "UniTools — theunitools.com",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "landingPage": "https://theunitools.com/en/data"
+        "license": "MealRoutine original",
+        "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
         "en": "Kitfo",
@@ -24881,8 +24898,8 @@
       },
       "nativeName": "ክትፎ",
       "summary": {
-        "en": "Hand-chopped raw beef worked with spiced niter kibbeh butter and mitmita spice.",
-        "tr": "Elle kıyılmış çiğ dana eti; baharatlı niter kibbeh tereyağı ve mitmita ile yoğrulur."
+        "en": "Very fresh beef is minced and mixed with warm, spiced clarified butter and mitmita, then served raw with ayib, collard greens, and injera. This is a raw beef dish: keep everything chilled, work quickly, and eat it the same day. Do not keep leftovers.",
+        "tr": "Çok taze dana kıyılıp ılık, baharatlı sade yağ ve mitmita ile karıştırılır; çiğ, ayib, kara lahana ve injera ile servis edilir. Bu çiğ et yemeğidir: her şeyi soğuk tutun, hızlı çalışın ve aynı gün yiyin. Artan saklanmaz."
       },
       "country": "ET",
       "category": "dinner",
@@ -24913,14 +24930,14 @@
           "id": "beef",
           "name": {
             "en": "Beef fillet",
-            "tr": "Dana eti"
+            "tr": "Dana fileto"
           },
           "quantity": 700,
           "unit": "g",
           "scaling": "linear",
           "note": {
-            "en": "very fresh",
-            "tr": "çok taze"
+            "en": "very fresh fillet or a well-trimmed lean cut, minced at home just before serving",
+            "tr": "çok taze fileto veya iyice ayıklanmış yağsız parça, servisten hemen önce evde kıyılmış"
           },
           "trAliasCurated": true
         },
@@ -24948,7 +24965,10 @@
           "quantity": 30,
           "unit": "g",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "sliced",
+            "tr": "dilimlenmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -24960,80 +24980,101 @@
           "quantity": 5,
           "unit": "clove",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
           "id": "cardamom",
           "name": {
-            "en": "Cardamom pods",
+            "en": "Cardamom",
             "tr": "Kakule"
           },
           "quantity": 5,
           "unit": "piece",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "pods, lightly crushed",
+            "tr": "kapsül, hafif ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
           "id": "cinnamon",
           "name": {
-            "en": "Cinnamon stick",
+            "en": "Cinnamon",
             "tr": "Tarçın"
           },
           "quantity": 1,
           "unit": "piece",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "a stick",
+            "tr": "bir çubuk"
+          },
           "trAliasCurated": true
         },
         {
           "id": "fenugreek",
           "name": {
-            "en": "Fenugreek seeds",
+            "en": "Fenugreek",
             "tr": "Çemen otu"
           },
           "quantity": 1,
           "unit": "tsp",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "seeds",
+            "tr": "tohum"
+          },
           "trAliasCurated": true
         },
         {
           "id": "mitmita",
           "name": {
-            "en": "Mitmita spice",
-            "tr": "Mitmita spice"
+            "en": "Mitmita",
+            "tr": "Mitmita"
           },
           "quantity": 2,
           "unit": "tbsp",
           "scaling": "damped",
-          "note": null,
-          "trAliasCurated": false
+          "note": {
+            "en": "a hot Ethiopian chilli blend",
+            "tr": "acı bir Etiyopya biber karışımı"
+          },
+          "trAliasCurated": true
         },
         {
           "id": "ayib",
           "name": {
-            "en": "Ayib or fresh curd",
-            "tr": "Ayib or fresh curd"
+            "en": "Ayib",
+            "tr": "Ayib"
           },
           "quantity": 200,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
-          "trAliasCurated": false
+          "note": {
+            "en": "or a fresh, mild curd cheese",
+            "tr": "veya taze, hafif bir lor"
+          },
+          "trAliasCurated": true
         },
         {
           "id": "gomen",
           "name": {
-            "en": "Stewed collard greens",
-            "tr": "Stewed collard greens"
+            "en": "Collard greens",
+            "tr": "Kara lahana"
           },
           "quantity": 300,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
-          "trAliasCurated": false
+          "note": {
+            "en": "collard greens or cavolo nero, for the side",
+            "tr": "kara lahana veya cavolo nero, yan için"
+          },
+          "trAliasCurated": true
         },
         {
           "id": "injera",
@@ -25048,7 +25089,7 @@
             "en": "to serve",
             "tr": "servis için"
           },
-          "trAliasCurated": false
+          "trAliasCurated": true
         },
         {
           "id": "salt",
@@ -25066,74 +25107,57 @@
       "steps": [
         {
           "text": {
-            "en": "Melt the butter over a low heat with the ginger, garlic, cardamom, cinnamon and fenugreek.",
-            "tr": "Tereyağını zencefil, sarımsak, kakule, tarçın ve çemenle kısık ateşte eritin."
-          },
-          "minutes": 10
-        },
-        {
-          "text": {
-            "en": "Hold it twenty minutes without boiling, until the foam settles and the butter turns clear.",
-            "tr": "Kaynatmadan 20 dakika tutun, köpük çöküp yağ durulaşana kadar."
-          },
-          "minutes": 20
-        },
-        {
-          "text": {
-            "en": "Strain the niter kibbeh through muslin and keep it warm.",
-            "tr": "Niter kibbeh'i tülbentten süzün ve sıcak tutun."
-          },
-          "minutes": 8
-        },
-        {
-          "text": {
-            "en": "Trim every membrane and sinew from the beef and chop it very fine with a knife, almost to a paste.",
-            "tr": "Dana etindeki bütün zar ve sinirleri ayıklayın, bıçakla neredeyse macun olana kadar çok ince kıyın."
+            "en": "For the niter kibbeh, melt the butter over low heat with the ginger, garlic, cardamom, cinnamon, and fenugreek. Cook very gently 20–25 minutes, until the butter is clear, the milk solids have sunk, and the spices smell warm. Do not let it brown. Strain it through a fine cloth or sieve and keep it warm, not hot. You will use about half for the kitfo; the rest keeps in the fridge for other dishes.",
+            "tr": "Niter kibbeh için tereyağını zencefil, sarımsak, kakule, tarçın ve çemenle kısık ateşte eritin. Çok usulca 20–25 dakika, yağ berrak, süt katıları çökmüş, baharatlar sıcak kokana kadar pişirin. Renk almasına izin vermeyin. İnce bir bez veya süzgeçten geçirip ılık, sıcak değil tutun. Kitfo için yaklaşık yarısını kullanacaksınız; kalanı başka yemekler için buzdolabında durur."
           },
           "minutes": 25
         },
         {
           "text": {
-            "en": "Work the warm niter kibbeh, mitmita and salt into the meat by hand for two minutes.",
-            "tr": "Ilık niter kibbeh'i, mitmitayı ve tuzu ete 2 dakika elle yoğurun."
+            "en": "For the greens, strip the leaves from their stems, wash them, and chop them. Cook them in a pan with a spoon of the spiced butter, a pinch of salt, and a splash of water, 10–12 minutes, until they are tender and well seasoned. Keep them warm.",
+            "tr": "Yeşillikler için yaprakları saplarından ayırıp yıkayın ve kıyın. Bir tavada bir kaşık baharatlı yağ, bir tutam tuz ve bir çırpım suyla 10–12 dakika, yumuşak ve iyi baharatlı olana kadar pişirin. Sıcak tutun."
+          },
+          "minutes": 12
+        },
+        {
+          "text": {
+            "en": "Chill a board and a knife (or the bowl of a mincer). Trim the beef of all sinew and fat, keep it very cold, and mince it finely by hand, or pulse it briefly in a mincer, just before you serve — do not use ready-minced beef from a counter. It should be fine, even, and still bright red.",
+            "tr": "Bir tahta ve bıçağı (veya kıyma makinesinin haznesini) soğutun. Dananın bütün sinir ve yağını ayıklayın, çok soğuk tutun ve servisten hemen önce elle ince kıyın, veya kıyma makinesinde kısa süre çekin — tezgahın hazır kıymasını kullanmayın. İnce, eşit ve hâlâ parlak kırmızı olmalıdır."
+          },
+          "minutes": 15
+        },
+        {
+          "text": {
+            "en": "In a bowl, mix the minced beef with a good pinch of salt, most of the mitmita, and enough of the warm (not hot) niter kibbeh to dress it generously, until the meat is glossy and just warmed at the edges, still raw in the middle. Taste carefully and add salt or mitmita. Work quickly and keep the bowl cool. (A slightly warmed kitfo, leb leb, is a common variation — the butter is a little hotter, the meat barely loses its raw red. It is still a raw-beef dish.)",
+            "tr": "Bir kâsede kıyılmış danayı iyi bir tutam tuz, mitmitanın çoğu ve cömertçe kaplayacak kadar ılık (sıcak değil) niter kibbeh ile, et parlak ve kenarları ancak ısınmış, ortası hâlâ çiğ kalana kadar karıştırın. Dikkatle tadıp tuz veya mitmita ekleyin. Hızlı çalışın, kâseyi serin tutun. (Biraz ısıtılmış kitfo, leb leb, yaygın bir çeşitlemedir — yağ biraz daha sıcak, et çiğ kırmızısını ancak kaybeder. Yine de çiğ et yemeğidir.)"
           },
           "minutes": 5
         },
         {
           "text": {
-            "en": "Warm the mixture in a pan for thirty seconds to body temperature, without letting it whiten.",
-            "tr": "Karışımı tavada 30 saniye, vücut sıcaklığına gelene kadar ısıtın; beyazlamasın."
+            "en": "Serve immediately, with the ayib, the greens, the injera, and the remaining mitmita on the side. Eat kitfo the same day, soon after it is made, and do not keep leftovers — raw beef should not go back in the fridge for later. Anyone who should avoid raw meat (including pregnancy, a weakened immune system, or serving young children) should skip this dish, or cook the meat through in a pan instead of serving it raw. Very fresh, well-trimmed beef, minced at home, is the only safe starting point. Ayib is a mild fresh cheese; a drained fresh lor or a mild ricotta is a fair stand-in. Injera is the usual bread; a mild sour flatbread is a rough substitute if you cannot find it.",
+            "tr": "Hemen, ayib, yeşillik, injera ve kenarda kalan mitmita ile servis edin. Kitfo'yu yapıldıktan kısa süre sonra, aynı gün yiyin; çiğ dana artanı sonra yenmek üzere dolaba konmaz. Çiğ etten kaçınması gerekenler (gebelik, zayıf bağışıklık veya küçük çocuklar dahil) bu yemeği geçmeli, veya çiğ servis etmek yerine eti tavada içine kadar pişirmelidir. Çok taze, iyice ayıklanmış, evde kıyılmış dana tek güvenli başlangıçtır. Ayib hafif taze bir peynirdir; süzülmüş taze lor veya hafif ricotta yeterli bir yedektir. Alışılmış ekmek injeradır; bulunamazsa hafif ekşi bir lavaş kaba bir yedektir."
           },
-          "minutes": 3
-        },
-        {
-          "text": {
-            "en": "Serve it on injera with the ayib cheese and stewed greens alongside.",
-            "tr": "Injera üzerinde, yanında ayib peyniri ve yahni yeşillikle servis edin."
-          },
-          "minutes": 8
+          "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://theunitools.com/recipes/kitfo.jpg",
-        "author": "Milo.G",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "kitfo.jpg",
+        "author": "MealRoutine"
       }
     },
     {
       "id": "kulajda",
       "source": {
-        "provider": "unitools",
+        "provider": "mealroutine",
         "slug": "kulajda",
-        "license": "CC BY-SA 4.0",
-        "attribution": "UniTools — theunitools.com",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "landingPage": "https://theunitools.com/en/data"
+        "license": "MealRoutine original",
+        "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
         "en": "Kulajda",
@@ -25141,8 +25165,8 @@
       },
       "nativeName": "Kulajda",
       "summary": {
-        "en": "A creamy mushroom soup with dill, potato and a poached egg, sharpened with vinegar.",
-        "tr": "Dereotu, patates ve poşe yumurtalı kremsi bir mantar çorbası; sirkeyle ekşitilir."
+        "en": "A sour mushroom and potato soup is thickened with sour cream, sharpened with vinegar and dill, and finished with a poached egg in each bowl. It should be creamy, gently sour, and full of dill. This is a Czech forest soup, served hot.",
+        "tr": "Ekşi bir mantar ve patates çorbası ekşi kremayla koyulaştırılır, sirke ve dereotuyla keskinleştirilir, her kâsede bir poşe yumurtayla tamamlanır. Kremamsı, usulca ekşi ve dereotu dolu olmalıdır. Sıcak servis edilen bir Çek orman çorbasıdır."
       },
       "country": "CZ",
       "category": "dinner",
@@ -25172,31 +25196,37 @@
           "id": "mushrooms",
           "name": {
             "en": "Wild mushrooms",
-            "tr": "Mantar"
+            "tr": "Yabani mantar"
           },
           "quantity": 400,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "wild if you can find them, or a mix of chestnut mushrooms",
+            "tr": "mümkünse yabani, veya kestane mantarı karışımı"
+          },
           "trAliasCurated": true
         },
         {
           "id": "potato",
           "name": {
-            "en": "Potatoes",
+            "en": "Potato",
             "tr": "Patates"
           },
           "quantity": 600,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "waxy, diced",
+            "tr": "etli, küp doğranmış"
+          },
           "trAliasCurated": true
         },
         {
           "id": "cream",
           "name": {
             "en": "Soured cream",
-            "tr": "Krema"
+            "tr": "Ekşi krema"
           },
           "quantity": 300,
           "unit": "ml",
@@ -25225,19 +25255,25 @@
           "quantity": 50,
           "unit": "g",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "chopped, a generous amount",
+            "tr": "kıymış, cömert miktar"
+          },
           "trAliasCurated": true
         },
         {
           "id": "egg",
           "name": {
-            "en": "Eggs",
+            "en": "Egg",
             "tr": "Yumurta"
           },
           "quantity": 5,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "to poach",
+            "tr": "poşe etmek için"
+          },
           "trAliasCurated": true
         },
         {
@@ -25255,13 +25291,16 @@
         {
           "id": "caraway",
           "name": {
-            "en": "Caraway seeds",
+            "en": "Caraway",
             "tr": "Kimyon (caraway)"
           },
           "quantity": 1,
           "unit": "tsp",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "seeds",
+            "tr": "tohum"
+          },
           "trAliasCurated": true
         },
         {
@@ -25303,7 +25342,7 @@
         {
           "id": "salt",
           "name": {
-            "en": "Salt and pepper",
+            "en": "Salt",
             "tr": "Tuz"
           },
           "quantity": null,
@@ -25316,74 +25355,57 @@
       "steps": [
         {
           "text": {
-            "en": "Boil the diced potato in a litre and a half of water with the caraway and bay for fifteen minutes.",
-            "tr": "Küp küp doğranmış patatesi 1,5 litre suda karaman kimyonu ve defneyle 15 dakika haşlayın."
+            "en": "Clean and slice the mushrooms. Peel the potatoes and dice them. Chop the dill.",
+            "tr": "Mantarları temizleyip dilimleyin. Patatesleri soyup küp doğrayın. Dereotunu kıyın."
           },
-          "minutes": 15
+          "minutes": 10
         },
         {
           "text": {
-            "en": "Fry the sliced mushrooms in butter until their water has gone and add them to the pot.",
-            "tr": "Dilimlenmiş mantarları tereyağında suları çekilene kadar kavurup tencereye ekleyin."
+            "en": "Melt the butter in a pot over medium heat. Add the mushrooms and a pinch of salt and cook 6–8 minutes, until they have given up their liquid and started to gold. Add the potatoes, the caraway, and the bay leaves, and stir 1 minute. Pour in enough water to cover, about 1.2 litres, bring to a simmer, and cook 15–18 minutes, until the potatoes are tender.",
+            "tr": "Tereyağını bir tencerede orta ateşte eritin. Mantar ve bir tutam tuz ekleyip 6–8 dakika, sularını bırakıp renklenmeye başlayana kadar pişirin. Patates, caraway ve defne yapraklarını ekleyip 1 dakika karıştırın. Örtecek kadar su dökün, yaklaşık 1,2 litre, kaynayıp 15–18 dakika, patatesler yumuşak olana kadar pişirin."
           },
-          "minutes": 12
+          "minutes": 25
         },
         {
           "text": {
-            "en": "Cook them together ten minutes so the mushrooms give their flavour to the broth.",
-            "tr": "Birlikte 10 dakika pişirin ki mantar lezzetini suya versin."
+            "en": "In a bowl, whisk the soured cream with the flour until smooth. Take a ladle of the hot soup and whisk it into the cream, then stir this back into the pot over low heat. Simmer 3–4 minutes, until the soup is creamy and lightly thickened. Do not boil hard or the cream may split. Stir in the vinegar, the sugar, and most of the dill. Taste; it should be gently sour, well seasoned, and clearly of dill. Remove the bay leaves.",
+            "tr": "Bir kâsede ekşi kremayı unla pürüzsüz olana kadar çırpın. Bir kepçe sıcak çorbayı kremaya çırpın, sonra bunu kısık ateşte tencereye geri katın. 3–4 dakika, çorba kremamsı ve hafif koyulaşana kadar kısık kaynatın. Sert kaynatmayın, krema kesilebilir. Sirke, şeker ve dereotunun çoğunu katın. Tadına bakın: usulca ekşi, iyi baharatlı ve dereotu net olmalıdır. Defne yapraklarını çıkarın."
           },
-          "minutes": 12
+          "minutes": 6
         },
         {
           "text": {
-            "en": "Whisk the soured cream with the flour until smooth and lump-free.",
-            "tr": "Ekşi kremayı unla pürüzsüz, topaksız olana kadar çırpın."
-          },
-          "minutes": 4
-        },
-        {
-          "text": {
-            "en": "Take the soup off the heat, stir in the cream mixture, return it to a low flame and warm it five minutes without boiling.",
-            "tr": "Çorbayı ocaktan alın, krema karışımını karıştırın, kısık ateşe geri koyup kaynatmadan 5 dakika ısıtın."
-          },
-          "minutes": 8
-        },
-        {
-          "text": {
-            "en": "Add the vinegar, sugar, salt, pepper and most of the dill and taste for the balance of sour against creamy.",
-            "tr": "Sirkeyi, şekeri, tuzu, karabiberi ve dereotunun çoğunu ekleyin; ekşiyle kremsi arasındaki dengeye bakın."
+            "en": "Poach the eggs in barely simmering, lightly vinegared water, 3–4 minutes, until the whites are set and the yolks are still runny. Lift them out.",
+            "tr": "Yumurtaları ancak kaynayan, hafif sirkeli suda 3–4 dakika, beyazlar pıhtılaşmış, sarılar hâlâ akışkan kalana kadar poşe edin. Alın."
           },
           "minutes": 5
         },
         {
           "text": {
-            "en": "Poach the eggs in acidulated water and set one into each bowl, scattered with the remaining dill.",
-            "tr": "Yumurtaları ekşitilmiş suda poşe edin, her kaseye 1 tane koyup kalan dereotunu serpin."
+            "en": "Ladle the soup into bowls, set a poached egg in each, and scatter the remaining dill over. Serve immediately, hot. Leftovers of the soup keep a day and reheat gently; poach fresh eggs when you serve. Wild mushrooms (porcini, chanterelles) are the soul of a good kulajda; ordinary chestnut mushrooms will still make a fair bowl. Soured cream is the right fat — sweet cream will be flatter. A pinch of sugar balances the vinegar; do not skip the dill.",
+            "tr": "Çorbayı kâselere paylaştırıp her birine bir poşe yumurta koyun, kalan dereotunu serpin. Hemen, sıcak servis edin. Çorbanın artanı bir gün durur, usulca ısınır; serviste taze yumurta poşe edin. Yabani mantar (porçini, kanlıca) iyi bir kulajdanın ruhudur; sıradan kestane mantarı yine de yeterli bir kâse yapar. Doğru yağ ekşi kremadır — tatlı krema daha yassı kalır. Bir tutam şeker sirkeyi dengeler; dereotunu atlamayın."
           },
-          "minutes": 12
+          "minutes": 2
         }
       ],
-      "photo": {
-        "url": "https://theunitools.com/recipes/kulajda.jpg",
-        "author": "Radek Schenk",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "kulajda.jpg",
+        "author": "MealRoutine"
       }
     },
     {
       "id": "lohikeitto",
       "source": {
-        "provider": "unitools",
+        "provider": "mealroutine",
         "slug": "lohikeitto",
-        "license": "CC BY-SA 4.0",
-        "attribution": "UniTools — theunitools.com",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "landingPage": "https://theunitools.com/en/data"
+        "license": "MealRoutine original",
+        "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
         "en": "Lohikeitto",
@@ -25391,8 +25413,8 @@
       },
       "nativeName": "Lohikeitto",
       "summary": {
-        "en": "Finnish salmon soup with potato and cream, a heap of dill and a knob of butter in the bowl.",
-        "tr": "Patates ve kremalı Fin somon çorbası. Kasede bir yığın dereotu ve bir parça tereyağı durur."
+        "en": "A creamy Finnish salmon soup is cooked with potatoes, leek, and a broth made from the salmon bones, then finished with cream and a great deal of dill. The salmon should be just opaque and still moist, and the broth should be pale, rich, and gently spiced with allspice. Serve very hot.",
+        "tr": "Kremalı bir Fin somon çorbası, patates, pırasa ve somon kemiklerinden yapılmış bir suyla pişer; krema ve bol dereotuyla tamamlanır. Somon yeni mat ve hâlâ nemli, su soluk, zengin ve yenibaharla usulca baharatlı olmalıdır. Çok sıcak servis edilir."
       },
       "country": "FI",
       "category": "dinner",
@@ -25423,14 +25445,14 @@
           "id": "salmon",
           "name": {
             "en": "Salmon fillet",
-            "tr": "Somon"
+            "tr": "Somon fileto"
           },
           "quantity": 500,
           "unit": "g",
           "scaling": "linear",
           "note": {
-            "en": "in 3 cm cubes",
-            "tr": "3 cm küp"
+            "en": "fillet, in 3 cm cubes, skin off, bones reserved if you have them",
+            "tr": "fileto, 3 cm küp, derisiz, varsa kılçıklar ayrılmış"
           },
           "trAliasCurated": true
         },
@@ -25438,26 +25460,29 @@
           "id": "salmonbones",
           "name": {
             "en": "Salmon head and bones",
-            "tr": "Salmon head and bones"
-          },
-          "quantity": 500,
-          "unit": "g",
-          "scaling": "linear",
-          "note": null,
-          "trAliasCurated": false
-        },
-        {
-          "id": "potato",
-          "name": {
-            "en": "Waxy potatoes",
-            "tr": "Patates"
+            "tr": "Somon başı ve kılçığı"
           },
           "quantity": 500,
           "unit": "g",
           "scaling": "linear",
           "note": {
-            "en": "diced",
-            "tr": "küp küp doğranmış"
+            "en": "head and bones, for the broth",
+            "tr": "baş ve kılçık, su için"
+          },
+          "trAliasCurated": true
+        },
+        {
+          "id": "potato",
+          "name": {
+            "en": "Waxy potatoes",
+            "tr": "Etli patates"
+          },
+          "quantity": 500,
+          "unit": "g",
+          "scaling": "linear",
+          "note": {
+            "en": "waxy, diced",
+            "tr": "etli, küp doğranmış"
           },
           "trAliasCurated": true
         },
@@ -25470,7 +25495,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "sliced, white and pale green only",
+            "tr": "dilimlenmiş, yalnızca beyaz ve açık yeşil"
+          },
           "trAliasCurated": true
         },
         {
@@ -25482,7 +25510,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "diced",
+            "tr": "küp doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -25501,12 +25532,15 @@
           "id": "allspice",
           "name": {
             "en": "Allspice berries",
-            "tr": "Yenibahar"
+            "tr": "Yenibahar tanesi"
           },
           "quantity": 8,
           "unit": "piece",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "whole berries",
+            "tr": "bütün tane"
+          },
           "trAliasCurated": true
         },
         {
@@ -25530,7 +25564,10 @@
           "quantity": 40,
           "unit": "g",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "chopped, a generous amount",
+            "tr": "kıymış, cömert miktar"
+          },
           "trAliasCurated": true
         },
         {
@@ -25561,76 +25598,66 @@
       "steps": [
         {
           "text": {
-            "en": "Cover the head and bones with a litre and a half of water, add the allspice and bay, and simmer twenty-five minutes, skimming. Strain it.",
-            "tr": "Kafa ve kemikleri 1,5 litre suya koyun, yenibahar ve defneyi ekleyip köpüğünü alarak 25 dakika kısık ateşte pişirin. Süzün."
+            "en": "Put the salmon head and bones in a pot, cover with about 1.2 litres of cold water, add a pinch of salt, half the allspice, and one bay leaf, and bring to a gentle simmer. Skim, and cook 20 minutes, then strain the broth and discard the bones. You should have a pale, clean, lightly fishy stock. (If you have no bones, use a light fish stock or water, though the soup will be a little less deep.)",
+            "tr": "Somon başı ve kılçığını bir tencereye alıp yaklaşık 1,2 litre soğuk suyla örtün, bir tutam tuz, yenibaharın yarısı ve bir defne yaprağı ekleyip hafif kaynamaya getirin. Köpüğünü alın, 20 dakika pişirip suyu süzün, kılçıkları atın. Soluk, temiz, hafif balıklı bir su elde etmelisiniz. (Kılçığınız yoksa hafif bir balık suyu veya su kullanın, çorba biraz daha az derin kalır.)"
           },
-          "minutes": 30
+          "minutes": 20
         },
         {
           "text": {
-            "en": "Fry the leek and carrot in butter for five minutes without letting them colour.",
-            "tr": "Pırasa ve havucu tereyağında renk vermeden 5 dakika kavurun."
+            "en": "Melt the butter in a clean pot over medium heat. Add the leek and carrot and cook 5 minutes, until they soften, without taking colour. Add the diced potatoes, the remaining allspice and bay, and the strained broth. Bring to a simmer and cook 12–15 minutes, until the potatoes are just tender.",
+            "tr": "Tereyağını temiz bir tencerede orta ateşte eritin. Pırasa ve havucu ekleyip 5 dakika, renk almadan yumuşayana kadar pişirin. Küp patates, kalan yenibahar ve defne ve süzülmüş suyu ekleyin. Kaynayıp 12–15 dakika, patatesler yeni yumuşak olana kadar pişirin."
+          },
+          "minutes": 15
+        },
+        {
+          "text": {
+            "en": "Cut the salmon into 3 cm cubes. Lower them into the soup and cook, at a gentle simmer, 4–5 minutes, until the fish is just opaque and still moist. Do not boil hard or stir roughly.",
+            "tr": "Somonu 3 cm küp doğrayın. Çorbaya indirip hafif kaynamada 4–5 dakika, balık yeni mat ve hâlâ nemli kalana kadar pişirin. Sert kaynatmayın veya kaba karıştırmayın."
           },
           "minutes": 5
         },
         {
           "text": {
-            "en": "Pour in the strained stock, add the potato and cook fifteen minutes until soft.",
-            "tr": "Süzdüğünüz suyu dökün, patatesi ekleyip yumuşayana kadar 15 dakika pişirin."
+            "en": "Stir in the cream and most of the dill, and warm through 1 minute without boiling. Taste for salt. The broth should be pale, rich, and gently spiced, not heavy.",
+            "tr": "Kremayı ve dereotunun çoğunu katıp 1 dakika, kaynatmadan ısıtın. Tuzunu tadın. Su soluk, zengin ve usulca baharatlı olmalı, ağır değil."
           },
-          "minutes": 16
+          "minutes": 2
         },
         {
           "text": {
-            "en": "Add the cream and warm it without boiling. Season.",
-            "tr": "Kremayı ekleyip kaynatmadan ısıtın. Tuzunu ayarlayın."
+            "en": "Serve immediately, very hot, with the remaining dill on top. Leftovers keep a day; reheat very gently so the salmon does not dry, and add a splash of water if the soup has thickened. A fatty salmon fillet is the usual fish; trout is a fair stand-in. Do not be shy with the dill — a timid handful will not taste like lohikeitto. Allspice berries should stay whole, to perfume the broth without darkening it.",
+            "tr": "Hemen, çok sıcak, kalan dereotu üstte olacak şekilde servis edin. Artanlar bir gün durur; somon kurumasın diye çok usulca ısınır, çorba koyulaştıysa bir çırpım su ekleyin. Alışılmış balık yağlı somon filetosudur; alabalık yeterli bir yedektir. Dereotunda çekingen olmayın — ürkek bir avuç lohikeitto tadı vermez. Yenibahar taneleri bütün kalmalıdır, suyu karartmadan kokulandırsın."
           },
-          "minutes": 4
-        },
-        {
-          "text": {
-            "en": "Slip in the pieces of salmon and hold them at a bare simmer for exactly five minutes. The fish should stay in whole pieces.",
-            "tr": "Somon parçalarını bırakın, tam 5 dakika zar zor kaynar halde tutun. Balık bütün parçalar halinde kalmalı."
-          },
-          "minutes": 6
-        },
-        {
-          "text": {
-            "en": "Ladle into bowls and add a knob of butter and a generous handful of dill to each.",
-            "tr": "Kaselere kepçeyle alın; her birine bir parça tereyağı ve bol bir avuç dereotu koyun."
-          },
-          "minutes": null
+          "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://theunitools.com/recipes/lohikeitto.jpg",
-        "author": "aiko99ann",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "lohikeitto.jpg",
+        "author": "MealRoutine"
       }
     },
     {
       "id": "njeguski-steak",
       "source": {
-        "provider": "unitools",
+        "provider": "mealroutine",
         "slug": "njeguski-steak",
-        "license": "CC BY-SA 4.0",
-        "attribution": "UniTools — theunitools.com",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "landingPage": "https://theunitools.com/en/data"
+        "license": "MealRoutine original",
+        "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
         "en": "Njeguški steak",
-        "tr": "Njeguški steak"
+        "tr": "Njeguški biftek"
       },
       "nativeName": "Njeguški stek",
       "summary": {
-        "en": "A pork chop with a pocket stuffed with Njeguši prosciutto and cheese, fried in breadcrumbs.",
-        "tr": "İçine Njeguši prosciutto ve peynir doldurulmuş, galeta ununa bulanıp kızartılan cepli bir domuz pirzolası."
+        "en": "Thick pieces of pork loin are filled with Njeguši prosciutto and a kashkaval-style cheese, coated, and cooked until the crust is deep gold and crisp and the cheese inside has melted. They are served with potatoes and a wedge of lemon. The filling should just start to show at the seam.",
+        "tr": "Kalın domuz fileto parçaları, Njeguši pastırması ve kaşar tarzı peynirle doldurulur, kaplanır; kabuk koyu altın rengi ve çıtır, içteki peynir eriyene kadar pişer. Patates ve bir dilim limonla servis edilir. İç dikişte ancak görünmeye başlamalıdır."
       },
       "country": "ME",
       "category": "dinner",
@@ -25642,8 +25669,8 @@
       "cookMinutes": 25,
       "totalMinutes": 55,
       "tags": [
-        "fry",
-        "stuffed"
+        "potato",
+        "fry"
       ],
       "trDogfoodScore": 42,
       "hardIngredientPenalty": 0,
@@ -25658,14 +25685,14 @@
           "id": "pork",
           "name": {
             "en": "Pork loin",
-            "tr": "Domuz eti"
+            "tr": "Domuz fileto"
           },
           "quantity": 800,
           "unit": "g",
           "scaling": "linear",
           "note": {
-            "en": "in thick pieces",
-            "tr": "kalın parçalar halinde"
+            "en": "loin, in 4 thick pieces",
+            "tr": "fileto, 4 kalın parça"
           },
           "trAliasCurated": true
         },
@@ -25673,36 +25700,45 @@
           "id": "prosciutto",
           "name": {
             "en": "Njeguši prosciutto",
-            "tr": "Prosciutto"
+            "tr": "Njeguši pastırması"
           },
           "quantity": 150,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "Njeguši if you can find it, or a good smoked mountain ham",
+            "tr": "mümkünse Njeguši, veya iyi bir tütsülü dağ pastırması"
+          },
           "trAliasCurated": true
         },
         {
           "id": "cheese",
           "name": {
-            "en": "Njeguši or kashkaval cheese",
-            "tr": "Peynir"
+            "en": "Kashkaval cheese",
+            "tr": "Kaşkaval peyniri"
           },
           "quantity": 200,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "kashkaval, or a semi-hard cheese that melts",
+            "tr": "kaşkaval, veya eriyen yarı sert peynir"
+          },
           "trAliasCurated": true
         },
         {
           "id": "egg",
           "name": {
-            "en": "Eggs",
+            "en": "Egg",
             "tr": "Yumurta"
           },
           "quantity": 3,
           "unit": "piece",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "beaten, for the coating",
+            "tr": "çırpılmış, kaplamak için"
+          },
           "trAliasCurated": true
         },
         {
@@ -25732,27 +25768,30 @@
         {
           "id": "oil",
           "name": {
-            "en": "Oil for frying",
+            "en": "Oil",
             "tr": "Yağ"
           },
           "quantity": 300,
           "unit": "ml",
           "scaling": "fixed",
-          "note": null,
+          "note": {
+            "en": "for cooking; not all stays in the dish",
+            "tr": "pişirmek için; hepsi yemekte kalmaz"
+          },
           "trAliasCurated": true
         },
         {
           "id": "potato",
           "name": {
-            "en": "Potatoes",
+            "en": "Potato",
             "tr": "Patates"
           },
           "quantity": 800,
           "unit": "g",
           "scaling": "linear",
           "note": {
-            "en": "to serve",
-            "tr": "servis için"
+            "en": "to serve, boiled or roasted",
+            "tr": "servis için, haşlanmış veya fırınlanmış"
           },
           "trAliasCurated": true
         },
@@ -25771,7 +25810,7 @@
         {
           "id": "salt",
           "name": {
-            "en": "Salt and pepper",
+            "en": "Salt",
             "tr": "Tuz"
           },
           "quantity": null,
@@ -25784,74 +25823,57 @@
       "steps": [
         {
           "text": {
-            "en": "Cut each piece along its length, stopping short of the far edge, and open it like a book.",
-            "tr": "Her parçayı boylamasına, karşı kenara varmadan kesin ve kitap gibi açın."
+            "en": "Put the potatoes on to cook in salted water, or in a moderate oven, until tender. Butterfly each piece of pork loin, or cut a deep pocket in the side, and flatten it lightly under paper to an even thickness of about 1.5 cm. Salt it lightly.",
+            "tr": "Patatesleri tuzlu suda, veya orta bir fırında, yumuşayana kadar pişirmeye koyun. Her domuz fileto parçasını kelebek gibi açın, veya yanına derin bir cep kesin, kâğıt altında hafifçe yaklaşık 1,5 cm eşit kalınlığa yayın. Hafif tuzlayın."
           },
-          "minutes": 12
+          "minutes": 15
         },
         {
           "text": {
-            "en": "Beat the opened meat lightly under film and season the inside.",
-            "tr": "Açtığınız eti streç film altında hafifçe dövün, içini tuzlayıp biberleyin."
+            "en": "Lay a slice or two of prosciutto and a piece of cheese on one half of each piece, fold or close the meat over, and press the edges so the filling is sealed. The packet should be plump, with the filling just held inside.",
+            "tr": "Her parçanın bir yarısına bir iki dilim pastırma ve bir parça peynir koyun, eti katlayıp veya kapatıp kenarları bastırın, iç mühürlensin. Paket tombul olmalı, iç ancak içinde tutulmalıdır."
           },
-          "minutes": 8
+          "minutes": 5
         },
         {
           "text": {
-            "en": "Lay in a slice of prosciutto and a slab of cheese, close it and press the edges together.",
-            "tr": "İçine bir dilim prosciutto ve kalın bir parça peynir koyun, kapatıp kenarlarını bastırın."
-          },
-          "minutes": 8
-        },
-        {
-          "text": {
-            "en": "Coat in flour, egg and crumbs, then repeat the egg and crumbs a second time.",
-            "tr": "Una, yumurtaya ve galeta ununa bulayın; sonra yumurta ve galeta ununu bir kez daha geçirin."
-          },
-          "minutes": 12
-        },
-        {
-          "text": {
-            "en": "Chill for twenty minutes; the coating sets and will not slide off in the pan.",
-            "tr": "20 dakika buzdolabında bekletin; kaplama oturur, tavada kaymaz."
-          },
-          "minutes": 22
-        },
-        {
-          "text": {
-            "en": "Fry over medium heat, six minutes a side, to a deep gold.",
-            "tr": "Orta ateşte, her yüzü 6 dakika, koyu altın rengine kızartın."
-          },
-          "minutes": 12
-        },
-        {
-          "text": {
-            "en": "Drain on a rack, rest it five minutes and serve with fried potatoes and lemon.",
-            "tr": "Tel ızgarada süzün, 5 dakika dinlendirin; kızarmış patates ve limonla servis edin."
+            "en": "Set out the flour, the beaten eggs, and the breadcrumbs in three shallow dishes. Coat each packet in flour, then egg, then breadcrumbs, pressing so the crumbs stick well, and sealing the edges again as you go. Chill 10 minutes if you have time — they hold together better.",
+            "tr": "Unu, çırpılmış yumurtaları ve galeta ununu üç sığ kaba alın. Her paketi una, sonra yumurtaya, sonra galetaya bulayın, kırıntılar iyice yapışsın diye bastırın, kenarları yeniden mühürleyin. Vaktiniz varsa 10 dakika soğutun — daha iyi dururlar."
           },
           "minutes": 10
+        },
+        {
+          "text": {
+            "en": "Heat a depth of oil in a wide pan over medium heat, until a crumb sizzles immediately. Cook the steaks 4–6 minutes a side, until the crust is deep gold and crisp, the pork is cooked through, and the cheese inside has melted and just starts to show at the seam. Do not use a fierce heat or the crust will darken before the meat is cooked. Drain on paper and rest 2 minutes.",
+            "tr": "Geniş bir tavada orta ateşte bir miktar yağ ısıtın, bir kırıntı hemen cızırdasın. Biftekleri her yüz 4–6 dakika, kabuk koyu altın rengi ve çıtır, et pişmiş, içteki peynir eriyip dikişte ancak görünmeye başlayana kadar pişirin. Şiddetli ateş kullanmayın, et pişmeden kabuk kararır. Kâğıtta süzüp 2 dakika dinlendirin."
+          },
+          "minutes": 16
+        },
+        {
+          "text": {
+            "en": "Serve immediately, with the potatoes and a wedge of lemon. Leftovers keep a day and reheat in a moderate oven so the crust stays crisp. Njeguši prosciutto and cheese are the point of the dish, from the Montenegrin village of Njeguši; a good smoked ham and a melting kashkaval or kaşar are a fair stand-in. Do not overfill, or the cheese will run out before the crust is ready.",
+            "tr": "Hemen, patates ve bir dilim limonla servis edin. Artanlar bir gün durur, kabuk çıtır kalsın diye orta fırında ısınır. Njeguši pastırması ve peyniri yemeğin aslıdır, Karadağ'ın Njeguši köyündendir; iyi bir tütsülü pastırma ve eriyen kaşkaval veya kaşar yeterli bir yedektir. Fazla doldurmayın, kabuk hazır olmadan peynir akar."
+          },
+          "minutes": 2
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Njeguski_Steak_-_Budva_%2814973771636%29.jpg",
-        "author": "Haydn Blackey from Cardiff, Wales",
-        "license": "CC BY-SA 2.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "njeguski-steak.jpg",
+        "author": "MealRoutine"
       }
     },
     {
       "id": "saltibarsciai",
       "source": {
-        "provider": "unitools",
+        "provider": "mealroutine",
         "slug": "saltibarsciai",
-        "license": "CC BY-SA 4.0",
-        "attribution": "UniTools — theunitools.com",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "landingPage": "https://theunitools.com/en/data"
+        "license": "MealRoutine original",
+        "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
         "en": "Šaltibarščiai",
@@ -25859,8 +25881,8 @@
       },
       "nativeName": "Šaltibarščiai",
       "summary": {
-        "en": "A cold beetroot soup on kefir, vivid pink, with cucumber, dill and boiled potatoes served alongside.",
-        "tr": "Kefirli, canlı pembe soğuk pancar çorbası; salatalık, dereotu ve yanında haşlanmış patatesle."
+        "en": "A cold Lithuanian beetroot soup is made with kefir, grated cooked beetroot, cucumber, dill, and spring onion, then served with a hard-boiled egg and a plate of hot potatoes on the side. It should be vivid pink, sharp, and well chilled. The hot potatoes are not optional.",
+        "tr": "Soğuk bir Litvanya pancar çorbası, kefir, rendelenmiş pişmiş pancar, salatalık, dereotu ve taze soğanla yapılır; haşlanmış yumurta ve kenarda bir tabak sıcak patatesle servis edilir. Canlı pembe, keskin ve iyice soğutulmuş olmalıdır. Sıcak patatesler isteğe bağlı değildir."
       },
       "country": "LT",
       "category": "dinner",
@@ -25911,27 +25933,30 @@
           "unit": "l",
           "scaling": "linear",
           "note": {
-            "en": "cold",
-            "tr": "soğuk"
+            "en": "cold, or a mix of kefir and buttermilk",
+            "tr": "soğuk, veya kefir ve ayran karışımı"
           },
-          "trAliasCurated": false
+          "trAliasCurated": true
         },
         {
           "id": "cucumber",
           "name": {
-            "en": "Cucumbers",
+            "en": "Cucumber",
             "tr": "Salatalık"
           },
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "diced",
+            "tr": "küp doğranmış"
+          },
           "trAliasCurated": true
         },
         {
           "id": "egg",
           "name": {
-            "en": "Eggs",
+            "en": "Egg",
             "tr": "Yumurta"
           },
           "quantity": 4,
@@ -25952,33 +25977,39 @@
           "quantity": 40,
           "unit": "g",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "kıymış"
+          },
           "trAliasCurated": true
         },
         {
           "id": "onion",
           "name": {
             "en": "Spring onion",
-            "tr": "Soğan"
+            "tr": "Taze soğan"
           },
           "quantity": 40,
           "unit": "g",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "spring onion, thinly sliced",
+            "tr": "taze soğan, ince dilim"
+          },
           "trAliasCurated": true
         },
         {
           "id": "potato",
           "name": {
-            "en": "Potatoes",
+            "en": "Potato",
             "tr": "Patates"
           },
           "quantity": 800,
           "unit": "g",
           "scaling": "linear",
           "note": {
-            "en": "to serve, hot",
-            "tr": "servis için, sıcak"
+            "en": "to serve, hot, boiled",
+            "tr": "servis için, sıcak, haşlanmış"
           },
           "trAliasCurated": true
         },
@@ -25986,7 +26017,7 @@
           "id": "cream",
           "name": {
             "en": "Soured cream",
-            "tr": "Krema"
+            "tr": "Ekşi krema"
           },
           "quantity": 150,
           "unit": "ml",
@@ -26010,56 +26041,48 @@
       "steps": [
         {
           "text": {
-            "en": "Boil the beetroot until tender, cool it completely and grate it coarsely.",
-            "tr": "Pancarı yumuşayana kadar haşlayın, tamamen soğutun ve iri rendeleyin."
+            "en": "Boil the beetroots in their skins in salted water until tender, 30–40 minutes, then cool, peel, and coarsely grate them. Hard-boil the eggs, 10 minutes, then cool and peel. Boil the potatoes in salted water until tender, and keep them hot.",
+            "tr": "Pancarları kabuklarıyla tuzlu suda 30–40 dakika yumuşayana kadar haşlayın, soğutup soyun ve irice rendeleyin. Yumurtaları 10 dakika haşlayıp soğutup soyun. Patatesleri tuzlu suda yumuşayana kadar haşlayıp sıcak tutun."
           },
-          "minutes": 45
+          "minutes": 40
         },
         {
           "text": {
-            "en": "Cut the cucumbers into matchsticks and chop the dill and spring onion.",
-            "tr": "Salatalıkları kibrit çöpü doğrayın, dereotu ve taze soğanı doğrayın."
-          },
-          "minutes": 8
-        },
-        {
-          "text": {
-            "en": "Mix the beetroot, cucumber and herbs with the soured cream and salt it now, before the kefir, so the salt disperses.",
-            "tr": "Pancar, salatalık ve otları ekşi kremayla karıştırın. Kefirden önce tuzlayın ki tuz dağılsın."
+            "en": "Dice the cucumber. Thinly slice the spring onion. Chop the dill.",
+            "tr": "Salatalığı küp doğrayın. Taze soğanı ince dilimleyin. Dereotunu kıyın."
           },
           "minutes": 5
         },
         {
           "text": {
-            "en": "Pour in the cold kefir and stir. The soup turns an even pink.",
-            "tr": "Soğuk kefiri döküp karıştırın. Çorba her yerinde aynı pembeye döner."
+            "en": "In a large bowl, mix the grated beetroot with the cold kefir, the soured cream, the cucumber, the spring onion, and most of the dill. Season with salt. The soup should be a vivid, even pink, loose enough to ladle, and tasting clearly of beetroot, kefir, and dill. Chill at least 20 minutes, or until it is properly cold — it should be served well chilled, not cool.",
+            "tr": "Geniş bir kâsede rendelenmiş pancarı soğuk kefir, ekşi krema, salatalık, taze soğan ve dereotunun çoğuyla karıştırın. Tuzlayın. Çorba canlı, eşit pembe, kaşıkla alınacak kadar gevşek ve pancar, kefir ve dereotu net tadı vermelidir. En az 20 dakika, veya iyice soğuyana kadar buzdolabında tutun — usulca serin değil, iyice soğuk servis edilmelidir."
           },
-          "minutes": 3
+          "minutes": 5
         },
         {
           "text": {
-            "en": "Chill it for an hour. Warm šaltibarščiai makes no sense.",
-            "tr": "1 saat buzdolabında bekletin. Ilık šaltibarščiai olmaz."
+            "en": "Ladle into bowls, add half a hard-boiled egg to each, and scatter the remaining dill over. Serve immediately, with the hot potatoes on a side plate. The contrast of the cold soup and the hot potatoes is the point of the plate.",
+            "tr": "Kâselere paylaştırıp her birine yarım haşlanmış yumurta ekleyin, kalan dereotunu serpin. Hemen, kenarda bir tabakta sıcak patatesle servis edin. Soğuk çorba ile sıcak patatesin karşıtlığı tabağın aslıdır."
           },
-          "minutes": 60
+          "minutes": 2
         },
         {
           "text": {
-            "en": "Boil the potatoes and serve them hot on a separate plate. Put halved eggs into the soup.",
-            "tr": "Patatesleri haşlayın, ayrı bir tabakta sıcak servis edin. Yumurtaları ikiye kesip çorbanın içine koyun."
+            "en": "The soup keeps a day, covered and chilled, and is often better after a few hours, when the colour deepens. Stir before you serve, and add a splash of kefir if it has thickened. Kefir is the authentic liquid; a mix of kefir and buttermilk, or a thin plain yogurt loosened with a little water, is a fair stand-in. Do not skip the hot potatoes, and do not serve the soup lukewarm. A cooked vacuum-packed beetroot is a fine shortcut if you are in a hurry, as long as it is unsweetened.",
+            "tr": "Çorba örtülü ve soğuk bir gün durur, birkaç saat sonra rengi koyulaşınca çoğu zaman daha iyidir. Servisten önce karıştırın, koyulaştıysa bir çırpım kefir ekleyin. Özgün sıvı kefirdir; kefir ve ayran karışımı, veya biraz suyla açılmış ince sade yoğurt yeterli bir yedektir. Sıcak patatesleri atlamayın ve çorbayı ılık servis etmeyin. Aceleyseniz, şekersiz olmak koşuluyla pişmiş vakum paketli pancar iyi bir kestirmedir."
           },
-          "minutes": 25
+          "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://theunitools.com/recipes/saltibarsciai.jpg",
-        "author": "User:TreasuryTag",
-        "license": "CC BY-SA 3.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "saltibarsciai.jpg",
+        "author": "MealRoutine"
       }
     },
     {
