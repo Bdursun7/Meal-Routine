@@ -31933,13 +31933,13 @@
         "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
-        "en": "Beef stew with white beans",
+        "en": "White beans with beef",
         "tr": "Etli kuru fasulye"
       },
       "nativeName": "Etli kuru fasulye",
       "summary": {
-        "en": "Dried beans soak overnight and are braised with beef and tomato paste. Rice is served in the same bowl.",
-        "tr": "Kuru fasulye bir gece ıslanır, kuşbaşı et ve salçayla yavaş pişer. Yanına pilav konur; ikisi tek akşam tabağıdır."
+        "en": "Dried white beans, soaked overnight, are braised with cubed beef and tomato and pepper pastes until the beans are creamy and the sauce is thick. Buttery rice is served in the same bowl.",
+        "tr": "Bir gece ıslatılmış kuru fasulye, kuşbaşı et ve domates ile biber salçasıyla, taneler kremamsı ve sos koyu olana kadar pişer. Tereyağlı pilav aynı kâsede servis edilir."
       },
       "country": "TR",
       "category": "dinner",
@@ -31969,13 +31969,16 @@
         {
           "id": "beef",
           "name": {
-            "en": "Beef stew meat",
-            "tr": "Kuşbaşı dana"
+            "en": "Beef",
+            "tr": "Dana eti"
           },
           "quantity": 400,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into 2 cm cubes",
+            "tr": "2 cm küp"
+          },
           "trAliasCurated": true
         },
         {
@@ -31988,8 +31991,8 @@
           "unit": "g",
           "scaling": "linear",
           "note": {
-            "en": "soaked overnight",
-            "tr": "bir gece ıslatılmış"
+            "en": "dried white beans, soaked in plenty of water overnight, then drained",
+            "tr": "kuru beyaz fasulye, bir gece bol suda ıslatılıp süzülmüş"
           },
           "trAliasCurated": true
         },
@@ -32002,7 +32005,10 @@
           "quantity": 300,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "rinsed until the water runs almost clear",
+            "tr": "suyu neredeyse berraklaşana kadar yıkanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -32014,7 +32020,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -32026,7 +32035,10 @@
           "quantity": 2,
           "unit": "clove",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -32086,7 +32098,10 @@
           "quantity": 1500,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot, for the beans",
+            "tr": "sıcak, fasulye için"
+          },
           "trAliasCurated": true
         },
         {
@@ -32102,7 +32117,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -32117,42 +32132,48 @@
       "steps": [
         {
           "text": {
-            "en": "Brown the beef in olive oil, then add the chopped onion and garlic.",
-            "tr": "Eti zeytinyağında rengi dönene kadar çevirin, doğranmış soğanı ve sarımsağı ekleyin."
+            "en": "Drain the soaked beans. Cut the beef into 2 cm cubes and finely chop the onion; crush the garlic. Rinse the rice in a sieve until the water runs almost clear, then leave it to drain.",
+            "tr": "Islatılmış fasulyeyi süzün. Eti 2 cm küp doğrayın, soğanı ince doğrayın, sarımsağı ezin. Pirinci süzgeçte suyu neredeyse berraklaşana kadar yıkayıp süzülmeye bırakın."
           },
           "minutes": 12
         },
         {
           "text": {
-            "en": "Cook both pastes for a minute. Add the drained beans and the water.",
-            "tr": "İki salçayı bir dakika kavurun. Süzülmüş fasulyeyi ve suyunu katın."
+            "en": "Warm the olive oil in a wide pot over medium-high heat. Brown the beef 5–6 minutes, turning, until the surfaces have taken colour. Lower the heat to medium, add the onion and garlic, and cook 4–5 minutes, until the onion is soft and sweet.",
+            "tr": "Zeytinyağını geniş tencerede orta-yüksek ateşte ısıtın. Eti 5–6 dakika çevirerek, yüzeyleri renklenene kadar mühürleyin. Ateşi ortaya indirip soğan ve sarımsağı ekleyin; 4–5 dakika, soğan yumuşayıp tatlanana kadar pişirin."
           },
-          "minutes": 5
+          "minutes": 10
         },
         {
           "text": {
-            "en": "Simmer until the beans are soft. Salt late so the skins stay tender.",
-            "tr": "Fasulye yumuşayana kadar kısık ateşte pişirin. Tuzunu geç ekleyin ki kabuk sertleşmesin."
+            "en": "Stir in the tomato paste and pepper paste and cook 1 minute, until they darken and lose their raw smell. Add the drained beans and the hot water — do not salt yet, or the skins can stay tough. Bring to a boil, skim any foam, then simmer gently, lid slightly ajar, 55–60 minutes, until a bean is creamy all the way through and the sauce has body. Add a ladle of hot water if the pot gets tight. Salt and black pepper go in only in the last 5 minutes.",
+            "tr": "Domates ve biber salçasını katıp 1 dakika, koyulaşıp çiğ kokuları gidene kadar karıştırın. Süzülmüş fasulye ve sıcak suyu ekleyin — henüz tuzlamayın, yoksa kabuk sert kalabilir. Kaynatıp köpüğünü alın, ardından kapağı aralık, kısık ateşte 55–60 dakika, fasulye içi kremamsı ve sos gövdeli olana kadar pişirin. Tencere koyulaşırsa bir kepçe sıcak su ekleyin. Tuz ve karabiberi yalnız son 5 dakikada katın."
           },
           "minutes": 60
         },
         {
           "text": {
-            "en": "For the rice, rinse it, toast it in butter, and steam it in measured water until the grains swell.",
-            "tr": "Pilav için pirinci yıkayıp tereyağında çevirin, suyunu ölçüp şişene kadar demleyin."
+            "en": "Meanwhile, melt the butter in a separate pot over medium heat. Add the drained rice and stir 2–3 minutes, until the grains look glossy and smell nutty. Pour in hot water to about one and a half times the volume of the rice, salt lightly, bring to a boil, then cover and cook on the lowest heat 12–15 minutes, until the water is absorbed and the grains are swollen and separate. Let it sit, covered and off the heat, 5 minutes, then fluff with a fork.",
+            "tr": "Bu sırada tereyağını ayrı tencerede orta ateşte eritin. Süzülmüş pirinci ekleyip 2–3 dakika, taneler parlayıp fındığımsı kokana kadar çevirin. Pirincin hacminin yaklaşık bir buçuk katı sıcak suyu dökün, hafif tuzlayın, kaynatıp kapağı kapatın ve en kısık ateşte 12–15 dakika, su çekilip taneler şişip tane tane olana kadar pişirin. Kapağı kapalı, ateşten 5 dakika dinlendirip çatalla kabartın."
           },
           "minutes": 20
+        },
+        {
+          "text": {
+            "en": "Spoon the beans and beef into bowls and add a mound of rice beside them, so the sauce can run into the grains. Tip: leftover beans thicken in the fridge; loosen with a little hot water when you reheat, and do not stir the rice hard or it will clump.",
+            "tr": "Fasulye ve eti kâselere alın, yanına bir yığın pilav koyun; sos tanelerin arasına aksın. İpucu: artan fasulye buzdolabında koyulaşır; ısıtırken biraz sıcak suyla açın. Pilavı sert karıştırmayın, yoksa topaklanır."
+          },
+          "minutes": 3
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Dana_etli_kuru_fasulye.jpg",
-        "author": "E4024",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "kuru-fasulye.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -32164,13 +32185,13 @@
         "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
-        "en": "Beef stew with chickpeas",
+        "en": "Chickpeas with beef",
         "tr": "Etli nohut"
       },
       "nativeName": "Etli nohut",
       "summary": {
-        "en": "Cooked chickpeas are braised with beef in a tomato broth and stay firm enough to hold a spoon.",
-        "tr": "Haşlanmış nohut kuşbaşı etle salçalı suda pişer. Kaşıkla ezilmeyecek kadar diri kalır."
+        "en": "Soaked, parboiled chickpeas are braised with cubed beef in a tomato and pepper-paste broth until the beef is tender and the chickpeas still hold a spoon.",
+        "tr": "Islatılıp haşlanmış nohut, kuşbaşı etle salçalı suda, et yumuşayıp nohut kaşıkla ezilmeyecek kadar diri kalana kadar pişer."
       },
       "country": "TR",
       "category": "dinner",
@@ -32198,27 +32219,30 @@
         {
           "id": "beef",
           "name": {
-            "en": "Beef stew meat",
-            "tr": "Kuşbaşı dana"
+            "en": "Beef",
+            "tr": "Dana eti"
           },
           "quantity": 400,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into 2 cm cubes",
+            "tr": "2 cm küp"
+          },
           "trAliasCurated": true
         },
         {
           "id": "chickpeas",
           "name": {
-            "en": "Dried chickpeas",
+            "en": "Chickpeas",
             "tr": "Nohut"
           },
           "quantity": 300,
           "unit": "g",
           "scaling": "linear",
           "note": {
-            "en": "soaked overnight and parboiled",
-            "tr": "bir gece ıslatılıp haşlanmış"
+            "en": "dried, soaked overnight, then parboiled until just tender and drained",
+            "tr": "kuru, bir gece ıslatılmış, sonra yeni yumuşayana kadar haşlanıp süzülmüş"
           },
           "trAliasCurated": true
         },
@@ -32231,7 +32255,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -32243,7 +32270,10 @@
           "quantity": 2,
           "unit": "clove",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -32303,7 +32333,10 @@
           "quantity": 800,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -32322,42 +32355,48 @@
       "steps": [
         {
           "text": {
-            "en": "Seal the beef in olive oil and soften the onion and garlic.",
-            "tr": "Eti zeytinyağında mühürleyin, soğan ve sarımsağı yumuşatın."
+            "en": "Drain the parboiled chickpeas. Cut the beef into 2 cm cubes, finely chop the onion, and crush the garlic.",
+            "tr": "Haşlanmış nohutu süzün. Eti 2 cm küp doğrayın, soğanı ince doğrayın, sarımsağı ezin."
           },
-          "minutes": 12
+          "minutes": 8
         },
         {
           "text": {
-            "en": "Stir the pastes and cumin for a minute.",
-            "tr": "Salçaları ve kimyonu bir dakika çevirin."
+            "en": "Warm the olive oil in a wide pot over medium-high heat. Brown the beef 5–6 minutes, turning, until the surfaces have taken colour. Lower the heat to medium, add the onion and garlic, and cook 4–5 minutes, until the onion is soft.",
+            "tr": "Zeytinyağını geniş tencerede orta-yüksek ateşte ısıtın. Eti 5–6 dakika çevirerek, yüzeyleri renklenene kadar mühürleyin. Ateşi ortaya indirip soğan ve sarımsağı ekleyin; 4–5 dakika soğan yumuşayana kadar pişirin."
+          },
+          "minutes": 10
+        },
+        {
+          "text": {
+            "en": "Stir in the tomato paste, pepper paste, and cumin and cook 1 minute, until the pastes darken and smell sweet, not raw.",
+            "tr": "Domates salçası, biber salçası ve kimyonu katıp 1 dakika, salçalar koyulaşıp tatlı kokana, çiğ kalmayana kadar karıştırın."
           },
           "minutes": 2
         },
         {
           "text": {
-            "en": "Add the chickpeas and water and simmer until the beef is tender.",
-            "tr": "Haşlanmış nohutu ve suyu ekleyip et yumuşayana kadar pişirin."
+            "en": "Add the chickpeas and the hot water. Bring to a boil, skim any foam, then simmer gently, lid slightly ajar, 40–45 minutes, until a fork slides into the beef and the chickpeas are tender but still hold their shape — they should not collapse into a mash. Add a splash of hot water if the sauce gets too tight.",
+            "tr": "Nohut ve sıcak suyu ekleyin. Kaynatıp köpüğünü alın, ardından kapağı aralık, kısık ateşte 40–45 dakika, çatal ete direnmeden girene ve nohut yumuşayıp biçimini koruyana kadar pişirin — püreye dönmemelidir. Sos çok koyulaşırsa bir kepçe sıcak su ekleyin."
           },
-          "minutes": 50
+          "minutes": 45
         },
         {
           "text": {
-            "en": "Salt it and let it sit a few minutes before serving.",
-            "tr": "Tuzunu ayarlayıp dinlendirerek servis edin."
+            "en": "Salt to taste and let the pot sit off the heat 5 minutes so the sauce settles. Tip: salt late, as with beans, so the chickpea skins stay tender. This sits well overnight; loosen with a little hot water when you reheat.",
+            "tr": "Tuzunu ayarlayıp tencereyi 5 dakika ateşten uzak dinlendirin, sos otursun. İpucu: fasulyede olduğu gibi tuzu geç ekleyin ki nohut kabuğu yumuşak kalsın. Ertesi gün daha da oturur; ısıtırken biraz sıcak suyla açın."
           },
-          "minutes": 4
+          "minutes": 5
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Nohut_yahni.jpg",
-        "author": "E4024",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "nohut-yemegi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -32374,8 +32413,8 @@
       },
       "nativeName": "Tas kebabı",
       "summary": {
-        "en": "Beef, potato and onion are braised in a covered dish until the sauce reduces on its own.",
-        "tr": "Kuşbaşı et, patates ve soğan fırın kabında salçalı suda pişer. Kapak kapalı kalır, su kendi kendine koyulaşır."
+        "en": "Cubed beef, thick potato slices and onion are braised in a covered pot with tomato until the sauce reduces on its own and a fork slides through both the meat and the potato.",
+        "tr": "Kuşbaşı et, kalın patates dilimleri ve soğan, kapaklı tencerede salçayla, sos kendi kendine koyulaşıp çatal et ve patatese kayana kadar pişer."
       },
       "country": "TR",
       "category": "dinner",
@@ -32404,25 +32443,31 @@
         {
           "id": "beef",
           "name": {
-            "en": "Beef stew meat",
-            "tr": "Kuşbaşı dana"
+            "en": "Beef",
+            "tr": "Dana eti"
           },
           "quantity": 500,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into 3 cm cubes",
+            "tr": "3 cm küp"
+          },
           "trAliasCurated": true
         },
         {
           "id": "potato",
           "name": {
-            "en": "Potatoes",
+            "en": "Potato",
             "tr": "Patates"
           },
           "quantity": 4,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "peeled and cut into thick 2 cm slices or large chunks",
+            "tr": "soyulmuş, 2 cm kalın dilim veya iri parça"
+          },
           "trAliasCurated": true
         },
         {
@@ -32434,7 +32479,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "roughly chopped",
+            "tr": "iri doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -32446,19 +32494,25 @@
           "quantity": 3,
           "unit": "clove",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
           "id": "tomato",
           "name": {
-            "en": "Tomatoes",
+            "en": "Tomato",
             "tr": "Domates"
           },
           "quantity": 3,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "ripe, chopped",
+            "tr": "olgun, doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -32518,7 +32572,10 @@
           "quantity": 400,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -32534,7 +32591,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -32549,37 +32606,48 @@
       "steps": [
         {
           "text": {
-            "en": "Brown the beef in olive oil and add the onion and garlic.",
-            "tr": "Eti zeytinyağında çevirin, soğan ve sarımsağı ekleyin."
+            "en": "Cut the beef into 3 cm cubes. Roughly chop the onion and crush the garlic. Peel the potatoes and cut them into thick 2 cm slices. Chop the tomatoes.",
+            "tr": "Eti 3 cm küp doğrayın. Soğanı iri doğrayın, sarımsağı ezin. Patatesleri soyup 2 cm kalın dilimleyin. Domatesleri doğrayın."
           },
           "minutes": 12
         },
         {
           "text": {
-            "en": "Add the pastes, chopped tomato, thyme, salt and pepper.",
-            "tr": "Salçaları, doğranmış domatesi, kekiği, tuzu ve karabiberi katın."
+            "en": "Warm the olive oil in a heavy pot over medium-high heat. Brown the beef 6–8 minutes, turning, until the surfaces have taken colour. Add the onion and garlic and cook 3–4 minutes, until the onion softens.",
+            "tr": "Zeytinyağını ağır tencerede orta-yüksek ateşte ısıtın. Eti 6–8 dakika çevirerek, yüzeyleri renklenene kadar mühürleyin. Soğan ve sarımsağı ekleyip 3–4 dakika, soğan yumuşayana kadar pişirin."
+          },
+          "minutes": 10
+        },
+        {
+          "text": {
+            "en": "Stir in the tomato paste and pepper paste and cook 1 minute. Add the chopped tomato, thyme, salt, and black pepper, and stir until the tomato starts to collapse.",
+            "tr": "Domates ve biber salçasını katıp 1 dakika karıştırın. Doğranmış domates, kekik, tuz ve karabiberi ekleyip domates dağılmaya başlayana kadar çevirin."
           },
           "minutes": 5
         },
         {
           "text": {
-            "en": "Lay thick potato slices over the meat, add the water and cover.",
-            "tr": "İri patates dilimlerini etin üzerine dizin, suyu gezdirip kapağı kapatın."
+            "en": "Lay the potato slices over the meat in a fairly even layer. Pour in the hot water around the edge — it should come about halfway up, not drown the potatoes. Cover tightly.",
+            "tr": "Patates dilimlerini etin üzerine oldukça düzgün bir katmanda dizin. Sıcak suyu kenardan gezdirin — patatesleri boğmadan, yaklaşık yarıya kadar gelmelidir. Kapağı sıkı kapatın."
           },
-          "minutes": 5
+          "minutes": 3
         },
         {
           "text": {
-            "en": "Cook gently, covered, until the potato and beef soften together.",
-            "tr": "Kısık ateşte veya 180 derecede patates ve et aynı anda yumuşayana kadar pişirin."
+            "en": "Cook on the lowest heat 45–50 minutes, without lifting the lid often, until a fork slides through a potato slice and a beef cube with almost no resistance and the sauce has reduced and thickened on its own. If the pot looks dry at the end, add a splash of hot water; if it is too loose, uncover and simmer 5 minutes more. Tip: keep the lid on so the steam cooks the potato through; this is a covered-pot dish, not a dry fry.",
+            "tr": "En kısık ateşte 45–50 dakika, kapağı sık açmadan pişirin; çatal patates dilimine ve et küpüne neredeyse direnmeden girmeli, sos kendi kendine koyulaşmalıdır. Sonda kuru görünürse bir kepçe sıcak su ekleyin; çok suluysa kapağı açıp 5 dakika daha çekin. İpucu: kapak kapalı kalsın ki buhar patatesi pişirsin; bu kapaklı tencere yemeğidir, kuru kavurma değil."
           },
-          "minutes": 55
+          "minutes": 50
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "tas-kebabi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -32596,8 +32664,8 @@
       },
       "nativeName": "Hünkar beğendi",
       "summary": {
-        "en": "Beef is braised in a tomato sauce beside an oven-roasted aubergine puree loosened with milk and flour.",
-        "tr": "Kuşbaşı et salçalı sosta pişer. Közlenmiş patlıcan, süt ve unla ezilip yanına yayılır."
+        "en": "Cubed beef is braised in a tomato sauce and spooned over a smoky aubergine puree loosened with milk, butter, and flour.",
+        "tr": "Kuşbaşı et salçalı sosta pişer ve süt, tereyağı ve unla açılmış dumanlı patlıcan ezmesinin üzerine konur."
       },
       "country": "TR",
       "category": "dinner",
@@ -32609,7 +32677,6 @@
       "cookMinutes": 50,
       "totalMinutes": 75,
       "tags": [
-        "bake",
         "stew"
       ],
       "trDogfoodScore": 87,
@@ -32624,25 +32691,31 @@
         {
           "id": "beef",
           "name": {
-            "en": "Beef stew meat",
-            "tr": "Kuşbaşı dana"
+            "en": "Beef",
+            "tr": "Dana eti"
           },
           "quantity": 500,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into 2 cm cubes",
+            "tr": "2 cm küp"
+          },
           "trAliasCurated": true
         },
         {
           "id": "aubergine",
           "name": {
-            "en": "Aubergines",
+            "en": "Aubergine",
             "tr": "Patlıcan"
           },
           "quantity": 3,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "large, for charring whole",
+            "tr": "iri, bütün közlemek için"
+          },
           "trAliasCurated": true
         },
         {
@@ -32654,7 +32727,10 @@
           "quantity": 300,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "lukewarm",
+            "tr": "ılık"
+          },
           "trAliasCurated": true
         },
         {
@@ -32690,7 +32766,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -32738,7 +32817,10 @@
           "quantity": 300,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -32757,42 +32839,48 @@
       "steps": [
         {
           "text": {
-            "en": "Brown the beef, add the onion and pastes, and simmer with water until tender.",
-            "tr": "Eti zeytinyağında çevirin, soğanı ve salçaları ekleyip suyuyla yumuşayana kadar pişirin."
+            "en": "Cut the beef into 2 cm cubes and finely chop the onion. Prick the aubergines in a few places with a fork so they do not burst.",
+            "tr": "Eti 2 cm küp doğrayın, soğanı ince doğrayın. Patlıcanları patlamasın diye birkaç yerinden çatalla delin."
+          },
+          "minutes": 8
+        },
+        {
+          "text": {
+            "en": "Warm the olive oil in a pot over medium-high heat. Brown the beef 5–6 minutes, then add the onion and cook 4 minutes, until soft. Stir in both pastes for 1 minute, pour in the hot water, salt lightly, and simmer gently, lid ajar, 35–40 minutes, until a fork slides into the beef and the sauce has tightened.",
+            "tr": "Zeytinyağını tencerede orta-yüksek ateşte ısıtın. Eti 5–6 dakika mühürleyin, soğanı ekleyip 4 dakika yumuşayana kadar pişirin. İki salçayı 1 dakika çevirip sıcak suyu dökün, hafif tuzlayın; kapağı aralık, kısık ateşte 35–40 dakika, çatal ete kayıp sos koyulaşana kadar pişirin."
           },
           "minutes": 40
         },
         {
           "text": {
-            "en": "Char the aubergines, peel them and mash them while hot.",
-            "tr": "Patlıcanları közleyin, kabuğunu soyup sıcak sıcak ezin."
+            "en": "While the beef cooks, char the aubergines over a gas flame or under a very hot grill, turning, 12–15 minutes, until the skins are blackened all over and the flesh feels soft when you press. Drop them into a bowl, cover 5 minutes, then peel off the skins while they are still hot. Mash the flesh with a fork, discarding any large clumps of seed, and salt it lightly.",
+            "tr": "Et pişerken patlıcanları gaz alevinde veya çok sıcak ızgaranın altında, çevirerek 12–15 dakika, kabukları her yerde kararıp etine basınca yumuşak gelene kadar közleyin. Bir kaseye alıp 5 dakika örtün, ardından hâlâ sıcakken kabuklarını soyun. Eti çatalla ezip iri çekirdek kümelerini ayıklayın ve hafif tuzlayın."
           },
           "minutes": 20
         },
         {
           "text": {
-            "en": "Cook the flour in butter for a minute, whisk in the milk until thick, then fold in the aubergine.",
-            "tr": "Tereyağında unu bir dakika çevirin, sütü yedirip koyulaştırın, patlıcanı katın."
+            "en": "Melt the butter in a saucepan over medium heat. Add the flour and stir 1 minute, until it smells cooked and looks sandy, not raw. Whisk in the lukewarm milk in three additions, stirring until each is smooth, and cook 3–4 minutes, until the sauce coats a spoon. Fold in the mashed aubergine and taste for salt — the puree should be smoky, creamy, and able to hold a soft mound.",
+            "tr": "Tereyağını sos tenceresinde orta ateşte eritin. Unu katıp 1 dakika, pişmiş kokup kumlu görünene, çiğ kalmayana kadar karıştırın. Ilık sütü üç seferde çırparak yedirin, her seferinde pürüzsüz olsun; 3–4 dakika, kaşığı kaplayana kadar pişirin. Patlıcan ezmesini katıp tuzunu tadın — beğendi dumanlı, kremamsı ve yumuşak bir yığın tutacak kıvamda olmalıdır."
           },
-          "minutes": 10
+          "minutes": 8
         },
         {
           "text": {
-            "en": "Spread the puree on the plate and spoon the beef and sauce over it.",
-            "tr": "Beğendiyi tabağa yayın, eti sosuyla üzerine koyun."
+            "en": "Spread the aubergine puree on warm plates and spoon the beef and its sauce over the centre. Tip: the puree dulls if it sits; keep it warm and assemble at the last minute. If an aubergine is bitter, a pinch more salt and a knob of butter will usually settle it.",
+            "tr": "Beğendiyi ılık tabaklara yayın, eti sosuyla ortaya koyun. İpucu: ezme bekleyince donuklaşır; ılık tutun ve tabağı son anda kurun. Patlıcan acıysa biraz daha tuz ve bir parça tereyağı genellikle dengeler."
           },
-          "minutes": 3
+          "minutes": 2
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Hunkarbegendi.jpg/960px-Hunkarbegendi.jpg",
-        "author": "www.lezzetcatering.com",
-        "license": "CC BY-SA 3.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "hunkar-begendi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -32809,8 +32897,8 @@
       },
       "nativeName": "Karnıyarık",
       "summary": {
-        "en": "Aubergines are split and stuffed with beef and onion, then baked in tomato sauce.",
-        "tr": "Patlıcan yarılır, kıymalı soğanla doldurulur, fırında domates sosunda pişer."
+        "en": "Aubergines are split and stuffed with minced beef and onion, then baked in a tomato sauce until the flesh is soft and the filling is cooked through.",
+        "tr": "Patlıcanlar yarılıp kıymalı soğanla doldurulur, ardından etli kısım yumuşayıp harç iyice pişene kadar domates sosunda pişer."
       },
       "country": "TR",
       "category": "dinner",
@@ -32845,19 +32933,25 @@
           "quantity": 300,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "minced",
+            "tr": "kıyma"
+          },
           "trAliasCurated": true
         },
         {
           "id": "aubergine",
           "name": {
-            "en": "Small aubergines",
-            "tr": "Karnıyarık patlıcanı"
+            "en": "Aubergine",
+            "tr": "Patlıcan"
           },
           "quantity": 4,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "medium, firm, similar in size",
+            "tr": "orta boy, sıkı, birbirine yakın irilikte"
+          },
           "trAliasCurated": true
         },
         {
@@ -32869,7 +32963,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -32881,31 +32978,40 @@
           "quantity": 2,
           "unit": "clove",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
           "id": "tomato",
           "name": {
-            "en": "Tomatoes",
+            "en": "Tomato",
             "tr": "Domates"
           },
           "quantity": 3,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "1 chopped for the filling, 2 sliced to cap the aubergines",
+            "tr": "1 tanesi harç için doğranmış, 2 tanesi patlıcanları kapatmak için dilim"
+          },
           "trAliasCurated": true
         },
         {
           "id": "greenpepper",
           "name": {
-            "en": "Green peppers",
+            "en": "Green pepper",
             "tr": "Yeşil biber"
           },
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into long strips",
+            "tr": "uzun şerit"
+          },
           "trAliasCurated": true
         },
         {
@@ -32941,7 +33047,10 @@
           "quantity": 10,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "kıyılmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -32957,7 +33066,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -32972,42 +33081,48 @@
       "steps": [
         {
           "text": {
-            "en": "Stripe-peel the aubergines, salt them for 10 minutes and pat them dry.",
-            "tr": "Patlıcanları alacalı soyun, tuzlayıp 10 dakika bekletin ve kurulayın."
+            "en": "Stripe-peel the aubergines, leaving lengthwise ribbons of skin. Salt them all over and leave 10 minutes, then pat them thoroughly dry — wet flesh spatters in the oil. Finely chop the onion, crush the garlic, and chop one tomato; slice the other two.",
+            "tr": "Patlıcanları alacalı soyun, uzun kabuk şeritleri kalsın. Her yerini tuzlayıp 10 dakika bekletin, ardından iyice kurulayın — ıslak et yağda sıçrar. Soğanı ince doğrayın, sarımsağı ezin, bir domatesi doğrayın; diğer ikisini dilimleyin."
           },
           "minutes": 12
         },
         {
           "text": {
-            "en": "Turn the aubergines in hot oil and set them on a lined tray.",
-            "tr": "Kızgın yağda patlıcanları çevirin, yağlı kağıtlı tepsiye alın."
+            "en": "Heat 4 tablespoons of the oil in a wide pan over medium-high heat. Turn the aubergines 6–8 minutes, until the skins wrinkle and the flesh is golden in patches but not collapsing. Lift them onto a baking dish.",
+            "tr": "Yağın 4 yemek kaşığını geniş tavada orta-yüksek ateşte ısıtın. Patlıcanları 6–8 dakika, kabukları buruşup eti yer yer altın rengine dönene, dağılmadan çevirin. Fırın kabına alın."
           },
-          "minutes": 10
+          "minutes": 8
         },
         {
           "text": {
-            "en": "In the same oil cook the onion, pepper, mince and paste. Add parsley, salt and pepper.",
-            "tr": "Aynı yağda soğan, biber, kıyma ve salçayı pişirin. Maydanoz, tuz ve karabiberi katın."
+            "en": "In the same pan, add the remaining oil if the pan is dry. Soften the onion 3–4 minutes, add the garlic, then the mince, and cook 6–7 minutes, breaking it up, until the meat has lost its pink colour and any liquid has cooked off. Stir in the tomato paste and the chopped tomato, salt, and black pepper, and cook 3–4 minutes, until the filling looks moist but not watery. Fold in the parsley.",
+            "tr": "Aynı tavada, kuruysa kalan yağı ekleyin. Soğanı 3–4 dakika yumuşatın, sarımsağı, ardından kıymayı katıp 6–7 dakika, eti parçalayarak, pembe rengi gidip suyu çekilene kadar pişirin. Salça, doğranmış domates, tuz ve karabiberi katıp 3–4 dakika, harç nemli ama sulu olmayana kadar çevirin. Maydanozu karıştırın."
           },
           "minutes": 12
         },
         {
           "text": {
-            "en": "Split each aubergine, fill it, and cap it with tomato. Bake at 190°C until the sauce thickens.",
-            "tr": "Patlıcanın karnını yarıp harcı doldurun, domates dilimi kapatın. 190 derecede sos koyulaşana kadar fırınlayın."
+            "en": "Heat the oven to 190°C. Split each aubergine lengthwise down the middle without cutting through the base, open the pocket, and pack it with the filling. Cap each one with a tomato slice and a strip of green pepper. Spoon 100 ml of water around the dish, not over the filling.",
+            "tr": "Fırını 190 dereceye ısıtın. Her patlıcanı tabanı kesmeden uzunlamasına ortadan yarıp cebi açın ve harcı doldurun. Her birini bir dilim domates ve bir şerit yeşil biberle kapatın. Kabın kenarına, harcın üzerine değil, 100 ml su gezdirin."
+          },
+          "minutes": 5
+        },
+        {
+          "text": {
+            "en": "Bake 20–25 minutes, until the aubergine flesh is soft all the way through when you test with a knife and the sauce in the dish has thickened. Rest 5 minutes before serving. Tip: if the aubergines were small, check at 18 minutes so they do not dry out; a spoon of the pan sauce over each one at the table is enough.",
+            "tr": "20–25 dakika, bıçakla yoklayınca patlıcan eti sonuna kadar yumuşak ve kapdaki sos koyulaşmış olana kadar pişirin. 5 dakika dinlendirip servis edin. İpucu: patlıcanlar küçükse 18. dakikada kontrol edin, kurumasınlar; sofrada her birinin üzerine bir kaşık tepsi sosu yeter."
           },
           "minutes": 25
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Karn%C4%B1yar%C4%B1k.JPG/960px-Karn%C4%B1yar%C4%B1k.JPG",
-        "author": "Maderibeyza",
-        "license": "CC BY-SA 3.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "karniyarik.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -33024,8 +33139,8 @@
       },
       "nativeName": "Patlıcan musakka",
       "summary": {
-        "en": "Aubergine slices are layered with a minced beef sauce and baked until the top colours.",
-        "tr": "Kızarmış patlıcan dilimleri kıymalı domates sosuyla katlanır. Fırında üstü kızarır."
+        "en": "Aubergine slices are layered with a minced beef tomato sauce and baked until the top colours and the sauce has settled into the layers.",
+        "tr": "Patlıcan dilimleri kıymalı domates sosuyla katlanır; üstü renklenip sos katmanlara çökene kadar pişer."
       },
       "country": "TR",
       "category": "dinner",
@@ -33059,19 +33174,25 @@
           "quantity": 350,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "minced",
+            "tr": "kıyma"
+          },
           "trAliasCurated": true
         },
         {
           "id": "aubergine",
           "name": {
-            "en": "Aubergines",
+            "en": "Aubergine",
             "tr": "Patlıcan"
           },
           "quantity": 3,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into 1 cm rounds",
+            "tr": "1 cm halka"
+          },
           "trAliasCurated": true
         },
         {
@@ -33083,19 +33204,25 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
           "id": "tomato",
           "name": {
-            "en": "Tomatoes",
+            "en": "Tomato",
             "tr": "Domates"
           },
           "quantity": 3,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -33119,7 +33246,10 @@
           "quantity": 2,
           "unit": "clove",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -33143,7 +33273,10 @@
           "quantity": 10,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "kıyılmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -33159,7 +33292,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -33174,29 +33307,36 @@
       "steps": [
         {
           "text": {
-            "en": "Slice the aubergines, salt them, then turn them in oil.",
-            "tr": "Patlıcanları dilimleyip tuzda bekletin, kurulayıp yağda çevirin."
-          },
-          "minutes": 15
-        },
-        {
-          "text": {
-            "en": "Cook onion, garlic, mince and paste in a separate pan. Add the tomato and parsley.",
-            "tr": "Soğan, sarımsak, kıyma ve salçayı ayrı tavada pişirin. Domatesi ve maydanozu katın."
+            "en": "Cut the aubergines into 1 cm rounds, salt both sides, and leave 10 minutes. Pat them thoroughly dry. Finely chop the onion, crush the garlic, and chop the tomatoes and parsley.",
+            "tr": "Patlıcanları 1 cm halka doğrayıp iki yüzünü tuzlayın, 10 dakika bekletin. İyice kurulayın. Soğanı ince doğrayın, sarımsağı ezin, domates ve maydanozu doğrayın."
           },
           "minutes": 12
         },
         {
           "text": {
-            "en": "Layer aubergine and sauce in a baking dish.",
-            "tr": "Fırın kabına patlıcan ve kıymayı sıra sıra dizin."
+            "en": "Heat 3 tablespoons of the oil in a wide pan over medium-high heat. Turn the aubergine slices in batches 2–3 minutes a side, until golden in patches. Add a little more oil if the pan dries. Lift them onto a plate.",
+            "tr": "Yağın 3 yemek kaşığını geniş tavada orta-yüksek ateşte ısıtın. Patlıcan dilimlerini parti parti, her yüz 2–3 dakika, yer yer altın rengine dönene kadar çevirin. Tava kurursa biraz daha yağ ekleyin. Bir tabağa alın."
           },
-          "minutes": 5
+          "minutes": 10
         },
         {
           "text": {
-            "en": "Bake at 180°C until the sauce settles and the top colours.",
-            "tr": "180 derecede sos çekene ve üstü renklenene kadar fırınlayın."
+            "en": "In the same pan, soften the onion in the remaining oil 3–4 minutes. Add the garlic, then the mince, and cook 6–7 minutes, breaking it up, until the meat has lost its pink colour. Stir in the tomato paste, the chopped tomato, salt, and black pepper, and cook 5–6 minutes, until the sauce looks thick, not watery. Fold in most of the parsley.",
+            "tr": "Aynı tavada kalan yağda soğanı 3–4 dakika yumuşatın. Sarımsağı, ardından kıymayı katıp 6–7 dakika, eti parçalayarak pembe rengi gidene kadar pişirin. Salça, doğranmış domates, tuz ve karabiberi katıp 5–6 dakika, sos koyu, sulu değil görünene kadar çevirin. Maydanozun çoğunu karıştırın."
+          },
+          "minutes": 12
+        },
+        {
+          "text": {
+            "en": "Heat the oven to 180°C. In a baking dish, layer aubergine and sauce, starting and ending with sauce, so the top is covered.",
+            "tr": "Fırını 180 dereceye ısıtın. Fırın kabına patlıcan ve sosu, sosla başlayıp sosla bitirecek şekilde katmanlayın; üstü kapalı kalsın."
+          },
+          "minutes": 4
+        },
+        {
+          "text": {
+            "en": "Bake 20–25 minutes, until the top has coloured and the sauce has settled into the layers. Rest 5 minutes, scatter the remaining parsley, and serve. Tip: if the top looks dry mid-way, spoon a little of the sauce from the corners over it, rather than adding more oil.",
+            "tr": "20–25 dakika, üstü renklenip sos katmanlara çökene kadar pişirin. 5 dakika dinlendirip kalan maydanozu serpin ve servis edin. İpucu: ortada üst kuru görünürse yağ eklemek yerine köşelerdeki sostan bir kaşık gezdirin."
           },
           "minutes": 25
         }
@@ -33205,6 +33345,10 @@
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "patlican-musakka.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -33221,8 +33365,8 @@
       },
       "nativeName": "Patates musakka",
       "summary": {
-        "en": "Thin potato slices are layered with a minced beef sauce and baked until the potato drinks it in.",
-        "tr": "İnce patates dilimleri kıymalı sosla dizilir. Fırından çıktığında patates sosu emmiş olur."
+        "en": "Thin potato slices are layered with a minced beef sauce and baked until a knife slips through and the potato has drunk the sauce in.",
+        "tr": "İnce patates dilimleri kıymalı sosla katlanır; bıçak kayana ve patates sosu emene kadar pişer."
       },
       "country": "TR",
       "category": "dinner",
@@ -33257,19 +33401,25 @@
           "quantity": 350,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "minced",
+            "tr": "kıyma"
+          },
           "trAliasCurated": true
         },
         {
           "id": "potato",
           "name": {
-            "en": "Potatoes",
+            "en": "Potato",
             "tr": "Patates"
           },
           "quantity": 5,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "peeled and cut into 3–4 mm slices",
+            "tr": "soyulmuş, 3–4 mm dilim"
+          },
           "trAliasCurated": true
         },
         {
@@ -33281,19 +33431,25 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
           "id": "tomato",
           "name": {
-            "en": "Tomatoes",
+            "en": "Tomato",
             "tr": "Domates"
           },
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -33317,7 +33473,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -33341,7 +33500,10 @@
           "quantity": 10,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "kıyılmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -33357,7 +33519,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -33372,37 +33534,48 @@
       "steps": [
         {
           "text": {
-            "en": "Soften the onion and pepper in olive oil, then add the mince and paste.",
-            "tr": "Soğanı ve biberi zeytinyağında yumuşatın, kıyma ve salçayı ekleyin."
-          },
-          "minutes": 12
-        },
-        {
-          "text": {
-            "en": "Add the tomato, salt, pepper and parsley and cook until the sauce tightens.",
-            "tr": "Doğranmış domatesi, tuzu, karabiberi ve maydanozu katıp suyu çekene kadar pişirin."
+            "en": "Peel the potatoes and cut them into even 3–4 mm slices so they cook at the same pace. Finely chop the onion and green pepper, and chop the tomatoes and parsley.",
+            "tr": "Patatesleri soyup aynı anda pişsinler diye eşit 3–4 mm dilimleyin. Soğan ve yeşil biberi ince doğrayın, domates ve maydanozu doğrayın."
           },
           "minutes": 10
         },
         {
           "text": {
-            "en": "Layer thin potato slices with the sauce and cover the top.",
-            "tr": "İnce patates dilimlerini sosla katmanlayın. Üstünü sosla kapatın."
+            "en": "Warm the olive oil in a pan over medium heat. Soften the onion and pepper 4–5 minutes, until the onion is translucent. Add the mince and the tomato paste and cook 6–7 minutes, breaking the meat up, until it has lost its pink colour.",
+            "tr": "Zeytinyağını tavada orta ateşte ısıtın. Soğan ve biberi 4–5 dakika, soğan saydamlaşana kadar yumuşatın. Kıymayı ve salçayı ekleyip 6–7 dakika, eti parçalayarak pembe rengi gidene kadar pişirin."
           },
-          "minutes": 8
+          "minutes": 10
         },
         {
           "text": {
-            "en": "Bake at 190°C until a knife slips through the potato.",
-            "tr": "190 derecede patates bıçakla dağılana kadar fırınlayın."
+            "en": "Add the chopped tomato, salt, black pepper, and most of the parsley. Cook 5–6 minutes, until the sauce has tightened and looks moist, not watery.",
+            "tr": "Doğranmış domates, tuz, karabiber ve maydanozun çoğunu ekleyin. 5–6 dakika, sos koyulaşıp nemli, sulu değil görünene kadar pişirin."
           },
-          "minutes": 30
+          "minutes": 6
+        },
+        {
+          "text": {
+            "en": "Heat the oven to 190°C. In a baking dish, layer the potato slices with the sauce, ending with a generous coat of sauce on top so the potato stays covered and can drink it in. Add 50–80 ml of water around the edge if the dish looks dry.",
+            "tr": "Fırını 190 dereceye ısıtın. Fırın kabına patates dilimlerini sosla katmanlayın; üstünü bol sosla kapatın ki patates açıkta kalmadan sosu emsin. Kap kuru görünürse kenardan 50–80 ml su ekleyin."
+          },
+          "minutes": 6
+        },
+        {
+          "text": {
+            "en": "Bake 28–32 minutes, until a knife slips through a potato slice in the centre with no resistance and the top has coloured. Rest 5 minutes and scatter the remaining parsley. Tip: slices that are too thick stay raw in the middle — keep them thin and even.",
+            "tr": "28–32 dakika, ortadan bir patates dilimine bıçak direnmeden girene ve üstü renklenene kadar pişirin. 5 dakika dinlendirip kalan maydanozu serpin. İpucu: kalın dilimlerin ortası çiğ kalır; ince ve eşit tutun."
+          },
+          "minutes": 32
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "patates-musakka.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -33419,8 +33592,8 @@
       },
       "nativeName": "İzmir köfte",
       "summary": {
-        "en": "Flat meatballs are lined up with potato and pepper, covered with tomato sauce and baked.",
-        "tr": "Yassı köfteler patates ve biberle tepsiye dizilir, domates sosu gezdirilip fırınlanır."
+        "en": "Flat meatballs are lined up with potato and green pepper, covered with a tomato sauce, and baked until the potato is tender and the köfte are cooked through.",
+        "tr": "Yassı köfteler patates ve yeşil biberle tepsiye dizilir, domates sosuyla örtülür; patates yumuşayıp köfte içi pişene kadar pişer."
       },
       "country": "TR",
       "category": "dinner",
@@ -33455,43 +33628,55 @@
           "quantity": 500,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "minced",
+            "tr": "kıyma"
+          },
           "trAliasCurated": true
         },
         {
           "id": "potato",
           "name": {
-            "en": "Potatoes",
+            "en": "Potato",
             "tr": "Patates"
           },
           "quantity": 3,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "peeled and cut into thick wedges",
+            "tr": "soyulmuş, kalın dilim"
+          },
           "trAliasCurated": true
         },
         {
           "id": "greenpepper",
           "name": {
-            "en": "Green peppers",
+            "en": "Green pepper",
             "tr": "Yeşil biber"
           },
           "quantity": 3,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "left whole or halved if large",
+            "tr": "bütün, iriyse ikiye bölünmüş"
+          },
           "trAliasCurated": true
         },
         {
           "id": "tomato",
           "name": {
-            "en": "Tomatoes",
+            "en": "Tomato",
             "tr": "Domates"
           },
           "quantity": 3,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "grated or finely chopped",
+            "tr": "rendelenmiş veya ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -33503,7 +33688,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "grated",
+            "tr": "rendelenmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -33515,7 +33703,10 @@
           "quantity": 2,
           "unit": "clove",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -33539,7 +33730,10 @@
           "quantity": 15,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "kıyılmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -33579,7 +33773,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -33594,29 +33788,36 @@
       "steps": [
         {
           "text": {
-            "en": "Knead the mince with grated onion, garlic, parsley, cumin, salt and pepper. Shape flat ovals.",
-            "tr": "Kıymayı rendelenmiş soğan, sarımsak, maydanoz, kimyon, tuz ve karabiberle yoğurun. Yassı köfte şekli verin."
+            "en": "Grate the onion and squeeze out some of the juice so the köfte are not wet. Crush the garlic and chop the parsley. Peel the potatoes and cut them into thick wedges. Grate or finely chop the tomatoes.",
+            "tr": "Soğanı rendeleyip köfte ıslanmasın diye suyunun bir kısmını sıkın. Sarımsağı ezin, maydanozu kıyın. Patatesleri soyup kalın dilimleyin. Domatesleri rendeleyin veya ince doğrayın."
           },
-          "minutes": 15
+          "minutes": 10
         },
         {
           "text": {
-            "en": "Line a tray with meatballs, potato slices and peppers.",
-            "tr": "Tepsiye köfte, patates dilimi ve biberi sıra sıra dizin."
+            "en": "In a bowl, knead the mince with the grated onion, garlic, parsley, cumin, 1 teaspoon of salt, and half the black pepper for 3–4 minutes, until the mixture feels sticky and holds together. Shape into flat ovals about 2 cm thick, packing them firmly so they do not crack.",
+            "tr": "Bir kasede kıymayı rendelenmiş soğan, sarımsak, maydanoz, kimyon, 1 tatlı kaşığı tuz ve karabiberin yarısıyla 3–4 dakika, karışım yapışkan hissedip bir arada durana kadar yoğurun. Çatlamasınlar diye sıkıca, yaklaşık 2 cm kalınlığında yassı oval köfteler yapın."
           },
-          "minutes": 8
+          "minutes": 12
         },
         {
           "text": {
-            "en": "Crush the tomato with paste, olive oil and a little water and pour it over.",
-            "tr": "Domates, salça, zeytinyağı ve bir miktar suyu ezerek üzerine yayın."
+            "en": "Heat the oven to 190°C. Oil a baking tray lightly. Line up the köfte, potato wedges, and peppers in a single layer, not stacked.",
+            "tr": "Fırını 190 dereceye ısıtın. Tepsiyi hafif yağlayın. Köfte, patates dilimleri ve biberleri tek kat, üst üste binmeden dizin."
           },
-          "minutes": 5
+          "minutes": 4
         },
         {
           "text": {
-            "en": "Bake at 190°C until the potato and meatballs are done together.",
-            "tr": "190 derecede patates ve köfte aynı anda pişene kadar fırınlayın."
+            "en": "Stir the tomato with the tomato paste, the olive oil, 150 ml of water, a pinch of salt, and the remaining black pepper. Pour this over the tray so everything is moistened, not drowned.",
+            "tr": "Domatesi salça, zeytinyağı, 150 ml su, bir tutam tuz ve kalan karabiberle karıştırın. Tepsinin üzerine, her şey nemlensin ama boğulmasın diye gezdirin."
+          },
+          "minutes": 3
+        },
+        {
+          "text": {
+            "en": "Bake 30–35 minutes, until a knife slips through a potato wedge and the köfte are firm and cooked through in the centre, with the sauce thickened in the tray. Rest 5 minutes before serving. Tip: if the potatoes are large, give them a 5-minute head start in the sauce before adding the köfte, so both finish together.",
+            "tr": "30–35 dakika, bıçak patates dilimine kayana ve köftenin ortası sıkı ve pişmiş, tepsideki sos koyulaşmış olana kadar pişirin. 5 dakika dinlendirip servis edin. İpucu: patatesler iriyse köfteleri koymadan sosun içinde 5 dakika önden pişirin, ikisi aynı anda bitsin."
           },
           "minutes": 35
         }
@@ -33625,6 +33826,10 @@
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "izmir-kofte.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -33641,8 +33846,8 @@
       },
       "nativeName": "Kadınbudu köfte",
       "summary": {
-        "en": "Cooked rice is folded into the mince. The patties are dipped in egg and fried.",
-        "tr": "Haşlanmış pirinç kıymanın içine girer, köfte yumurtaya bulanıp tavada çevrilir."
+        "en": "Cooked rice is folded into a mix of raw and pan-cooked mince. The patties are dipped in egg and turned in hot oil until both sides are deep gold.",
+        "tr": "Haşlanmış pirinç, çiğ ve tavada pişmiş kıymanın içine katılır. Köfteler yumurtaya bulanıp kızgın yağda iki yüzü koyu altın rengine dönene kadar çevrilir."
       },
       "country": "TR",
       "category": "dinner",
@@ -33677,7 +33882,10 @@
           "quantity": 400,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "minced",
+            "tr": "kıyma"
+          },
           "trAliasCurated": true
         },
         {
@@ -33689,13 +33897,16 @@
           "quantity": 80,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "rinsed",
+            "tr": "yıkanmış"
+          },
           "trAliasCurated": true
         },
         {
-          "id": "eggs",
+          "id": "egg",
           "name": {
-            "en": "Eggs",
+            "en": "Egg",
             "tr": "Yumurta"
           },
           "quantity": 2,
@@ -33713,7 +33924,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -33725,7 +33939,10 @@
           "quantity": 15,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "kıyılmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -33765,7 +33982,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -33780,29 +33997,36 @@
       "steps": [
         {
           "text": {
-            "en": "Boil the rice, drain it and let it cool.",
-            "tr": "Pirinci haşlayıp süzün, soğumaya bırakın."
+            "en": "Rinse the rice and boil it in salted water 10–12 minutes, until just tender, then drain it well and spread it out to cool so it does not stay wet. Finely chop the onion and the parsley.",
+            "tr": "Pirinci yıkayıp tuzlu suda 10–12 dakika, yeni yumuşayana kadar haşlayın, iyice süzüp ıslak kalmasın diye sererek soğutun. Soğanı ve maydanozu ince doğrayın."
           },
           "minutes": 12
         },
         {
           "text": {
-            "en": "Cook half the mince until dry. Mix it with the raw mince, rice, onion, parsley and one egg.",
-            "tr": "Kıymanın yarısını tavada suyunu çekene kadar pişirin. Çiğ kıyma, pirinç, soğan, maydanoz ve bir yumurtayla yoğurun."
-          },
-          "minutes": 12
-        },
-        {
-          "text": {
-            "en": "Shape flat patties and dip them in the remaining egg.",
-            "tr": "Yassı köfteleri kalan yumurtaya bulayın."
+            "en": "In a pan over medium heat, cook half the mince with a pinch of salt 6–8 minutes, stirring, until it has lost its pink colour and any liquid has cooked off. Let this cool until it is no longer steaming.",
+            "tr": "Tavada orta ateşte kıymanın yarısını bir tutam tuzla 6–8 dakika, pembe rengi gidip suyu çekilene kadar karıştırarak pişirin. Buharı kesilene kadar soğutun."
           },
           "minutes": 8
         },
         {
           "text": {
-            "en": "Turn them in hot oil until both sides colour.",
-            "tr": "Kızgın yağda iki yüzü renklenene kadar çevirin."
+            "en": "In a bowl, knead the cooled cooked mince with the raw mince, the cooled rice, the onion, parsley, cumin, salt, black pepper, and 1 egg for 3–4 minutes, until the mixture holds together. The rice should be visible but bound.",
+            "tr": "Bir kasede soğumuş pişmiş kıymayı çiğ kıyma, soğumuş pirinç, soğan, maydanoz, kimyon, tuz, karabiber ve 1 yumurtayla 3–4 dakika, karışım bir arada durana kadar yoğurun. Pirinç görünmeli ama dağılmamalıdır."
+          },
+          "minutes": 5
+        },
+        {
+          "text": {
+            "en": "Shape firm, slightly flattened ovals about 2 cm thick. Beat the remaining egg in a shallow dish and dip each köfte so it is coated all over, letting the excess drip off.",
+            "tr": "Sıkı, yaklaşık 2 cm kalınlığında hafif yassı oval köfteler yapın. Kalan yumurtayı sığ bir kapta çırpın, her köfteyi her yanı kaplanacak şekilde batırıp fazlasını süzdürün."
+          },
+          "minutes": 5
+        },
+        {
+          "text": {
+            "en": "Heat the oil in a wide pan over medium heat until a drop of egg sizzles at once. Turn the köfte 3–4 minutes a side, until both sides are deep gold and the centre is cooked through — a cut one should show no raw mince, only bound rice and meat. Drain on paper. Tip: if they darken too fast, lower the heat; a rushed, very hot pan browns the egg before the middle is done.",
+            "tr": "Yağın, bir damla yumurta hemen cızırdayacağı kadar orta ateşte ısınmasını bekleyin. Köfteleri her yüz 3–4 dakika, iki yüzü koyu altın rengine dönüp içi pişene kadar çevirin — kesilen birinde çiğ kıyma değil, bağlı pirinç ve et görünmelidir. Kağıt havlu üzerinde süzdürün. İpucu: çabuk kararırlarsa ateşi kısın; acele çok sıcak tava yumurtayı içi pişmeden kızartır."
           },
           "minutes": 10
         }
@@ -33811,6 +34035,10 @@
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "kadinbudu-kofte.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -33827,8 +34055,8 @@
       },
       "nativeName": "Sulu köfte",
       "summary": {
-        "en": "Small meatballs are braised in a tomato broth. A little bread keeps them from falling apart.",
-        "tr": "Küçük köfteler salçalı suda haşlanır. Ekmek içi köfteyi dağılmadan tutar."
+        "en": "Small meatballs bound with soaked bread are braised in a tomato and pepper-paste broth until they float, swell, and are cooked through.",
+        "tr": "Islatılmış ekmekle bağlanmış küçük köfteler, salçalı suda üste çıkıp şişene ve içleri pişene kadar haşlanır."
       },
       "country": "TR",
       "category": "dinner",
@@ -33860,19 +34088,25 @@
           "quantity": 400,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "minced",
+            "tr": "kıyma"
+          },
           "trAliasCurated": true
         },
         {
           "id": "bread",
           "name": {
-            "en": "Stale bread",
-            "tr": "Bayat ekmek"
+            "en": "Bread",
+            "tr": "Ekmek"
           },
           "quantity": 2,
           "unit": "slice",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "stale white bread, crusts optional",
+            "tr": "bayat beyaz ekmek, kabuğu isteğe bağlı"
+          },
           "trAliasCurated": true
         },
         {
@@ -33884,11 +34118,14 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "grated",
+            "tr": "rendelenmiş"
+          },
           "trAliasCurated": true
         },
         {
-          "id": "eggs",
+          "id": "egg",
           "name": {
             "en": "Egg",
             "tr": "Yumurta"
@@ -33944,7 +34181,10 @@
           "quantity": 10,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "kıyılmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -33956,7 +34196,10 @@
           "quantity": 1000,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -33972,7 +34215,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -33987,29 +34230,36 @@
       "steps": [
         {
           "text": {
-            "en": "Soak the bread and squeeze it. Knead it with the mince, grated onion, egg, parsley, salt and pepper.",
-            "tr": "Ekmeği ıslatıp sıkın. Kıymayla, rendelenmiş soğan, yumurta, maydanoz, tuz ve karabiberle yoğurun."
-          },
-          "minutes": 12
-        },
-        {
-          "text": {
-            "en": "Roll walnut-sized balls.",
-            "tr": "Ceviz büyüklüğünde yuvarlaklar yapın."
-          },
-          "minutes": 8
-        },
-        {
-          "text": {
-            "en": "Cook the pastes in butter, add the water and bring to a boil.",
-            "tr": "Tereyağında salçaları çevirin, suyu ekleyip kaynatın."
+            "en": "Soak the bread in cold water 2 minutes, then squeeze it hard until it is damp, not dripping. Grate the onion and chop the parsley.",
+            "tr": "Ekmeği 2 dakika soğuk suda ıslatıp damlamayacak, yalnızca nemli kalana kadar iyice sıkın. Soğanı rendeleyin, maydanozu kıyın."
           },
           "minutes": 6
         },
         {
           "text": {
-            "en": "Slip the meatballs into the broth and take the pot off when they float and swell.",
-            "tr": "Köfteleri suya bırakın. Üste çıkıp şişince ocaktan alın."
+            "en": "In a bowl, knead the mince with the squeezed bread, grated onion, egg, parsley, salt, and black pepper for 3–4 minutes, until the mixture is sticky and holds a ball.",
+            "tr": "Bir kasede kıymayı sıkılmış ekmek, rendelenmiş soğan, yumurta, maydanoz, tuz ve karabiberle 3–4 dakika, karışım yapışkan olup yuvarlak tutana kadar yoğurun."
+          },
+          "minutes": 6
+        },
+        {
+          "text": {
+            "en": "With wet hands, roll walnut-sized balls, packing them firmly so they do not crack in the broth. You should have about 20–24.",
+            "tr": "Islak ellerle ceviz büyüklüğünde, suda çatlamasınlar diye sıkıca yuvarlaklar yapın. Yaklaşık 20–24 tane çıkmalıdır."
+          },
+          "minutes": 6
+        },
+        {
+          "text": {
+            "en": "Melt the butter in a wide pot over medium heat. Stir in the tomato paste and pepper paste and cook 1 minute, until they darken. Pour in the hot water, salt lightly, and bring to a gentle boil.",
+            "tr": "Tereyağını geniş tencerede orta ateşte eritin. Domates ve biber salçasını katıp 1 dakika, koyulaşana kadar çevirin. Sıcak suyu dökün, hafif tuzlayın ve usulca kaynatın."
+          },
+          "minutes": 5
+        },
+        {
+          "text": {
+            "en": "Slip the meatballs into the simmering broth. Cook 12–15 minutes at a gentle simmer, not a hard boil, until they float, swell slightly, and a cut one is cooked through with no raw mince in the centre. Taste the broth for salt. Tip: a hard boil can break them; keep the surface just trembling, and do not stir with a spoon until they have firmed, about 5 minutes in.",
+            "tr": "Köfteleri hafif kaynayan suya bırakın. 12–15 dakika, güçlü kaynama değil, usulca titreyen bir yüzeyde, üste çıkıp biraz şişene ve kesilen birinin ortasında çiğ kıyma kalmayana kadar pişirin. Suyun tuzunu tadın. İpucu: güçlü kaynama dağıtabilir; yüzey yalnızca ürpersin ve köfteler sıkılaşana, yaklaşık 5 dakika, kaşıkla karıştırmayın."
           },
           "minutes": 15
         }
@@ -34018,6 +34268,10 @@
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "sulu-kofte.jpg",
+        "author": "MealRoutine"
       }
     },
     {
