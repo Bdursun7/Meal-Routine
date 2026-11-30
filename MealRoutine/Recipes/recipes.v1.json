@@ -29912,8 +29912,8 @@
       },
       "nativeName": "Ezogelin çorbası",
       "summary": {
-        "en": "Red lentils, bulgur and rice simmer in one pot. Hot mint oil and pul biber go on at the table.",
-        "tr": "Kırmızı mercimek, bulgur ve pirinç aynı tencerede pişer. Kızgın nane yağı ve pul biber serviste üstüne dökülür."
+        "en": "Red lentils, fine bulgur and rice collapse together in one pot into a thick, grainy soup. A foaming butter with dried mint and pul biber is spooned over each bowl at the table.",
+        "tr": "Kırmızı mercimek, ince bulgur ve pirinç aynı tencerede dağılıp koyu, taneli bir çorba olur. Köpüren tereyağı, kuru nane ve pul biber her kâsenin üzerine sofrada dökülür."
       },
       "country": "TR",
       "category": "dinner",
@@ -29945,12 +29945,15 @@
           "id": "lentils",
           "name": {
             "en": "Red lentils",
-            "tr": "Kırmızı mercimek"
+            "tr": "Mercimek"
           },
           "quantity": 200,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "red lentils, rinsed until the water runs clear",
+            "tr": "kırmızı mercimek, suyu berraklaşana kadar yıkanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -29962,7 +29965,10 @@
           "quantity": 40,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "fine, rinsed",
+            "tr": "ince, yıkanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -29974,7 +29980,10 @@
           "quantity": 40,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "rinsed",
+            "tr": "yıkanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -29986,7 +29995,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "medium, finely chopped",
+            "tr": "orta boy, ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -29998,7 +30010,10 @@
           "quantity": 2,
           "unit": "clove",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -30070,7 +30085,10 @@
           "quantity": 1400,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -30089,42 +30107,48 @@
       "steps": [
         {
           "text": {
-            "en": "Soften the onion and garlic in olive oil, then cook the tomato paste for a minute.",
-            "tr": "Soğanı ve sarımsağı zeytinyağında pembeleşene kadar çevirin, salçayı bir dakika daha kavurun."
+            "en": "Rinse the lentils, bulgur, and rice in a sieve under cold water, rubbing them, until the water runs almost clear, about 1 minute. Finely chop the onion and crush the garlic.",
+            "tr": "Mercimek, bulgur ve pirinci süzgeçte soğuk suyun altında, ovuşturarak suyu neredeyse berraklaşana kadar yaklaşık 1 dakika yıkayın. Soğanı ince doğrayın, sarımsağı ezin."
           },
           "minutes": 8
         },
         {
           "text": {
-            "en": "Add the rinsed lentils, bulgur and rice with the water and salt, and bring to a boil.",
-            "tr": "Yıkanmış mercimek, bulgur ve pirinci ekleyin. Suyu ve tuzu katıp kaynatın."
+            "en": "Warm the olive oil in a medium pot over medium heat. Soften the onion 4–5 minutes, until it looks translucent and smells sweet, not browned. Add the garlic for 30 seconds, then the tomato paste, and stir 1 minute until the paste darkens and loses its raw smell.",
+            "tr": "Zeytinyağını orta boy tencerede orta ateşte ısıtın. Soğanı 4–5 dakika, saydamlaşıp tatlı kokana kadar, kızarmadan yumuşatın. Sarımsağı 30 saniye, ardından salçayı ekleyip 1 dakika, salça koyulaşıp çiğ kokusu gidene kadar karıştırın."
           },
-          "minutes": 5
+          "minutes": 6
         },
         {
           "text": {
-            "en": "Simmer until the lentils collapse, about 20 minutes, adding water if it thickens too fast.",
-            "tr": "Kısık ateşte mercimek dağılana kadar, yaklaşık 20 dakika pişirin. Gerekirse su ekleyin."
+            "en": "Tip in the rinsed lentils, bulgur, and rice, pour in the hot water, and salt lightly. Bring to a boil, skim any foam, then lower to a gentle simmer, lid slightly ajar, for about 20 minutes, until the lentils have collapsed and the soup looks thick and grainy. If it tightens too fast, add a splash of hot water.",
+            "tr": "Yıkanmış mercimek, bulgur ve pirinci katın, sıcak suyu dökün, hafif tuzlayın. Kaynatıp köpüğünü alın, ardından kapağı aralık, kısık ateşte yaklaşık 20 dakika, mercimek dağılıp çorba koyu ve taneli görünene kadar pişirin. Çabuk koyulaşırsa bir kepçe sıcak su ekleyin."
           },
           "minutes": 20
         },
         {
           "text": {
-            "en": "Heat the butter, drop in the mint and pul biber, and pull it off at once. Spoon it over the soup.",
-            "tr": "Tereyağını kızdırın, nane ve pul biberi içine atıp hemen çekin. Çorbanın üstüne dökün."
+            "en": "Taste and adjust the salt. In a small pan, heat the butter over medium heat until it foams. Drop in the dried mint and pul biber, swirl 10–15 seconds until they sizzle and smell fragrant, and pull the pan off at once so the flakes do not blacken.",
+            "tr": "Tuzunu tadıp ayarlayın. Küçük bir tavada tereyağını orta ateşte köpürünceye kadar ısıtın. Kuru nane ve pul biberi atıp 10–15 saniye, cızırdayıp kokusu çıkana kadar çevirin ve pul biber kararmasın diye tavayı hemen ateşten alın."
           },
           "minutes": 3
+        },
+        {
+          "text": {
+            "en": "Ladle the soup into bowls and spoon the mint butter over each one. Tip: the soup thickens as it stands; loosen leftovers with a little hot water when you reheat, and keep a lemon wedge at the table if you like a sharper bowl.",
+            "tr": "Çorbayı kâselere alın, nane yağını her birinin üzerine gezdirin. İpucu: bekleyince koyulaşır; ısıtırken biraz sıcak suyla açın. Daha keskin bir kâse için sofrada limon dilimi bulundurun."
+          },
+          "minutes": 2
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/20230430_Ezogelin_%C3%A7orbas%C4%B1.jpg",
-        "author": "Basak",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "ezogelin-corbasi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -30141,8 +30165,8 @@
       },
       "nativeName": "Yayla çorbası",
       "summary": {
-        "en": "Rice is cooked first, then a yoghurt and egg liaison is stirred in. Dried mint finishes the bowl.",
-        "tr": "Pirinç haşlanır, yoğurt ve yumurta terbiyesi tencereye yedirilir. Üstü kuru nane ile kapanır."
+        "en": "Rice is simmered until soft, then a yogurt and egg mixture is tempered into the pot so the soup turns creamy without splitting. A warm butter with dried mint is spooned over each bowl.",
+        "tr": "Pirinç yumuşayana kadar pişer, ardından yoğurt ve yumurta karışımı tencereye yedirilir; çorba kesilmeden kremamsı olur. Ilık nane tereyağı her kâsenin üzerine dökülür."
       },
       "country": "TR",
       "category": "dinner",
@@ -30172,13 +30196,16 @@
         {
           "id": "yogurt",
           "name": {
-            "en": "Plain yoghurt",
+            "en": "Yogurt",
             "tr": "Yoğurt"
           },
           "quantity": 400,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "plain, full-fat, at room temperature",
+            "tr": "sade, tam yağlı, oda sıcaklığında"
+          },
           "trAliasCurated": true
         },
         {
@@ -30190,11 +30217,14 @@
           "quantity": 80,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "rinsed",
+            "tr": "yıkanmış"
+          },
           "trAliasCurated": true
         },
         {
-          "id": "eggs",
+          "id": "egg",
           "name": {
             "en": "Egg",
             "tr": "Yumurta"
@@ -30257,42 +30287,48 @@
       "steps": [
         {
           "text": {
-            "en": "Rinse the rice and simmer it in the water until soft. Salt it at this stage.",
-            "tr": "Pirinci yıkayıp suda yumuşayana kadar haşlayın. Tuzunu bu aşamada katın."
+            "en": "Rinse the rice in a sieve until the water runs almost clear. Bring the water to a boil in a medium pot, add the rice and a good pinch of salt, then lower to a gentle simmer.",
+            "tr": "Pirinci süzgeçte suyu neredeyse berraklaşana kadar yıkayın. Orta boy tencerede suyu kaynatın, pirinci ve iyi bir tutam tuzu ekleyip ateşi kısın."
           },
-          "minutes": 18
+          "minutes": 5
         },
         {
           "text": {
-            "en": "Whisk the yoghurt and egg in a separate bowl until smooth.",
-            "tr": "Yoğurdu ve yumurtayı ayrı bir kapta pürüzsüz çırpın."
+            "en": "Cook the rice 15–18 minutes, stirring now and then so it does not stick, until the grains are swollen and soft all the way through, with no chalky centre. The liquid should still be soupy, not dry.",
+            "tr": "Pirinci ara sıra karıştırarak, yapışmasın diye, 15–18 dakika taneler şişip içi tamamen yumuşayana, tebeşirimsi bir orta kalmayana kadar pişirin. Su hâlâ çorba kıvamında olmalı, kurumamalıdır."
           },
-          "minutes": 3
+          "minutes": 16
         },
         {
           "text": {
-            "en": "Temper the liaison with a ladle of hot liquid, then stir it into the pot. Do not let it boil hard.",
-            "tr": "Sıcak sudan bir kepçe terbiyeye katıp ılın, sonra tencereye yavaş yavaş yedirin. Kaynatmayın."
+            "en": "In a bowl, whisk the yogurt and the egg until completely smooth, with no streaks. Ladle in a scoop of the hot rice liquid, whisking hard, then a second scoop, until the mixture feels warm to the touch — this stops it from splitting in the pot.",
+            "tr": "Bir kasede yoğurt ve yumurtayı çizgi kalmayana kadar pürüzsüz çırpın. Sıcak pirinç suyundan bir kepçe alıp hızla çırparak katın, ardından bir kepçe daha; karışım ele ılık gelene kadar sürdürün — böylece tencerede kesilmez."
+          },
+          "minutes": 4
+        },
+        {
+          "text": {
+            "en": "Take the pot off the hard boil. Stir the tempered yogurt in a thin stream, then return the pot to the lowest heat and stir 3–4 minutes until the soup looks creamy and just starts to tremble at the edges. Do not let it boil hard or it will curdle. Taste for salt.",
+            "tr": "Tencereyi güçlü kaynamadan alın. Ilıtılmış yoğurdu ince bir şerit halinde karıştırarak yedirin, ardından en kısık ateşe alıp 3–4 dakika, çorba kremamsı görünüp kenarları ürperene kadar karıştırın. Güçlü kaynatmayın, yoksa kesilir. Tuzunu tadın."
           },
           "minutes": 6
         },
         {
           "text": {
-            "en": "Warm the mint in butter and spoon it over each bowl.",
-            "tr": "Tereyağında naneyi çevirip çorbanın üzerine gezdirin."
+            "en": "Heat the butter in a small pan until it foams, add the dried mint, swirl 10 seconds until it smells grassy, and pull it off. Spoon this over each bowl. Tip: if the soup is too thick, loosen it with a splash of hot water; leftover yayla should be reheated gently, never at a rolling boil.",
+            "tr": "Tereyağını küçük tavada köpürene kadar ısıtın, kuru naneyi katıp 10 saniye, otumsu kokusu çıkana kadar çevirip alın. Her kâsenin üzerine gezdirin. İpucu: çok koyuysa biraz sıcak suyla açın; artanı asla şiddetli kaynatmadan, usulca ısıtın."
           },
           "minutes": 3
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Yayla_chorba.jpg",
-        "author": "E4024",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "yayla-corbasi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -30309,8 +30345,8 @@
       },
       "nativeName": "Tarhana çorbası",
       "summary": {
-        "en": "Dry tarhana is loosened in cold water, then cooked with butter and tomato paste until it thickens. It is the short weeknight soup.",
-        "tr": "Kuru tarhana soğuk suda açılır, tereyağı ve salçayla koyulaşana kadar pişer. Akşamın en kısa çorbasıdır."
+        "en": "Dry tarhana is loosened in cold water, then cooked with butter and tomato paste, stirring until it thickens and no dry grains remain. Pul biber finishes the bowl — a short weeknight soup.",
+        "tr": "Kuru tarhana soğuk suda açılır, tereyağı ve salçayla, kuru tane kalmayıp koyulaşana kadar karıştırılarak pişer. Pul biber kâseyi tamamlar — kısa bir hafta içi çorbası."
       },
       "country": "TR",
       "category": "dinner",
@@ -30345,7 +30381,10 @@
           "quantity": 120,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "dry, the sour fermented kind sold in bags",
+            "tr": "kuru, poşette satılan ekşi fermente tarhana"
+          },
           "trAliasCurated": true
         },
         {
@@ -30412,42 +30451,48 @@
       "steps": [
         {
           "text": {
-            "en": "Whisk the tarhana into part of the cold water until no lumps remain.",
-            "tr": "Tarhanayı soğuk suyun bir kısmıyla topaksız açın."
+            "en": "Put the dry tarhana in a bowl with about 300 ml of the cold water. Whisk or rub with the back of a spoon for 2–3 minutes, until no hard lumps remain and the mix looks like a loose slurry. Lumps that go into the pot stay grainy.",
+            "tr": "Kuru tarhanayı bir kasede suyun yaklaşık 300 ml soğuk kısmıyla açın. 2–3 dakika çırpın veya kaşığın sırtıyla ezin; sert topak kalmasın, karışım cıvık bir bulamaç gibi olsun. Tencereye giden topaklar taneli kalır."
           },
           "minutes": 4
         },
         {
           "text": {
-            "en": "Cook the tomato paste in butter for a minute, then add the rest of the water and the tarhana mix.",
-            "tr": "Tereyağında salçayı bir dakika çevirin, kalan suyu ve tarhana karışımını ekleyin."
+            "en": "Melt the butter in a medium pot over medium heat. Add the tomato paste and stir 1 minute, until it darkens slightly and smells sweet, not raw.",
+            "tr": "Tereyağını orta boy tencerede orta ateşte eritin. Salçayı ekleyip 1 dakika, biraz koyulaşıp tatlı kokana, çiğ kokusu gidene kadar karıştırın."
           },
-          "minutes": 4
+          "minutes": 3
         },
         {
           "text": {
-            "en": "Stir steadily until it thickens, about 15 minutes.",
-            "tr": "Sürekli karıştırarak koyulaşana kadar, yaklaşık 15 dakika pişirin."
+            "en": "Pour in the remaining water and the loosened tarhana, stirring as you pour so it does not catch on the bottom. Bring it just to a simmer.",
+            "tr": "Kalan suyu ve açılmış tarhanayı, dibe yapışmasın diye dökerken karıştırarak ekleyin. Tam kaynama noktasına getirin."
+          },
+          "minutes": 3
+        },
+        {
+          "text": {
+            "en": "Cook 12–15 minutes over medium-low heat, stirring almost constantly, until the soup thickens to a velvety, spoon-coating body and no dry grains remain.",
+            "tr": "Orta-kısık ateşte 12–15 dakika, neredeyse sürekli karıştırarak, kaşığı kaplayan kadifemsi bir kıvama gelene ve kuru tane kalmayana kadar pişirin."
           },
           "minutes": 15
         },
         {
           "text": {
-            "en": "Adjust the salt and pul biber and serve it hot.",
-            "tr": "Tuzunu ve pul biberini ayarlayıp sıcak servis edin."
+            "en": "Taste: tarhana is already salty and sour, so add salt only if it needs it. Stir in the pul biber, or sprinkle it on each bowl. Serve piping hot. Tip: if it sits, it sets like a porridge — loosen with hot water when you reheat, and stir well so it does not scorch.",
+            "tr": "Tadına bakın: tarhana zaten tuzlu ve ekşidir, gerekirse tuz ekleyin. Pul biberi karıştırın veya her kâseye serpin. Kaynar sıcak servis edin. İpucu: bekleyince lapa gibi kesilir; ısıtırken sıcak suyla açın ve tutmaması için iyice karıştırın."
           },
           "minutes": 2
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/A_bowl_of_tarhana_soup.jpg",
-        "author": "E4024",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "tarhana-corbasi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -30464,8 +30509,8 @@
       },
       "nativeName": "Şehriye çorbası",
       "summary": {
-        "en": "Toasted vermicelli is covered with water and simmered until tender. A squeeze of lemon makes the bowl.",
-        "tr": "Tel şehriye tereyağında renk alınca suyla kapanır. Limon sıkınca akşam çorbası tamamlanır."
+        "en": "Toasted vermicelli is cooked in a light tomato broth until the threads are tender. A squeeze of lemon goes on at the table.",
+        "tr": "Tereyağında renk almış tel şehriye, hafif salçalı suda ipler yumuşayana kadar pişer. Limon sofrada sıkılır."
       },
       "country": "TR",
       "category": "dinner",
@@ -30499,7 +30544,10 @@
           "quantity": 80,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "thin tel şehriye",
+            "tr": "ince tel şehriye"
+          },
           "trAliasCurated": true
         },
         {
@@ -30535,7 +30583,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into wedges",
+            "tr": "dilimlenmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -30547,7 +30598,10 @@
           "quantity": 1200,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -30563,7 +30617,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -30578,42 +30632,48 @@
       "steps": [
         {
           "text": {
-            "en": "Toast the vermicelli in butter until it turns gold.",
-            "tr": "Şehriyeyi tereyağında altın rengi olana kadar çevirin."
+            "en": "Melt the butter in a medium pot over medium heat. Add the vermicelli and stir constantly 3–4 minutes, until the threads turn an even gold in places and smell nutty. Pull them off before any of them go dark brown, or the broth will taste bitter.",
+            "tr": "Tereyağını orta boy tencerede orta ateşte eritin. Şehriyeyi ekleyip 3–4 dakika sürekli karıştırın; ipler yer yer eşit altın rengine dönüp fındığımsı kokana kadar. Koyu kahverengiye kaçmadan alın, yoksa su acılaşır."
           },
-          "minutes": 5
+          "minutes": 4
         },
         {
           "text": {
-            "en": "Stir in the tomato paste for a minute, then add the water and salt.",
-            "tr": "Salçayı bir dakika kavurup suyu ve tuzu ekleyin."
+            "en": "Stir in the tomato paste and cook 1 minute, coating the threads, until the paste loses its raw smell.",
+            "tr": "Salçayı ekleyip ipleri kaplayarak 1 dakika, çiğ kokusu gidene kadar karıştırın."
           },
-          "minutes": 3
+          "minutes": 2
         },
         {
           "text": {
-            "en": "Boil until the vermicelli is tender. Add the pepper at the end.",
-            "tr": "Şehriye yumuşayana kadar kaynatın. Karabiberi son anda serpin."
+            "en": "Pour in the hot water, salt lightly, and bring to a boil.",
+            "tr": "Sıcak suyu dökün, hafif tuzlayın ve kaynatın."
           },
-          "minutes": 12
+          "minutes": 2
         },
         {
           "text": {
-            "en": "Ladle into bowls and squeeze the lemon at the table.",
-            "tr": "Kaselere alıp limonu sofrada sıkın."
+            "en": "Simmer 8–10 minutes, stirring now and then so the vermicelli does not clump, until a thread is tender all the way through with no hard centre, like cooked pasta. If the soup looks too tight, add a splash of hot water.",
+            "tr": "8–10 dakika, şehriye topaklanmasın diye ara sıra karıştırarak, bir ipin ortası diri kalmadan, haşlanmış makarna gibi tamamen yumuşayana kadar pişirin. Çorba çok koyu görünürse bir kepçe sıcak su ekleyin."
+          },
+          "minutes": 10
+        },
+        {
+          "text": {
+            "en": "Grind in the black pepper, taste for salt, and ladle into bowls. Squeeze the lemon at the table. Tip: vermicelli keeps softening in the pot, so if you are holding the soup, undercook the threads by a minute and loosen with water as needed.",
+            "tr": "Karabiberi taze çekin, tuzunu tadın, kâselere alın. Limonu sofrada sıkın. İpucu: şehriye tencerede yumuşamaya devam eder; bekletecekseniz ipleri bir dakika eksik pişirin ve gerekirse suyla açın."
           },
           "minutes": 2
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Arpa_%C5%9Fehriye_soup.jpg",
-        "author": "E4024",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "sehriye-corbasi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -30630,8 +30690,8 @@
       },
       "nativeName": "Domates çorbası",
       "summary": {
-        "en": "Ripe tomatoes are grated and simmered with a little rice until the soup thickens. A piece of butter on top is enough.",
-        "tr": "Olgun domates rende ile ezilir, pirinçle birlikte koyulaşır. Üstüne bir parça tereyağı yeter."
+        "en": "Ripe tomatoes are grated and cooked down with onion, then a little rice swells in the broth until the soup has body. A piece of butter melts on top of each bowl.",
+        "tr": "Olgun domates rende ile ezilip soğanla koyulaşır, ardından biraz pirinç suda şişerek çorbaya gövde kazandırır. Her kâsenin üstünde bir parça tereyağı erir."
       },
       "country": "TR",
       "category": "dinner",
@@ -30661,15 +30721,15 @@
         {
           "id": "tomato",
           "name": {
-            "en": "Ripe tomatoes",
+            "en": "Tomato",
             "tr": "Domates"
           },
           "quantity": 6,
           "unit": "piece",
           "scaling": "linear",
           "note": {
-            "en": "grated",
-            "tr": "rendelenmiş"
+            "en": "ripe, grated on the coarse side of a box grater, skins discarded",
+            "tr": "olgun, rendenin iri tarafından çekilmiş, kabukları atılmış"
           },
           "trAliasCurated": true
         },
@@ -30682,7 +30742,10 @@
           "quantity": 40,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "rinsed",
+            "tr": "yıkanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -30694,7 +30757,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "medium, finely chopped",
+            "tr": "orta boy, ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -30730,7 +30796,10 @@
           "quantity": 900,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -30746,7 +30815,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -30761,29 +30830,36 @@
       "steps": [
         {
           "text": {
-            "en": "Soften the onion in olive oil. Add the grated tomato and cook until the juice reduces.",
-            "tr": "Soğanı zeytinyağında yumuşatın. Rendelenmiş domatesi ekleyip suyunu çekene kadar çevirin."
+            "en": "Cut the tomatoes in half and grate them on the coarse side of a box grater, pressing until only the skin is left in your hand; discard the skins. Finely chop the onion and rinse the rice.",
+            "tr": "Domatesleri ikiye bölüp rendenin iri tarafından, elinizde yalnız kabuk kalana kadar sürün; kabukları atın. Soğanı ince doğrayın, pirinci yıkayın."
           },
-          "minutes": 10
+          "minutes": 8
         },
         {
           "text": {
-            "en": "Add the rice, water and salt and bring to a boil.",
-            "tr": "Pirinci, suyu ve tuzu katıp kaynatın."
+            "en": "Warm the olive oil and half the butter in a medium pot over medium heat. Soften the onion 4–5 minutes, until translucent and sweet, not browned.",
+            "tr": "Zeytinyağı ve tereyağının yarısını orta boy tencerede orta ateşte ısıtın. Soğanı 4–5 dakika, saydam ve tatlı olana kadar, kızarmadan yumuşatın."
           },
-          "minutes": 3
+          "minutes": 5
         },
         {
           "text": {
-            "en": "Simmer until the rice is swollen and the soup has body.",
-            "tr": "Pirinç şişene kadar kısık ateşte pişirin."
+            "en": "Add the grated tomato and cook 5–6 minutes, stirring, until the watery juice reduces and the pulp looks jammy and smells cooked.",
+            "tr": "Rendelenmiş domatesi ekleyip 5–6 dakika karıştırarak, suyu çekilip ezmesi reçelimsi görünüp pişmiş kokana kadar çevirin."
+          },
+          "minutes": 6
+        },
+        {
+          "text": {
+            "en": "Add the rinsed rice, the hot water, and a good pinch of salt. Bring to a boil, then simmer gently 12–15 minutes, until the rice is swollen and tender and the soup has a light body — not watery, not porridge.",
+            "tr": "Yıkanmış pirinci, sıcak suyu ve iyi bir tutam tuzu ekleyin. Kaynatıp ardından kısık ateşte 12–15 dakika, pirinç şişip yumuşayana ve çorba hafif gövdeli olana kadar — sulu değil, lapa da değil — pişirin."
           },
           "minutes": 15
         },
         {
           "text": {
-            "en": "Finish with pepper and the remaining butter.",
-            "tr": "Karabiberi ve kalan tereyağını üstüne bırakın."
+            "en": "Stir in the black pepper and taste for salt. Ladle into bowls and drop the remaining butter on top so it melts in a puddle. Tip: out-of-season tomatoes can taste thin — a teaspoon of tomato paste cooked with the onion in step 2 will give the broth more depth.",
+            "tr": "Karabiberi karıştırıp tuzunu tadın. Kâselere alın, kalan tereyağını üstüne bırakın, bir birikinti halinde erisin. İpucu: mevsim dışı domates yavan kalabilir; 2. adımda soğanla bir tatlı kaşığı salça kavurmak suya derinlik katar."
           },
           "minutes": 2
         }
@@ -30792,6 +30868,10 @@
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "domates-corbasi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -30808,8 +30888,8 @@
       },
       "nativeName": "Düğün çorbası",
       "summary": {
-        "en": "Lamb is simmered until tender, then a flour and lemon liaison is stirred through. Red butter finishes each bowl.",
-        "tr": "Kuzu haşlanır, unlu terbiye ve limon tencereye yedirilir. Üstü kırmızı yağla kapanır."
+        "en": "Cubed lamb is simmered with onion until a fork slides in, then a flour, egg yolk and lemon mixture is stirred through until the broth is silky. A paprika butter is spooned over each bowl.",
+        "tr": "Küp kuzu soğanla, çatal kayana kadar pişer; un, yumurta sarısı ve limon karışımı yedirilerek su ipeksi olur. Toz biberli tereyağı her kâsenin üzerine gezdirilir."
       },
       "country": "TR",
       "category": "dinner",
@@ -30835,13 +30915,16 @@
         {
           "id": "lamb",
           "name": {
-            "en": "Lamb shoulder",
-            "tr": "Kuzu kuşbaşı"
+            "en": "Lamb",
+            "tr": "Kuzu eti"
           },
           "quantity": 400,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "boneless, cut into 2 cm cubes",
+            "tr": "kemiksiz, 2 cm küp"
+          },
           "trAliasCurated": true
         },
         {
@@ -30859,7 +30942,7 @@
         {
           "id": "yolks",
           "name": {
-            "en": "Egg yolk",
+            "en": "Egg yolks",
             "tr": "Yumurta sarısı"
           },
           "quantity": 1,
@@ -30877,7 +30960,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "juiced, about 2 tablespoons",
+            "tr": "suyu sıkılmış, yaklaşık 2 yemek kaşığı"
+          },
           "trAliasCurated": true
         },
         {
@@ -30895,8 +30981,8 @@
         {
           "id": "paprika",
           "name": {
-            "en": "Mild paprika",
-            "tr": "Tatlı toz biber"
+            "en": "Paprika",
+            "tr": "Toz biber"
           },
           "quantity": 1,
           "unit": "tsp",
@@ -30913,7 +30999,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "medium, chopped",
+            "tr": "orta boy, doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -30941,7 +31030,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -30956,29 +31045,36 @@
       "steps": [
         {
           "text": {
-            "en": "Simmer the lamb and chopped onion in water, skimming the foam.",
-            "tr": "Kuşbaşı et ve doğranmış soğanı suda köpüğünü alarak haşlayın."
+            "en": "Cut the lamb into 2 cm cubes and chop the onion. Put both in a pot with the water, bring to a boil, and skim the grey foam as it rises, 3–4 minutes, until the surface looks clear.",
+            "tr": "Kuzuyu 2 cm küp doğrayın, soğanı doğrayın. İkisini suyla tencereye koyup kaynatın; yükselen gri köpüğü 3–4 dakika, yüzey berraklaşana kadar alın."
           },
-          "minutes": 35
+          "minutes": 8
         },
         {
           "text": {
-            "en": "Whisk the flour with a little cold water, then add the yolk and lemon juice.",
-            "tr": "Unu ayrı bir kapta soğuk suyla açın, yumurta sarısı ve limon sıkın."
+            "en": "Salt lightly, lower to a gentle simmer, and cook 30–35 minutes, until a fork slides into a cube with almost no resistance and the meat looks just ready to flake. Skim once or twice more if foam returns.",
+            "tr": "Hafif tuzlayıp ateşi kısın; 30–35 dakika, çatal bir küpe neredeyse direnmeden girene ve et neredeyse dağılacak kadar yumuşayana kadar pişirin. Köpük yeniden çıkarsa bir iki kez daha alın."
+          },
+          "minutes": 32
+        },
+        {
+          "text": {
+            "en": "In a bowl, whisk the flour with 4–5 tablespoons of cold water until smooth, then whisk in the egg yolk and the lemon juice. The mix should be pourable, with no flour lumps.",
+            "tr": "Bir kasede unu 4–5 yemek kaşığı soğuk suyla pürüzsüz açın, ardından yumurta sarısı ve limon suyunu çırparak katın. Dökülebilir olmalı, un topağı kalmamalıdır."
           },
           "minutes": 4
         },
         {
           "text": {
-            "en": "Temper the liaison with hot broth, stir it in, and let it come up once.",
-            "tr": "Sıcak sudan bir kepçe alıp terbiyeyi ılın, tencereye karıştırın. Bir taşım kaynatın."
+            "en": "Ladle a scoop of the hot broth into the flour mix, whisking hard, then a second scoop, until it feels warm. Take the pot down to a bare tremble, stir the liaison in a thin stream, and let it come up just once — a single gentle bubble is enough. Stir 2–3 minutes until the broth looks silky and lightly coats a spoon. Do not boil hard or the yolk will scramble. Taste, and add salt and black pepper.",
+            "tr": "Sıcak sudan bir kepçe alıp hızla çırparak una katın, ardından bir kepçe daha; karışım ınıncaya kadar. Tencereyi çok hafif ürpertiye indirip terbiyeyi ince şerit halinde yedirin ve bir kez, usulca bir kabarcık yeter, taşırın. 2–3 dakika, su ipeksi görünüp kaşığı hafif kaplayana kadar karıştırın. Güçlü kaynatmayın, yoksa sarı pıhtılaşır. Tuz ve karabiberle tadına bakın."
           },
           "minutes": 6
         },
         {
           "text": {
-            "en": "Heat the butter with paprika and spoon it over the soup.",
-            "tr": "Tereyağını toz biberle kızdırıp çorbanın üzerine gezdirin."
+            "en": "Heat the butter in a small pan until it foams, stir in the paprika, swirl 5–10 seconds until the fat turns red, and pull it off before the spice darkens. Spoon this over each bowl. Tip: if the soup tightens as it stands, loosen with a little of the cooking liquid or hot water, and reheat without letting it boil hard.",
+            "tr": "Tereyağını küçük tavada köpürene kadar ısıtın, toz biberi katıp 5–10 saniye, yağ kırmızıya dönene kadar çevirin ve baharat kararmadan alın. Her kâsenin üzerine gezdirin. İpucu: bekleyince koyulaşırsa biraz haşlama suyu veya sıcak suyla açın; ısıtırken güçlü kaynatmayın."
           },
           "minutes": 3
         }
@@ -30987,6 +31083,10 @@
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "dugun-corbasi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -31003,8 +31103,8 @@
       },
       "nativeName": "Tavuk suyu çorbası",
       "summary": {
-        "en": "Chicken thighs make their own broth, then vermicelli is dropped in. Lemon and pepper wait on the table.",
-        "tr": "Tavuk but suyu kendi etiyle pişer, içine şehriye salınır. Limon ve karabiber sofrada durur."
+        "en": "Chicken thighs simmer with carrot and onion until the meat leaves the bone and makes its own broth; vermicelli is then cooked in that liquid and the shredded meat is returned. Lemon and black pepper wait at the table.",
+        "tr": "Tavuk but havuç ve soğanla, et kemikten ayrılıp kendi suyunu bırakana kadar pişer; şehriye o suda yumuşar, didiklenmiş et geri konur. Limon ve karabiber sofrada durur."
       },
       "country": "TR",
       "category": "dinner",
@@ -31030,25 +31130,31 @@
         {
           "id": "chicken",
           "name": {
-            "en": "Chicken thighs",
-            "tr": "Tavuk but"
+            "en": "Chicken",
+            "tr": "Tavuk"
           },
           "quantity": 500,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "bone-in thighs, skin on or off",
+            "tr": "kemikli but, derili veya derisiz"
+          },
           "trAliasCurated": true
         },
         {
           "id": "vermicelli",
           "name": {
             "en": "Vermicelli",
-            "tr": "Şehriye"
+            "tr": "Tel şehriye"
           },
           "quantity": 60,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "thin tel şehriye",
+            "tr": "ince tel şehriye"
+          },
           "trAliasCurated": true
         },
         {
@@ -31060,7 +31166,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "peeled and cut into thick coins",
+            "tr": "soyulmuş, kalın halka doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -31072,7 +31181,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "peeled and halved",
+            "tr": "soyulmuş, ikiye bölünmüş"
+          },
           "trAliasCurated": true
         },
         {
@@ -31084,7 +31196,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into wedges",
+            "tr": "dilimlenmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -31112,7 +31227,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -31127,29 +31242,36 @@
       "steps": [
         {
           "text": {
-            "en": "Boil the chicken, carrot and onion, and skim the foam.",
-            "tr": "Tavuğu, havucu ve soğanı suda kaynatın. Köpüğünü alın."
+            "en": "Put the chicken, carrot, onion, and water in a pot. Bring to a boil over medium-high heat and skim the grey foam for 2–3 minutes, until the surface looks reasonably clear.",
+            "tr": "Tavuk, havuç, soğan ve suyu tencereye koyun. Orta-yüksek ateşte kaynatın ve 2–3 dakika, yüzey oldukça berraklaşana kadar gri köpüğü alın."
           },
           "minutes": 8
         },
         {
           "text": {
-            "en": "When the meat leaves the bone, lift it out and shred it. Strain the vegetables.",
-            "tr": "Et kemikten ayrılacak kadar pişince çıkarın, didikleyin. Sebzeleri süzün."
+            "en": "Salt lightly, lower to a gentle simmer, and cook 20–25 minutes, until the meat pulls away from the bone with a fork and the broth smells of chicken, not raw. Lift the chicken out and let it cool just enough to handle.",
+            "tr": "Hafif tuzlayıp ateşi kısın; 20–25 dakika, et çatalla kemikten ayrılana ve su tavuk kokana, çiğ kalmayana kadar pişirin. Tavuğu çıkarıp ele gelebilecek kadar soğutun."
           },
-          "minutes": 20
+          "minutes": 22
         },
         {
           "text": {
-            "en": "Drop the vermicelli into the hot broth and return the shredded meat when it is tender.",
-            "tr": "Sıcak suya şehriyeyi salın, yumuşayınca didiklenmiş eti geri koyun."
+            "en": "Shred the meat into bite-size strands, discarding the bones and any large pieces of skin or cartilage. Strain the broth, discarding the spent onion (keep the carrot if you like it in the bowl), and return the clear broth to the pot.",
+            "tr": "Eti lokmalık tellere didikleyin; kemikleri ve iri deri veya kıkırdak parçalarını atın. Suyu süzün, haşlanmış soğanı atın (havucu kâsede istiyorsanız bırakın) ve berrak suyu tencereye geri alın."
+          },
+          "minutes": 5
+        },
+        {
+          "text": {
+            "en": "Bring the broth back to a simmer, drop in the vermicelli, and cook 8–10 minutes, stirring so it does not clump, until the threads are tender. Return the shredded chicken to warm through for 1 minute. Taste for salt.",
+            "tr": "Suyu yeniden hafif kaynatın, şehriyeyi salıp 8–10 dakika, topaklanmaması için karıştırarak ipler yumuşayana kadar pişirin. Didiklenmiş eti 1 dakika ısınması için geri koyun. Tuzunu tadın."
           },
           "minutes": 10
         },
         {
           "text": {
-            "en": "Finish with salt, pepper and lemon.",
-            "tr": "Tuz, karabiber ve limonla kapatın."
+            "en": "Ladle into bowls, grind black pepper over the top, and put the lemon wedges on the table. Tip: if you hold the soup, cook the vermicelli just shy of tender — it continues to soften in the hot broth.",
+            "tr": "Kâselere alın, üzerine karabiber çekin, limon dilimlerini sofraya koyun. İpucu: çorbayı bekletecekseniz şehriyeyi tam yumuşamadan bir derece eksik bırakın; sıcak suda yumuşamaya devam eder."
           },
           "minutes": 2
         }
@@ -31158,6 +31280,10 @@
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "tavuk-suyu-corbasi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -31174,8 +31300,8 @@
       },
       "nativeName": "Yeşil mercimek çorbası",
       "summary": {
-        "en": "Green lentils stay partly whole with carrot and potato. It is a separate bowl from the red lentil soup.",
-        "tr": "Yeşil mercimek havuç ve patatesle dağılmadan pişer. Kırmızı mercimek çorbasından ayrı, daha taneli bir kase."
+        "en": "Green lentils simmer with carrot and potato until the lentils are tender but still hold their shape — a separate, grainier bowl from red lentil soup. Cumin is stirred in at the end.",
+        "tr": "Yeşil mercimek havuç ve patatesle, taneler yumuşayıp biçimini koruyana kadar pişer; kırmızı mercimek çorbasından ayrı, daha taneli bir kâse. Kimyon sonda karıştırılır."
       },
       "country": "TR",
       "category": "dinner",
@@ -31211,7 +31337,10 @@
           "quantity": 250,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "green lentils, rinsed, not the red kind",
+            "tr": "yeşil mercimek, yıkanmış, kırmızı mercimek değil"
+          },
           "trAliasCurated": true
         },
         {
@@ -31223,7 +31352,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "medium, finely chopped",
+            "tr": "orta boy, ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -31235,7 +31367,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "peeled and diced",
+            "tr": "soyulmuş, küp doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -31247,7 +31382,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "peeled and diced into 1 cm cubes",
+            "tr": "soyulmuş, 1 cm küp"
+          },
           "trAliasCurated": true
         },
         {
@@ -31295,7 +31433,10 @@
           "quantity": 1400,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -31314,29 +31455,36 @@
       "steps": [
         {
           "text": {
-            "en": "Soften the onion and carrot in olive oil, then cook the tomato paste for a minute.",
-            "tr": "Soğanı ve havucu zeytinyağında yumuşatın, salçayı bir dakika çevirin."
+            "en": "Rinse the green lentils in a sieve under cold water until the water runs almost clear. Finely chop the onion. Peel the carrot and potato and cut them into 1 cm dice so they soften at the same pace.",
+            "tr": "Yeşil mercimeği süzgeçte soğuk suyun altında, suyu neredeyse berraklaşana kadar yıkayın. Soğanı ince doğrayın. Havuç ve patatesi soyup aynı anda yumuşasınlar diye 1 cm küp doğrayın."
           },
           "minutes": 8
         },
         {
           "text": {
-            "en": "Add the rinsed green lentils, diced potato and water.",
-            "tr": "Yıkanmış yeşil mercimeği, küp patatesi ve suyu ekleyin."
+            "en": "Warm the olive oil in a medium pot over medium heat. Soften the onion and carrot 5–6 minutes, until the onion is translucent and the carrot has lost its raw crunch at the edges.",
+            "tr": "Zeytinyağını orta boy tencerede orta ateşte ısıtın. Soğan ve havucu 5–6 dakika, soğan saydamlaşıp havucun kenarı çiğ çıtırlığını yitirene kadar yumuşatın."
           },
-          "minutes": 3
+          "minutes": 6
         },
         {
           "text": {
-            "en": "Stop when the lentils are tender but still hold their shape.",
-            "tr": "Mercimek tanesi dişe gelir ama dağılmaz haldeyken ateşi kapatın."
+            "en": "Stir in the tomato paste and cook 1 minute, until it darkens and smells sweet.",
+            "tr": "Salçayı katıp 1 dakika, koyulaşıp tatlı kokana kadar karıştırın."
+          },
+          "minutes": 2
+        },
+        {
+          "text": {
+            "en": "Add the rinsed lentils, the diced potato, the hot water, and a good pinch of salt. Bring to a boil, skim any foam, then simmer gently, lid slightly ajar, 25–28 minutes, until a lentil is tender all the way through but still holds its shape — it should not collapse into a puree. If the liquid drops too low, add a splash of hot water.",
+            "tr": "Yıkanmış mercimeği, küp patatesi, sıcak suyu ve iyi bir tutam tuzu ekleyin. Kaynatıp köpüğünü alın, ardından kapağı aralık, kısık ateşte 25–28 dakika, mercimek içi yumuşayıp biçimini koruyana kadar pişirin — püreye dönmemelidir. Su çok inerse bir kepçe sıcak su ekleyin."
           },
           "minutes": 28
         },
         {
           "text": {
-            "en": "Stir in the cumin and salt.",
-            "tr": "Kimyonu ve tuzu karıştırın."
+            "en": "Stir in the cumin, taste for salt, and let it sit off the heat 2 minutes so the spice blooms. Tip: this soup should stay grainy; if you accidentally overcook it, do not blend — loosen with water and call it a thicker bowl. A squeeze of lemon at the table is welcome.",
+            "tr": "Kimyonu karıştırın, tuzunu tadın ve baharat açılsın diye 2 dakika ateşten uzak bekletin. İpucu: bu çorba taneli kalmalıdır; fazla pişerse blenderdan geçirmeyin, suyla açıp daha koyu bir kâse deyin. Sofrada limon sıkmak yakışır."
           },
           "minutes": 2
         }
@@ -31345,6 +31493,10 @@
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "yesil-mercimek-corbasi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -31361,8 +31513,8 @@
       },
       "nativeName": "Sebze çorbası",
       "summary": {
-        "en": "Carrot, courgette and tomato are cut small and simmered in olive oil until the broth tastes of the vegetables.",
-        "tr": "Havuç, kabak, patates ve domates küçük küp doğranır, zeytinyağında kendi suyunu bırakır."
+        "en": "Carrot, courgette, potato and tomato are cut small and simmered in olive oil and water until a knife slips through and the broth tastes of the vegetables. Chopped parsley finishes the bowl.",
+        "tr": "Havuç, kabak, patates ve domates küçük doğranır, zeytinyağı ve suda bıçak kayana ve su sebze tadı alıncaya kadar pişer. Kıyılmış maydanoz kâseyi tamamlar."
       },
       "country": "TR",
       "category": "dinner",
@@ -31378,6 +31530,7 @@
       "cookMinutes": 25,
       "totalMinutes": 40,
       "tags": [
+        "potato",
         "stew"
       ],
       "trDogfoodScore": 80,
@@ -31398,7 +31551,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "peeled and cut into 1 cm cubes",
+            "tr": "soyulmuş, 1 cm küp"
+          },
           "trAliasCurated": true
         },
         {
@@ -31410,7 +31566,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into 1 cm cubes, no need to peel",
+            "tr": "1 cm küp, soymaya gerek yok"
+          },
           "trAliasCurated": true
         },
         {
@@ -31422,7 +31581,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "peeled and cut into 1 cm cubes",
+            "tr": "soyulmuş, 1 cm küp"
+          },
           "trAliasCurated": true
         },
         {
@@ -31434,7 +31596,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "ripe, chopped",
+            "tr": "olgun, doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -31446,7 +31611,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "medium, finely chopped",
+            "tr": "orta boy, ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -31470,7 +31638,10 @@
           "quantity": 10,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "leaves, roughly chopped",
+            "tr": "yaprak, irice kıyılmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -31482,7 +31653,10 @@
           "quantity": 1200,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -31498,7 +31672,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -31513,29 +31687,36 @@
       "steps": [
         {
           "text": {
-            "en": "Cook the onion in olive oil, then add the carrot and potato for a few minutes.",
-            "tr": "Soğanı zeytinyağında çevirin, havuç ve patatesi ekleyip birkaç dakika daha kavurun."
+            "en": "Finely chop the onion. Peel the carrot and potato and cut them, with the courgette, into even 1 cm cubes so they finish together. Chop the tomatoes and the parsley.",
+            "tr": "Soğanı ince doğrayın. Havuç ve patatesi soyup kabakla birlikte, aynı anda bitsinler diye eşit 1 cm küp doğrayın. Domatesi ve maydanozu doğrayın."
           },
-          "minutes": 8
+          "minutes": 10
         },
         {
           "text": {
-            "en": "Add the chopped tomato and courgette with the water and salt.",
-            "tr": "Doğranmış domates ve kabağı, suyu ve tuzu katın."
+            "en": "Warm the olive oil in a medium pot over medium heat. Soften the onion 3–4 minutes, until translucent.",
+            "tr": "Zeytinyağını orta boy tencerede orta ateşte ısıtın. Soğanı 3–4 dakika saydamlaşana kadar yumuşatın."
           },
           "minutes": 4
         },
         {
           "text": {
-            "en": "Simmer until a knife slips through the vegetables.",
-            "tr": "Sebzeler bıçakla dağılacak kadar yumuşayana kadar pişirin."
+            "en": "Add the carrot and potato and stir 3–4 minutes more, until the edges look slightly glossy and the raw smell has faded.",
+            "tr": "Havuç ve patatesi ekleyip 3–4 dakika daha, kenarları hafif parlayıp çiğ kokusu azalana kadar karıştırın."
           },
-          "minutes": 22
+          "minutes": 4
         },
         {
           "text": {
-            "en": "Finish with parsley and pepper.",
-            "tr": "Maydanoz ve karabiberle kapatın."
+            "en": "Add the tomato and courgette, the hot water, and a good pinch of salt. Bring to a boil, then simmer gently 18–20 minutes, until a knife slips through the potato and carrot with no resistance and the broth tastes clearly of the vegetables, not of raw water.",
+            "tr": "Domates ve kabağı, sıcak suyu ve iyi bir tutam tuzu ekleyin. Kaynatıp ardından kısık ateşte 18–20 dakika, bıçak patates ve havuca direnmeden girene ve su çiğ su değil, açıkça sebze tadı alıncaya kadar pişirin."
+          },
+          "minutes": 20
+        },
+        {
+          "text": {
+            "en": "Stir in the black pepper and most of the parsley. Taste for salt. Ladle into bowls and scatter the remaining parsley on top. Tip: a drizzle of olive oil on each bowl at the table is enough richness; do not blend this soup — the cubes are the point.",
+            "tr": "Karabiberi ve maydanozun çoğunu karıştırın. Tuzunu tadın. Kâselere alıp kalan maydanozu üstüne serpin. İpucu: sofrada her kâseye bir gezdirme zeytinyağı yeterince zenginlik katar; bu çorbayı blenderdan geçirmeyin — küpler asıl iştir."
           },
           "minutes": 2
         }
@@ -31544,6 +31725,10 @@
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "sebze-corbasi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -31560,8 +31745,8 @@
       },
       "nativeName": "İşkembe çorbası",
       "summary": {
-        "en": "Tripe is simmered until tender and cut into strips. Garlic vinegar and pul biber sit beside the bowl.",
-        "tr": "İşkembe uzun süre haşlanır, ince şerit kesilir. Sarımsaklı sirke ve pul biber kasenin yanında durur."
+        "en": "Beef tripe is boiled once and that water is thrown away, then simmered in fresh water until a fork goes in and cut into thin strips. Crushed garlic with vinegar and lemon, and a pul biber butter, go on at the table.",
+        "tr": "İşkembe bir kez kaynatılıp o su dökülür, ardından temiz suda çatal girene kadar pişer ve ince şerit kesilir. Sarımsak, sirke ve limon, bir de pul biberli tereyağı sofrada eklenir."
       },
       "country": "TR",
       "category": "dinner",
@@ -31596,8 +31781,8 @@
           "unit": "g",
           "scaling": "linear",
           "note": {
-            "en": "well rinsed",
-            "tr": "iyice yıkanmış"
+            "en": "beef tripe, well rinsed and scrubbed",
+            "tr": "sığır işkembesi, iyice yıkanmış ve ovulmuş"
           },
           "trAliasCurated": true
         },
@@ -31610,7 +31795,10 @@
           "quantity": 4,
           "unit": "clove",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crushed to a paste",
+            "tr": "ezilerek ezme yapılmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -31658,7 +31846,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "juiced, plus extra wedges if you like",
+            "tr": "suyu sıkılmış, istenirse ekstra dilim"
+          },
           "trAliasCurated": true
         },
         {
@@ -31689,37 +31880,48 @@
       "steps": [
         {
           "text": {
-            "en": "Scrub the tripe, boil it once and throw that water away.",
-            "tr": "İşkembeyi bol suyla ovarak yıkayın, geniş bir tencerede kaynatıp ilk suyunu dökün."
+            "en": "Scrub the tripe under plenty of cold water, rubbing both sides, until it no longer feels slimy and any loose bits are gone, 3–4 minutes. Put it in a wide pot, cover with water, bring to a hard boil for 5 minutes, then drain and throw that first water away — it carries the strongest smell.",
+            "tr": "İşkembeyi bol soğuk suyun altında, her iki yüzünü ovuşturarak, kayganlık ve gevşek parçalar gidene kadar 3–4 dakika yıkayın. Geniş bir tencereye koyup suyla örtün, 5 dakika güçlü kaynatın, sonra süzüp ilk suyu dökün — en ağır koku bu sudadır."
           },
-          "minutes": 20
+          "minutes": 15
         },
         {
           "text": {
-            "en": "Cover with fresh water and simmer until a fork goes in. Cut it into thin strips.",
-            "tr": "Temiz suyla yeniden haşlayın. Çatal batınca çıkarıp ince şerit kesin."
+            "en": "Return the tripe to the pot, cover with the 1.8 litres of fresh water, and bring back to a simmer. Cook, partly covered, 50–60 minutes, until a fork goes into the thickest part with only light resistance and the tripe looks opaque and tender, not rubbery. Add a splash of water if the pot threatens to dry.",
+            "tr": "İşkembeyi tencereye geri koyun, 1,8 litre temiz suyla örtüp yeniden hafif kaynatın. Kapağı aralık, 50–60 dakika, çatal en kalın yere hafif dirençle girene ve işkembe mat, yumuşak, lastiksi değil görünene kadar pişirin. Tencere kuruyacak gibi olursa bir kepçe su ekleyin."
           },
           "minutes": 55
         },
         {
           "text": {
-            "en": "Return the strips to the broth and salt it.",
-            "tr": "Şeritleri kendi suyuna geri koyun, tuzlayın."
+            "en": "Lift the tripe out, let it cool just enough to handle, and cut it into thin strips about 5 mm wide. Taste a piece: it should be tender enough to chew easily. Return the strips to their own broth and salt the soup. Simmer 3–4 minutes more so the strips season through.",
+            "tr": "İşkembeyi çıkarıp ele gelebilecek kadar soğutun ve yaklaşık 5 mm genişliğinde ince şerit kesin. Bir parçayı tadın: kolay çiğnenecek kadar yumuşak olmalıdır. Şeritleri kendi suyuna geri koyun, çorbayı tuzlayın. Şeritler lezzet alsın diye 3–4 dakika daha pişirin."
+          },
+          "minutes": 8
+        },
+        {
+          "text": {
+            "en": "Crush the garlic to a paste with a pinch of salt, then stir in the vinegar and the lemon juice. In a small pan, heat the butter until it foams, add the pul biber, swirl 10 seconds until the fat turns red, and pull it off so the flakes do not blacken.",
+            "tr": "Sarımsağı bir tutam tuzla ezmeye getirin, ardından sirke ve limon suyunu karıştırın. Küçük tavada tereyağını köpürene kadar ısıtın, pul biberi katıp 10 saniye, yağ kırmızıya dönene kadar çevirin ve pul biber kararmasın diye tavayı alın."
           },
           "minutes": 5
         },
         {
           "text": {
-            "en": "Crush the garlic with vinegar and lemon. Warm the pul biber in butter. Both go on at the table.",
-            "tr": "Sarımsağı sirke ve limonla ezin. Pul biberi tereyağında kızdırın. İkisini de sofrada ekleyin."
+            "en": "Ladle the soup into bowls. Offer the garlic vinegar and the pul biber butter at the table so each person can sharpen and colour their own bowl; a lemon wedge on the side is welcome. Tip: a well-cleaned first boil is what keeps the soup mild — do not skip throwing that water away.",
+            "tr": "Çorbayı kâselere alın. Sarımsaklı sirkeyi ve pul biberli yağı sofrada sunun, herkes kendi kâsesini kessin ve renklendirsin; yanında limon dilimi yakışır. İpucu: çorbanın ağır olmaması iyi yapılan ilk kaynatmaya bağlıdır — o suyu dökmeyi atlamayın."
           },
-          "minutes": 5
+          "minutes": 2
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "iskembe-corbasi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
