@@ -243,6 +243,8 @@ ADD = {
     "ghapama": frozenset({"bake"}),
     # Lamb under a yoghurt custard; the summary avoids "oven" and "bake".
     "tave-kosi": frozenset({"bake"}),
+    # Beef cooked in butter until the juices dry; the summary avoids "fried".
+    "sac-kavurma": frozenset({"fry"}),
 }
 
 
