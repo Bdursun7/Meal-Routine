@@ -247,6 +247,8 @@ ADD = {
     "sac-kavurma": frozenset({"fry"}),
     # Floured liver turned in hot oil; the summary and name avoid "fried".
     "arnavut-cigeri": frozenset({"fry"}),
+    # Vegetables cooked in oil then folded into tomato sauce; summary avoids "fried".
+    "saksuka": frozenset({"fry"}),
 }
 
 
