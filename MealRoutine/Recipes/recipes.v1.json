@@ -61758,12 +61758,15 @@
           "id": "peppers",
           "name": {
             "en": "Small peppers",
-            "tr": "Dolmalık biber"
+            "tr": "Küçük biber"
           },
           "quantity": 8,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "lids cut, seeded",
+            "tr": "kapakları kesilmiş, çekirdeği alınmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -61775,7 +61778,10 @@
           "quantity": 150,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "rinsed",
+            "tr": "yıkanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -61787,7 +61793,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -61799,7 +61808,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -61823,19 +61835,25 @@
           "quantity": 15,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
           "id": "mint",
           "name": {
-            "en": "Mint",
-            "tr": "Nane"
+            "en": "Fresh mint",
+            "tr": "Taze nane"
           },
           "quantity": 10,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -61858,7 +61876,7 @@
           },
           "quantity": 1,
           "unit": "tsp",
-          "scaling": "damped",
+          "scaling": "linear",
           "note": null,
           "trAliasCurated": true
         },
@@ -61871,7 +61889,10 @@
           "quantity": 300,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -61890,37 +61911,48 @@
       "steps": [
         {
           "text": {
-            "en": "Cook onion, pine nuts and rinsed rice in half the olive oil for a few minutes. Season with herbs, tomato, sugar and salt. The rice stays firm.",
-            "tr": "Soğan, fıstık ve yıkanmış pirinci zeytinyağının yarısında birkaç dakika çevirin. Ot, domates, şeker ve tuz ekleyin. Pirinç diri kalır."
+            "en": "Rinse the rice until the water runs clearer and drain it well. Finely chop the onion, tomato, parsley and mint. Cut lids from the peppers and seed them, keeping the shells intact.",
+            "tr": "Pirinci suyu açılana kadar yıkayıp iyice süzün. Soğan, domates, maydanoz ve naneyi ince doğrayın. Biberlerin kapaklarını kesip çekirdeklerini alın, kabukları bütün kalsın."
           },
           "minutes": 12
         },
         {
           "text": {
-            "en": "Cut lids from the peppers, seed them and fill loosely.",
-            "tr": "Biberlerin kapaklarını kesin, çekirdeklerini alın, gevşek doldurun."
+            "en": "Warm half the olive oil in a pan over medium heat and soften the onion 4 minutes. Add the pine nuts and cook 1–2 minutes, until they just colour. Stir in the rice 2 minutes, until the grains look coated and still firm. Take the pan off the heat and mix in the tomato, herbs, sugar and a pinch of salt. The filling should taste seasoned; the rice stays raw.",
+            "tr": "Zeytinyağının yarısını bir tavada orta ateşte ısıtıp soğanı 4 dakika yumuşatın. Çam fıstığını ekleyip 1–2 dakika, henüz renk alana kadar pişirin. Pirinci 2 dakika, taneler yağlansın ama sert kalsın diye çevirin. Ateşten alıp domates, otlar, şeker ve bir tutam tuzu karıştırın. İçin tadı yerinde olmalı; pirinç çiğ kalır."
           },
-          "minutes": 12
+          "minutes": 10
         },
         {
           "text": {
-            "en": "Stand them in a pot with the remaining oil and water.",
-            "tr": "Kalan yağ ve suyla tencereye dik dizin."
+            "en": "Fill the peppers loosely, leaving a little room at the top for the rice to swell, and set the lids back on. Stand them upright in a pot, packed so they support each other. Pour in the remaining oil and the 300 ml of hot water; the liquid should come a short way up the peppers, not cover them.",
+            "tr": "Biberleri, pirincin şişmesi için üstte biraz boşluk bırakarak, gevşek doldurup kapaklarını kapatın. Tencerede, birbirine yaslanacak şekilde dik durdurun. Kalan yağ ve 300 ml sıcak suyu ekleyin; su biberlerin birazını örtmelidir, tamamen değil."
           },
-          "minutes": 5
+          "minutes": 8
         },
         {
           "text": {
-            "en": "Cover and braise until the rice inside is cooked.",
-            "tr": "Kapatıp içindeki pirinç pişene kadar pişirin."
+            "en": "Bring to a gentle simmer, cover tightly, and braise on medium-low 35–40 minutes, until the peppers are soft and a grain of rice in the centre is tender. Leave off the heat, covered, 10 minutes so the filling settles.",
+            "tr": "Hafif kaynamaya getirip sıkı kapatın, orta-kısık ateşte 35–40 dakika pişirin; biberler yumuşak, ortadan bir pirinç tanesi pişmiş olsun. Ateşten alıp kapağı kapalı 10 dakika bekletin, iç otursun."
           },
-          "minutes": 35
+          "minutes": 40
+        },
+        {
+          "text": {
+            "en": "Serve warm or at room temperature, with a little of the oil. Tip: packing the peppers tightly keeps them standing, and a loose fill is what lets the rice cook; if you pack the rice hard the centres stay chalky.",
+            "tr": "Ilık veya oda sıcaklığında, yağıyla servis edin. İpucu: biberleri sıkı yerleştirmek dik tutar, gevşek dolgu pirincin pişmesini sağlar; içe bastırırsanız orta un gibi kalır."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "zeytinyagli-biber-dolmasi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -61975,7 +62007,10 @@
           "quantity": 4,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hollowed, walls kept intact",
+            "tr": "içi oyulmuş, duvarları bütün"
+          },
           "trAliasCurated": true
         },
         {
@@ -61987,7 +62022,10 @@
           "quantity": 120,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "rinsed",
+            "tr": "yıkanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -61999,7 +62037,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "grated",
+            "tr": "rende"
+          },
           "trAliasCurated": true
         },
         {
@@ -62011,19 +62052,25 @@
           "quantity": 20,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
           "id": "mint",
           "name": {
-            "en": "Mint",
-            "tr": "Nane"
+            "en": "Fresh mint",
+            "tr": "Taze nane"
           },
           "quantity": 10,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -62046,7 +62093,7 @@
           },
           "quantity": 1,
           "unit": "tsp",
-          "scaling": "damped",
+          "scaling": "linear",
           "note": null,
           "trAliasCurated": true
         },
@@ -62071,7 +62118,10 @@
           "quantity": 250,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -62090,37 +62140,48 @@
       "steps": [
         {
           "text": {
-            "en": "Hollow the courgettes with a corer, keeping the walls intact.",
-            "tr": "Kabakları oymacıyla için, duvarları bozmadan boşaltın."
+            "en": "Rinse the rice and drain it. Trim the ends of the courgettes and hollow them with a corer, leaving walls about 5–7 mm thick so they hold. Grate the onion and chop the dill and mint.",
+            "tr": "Pirinci yıkayıp süzün. Kabakların uçlarını kesin, içlerini bir oyacakla, duvarlar 5–7 mm kalacak şekilde oyunun, şekil bozulmasın. Soğanı rendeleyin, dereotu ve naneyi doğrayın."
           },
           "minutes": 12
         },
         {
           "text": {
-            "en": "Mix rice, grated onion, dill, mint, salt, sugar and half the oil.",
-            "tr": "Pirinç, rendelenmiş soğan, dereotu, nane, tuz, şeker ve yağın yarısını karıştırın."
+            "en": "Mix the rice with the grated onion, dill, mint, sugar, a pinch of salt, and half the olive oil. Taste the raw filling for salt — it should be seasoned, with the rice still firm.",
+            "tr": "Pirinci rende soğan, dereotu, nane, şeker, bir tutam tuz ve zeytinyağının yarısıyla karıştırın. Çiğ için tuzunu tadın — tadı yerinde, pirinç hâlâ sert olmalı."
+          },
+          "minutes": 5
+        },
+        {
+          "text": {
+            "en": "Fill the courgettes loosely, leaving a little room for the rice to swell. Lay them in a pot in a single layer. Add the remaining oil, the 250 ml of hot water, and the juice of half the lemon. The liquid should come part-way up the sides.",
+            "tr": "Kabakları, pirincin şişmesi için biraz boşluk bırakarak, gevşek doldurun. Tencereye tek kat dizin. Kalan yağ, 250 ml sıcak su ve yarım limonun suyunu ekleyin. Su yanlarını kısmen örtmelidir."
           },
           "minutes": 8
         },
         {
           "text": {
-            "en": "Fill loosely. Lay them in a pot with the remaining oil, lemon and water.",
-            "tr": "Gevşek doldurun. Kalan yağ, limon ve suyla tencereye yatırın."
+            "en": "Bring to a gentle simmer, cover, and braise on medium-low 30–35 minutes, until the courgettes are tender but still hold and a grain of rice in the centre is cooked. Leave off the heat, covered, 10 minutes. Squeeze in the rest of the lemon if it needs brightness.",
+            "tr": "Hafif kaynamaya getirip kapağı kapatın, orta-kısık ateşte 30–35 dakika pişirin; kabaklar yumuşak ama şeklini korusun, ortadan bir pirinç tanesi pişmiş olsun. Ateşten alıp kapağı kapalı 10 dakika bekletin. Gerekirse kalan limonu sıkın."
           },
-          "minutes": 6
+          "minutes": 35
         },
         {
           "text": {
-            "en": "Cover and braise until the rice is cooked.",
-            "tr": "Kapatıp pirinç pişene kadar pişirin."
+            "en": "Serve warm or at room temperature. Tip: thin walls collapse, thick ones stay raw in the middle; a loose fill and the lemon at the end keep this a light olive-oil plate, not a mash.",
+            "tr": "Ilık veya oda sıcaklığında servis edin. İpucu: ince duvar çöker, kalını ortadan çiğ kalır; gevşek dolgu ve sonda limon bunu hafif bir zeytinyağlı tabak tutar, ezme değil."
           },
-          "minutes": 35
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "zeytinyagli-kabak-dolmasi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -62137,7 +62198,7 @@
       },
       "nativeName": "Zeytinyağlı patlıcan dolması",
       "summary": {
-        "en": "Small aubergines stuffed with onion rice and currant-free herbs, braised in olive oil. Not the meaty karnıyarık.",
+        "en": "Small aubergines stuffed with onion rice and herbs, braised in olive oil. Not the meaty karnıyarık.",
         "tr": "Küçük patlıcanlar soğanlı pirinç ve otla doldurulup zeytinyağında pişer. Kıymalı karnıyarık değildir."
       },
       "country": "TR",
@@ -62175,7 +62236,10 @@
           "quantity": 8,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "a pocket cut in each",
+            "tr": "her birine cep açılmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -62187,7 +62251,10 @@
           "quantity": 150,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "rinsed",
+            "tr": "yıkanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -62199,7 +62266,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -62211,7 +62281,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -62223,19 +62296,25 @@
           "quantity": 15,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
           "id": "mint",
           "name": {
-            "en": "Mint",
-            "tr": "Nane"
+            "en": "Fresh mint",
+            "tr": "Taze nane"
           },
           "quantity": 10,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -62258,7 +62337,7 @@
           },
           "quantity": 1,
           "unit": "tsp",
-          "scaling": "damped",
+          "scaling": "linear",
           "note": null,
           "trAliasCurated": true
         },
@@ -62271,7 +62350,10 @@
           "quantity": 300,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -62290,37 +62372,48 @@
       "steps": [
         {
           "text": {
-            "en": "Cut a pocket in each aubergine. Salt and set aside.",
-            "tr": "Her patlıcana bir cep açın. Tuzlayıp bekletin."
+            "en": "Rinse the rice and drain it. Cut a pocket in each small aubergine, salt the cuts, and set them aside 10 minutes. Finely chop the onions, tomatoes, parsley and mint. Wipe the salt and any moisture from the aubergines.",
+            "tr": "Pirinci yıkayıp süzün. Küçük patlıcanların her birine bir cep açıp kesikleri tuzlayın, 10 dakika bekletin. Soğan, domates, maydanoz ve naneyi ince doğrayın. Patlıcanların tuzunu ve nemini silin."
           },
-          "minutes": 10
+          "minutes": 12
         },
         {
           "text": {
-            "en": "Cook onion and rice in half the oil for a few minutes. Mix in tomato, herbs, sugar and salt.",
-            "tr": "Soğan ve pirinci yağın yarısında birkaç dakika çevirin. Domates, ot, şeker ve tuzu katın."
+            "en": "Warm half the olive oil in a pan over medium heat and soften the onion 5 minutes. Stir in the rice 2 minutes, until the grains are coated and still firm. Take the pan off the heat and mix in the tomato, herbs, sugar and a pinch of salt.",
+            "tr": "Zeytinyağının yarısını bir tavada orta ateşte ısıtıp soğanı 5 dakika yumuşatın. Pirinci 2 dakika, taneler yağlansın ama sert kalsın diye çevirin. Ateşten alıp domates, otlar, şeker ve bir tutam tuzu karıştırın."
           },
-          "minutes": 10
+          "minutes": 8
         },
         {
           "text": {
-            "en": "Fill the aubergines loosely and pack them in a pot with the remaining oil and water.",
-            "tr": "Gevşek doldurup kalan yağ ve suyla tencereye dizin."
+            "en": "Fill the pockets loosely. Pack the aubergines tightly in a pot, pour in the remaining oil and the 300 ml of hot water, and weight them with a small plate so they stay submerged at the sides.",
+            "tr": "Cepeleri gevşek doldurun. Patlıcanları tencereye sıkı yerleştirip kalan yağ ve 300 ml sıcak suyu ekleyin, yanları suda kalsın diye üzerlerine küçük bir tabak koyun."
           },
-          "minutes": 10
+          "minutes": 6
         },
         {
           "text": {
-            "en": "Weight them with a plate, cover and braise until the rice is cooked.",
-            "tr": "Bir tabakla bastırıp kapatın, pirinç pişene kadar pişirin."
+            "en": "Cover and braise on medium-low 35–40 minutes, until the aubergines are soft all the way through and a grain of rice in the centre is tender. Leave off the heat, covered, 10 minutes.",
+            "tr": "Kapağı kapatıp orta-kısık ateşte 35–40 dakika pişirin; patlıcanlar baştan sona yumuşak, ortadan bir pirinç tanesi pişmiş olsun. Ateşten alıp kapağı kapalı 10 dakika bekletin."
           },
           "minutes": 40
+        },
+        {
+          "text": {
+            "en": "Serve warm or at room temperature, with the oil. Tip: this is a rice filling in small whole aubergines, not the split, minced karnıyarık; a tight pack and a loose fill keep the rice cooking evenly.",
+            "tr": "Ilık veya oda sıcaklığında, yağıyla servis edin. İpucu: bu, küçük bütün patlıcana pirinç doldurulmuş bir dolmadır, yarılarak kıymalanan karnıyarık değil; sıkı yerleştirme ve gevşek iç, pirincin eşit pişmesini tutar."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "zeytinyagli-patlican-dolmasi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -62374,7 +62467,10 @@
           "quantity": 6,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "sliced into coins",
+            "tr": "halka"
+          },
           "trAliasCurated": true
         },
         {
@@ -62386,7 +62482,10 @@
           "quantity": 2,
           "unit": "clove",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "left whole, lightly crushed",
+            "tr": "bütün, hafif ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -62409,7 +62508,7 @@
           },
           "quantity": 1,
           "unit": "tsp",
-          "scaling": "damped",
+          "scaling": "linear",
           "note": null,
           "trAliasCurated": true
         },
@@ -62422,7 +62521,10 @@
           "quantity": 150,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -62441,37 +62543,48 @@
       "steps": [
         {
           "text": {
-            "en": "Slice the carrots into coins.",
-            "tr": "Havuçları yuvarlak dilimleyin."
+            "en": "Peel the carrots and slice them into coins about 7–8 mm thick. Lightly crush the garlic cloves, leaving them whole.",
+            "tr": "Havuçları soyup 7–8 mm kalınlığında halka doğrayın. Sarımsak dişlerini bütün bırakıp hafifçe ezin."
           },
-          "minutes": 8
+          "minutes": 6
         },
         {
           "text": {
-            "en": "Warm them in olive oil with garlic and sugar.",
-            "tr": "Sarımsak ve şekerle zeytinyağında çevirin."
+            "en": "Warm the olive oil in a wide pot over medium heat. Add the carrots, garlic and sugar and cook 4–5 minutes, stirring, until the carrots look glossy and the garlic smells sweet, not browned.",
+            "tr": "Zeytinyağını geniş bir tencerede orta ateşte ısıtın. Havuç, sarımsak ve şekeri ekleyip 4–5 dakika, havuçlar parlaya ve sarımsak tatlı kokana kadar, renk almadan çevirin."
           },
           "minutes": 5
         },
         {
           "text": {
-            "en": "Add water and salt and braise until tender with a little sauce left.",
-            "tr": "Su ve tuzu ekleyip az sos kalacak şekilde yumuşayana kadar pişirin."
+            "en": "Add the 150 ml of hot water and a pinch of salt. Cover and braise on medium-low 15–18 minutes, until a knife slips into a coin and a little sauce is left at the bottom, not a dry pan and not a soup.",
+            "tr": "150 ml sıcak su ve bir tutam tuzu ekleyin. Kapağı kapatıp orta-kısık ateşte 15–18 dakika pişirin; bıçak bir halkaya girsin, dipte biraz sos kalsın, kuru tava veya çorba olmasın."
           },
-          "minutes": 20
+          "minutes": 18
         },
         {
           "text": {
-            "en": "Serve warm.",
-            "tr": "Ilık servis edin."
+            "en": "Taste for salt and leave off the heat, covered, 5 minutes.",
+            "tr": "Tuzunu tadıp ateşten alarak kapağı kapalı 5 dakika bekletin."
           },
-          "minutes": 2
+          "minutes": 5
+        },
+        {
+          "text": {
+            "en": "Serve warm or at room temperature, with the oil. Tip: the pinch of sugar is traditional and keeps the carrot from tasting flat; this is an olive-oil plate, not carrot tarator with yogurt.",
+            "tr": "Ilık veya oda sıcaklığında, yağıyla servis edin. İpucu: bir tutam şeker gelenektendir ve havucun yavan düşmesini tutar; bu zeytinyağlı bir tabaktır, yoğurtlu havuç tarator değil."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "zeytinyagli-havuc.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -62488,7 +62601,7 @@
       },
       "nativeName": "Ispanak borani",
       "summary": {
-        "en": "Spinach cooked in a skillet, then folded with garlic yoghurt. A warm plate, separate from the olive-oil spinach.",
+        "en": "Spinach cooked in a skillet, then folded with garlic yogurt. A warm plate, separate from the olive-oil spinach.",
         "tr": "Ispanak tavada söndürülür, sarımsaklı yoğurtla karışır. Zeytinyağlı ıspanak yemeği değildir."
       },
       "country": "TR",
@@ -62525,7 +62638,10 @@
           "quantity": 500,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "washed, tough stems trimmed",
+            "tr": "yıkanmış, sert saplar ayıklanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -62537,13 +62653,16 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
-          "id": "yoghurt",
+          "id": "yogurt",
           "name": {
-            "en": "Yoghurt",
+            "en": "Yogurt",
             "tr": "Yoğurt"
           },
           "quantity": 300,
@@ -62561,7 +62680,10 @@
           "quantity": 2,
           "unit": "clove",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -62592,37 +62714,48 @@
       "steps": [
         {
           "text": {
-            "en": "Soften the onion in olive oil in a skillet. Add spinach and cook until it collapses.",
-            "tr": "Tavada soğanı zeytinyağında yumuşatın. Ispanağı ekleyip çökene kadar pişirin."
+            "en": "Wash the spinach and trim any tough stems. Finely chop the onion and crush the garlic.",
+            "tr": "Ispanağı yıkayıp sert saplarını ayıklayın. Soğanı ince doğrayın, sarımsağı ezin."
           },
-          "minutes": 10
+          "minutes": 6
         },
         {
           "text": {
-            "en": "Salt and squeeze off any watery liquid.",
-            "tr": "Tuzlayın, sulu geldiyse suyunu süzün."
+            "en": "Warm the olive oil in a skillet over medium heat and soften the onion 4–5 minutes, until translucent. Add the spinach in handfuls and cook 6–8 minutes, turning, until it has all collapsed and looks wilted, not watery. Salt it and, if a puddle has formed, tilt the pan and spoon the liquid off.",
+            "tr": "Zeytinyağını bir tavada orta ateşte ısıtıp soğanı 4–5 dakika camlaşana kadar yumuşatın. Ispanağı avuç avuç ekleyip 6–8 dakika, hepsi sönene kadar çevirin; sulu bir yığın olmasın. Tuzlayın, birikmiş su varsa tavayı yatırıp kaşıkla alın."
           },
-          "minutes": 3
+          "minutes": 12
         },
         {
           "text": {
-            "en": "Stir crushed garlic into the yoghurt.",
-            "tr": "Ezilmiş sarımsağı yoğurda karıştırın."
+            "en": "Crush the garlic into the yogurt with a pinch of salt and stir until smooth.",
+            "tr": "Sarımsağı bir tutam tuzla yoğurda ezip pürüzsüz karıştırın."
           },
           "minutes": 2
         },
         {
           "text": {
-            "en": "Fold the warm spinach through the yoghurt and serve.",
-            "tr": "Ilık ıspanağı yoğurda katıp servis edin."
+            "en": "Take the skillet off the heat and let the spinach stand 1 minute, then fold it through the yogurt so the plate is warm, not piping hot — boiling yogurt will split. Taste for salt.",
+            "tr": "Tavayı ateşten alıp ıspanağı 1 dakika bekletin, sonra yoğurda katın; tabak ılık olsun, kaynar değil — kaynayan yoğurt ayrılır. Tuzunu tadın."
           },
-          "minutes": 3
+          "minutes": 2
+        },
+        {
+          "text": {
+            "en": "Serve at once, still warm. Tip: squeeze or spoon off the spinach water or the borani turns thin; this is a skillet plate with yogurt, not the olive-oil spinach pot.",
+            "tr": "Hâlâ ılıkken hemen servis edin. İpucu: ıspanağın suyunu sıkmaz veya almazsanız borani incelir; bu yoğurtlu bir tava tabağıdır, zeytinyağlı ıspanak tenceresi değil."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "ispanak-borani.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -62639,7 +62772,7 @@
       },
       "nativeName": "Havuç tarator",
       "summary": {
-        "en": "Boiled carrots crushed with garlic yoghurt and walnuts. Served as a cold plate, not the Bulgarian soup.",
+        "en": "Boiled carrots crushed with garlic yogurt and walnuts. Served as a cold plate, not the Bulgarian soup.",
         "tr": "Haşlanmış havuç, sarımsaklı yoğurt ve cevizle ezilir. Soğuk bir meze tabağıdır, Bulgar çorbası değildir."
       },
       "country": "TR",
@@ -62680,9 +62813,9 @@
           "trAliasCurated": true
         },
         {
-          "id": "yoghurt",
+          "id": "yogurt",
           "name": {
-            "en": "Yoghurt",
+            "en": "Yogurt",
             "tr": "Yoğurt"
           },
           "quantity": 250,
@@ -62700,7 +62833,10 @@
           "quantity": 40,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "roughly chopped, some reserved to finish",
+            "tr": "iri doğranmış, bir kısmı sona"
+          },
           "trAliasCurated": true
         },
         {
@@ -62712,7 +62848,10 @@
           "quantity": 1,
           "unit": "clove",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -62743,37 +62882,48 @@
       "steps": [
         {
           "text": {
-            "en": "Boil the carrots until a knife slides in. Drain and cool.",
-            "tr": "Havuçları bıçak girene kadar haşlayın. Süzüp soğutun."
+            "en": "Peel the carrots if the skins are rough, or scrub them well. Boil them in salted water 12–15 minutes, until a knife slides in. Drain and leave until they are cool enough to handle.",
+            "tr": "Kabukları kaba ise havuçları soyun, değilse iyice ovun. Tuzlu suda 12–15 dakika, bıçak girene kadar haşlayın. Süzüp elle tutulacak kadar soğumaya bırakın."
           },
-          "minutes": 15
+          "minutes": 16
         },
         {
           "text": {
-            "en": "Crush them with a fork, leaving some texture.",
-            "tr": "Çatalla ezip bir miktar doku bırakın."
+            "en": "Crush the carrots with a fork, leaving some texture — this should not be a smooth puree. Roughly chop the walnuts.",
+            "tr": "Havuçları çatalla, biraz dokusu kalsın diye ezin — pürüzsüz püre olmasın. Cevizi iri doğrayın."
           },
           "minutes": 4
         },
         {
           "text": {
-            "en": "Stir in yoghurt, crushed garlic, chopped walnuts, olive oil and salt.",
-            "tr": "Yoğurt, ezilmiş sarımsak, doğranmış ceviz, zeytinyağı ve tuzu karıştırın."
+            "en": "Stir the yogurt with the crushed garlic, most of the walnuts, the olive oil and a pinch of salt, then fold in the carrot. Taste for salt.",
+            "tr": "Yoğurdu ezilmiş sarımsak, cevizin çoğu, zeytinyağı ve bir tutam tuzla karıştırıp havucu katın. Tuzunu tadın."
           },
-          "minutes": 4
+          "minutes": 3
         },
         {
           "text": {
-            "en": "Chill and serve as a cold plate.",
-            "tr": "Soğutup soğuk tabak olarak servis edin."
+            "en": "Chill at least 20 minutes, then finish with the remaining walnuts and a little more oil if it looks dry.",
+            "tr": "En az 20 dakika soğutup kalan ceviz ve, kuru duruyorsa, biraz daha yağla tamamlayın."
           },
-          "minutes": 5
+          "minutes": 20
+        },
+        {
+          "text": {
+            "en": "Serve as a cold plate. Tip: leave some bite in the carrot and the walnuts, and do not thin this into a soup — it is a meze, not the Bulgarian tarator.",
+            "tr": "Soğuk bir tabak olarak servis edin. İpucu: havuç ve cevizde biraz ısırık bırakın, bunu çorbaya inceltmeyin — bir mezedir, Bulgar taratoru değil."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "havuc-tarator.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -62790,7 +62940,7 @@
       },
       "nativeName": "Köz patlıcan salatası",
       "summary": {
-        "en": "Aubergines grilled over coals, then mashed with pepper, garlic and olive oil.",
+        "en": "Aubergines charred over coals, then mashed with pepper, garlic and olive oil.",
         "tr": "Közde közlenen patlıcan, biber, sarımsak ve zeytinyağıyla ezilir."
       },
       "country": "TR",
@@ -62852,7 +63002,10 @@
           "quantity": 2,
           "unit": "clove",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -62888,7 +63041,10 @@
           "quantity": 10,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -62907,29 +63063,36 @@
       "steps": [
         {
           "text": {
-            "en": "Grill the aubergines and pepper over coals, turning, until the skins blacken and the flesh collapses.",
-            "tr": "Patlıcan ve biberi közde, çevirerek, kabuk kararır ve içi çöker kadar közleyin."
+            "en": "Prick the aubergines in a few places so they do not burst. Set them and the pepper over coals, turning often, 15–20 minutes, until the skins are blackened all over and the flesh has collapsed and feels soft when pressed.",
+            "tr": "Patlıcanları birkaç yerden batırın, patlamasın. Onları ve biberi közün üzerinde, sık çevirerek, 15–20 dakika tutun; kabuklar her yandan kararsın, et çöksün, basınca yumuşak gelsin."
           },
-          "minutes": 18
+          "minutes": 20
         },
         {
           "text": {
-            "en": "Steam them in a covered bowl, then peel.",
-            "tr": "Kapalı bir kapta terletip kabuğunu soyun."
-          },
-          "minutes": 8
-        },
-        {
-          "text": {
-            "en": "Chop the flesh with garlic and parsley. Dress with olive oil, lemon and salt.",
-            "tr": "İçini sarımsak ve maydanozla doğrayın. Zeytinyağı, limon ve tuzla karıştırın."
+            "en": "Lift them into a bowl, cover, and leave 5 minutes so the skins loosen. Peel the aubergines and the pepper, discarding the seeds, and drain off any bitter juices.",
+            "tr": "Bir kaseye alıp kapatın, kabuklar gevşesin diye 5 dakika bekletin. Patlıcan ve biberi soyup çekirdeklerini atın, acı sularını süzün."
           },
           "minutes": 6
         },
         {
           "text": {
-            "en": "Serve at room temperature.",
-            "tr": "Oda sıcaklığında servis edin."
+            "en": "Chop the flesh roughly with the crushed garlic and parsley, leaving some texture — this should not be a smooth puree.",
+            "tr": "Eti ezilmiş sarımsak ve maydanozla irice doğrayın, biraz dokusu kalsın — pürüzsüz bir ezme olmasın."
+          },
+          "minutes": 3
+        },
+        {
+          "text": {
+            "en": "Dress with the olive oil, enough lemon to brighten it, and a pinch of salt. Taste and add more lemon if it is flat.",
+            "tr": "Zeytinyağı, canlandıracak kadar limon ve bir tutam tuzla soslayın. Tadına bakın, yavansa limon ekleyin."
+          },
+          "minutes": 2
+        },
+        {
+          "text": {
+            "en": "Serve at room temperature. Tip: the coals should blacken the skin completely or the flesh tastes raw; peel while still warm, and a rough chop is the salad, not a smooth dip.",
+            "tr": "Oda sıcaklığında servis edin. İpucu: köz kabuğu baştan sona karartmalı, yoksa et çiğ kokar; henüz ılıksa soyun, iri doğrama salatadır, pürüzsüz ezme değil."
           },
           "minutes": 1
         }
@@ -62938,6 +63101,10 @@
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "koz-patlican.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -62992,7 +63159,10 @@
           "quantity": 3,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into small even pieces",
+            "tr": "küçük, eşit parça"
+          },
           "trAliasCurated": true
         },
         {
@@ -63004,19 +63174,25 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into small even pieces",
+            "tr": "küçük, eşit parça"
+          },
           "trAliasCurated": true
         },
         {
           "id": "peppers",
           "name": {
             "en": "Green pepper",
-            "tr": "Sivri biber"
+            "tr": "Yeşil biber"
           },
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into small even pieces",
+            "tr": "küçük, eşit parça"
+          },
           "trAliasCurated": true
         },
         {
@@ -63028,7 +63204,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -63040,7 +63219,10 @@
           "quantity": 15,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -63083,42 +63265,48 @@
       "steps": [
         {
           "text": {
-            "en": "Chop tomato, cucumber, pepper and onion into small even pieces.",
-            "tr": "Domates, salatalık, biber ve soğanı küçük eşit parçalar doğrayın."
+            "en": "Chop the tomatoes, cucumber and pepper into small, even pieces, about 1 cm. Finely chop the onion and the parsley.",
+            "tr": "Domates, salatalık ve biberi yaklaşık 1 cm, küçük ve eşit doğrayın. Soğanı ve maydanozu ince doğrayın."
           },
-          "minutes": 12
+          "minutes": 8
         },
         {
           "text": {
-            "en": "Add parsley.",
-            "tr": "Maydanozu ekleyin."
-          },
-          "minutes": 2
-        },
-        {
-          "text": {
-            "en": "Dress with olive oil, lemon and salt just before serving.",
-            "tr": "Servisten hemen önce zeytinyağı, limon ve tuzla karıştırın."
+            "en": "If the tomatoes have given a lot of juice in the board, leave the extra liquid behind so the salad does not sit in a puddle.",
+            "tr": "Domatesler tahtada çok su bıraktıysa fazla sıvıyı bırakın, salata birikintide durmasın."
           },
           "minutes": 2
         },
         {
           "text": {
-            "en": "Toss once so the tomato does not sit in a puddle.",
-            "tr": "Domates suya oturmasın diye bir kez çevirin."
+            "en": "Just before serving, dress with the olive oil, enough lemon to brighten it, and a pinch of salt.",
+            "tr": "Servisten hemen önce zeytinyağı, canlandıracak kadar limon ve bir tutam tuzla soslayın."
+          },
+          "minutes": 2
+        },
+        {
+          "text": {
+            "en": "Toss once, gently, and taste; add a little more lemon or salt if it is flat.",
+            "tr": "Bir kez, nazikçe karıştırıp tadına bakın; yavansa biraz daha limon veya tuz ekleyin."
+          },
+          "minutes": 1
+        },
+        {
+          "text": {
+            "en": "Serve at once as a cold chopped salad. Tip: the dressing goes on at the last minute so the cucumber stays crisp; a fine mince turns this into ezme, and a coarse chop is the shepherd's salad.",
+            "tr": "Hemen, soğuk doğranmış bir salata olarak servis edin. İpucu: sos son anda girer ki salatalık gevrek kalsın; ince kıyım bunu ezmeye çevirir, iri doğrama çoban salatasıdır."
           },
           "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Bira_ve_%C3%A7oban_salata.jpg",
-        "author": "Atacameño",
-        "license": "CC BY-SA 3.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "coban-salata.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -63135,7 +63323,7 @@
       },
       "nativeName": "Gavurdağı salatası",
       "summary": {
-        "en": "A finely chopped tomato salad with walnut, onion and pomegranate. Served as a cold plate.",
+        "en": "A finely chopped tomato salad with walnut, onion and pomegranate molasses. Served as a cold plate.",
         "tr": "Ceviz, soğan ve nar ekşili, ince doğranmış domates salatası. Soğuk servis edilir."
       },
       "country": "TR",
@@ -63174,7 +63362,10 @@
           "quantity": 4,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped small, extra juice drained",
+            "tr": "küçük doğranmış, fazla suyu süzülmüş"
+          },
           "trAliasCurated": true
         },
         {
@@ -63186,7 +63377,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -63198,7 +63392,10 @@
           "quantity": 50,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped to a similar size",
+            "tr": "benzer boyda doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -63210,7 +63407,10 @@
           "quantity": 20,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -63265,29 +63465,36 @@
       "steps": [
         {
           "text": {
-            "en": "Chop the tomatoes small and drain the extra juice.",
-            "tr": "Domatesi küçük doğrayıp fazla suyunu süzün."
+            "en": "Chop the tomatoes very small and drain off the extra juice in a sieve, 2–3 minutes.",
+            "tr": "Domatesleri çok küçük doğrayıp fazla suyunu bir süzgeçte 2–3 dakika süzün."
           },
           "minutes": 8
         },
         {
           "text": {
-            "en": "Chop onion, parsley and walnuts to a similar size.",
-            "tr": "Soğan, maydanoz ve cevizi benzer irilikte doğrayın."
+            "en": "Finely chop the onion and parsley, and chop the walnuts to a similar size — everything should look even, finer than a shepherd's salad.",
+            "tr": "Soğan ve maydanozu ince, cevizi benzer boyda doğrayın — her şey eşit, çoban salatasından daha ince görünmeli."
           },
-          "minutes": 8
+          "minutes": 6
         },
         {
           "text": {
-            "en": "Toss with olive oil, pomegranate molasses, pul biber and salt.",
-            "tr": "Zeytinyağı, nar ekşisi, pul biber ve tuzla harmanlayın."
+            "en": "Toss the tomato, onion, parsley and walnuts with the olive oil, pomegranate molasses, pul biber and a pinch of salt.",
+            "tr": "Domates, soğan, maydanoz ve cevizi zeytinyağı, nar ekşisi, pul biber ve bir tutam tuzla karıştırın."
           },
           "minutes": 3
         },
         {
           "text": {
-            "en": "Serve soon so the walnuts stay crisp.",
-            "tr": "Ceviz çıtır kalsın diye gecikmeden servis edin."
+            "en": "Taste: it should be sharp, a little sweet from the molasses, and gently hot. Add a little more molasses or pul biber if it is flat or too mild.",
+            "tr": "Tadına bakın: keskin, ekşiden biraz tatlı ve hafif acı olmalı. Yavansa veya acısı eksikse nar ekşisini veya pul biberi ayarlayın."
+          },
+          "minutes": 1
+        },
+        {
+          "text": {
+            "en": "Serve soon, as a cold plate, so the walnuts stay crisp. Tip: drain the tomatoes or the salad turns watery; the fine chop and the molasses are what set this apart from çoban salata.",
+            "tr": "Ceviz gevrek kalsın diye hemen, soğuk bir tabak olarak servis edin. İpucu: domatesi süzmezseniz salata sulanır; ince doğrama ve nar ekşisi bunu çoban salatadan ayırır."
           },
           "minutes": 1
         }
@@ -63296,6 +63503,10 @@
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "gavurdagi-salatasi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -63312,8 +63523,8 @@
       },
       "nativeName": "Cacık",
       "summary": {
-        "en": "Cucumber beaten into garlic yoghurt with dill and olive oil. A cold side for the evening table.",
-        "tr": "Salatalık, sarımsaklı yoğurda dereotu ve zeytinyağıyla katılır. Izgara akşamların soğuk yanıdır."
+        "en": "Cucumber beaten into garlic yogurt with dill and olive oil. A cold side for the evening table.",
+        "tr": "Salatalık, sarımsaklı yoğurda dereotu ve zeytinyağıyla katılır. Akşam sofrasının soğuk yanıdır."
       },
       "country": "TR",
       "category": "dinner",
@@ -63341,9 +63552,9 @@
       },
       "ingredients": [
         {
-          "id": "yoghurt",
+          "id": "yogurt",
           "name": {
-            "en": "Yoghurt",
+            "en": "Yogurt",
             "tr": "Yoğurt"
           },
           "quantity": 400,
@@ -63361,7 +63572,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "grated, moisture squeezed out",
+            "tr": "rende, suyu sıkılmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -63373,7 +63587,10 @@
           "quantity": 1,
           "unit": "clove",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -63385,7 +63602,10 @@
           "quantity": 10,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -63409,7 +63629,10 @@
           "quantity": 50,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cold, as needed",
+            "tr": "soğuk, gerektiği kadar"
+          },
           "trAliasCurated": true
         },
         {
@@ -63428,42 +63651,48 @@
       "steps": [
         {
           "text": {
-            "en": "Grate the cucumber and squeeze out the water.",
-            "tr": "Salatalığı rendeleyip suyunu sıkın."
+            "en": "Peel the cucumber if the skin is tough, grate it, and squeeze it firmly in your hands or a cloth so most of the water comes out. Chop the dill and crush the garlic.",
+            "tr": "Kabuğu sertse salatalığı soyup rendeleyin, ellerinizle veya bir bezle sıkıca sıkın, suyu çıksın. Dereotunu doğrayın, sarımsağı ezin."
           },
-          "minutes": 6
+          "minutes": 5
         },
         {
           "text": {
-            "en": "Whisk yoghurt with a spoon of water, crushed garlic and salt.",
-            "tr": "Yoğurdu bir kaşık su, ezilmiş sarımsak ve tuzla çırpın."
-          },
-          "minutes": 3
-        },
-        {
-          "text": {
-            "en": "Fold in cucumber and dill.",
-            "tr": "Salatalık ve dereotunu katın."
+            "en": "Whisk the yogurt with the 50 ml of cold water, the crushed garlic and a pinch of salt until it is smooth and just pourable, not as thick as haydari.",
+            "tr": "Yoğurdu 50 ml soğuk su, ezilmiş sarımsak ve bir tutam tuzla, pürüzsüz ve hemen dökülecek kıvamda, haydari kadar koyu olmayacak biçimde çırpın."
           },
           "minutes": 2
         },
         {
           "text": {
-            "en": "Finish with olive oil and serve cold.",
-            "tr": "Zeytinyağı gezdirip soğuk servis edin."
+            "en": "Fold in the squeezed cucumber and most of the dill. Taste for salt and garlic.",
+            "tr": "Sıkılmış salatalık ve dereotunun çoğunu katın. Tuzunu ve sarımsağı tadın."
+          },
+          "minutes": 2
+        },
+        {
+          "text": {
+            "en": "Spoon into a shallow bowl, finish with the olive oil and the remaining dill, and serve cold at once.",
+            "tr": "Sığ bir kaseye alıp zeytinyağı ve kalan dereotuyla tamamlayın, soğuk olarak hemen servis edin."
+          },
+          "minutes": 1
+        },
+        {
+          "text": {
+            "en": "Tip: squeeze the cucumber well or the cacık turns watery within minutes; add the water a spoon at a time — this should be a loose yogurt side, thicker than a drink, looser than haydari.",
+            "tr": "İpucu: salatalığı iyi sıkmazsanız cacık dakikalar içinde sulanır; suyu kaşık kaşık ekleyin — bu, içecekten koyu, haydariden daha akışkan bir yoğurt yanı olmalıdır."
           },
           "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Cacik-1.jpg",
-        "author": "Rainer Zenz",
-        "license": "CC BY-SA 3.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "cacik.jpg",
+        "author": "MealRoutine"
       }
     },
     {
