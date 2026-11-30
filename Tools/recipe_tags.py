@@ -273,6 +273,8 @@ ADD = {
     "edirne-cigeri": frozenset({"fry"}),
     # Chicken livers cooked quickly with onion and pepper; summary avoids "fried".
     "tavuk-ciger-sote": frozenset({"fry"}),
+    # Çiğ börek is cooked in hot oil; summary avoids "fried". Dough is flour, not filo.
+    "cig-borek": frozenset({"fry"}),
 }
 
 

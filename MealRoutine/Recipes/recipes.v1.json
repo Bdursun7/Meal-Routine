@@ -63709,8 +63709,8 @@
       },
       "nativeName": "Haydari",
       "summary": {
-        "en": "Strained yoghurt with dill, mint and garlic. A cold meze, thicker than cacık.",
-        "tr": "Süzme yoğurt, dereotu, nane ve sarımsak. Cacık'tan daha koyu, soğuk bir meze."
+        "en": "Strained yogurt with dill, mint and garlic. A cold meze, thicker than cacık.",
+        "tr": "Süzme yoğurt, dereotu, nane ve sarımsak. Cacıktan daha koyu, soğuk bir meze."
       },
       "country": "TR",
       "category": "dinner",
@@ -63738,9 +63738,9 @@
       },
       "ingredients": [
         {
-          "id": "yoghurt",
+          "id": "yogurt",
           "name": {
-            "en": "Strained yoghurt",
+            "en": "Strained yogurt",
             "tr": "Süzme yoğurt"
           },
           "quantity": 400,
@@ -63758,7 +63758,10 @@
           "quantity": 1,
           "unit": "clove",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -63770,7 +63773,10 @@
           "quantity": 10,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -63813,42 +63819,48 @@
       "steps": [
         {
           "text": {
-            "en": "Stir the yoghurt until smooth.",
-            "tr": "Yoğurdu pürüzsüz olana kadar karıştırın."
+            "en": "Stir the strained yogurt until it is smooth and thick enough to hold a peak. If it is loose, drain it in a cloth for a short time first.",
+            "tr": "Süzme yoğurdu, pürüzsüz ve bir zirve tutacak kadar koyu olana kadar karıştırın. Seyrekse önce kısa süre bir bezde süzün."
           },
-          "minutes": 2
+          "minutes": 3
         },
         {
           "text": {
-            "en": "Add crushed garlic, dill, mint and salt.",
-            "tr": "Ezilmiş sarımsak, dereotu, nane ve tuzu ekleyin."
+            "en": "Crush the garlic with a pinch of salt and chop the dill. Fold the garlic, dill and dried mint through the yogurt. Taste for salt — it should be distinctly garlicky.",
+            "tr": "Sarımsağı bir tutam tuzla ezin, dereotunu doğrayın. Sarımsak, dereotu ve kuru naneyi yoğurda katın. Tuzunu tadın — sarımsağı belirgin olmalı."
           },
-          "minutes": 4
+          "minutes": 3
         },
         {
           "text": {
-            "en": "Chill so the herbs scent the yoghurt.",
-            "tr": "Otlar yoğurda sinsin diye soğutun."
+            "en": "Chill at least 20 minutes so the herbs scent the yogurt and it firms a little more.",
+            "tr": "Otlar yoğurdu kokulandırsın, biraz daha sıkılaşsın diye en az 20 dakika soğutun."
           },
-          "minutes": 10
+          "minutes": 20
         },
         {
           "text": {
-            "en": "Serve with a thread of olive oil.",
-            "tr": "İnce bir zeytinyağıyla servis edin."
+            "en": "Spoon onto a small plate, make a shallow well, and finish with a thread of olive oil.",
+            "tr": "Küçük bir tabağa alıp sığ bir çukur açın, ince bir zeytinyağı gezdirin."
+          },
+          "minutes": 1
+        },
+        {
+          "text": {
+            "en": "Serve as a cold meze. Tip: this should be thick enough to stand, not as loose as cacık — if it slumps, strain it longer, and do not thin it with water.",
+            "tr": "Soğuk bir meze olarak servis edin. İpucu: haydari ayakta duracak kadar koyu olmalı, cacık gibi akışkan değil — çökerse daha uzun süzün, suyla inceltmeyin."
           },
           "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Haydari_%289150238131%29.jpg",
-        "author": "Charles Haynes from Hobart, Australia",
-        "license": "CC BY-SA 2.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "haydari.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -63904,7 +63916,10 @@
           "quantity": 4,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "seeded and chopped very fine",
+            "tr": "çekirdeği alınmış, çok ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -63916,19 +63931,25 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped very fine",
+            "tr": "çok ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
           "id": "peppers",
           "name": {
             "en": "Green pepper",
-            "tr": "Sivri biber"
+            "tr": "Yeşil biber"
           },
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "seeded and chopped very fine",
+            "tr": "çekirdeği alınmış, çok ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -63952,7 +63973,10 @@
           "quantity": 20,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped very fine",
+            "tr": "çok ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -63994,8 +64018,8 @@
         {
           "id": "somun",
           "name": {
-            "en": "Bread roll",
-            "tr": "Somun ekmek"
+            "en": "Bread rolls",
+            "tr": "Somun"
           },
           "quantity": 4,
           "unit": "piece",
@@ -64019,42 +64043,48 @@
       "steps": [
         {
           "text": {
-            "en": "Seed the tomatoes and chop everything very fine, including the onion and parsley.",
-            "tr": "Domatesin çekirdeğini alın. Soğan ve maydanoz dahil her şeyi çok ince doğrayın."
+            "en": "Seed the tomatoes and peppers. Chop the tomatoes, peppers, onion and parsley very fine, almost to a coarse paste, but still with a little texture — finer than Gavurdağı, not a blender puree.",
+            "tr": "Domates ve biberlerin çekirdeklerini alın. Domates, biber, soğan ve maydanozu çok ince, neredeyse kaba bir ezme gibi, ama biraz dokusu kalsın diye doğrayın — Gavurdağı'ndan ince, blender püresi değil."
           },
-          "minutes": 15
+          "minutes": 12
         },
         {
           "text": {
-            "en": "Drain the extra tomato water.",
-            "tr": "Fazla domates suyunu süzün."
-          },
-          "minutes": 3
-        },
-        {
-          "text": {
-            "en": "Dress with olive oil, lemon, pomegranate molasses, pul biber and salt.",
-            "tr": "Zeytinyağı, limon, nar ekşisi, pul biber ve tuzla karıştırın."
+            "en": "Tip the chopped tomato into a sieve and drain 2–3 minutes so the extra water does not thin the ezme.",
+            "tr": "Doğranmış domatesi bir süzgeçte 2–3 dakika süzün, fazla su ezmeyi inceltmesin."
           },
           "minutes": 3
         },
         {
           "text": {
-            "en": "Serve cold with bread.",
-            "tr": "Soğuk, ekmekle servis edin."
+            "en": "Dress with the olive oil, enough lemon to brighten it, the pomegranate molasses, pul biber and a pinch of salt. Toss well.",
+            "tr": "Zeytinyağı, canlandıracak kadar limon, nar ekşisi, pul biber ve bir tutam tuzla soslayıp iyice karıştırın."
+          },
+          "minutes": 3
+        },
+        {
+          "text": {
+            "en": "Taste: it should be sharp, a little sweet from the molasses, and properly hot. Add pul biber or lemon if it needs more heat or acidity.",
+            "tr": "Tadına bakın: keskin, ekşiden biraz tatlı ve yeterince acı olmalı. Acısı veya ekşisi eksikse pul biber veya limon ekleyin."
+          },
+          "minutes": 1
+        },
+        {
+          "text": {
+            "en": "Serve at once as a cold plate, with the bread. Tip: drain the tomatoes or it turns watery on the plate; a coarse chop is a salad, this fine chop with bread is ezme.",
+            "tr": "Ekmekle, soğuk bir tabak olarak hemen servis edin. İpucu: domatesi süzmezseniz tabakta sulanır; iri doğrama salatadır, ekmekle bu ince kıyım ezmedir."
           },
           "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Ac%C4%B1l%C4%B1_Ezme.jpg/960px-Ac%C4%B1l%C4%B1_Ezme.jpg",
-        "author": "Garrett Ziegler",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "ezme.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -64071,7 +64101,7 @@
       },
       "nativeName": "Atom",
       "summary": {
-        "en": "Thick yoghurt under a spoon of hot pepper oil. A cold Antep meze, fiery on top.",
+        "en": "Thick yogurt under a spoon of hot pepper oil. A cold Antep meze, fiery on top.",
         "tr": "Koyu yoğurdun üzerinde bir kaşık kızgın biber yağı. Soğuk bir Antep mezesi, üstü ateşli."
       },
       "country": "TR",
@@ -64101,9 +64131,9 @@
       },
       "ingredients": [
         {
-          "id": "yoghurt",
+          "id": "yogurt",
           "name": {
-            "en": "Strained yoghurt",
+            "en": "Strained yogurt",
             "tr": "Süzme yoğurt"
           },
           "quantity": 400,
@@ -64145,7 +64175,10 @@
           "quantity": 1,
           "unit": "clove",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -64164,29 +64197,36 @@
       "steps": [
         {
           "text": {
-            "en": "Beat the yoghurt with crushed garlic and salt until thick.",
-            "tr": "Yoğurdu ezilmiş sarımsak ve tuzla koyu olana kadar çırpın."
+            "en": "Beat the strained yogurt with the crushed garlic and a pinch of salt until it is thick and smooth, with no lumps.",
+            "tr": "Süzme yoğurdu ezilmiş sarımsak ve bir tutam tuzla, koyu ve pürüzsüz, topaksız olana kadar çırpın."
           },
           "minutes": 4
         },
         {
           "text": {
-            "en": "Spread it in a shallow bowl and chill.",
-            "tr": "Sığ bir kaseye yayın ve soğutun."
+            "en": "Spread it in a shallow bowl, make a slight well in the centre, and chill 10 minutes so it is properly cold.",
+            "tr": "Sığ bir kaseye yayıp ortasına hafif bir çukur açın, iyice soğusun diye 10 dakika buzdolabında tutun."
           },
-          "minutes": 5
+          "minutes": 10
         },
         {
           "text": {
-            "en": "Melt the butter, add pul biber and take it off the heat as it foams.",
-            "tr": "Tereyağını eritin, pul biberi ekleyip köpürür köpürmez ateşten alın."
+            "en": "Melt the butter in a small pan over medium heat. When it foams, stir in the pul biber and cook 15–20 seconds, until the oil is deep red and smells toasted, then take it off the heat at once so the flakes do not scorch.",
+            "tr": "Tereyağını küçük bir tavada orta ateşte eritin. Köpürince pul biberi katıp 15–20 saniye, yağ koyu kırmızı ve kavrulmuş kokana kadar pişirin, pul yanmasın diye hemen ateşten alın."
           },
           "minutes": 3
         },
         {
           "text": {
-            "en": "Spoon the hot oil over the cold yoghurt and serve at once.",
-            "tr": "Kızgın yağı soğuk yoğurdun üzerine kaşıklayıp hemen servis edin."
+            "en": "Spoon the still-hot oil over the cold yogurt so it pools in the well and runs a little. Serve at once, while the contrast is sharp.",
+            "tr": "Hâlâ sıcak yağı soğuk yoğurdun üzerine, çukurda biriksin ve biraz taşsın diye gezin. Tezat keskinken hemen servis edin."
+          },
+          "minutes": 1
+        },
+        {
+          "text": {
+            "en": "Tip: the yogurt must be cold and thick, and the oil must go on hot — if you stir them together you lose the Antep atom; if the flakes sit in the pan they turn bitter.",
+            "tr": "İpucu: yoğurt soğuk ve koyu, yağ sıcak gitmeli — karıştırırsanız Antep atomunu kaybedersiniz; pul tavada beklerse acılaşır."
           },
           "minutes": 1
         }
@@ -64195,6 +64235,10 @@
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "atom.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -64249,7 +64293,10 @@
           "quantity": 5,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "boiled in their skins, then peeled",
+            "tr": "kabuklu haşlanmış, sonra soyulmuş"
+          },
           "trAliasCurated": true
         },
         {
@@ -64261,7 +64308,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "thinly sliced",
+            "tr": "ince dilim"
+          },
           "trAliasCurated": true
         },
         {
@@ -64273,7 +64323,10 @@
           "quantity": 15,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -64301,7 +64354,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -64328,42 +64381,48 @@
       "steps": [
         {
           "text": {
-            "en": "Boil the potatoes in their skins until tender. Peel while warm.",
-            "tr": "Patatesleri kabuğuyla yumuşayana kadar haşlayın. Ilıken soyun."
+            "en": "Boil the potatoes in their skins in salted water 18–20 minutes, until a knife slips in. Drain, and peel them while they are still warm — the skins come off more easily then.",
+            "tr": "Patatesleri kabuklarıyla tuzlu suda 18–20 dakika, bıçak girene kadar haşlayın. Süzüp henüz ılıkken soyun — kabuk o zaman daha kolay çıkar."
           },
-          "minutes": 20
+          "minutes": 22
         },
         {
           "text": {
-            "en": "Slice and season with salt while they are still warm.",
-            "tr": "Dilimleri ılıkken tuzlayın."
+            "en": "Slice them into rounds about 1 cm thick and salt them while they are still warm, so the seasoning goes in.",
+            "tr": "Yaklaşık 1 cm halka doğrayıp henüz ılıkken tuzlayın, tadı içine işlesin."
           },
-          "minutes": 5
+          "minutes": 3
         },
         {
           "text": {
-            "en": "Toss with sliced onion, parsley, olive oil, lemon and pepper.",
-            "tr": "Dilim soğan, maydanoz, zeytinyağı, limon ve karabiberle harmanlayın."
+            "en": "Toss gently with the thinly sliced onion, parsley, olive oil, enough lemon to brighten it, and the black pepper. Taste for salt and lemon.",
+            "tr": "İnce dilim soğan, maydanoz, zeytinyağı, canlandıracak kadar limon ve karabiberle nazikçe karıştırın. Tuzunu ve limonunu tadın."
           },
-          "minutes": 5
+          "minutes": 3
         },
         {
           "text": {
-            "en": "Cool and serve as a cold plate.",
-            "tr": "Soğutup soğuk tabak olarak servis edin."
+            "en": "Leave to cool, then serve as a cold plate. Tip: salt the potatoes while they are warm or the salad tastes flat; this is an olive-oil plate, not a mayonnaise salad.",
+            "tr": "Soğuyunca soğuk bir tabak olarak servis edin. İpucu: patatesi ılıkken tuzlamazsanız salata yavan kalır; bu zeytinyağlı bir tabaktır, mayonezli salata değil."
           },
-          "minutes": 10
+          "minutes": 15
+        },
+        {
+          "text": {
+            "en": "If the onion tastes sharp, rinse the slices briefly in cold water and squeeze them dry before they go in.",
+            "tr": "Soğan burnunu yakıyorsa dilimleri soğuk sudan hızlı geçirip sıkın, sonra katın."
+          },
+          "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Patates_Salatas%C4%B1.jpg",
-        "author": "Basak",
-        "license": "CC0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "patates-salatasi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -64418,7 +64477,10 @@
           "quantity": 150,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "torn into pieces, dried well",
+            "tr": "koparılmış, iyice kurutulmuş"
+          },
           "trAliasCurated": true
         },
         {
@@ -64430,7 +64492,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into wedges",
+            "tr": "dilim"
+          },
           "trAliasCurated": true
         },
         {
@@ -64442,7 +64507,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "sliced",
+            "tr": "dilimlenmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -64454,7 +64522,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "coarsely grated",
+            "tr": "iri rende"
+          },
           "trAliasCurated": true
         },
         {
@@ -64497,29 +64568,36 @@
       "steps": [
         {
           "text": {
-            "en": "Tear the lettuce and slice the tomato and cucumber.",
-            "tr": "Marulu elle parçalayın, domates ve salatalığı dilimleyin."
+            "en": "Wash the lettuce, dry it well so the dressing will cling, and tear it into bite-size pieces. Slice the cucumber and cut the tomatoes into wedges. Grate the carrot coarsely.",
+            "tr": "Marulu yıkayıp sos tutsun diye iyice kurulayın, lokmalık koparın. Salatalığı dilimleyin, domatesi dilim doğrayın. Havuçu iri rendeleyin."
           },
           "minutes": 8
         },
         {
           "text": {
-            "en": "Grate the carrot coarsely.",
-            "tr": "Havuçları iri rendeleyin."
-          },
-          "minutes": 4
-        },
-        {
-          "text": {
-            "en": "Dress with olive oil, lemon and salt at the table.",
-            "tr": "Zeytinyağı, limon ve tuzu sofrada ekleyin."
+            "en": "Pile the lettuce in a bowl and arrange the tomato, cucumber and carrot over it.",
+            "tr": "Marulu bir kaseye yığıp domates, salatalık ve havucu üzerine yerleştirin."
           },
           "minutes": 2
         },
         {
           "text": {
-            "en": "Toss lightly so the leaves stay crisp.",
-            "tr": "Yapraklar diri kalsın diye hafifçe çevirin."
+            "en": "At the table, dress with the olive oil, enough lemon to brighten it, and a pinch of salt.",
+            "tr": "Sofada zeytinyağı, canlandıracak kadar limon ve bir tutam tuzla soslayın."
+          },
+          "minutes": 2
+        },
+        {
+          "text": {
+            "en": "Toss lightly, just once or twice, so the leaves stay crisp, and taste.",
+            "tr": "Yapraklar gevrek kalsın diye bir-iki kez, nazikçe karıştırıp tadına bakın."
+          },
+          "minutes": 1
+        },
+        {
+          "text": {
+            "en": "Serve at once as a cold everyday salad. Tip: dress at the last minute or the lettuce wilts; this is a leafy plate, not the chopped shepherd's salad.",
+            "tr": "Hemen, soğuk bir günlük salata olarak servis edin. İpucu: sos son anda girmezse marul solar; bu yapraklı bir tabaktır, doğranmış çoban salatası değil."
           },
           "minutes": 1
         }
@@ -64528,6 +64606,10 @@
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "mevsim-salatasi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -64544,8 +64626,8 @@
       },
       "nativeName": "Peynirli börek",
       "summary": {
-        "en": "Filo rolled around a white-cheese filling and baked in the oven.",
-        "tr": "Beyaz peynirli iç, yufkaya sarılıp fırında pişer."
+        "en": "Filo rolled around a white-cheese filling and baked until the top is deep gold.",
+        "tr": "Beyaz peynirli iç, yufkaya sarılıp üstü koyu altın olana kadar pişer."
       },
       "country": "TR",
       "category": "dinner",
@@ -64592,7 +64674,10 @@
           "quantity": 300,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crumbled",
+            "tr": "ufalanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -64604,7 +64689,10 @@
           "quantity": 20,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -64616,7 +64704,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "beaten; half for the filling, half for the top",
+            "tr": "çırpılmış; yarısı içe, yarısı üste"
+          },
           "trAliasCurated": true
         },
         {
@@ -64644,7 +64735,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -64659,42 +64750,48 @@
       "steps": [
         {
           "text": {
-            "en": "Crumble the cheese and mix with parsley, pepper and half the egg.",
-            "tr": "Peyniri ezin, maydanoz, karabiber ve yumurtanın yarısıyla karıştırın."
+            "en": "Heat the oven to 190°C. Crumble the cheese and mix it with the parsley, black pepper and half the beaten egg. The filling should be moist, not wet.",
+            "tr": "Fırını 190 dereceye ısıtın. Peyniri ufalyıp maydanoz, karabiber ve çırpılmış yumurtanın yarısıyla karıştırın. İç nemli olmalı, ıslak değil."
           },
           "minutes": 8
         },
         {
           "text": {
-            "en": "Brush filo sheets with olive oil, spread a strip of filling and roll.",
-            "tr": "Yufkaları zeytinyağıyla yağlayın, içten bir şerit sürüp rulo yapın."
+            "en": "Keep the filo under a slightly damp cloth so it does not dry. Brush a sheet with olive oil, spread a strip of filling along one edge, and roll it up. Repeat with the remaining sheets.",
+            "tr": "Yufkayı kurumaması için hafif nemli bir bezin altında tutun. Bir yaprağı zeytinyağıyla sürüp bir kenarına içten bir şerit yayın ve rulo yapın. Kalan yapraklarla tekrarlayın."
           },
-          "minutes": 15
+          "minutes": 12
         },
         {
           "text": {
-            "en": "Coil the rolls in a tray. Brush with the remaining egg beaten with milk.",
-            "tr": "Ruloları tepsiye halka halka dizin. Kalan yumurtayı sütle çırpıp sürün."
+            "en": "Coil the rolls in a lightly oiled tray, packed so they support each other. Beat the remaining egg with the milk and brush it generously over the top.",
+            "tr": "Ruloları hafif yağlı bir tepside, birbirine yaslanacak şekilde kıvırın. Kalan yumurtayı sütle çırpıp üstüne bolca sürün."
           },
           "minutes": 6
         },
         {
           "text": {
-            "en": "Bake in the oven at 190 °C until the top is deep gold.",
-            "tr": "Üstü koyu altın olana kadar 190 °C fırında pişirin."
+            "en": "Bake 30–35 minutes, until the top is deep gold and the filo is crisp, not pale. Rest 10 minutes in the tray so the filling settles, then cut.",
+            "tr": "30–35 dakika pişirin; üstü koyu altın, yufka çıtır olsun, soluk kalmasın. İç otursun diye tepsisinde 10 dakika dinlendirip kesin."
           },
-          "minutes": 30
+          "minutes": 35
+        },
+        {
+          "text": {
+            "en": "Serve warm. Tip: a dry filling cracks as it bakes, and a wet one soaks the filo; keep unused sheets covered or they shatter when you roll them.",
+            "tr": "Ilık servis edin. İpucu: kuru iç pişerken çatlar, ıslak olan yufkayı ıslatır; kullanılmayan yaprakları örtmezseniz sararken kırılır."
+          },
+          "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Peynirli_B%C3%B6rek.jpg/960px-Peynirli_B%C3%B6rek.jpg",
-        "author": "Apallosa1986",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "peynirli-borek.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -64711,8 +64808,8 @@
       },
       "nativeName": "Patatesli börek",
       "summary": {
-        "en": "Filo baked in the oven around a mashed potato and onion filling.",
-        "tr": "Patates ezmesi ve soğanlı iç, yufkayla fırında pişer."
+        "en": "Filo baked around a mashed potato and onion filling, until crisp and brown.",
+        "tr": "Patates ezmesi ve soğanlı iç, yufkayla çıtır ve kızarana kadar pişer."
       },
       "country": "TR",
       "category": "dinner",
@@ -64760,7 +64857,10 @@
           "quantity": 4,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "boiled and mashed",
+            "tr": "haşlanmış, ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -64772,7 +64872,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -64784,7 +64887,10 @@
           "quantity": 15,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -64812,7 +64918,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -64839,37 +64945,48 @@
       "steps": [
         {
           "text": {
-            "en": "Boil and mash the potatoes. Fry the onion in a spoon of oil and fold it through with parsley, pepper and salt.",
-            "tr": "Patatesi haşlayıp ezin. Soğanı bir kaşık yağda kızartıp maydanoz, karabiber ve tuzla ezmeye katın."
+            "en": "Heat the oven to 190°C. Boil the potatoes in salted water until a knife slips in, 15–18 minutes. Drain, peel while warm, and mash them, leaving a little texture.",
+            "tr": "Fırını 190 dereceye ısıtın. Patatesleri tuzlu suda 15–18 dakika, bıçak girene kadar haşlayın. Süzüp ılıkken soyun, biraz dokusu kalsın diye ezin."
           },
-          "minutes": 20
+          "minutes": 18
         },
         {
           "text": {
-            "en": "Oil the filo, spread the potato and roll.",
-            "tr": "Yufkayı yağlayın, patatesi yayın ve rulo yapın."
+            "en": "Warm a spoon of the olive oil in a pan over medium heat and soften the onion 5 minutes, until translucent, without colouring it. Fold the onion through the potato with the parsley, black pepper and a pinch of salt. Taste; the filling should be well seasoned. Leave it until it is only just warm.",
+            "tr": "Zeytinyağından bir kaşığı bir tavada orta ateşte ısıtıp soğanı 5 dakika, renk almadan camlaşana kadar yumuşatın. Soğanı, maydanoz, karabiber ve bir tutam tuzla patatese katın. Tadına bakın; için tadı yerinde olmalı. Yalnızca ılık kalana kadar bekletin."
+          },
+          "minutes": 8
+        },
+        {
+          "text": {
+            "en": "Keep the filo under a slightly damp cloth. Brush a sheet with olive oil, spread a strip of potato along one edge, and roll it up. Repeat. Arrange the rolls in a lightly oiled tray.",
+            "tr": "Yufkayı hafif nemli bir bezin altında tutun. Bir yaprağı zeytinyağıyla sürüp bir kenarına patatesten bir şerit yayın ve rulo yapın. Tekrarlayın. Ruloları hafif yağlı bir tepsiye dizin."
           },
           "minutes": 12
         },
         {
           "text": {
-            "en": "Arrange in a tray and brush with milk and oil.",
-            "tr": "Tepsiye dizin, süt ve yağ sürün."
+            "en": "Beat the milk with the remaining oil and brush it over the top. Bake 30–35 minutes, until the filo is crisp and brown. Rest 10 minutes, then serve warm.",
+            "tr": "Sütü kalan yağla çırpıp üstüne sürün. 30–35 dakika, yufka çıtır ve kızarana kadar pişirin. 10 dakika dinlendirip ılık servis edin."
           },
-          "minutes": 5
+          "minutes": 35
         },
         {
           "text": {
-            "en": "Bake in the oven at 190 °C until crisp and brown.",
-            "tr": "Kıtırlaşıp kızarana kadar 190 °C fırında pişirin."
+            "en": "Tip: a hot filling steams the filo from inside and the pastry stays pale; let the potato cool, and do not skip the seasoning — bland mash makes a bland börek.",
+            "tr": "İpucu: sıcak iç yufkayı içeriden buharlar, hamur soluk kalır; patatesi soğutun, tuzu atlamayın — yavan ezme yavan börek yapar."
           },
-          "minutes": 30
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "patatesli-borek.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -64886,8 +65003,8 @@
       },
       "nativeName": "Çiğ börek",
       "summary": {
-        "en": "Thin half-moons of dough filled with mince and fried until blistered.",
-        "tr": "Kıymalı, ince yarım ay hamur, kabarcıklanana kadar kızartılır."
+        "en": "Thin half-moons of dough filled with mince, cooked in hot oil until blistered.",
+        "tr": "Kıymalı, ince yarım ay hamur, kabarcıklanana kadar kızgın yağda pişer."
       },
       "country": "TR",
       "category": "dinner",
@@ -64944,7 +65061,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "grated",
+            "tr": "rende"
+          },
           "trAliasCurated": true
         },
         {
@@ -64956,7 +65076,10 @@
           "quantity": 200,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "lukewarm, for the dough",
+            "tr": "ılık, hamur için"
+          },
           "trAliasCurated": true
         },
         {
@@ -64968,11 +65091,14 @@
           "quantity": 8,
           "unit": "tbsp",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "for cooking",
+            "tr": "pişirmek için"
+          },
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -64999,37 +65125,48 @@
       "steps": [
         {
           "text": {
-            "en": "Knead flour, water and salt into a soft dough. Rest it covered.",
-            "tr": "Un, su ve tuzu yumuşak bir hamur yapın. Örtüp dinlendirin."
+            "en": "Knead the flour with the 200 ml of lukewarm water and a pinch of salt into a soft, smooth dough, 6–8 minutes. Cover and rest 20 minutes.",
+            "tr": "Unu 200 ml ılık su ve bir tutam tuzla 6–8 dakika, yumuşak ve pürüzsüz bir hamur olana kadar yoğurun. Örtüp 20 dakika dinlendirin."
           },
-          "minutes": 20
+          "minutes": 28
         },
         {
           "text": {
-            "en": "Cook the mince with grated onion, pepper and salt until the raw colour goes. Cool it.",
-            "tr": "Kıymayı rendelenmiş soğan, karabiber ve tuzla çiğ rengi gidene kadar pişirip soğutun."
+            "en": "Mix the mince with the grated onion, black pepper and a pinch of salt. The filling stays raw — that is the çiğ in the name — but it should be evenly seasoned. Do not add water to the filling or it bursts in the oil.",
+            "tr": "Kıymayı rende soğan, karabiber ve bir tutam tuzla karıştırın. İç çiğ kalır — adı buradan gelir — ama tadı eşit dağılmış olmalı. İçe su katmayın, yağda patlar."
+          },
+          "minutes": 5
+        },
+        {
+          "text": {
+            "en": "Divide the dough into 10–12 pieces. Roll each into a thin round, about 15 cm. Put a spoon of filling on one half, leaving a rim, fold into a half-moon, and seal the edge firmly with a fork, pressing out any air.",
+            "tr": "Hamuru 10–12 parçaya bölün. Her birini yaklaşık 15 cm, ince bir yuvarlak açın. Bir yarısına bir kaşık iç koyup kenar bırakın, yarım ay kapatıp kenarı çatalla sıkıca mühürleyin, havayı çıkarın."
           },
           "minutes": 12
         },
         {
           "text": {
-            "en": "Roll thin rounds, fill one half and seal the edge with a fork.",
-            "tr": "İnce yuvarlaklar açın, yarısını doldurup kenarını çatalla kapatın."
+            "en": "Heat the sunflower oil in a wide pan over medium-high heat until a scrap of dough sizzles at once. Cook the half-moons 2–3 minutes a side, in batches, until both sides are blistered and deep gold. Drain on paper.",
+            "tr": "Ayçiçek yağını geniş bir tavada orta-yüksek ateşte, bir hamur parçası hemen cızırdayana kadar ısıtın. Yarım ayları parti parti her yüzünü 2–3 dakika, iki yüzü kabarcıklı ve koyu altın olana kadar pişirin. Kâğıtta süzdürün."
           },
-          "minutes": 20
+          "minutes": 15
         },
         {
           "text": {
-            "en": "Fry in hot oil until both sides blister and brown. Drain.",
-            "tr": "Kızgın yağda iki yüzü kabarıp kızarana kadar kızartın. Süzün."
+            "en": "Serve at once, while the pastry is still crisp. Tip: roll the dough thin or the half-moons stay doughy; a loose seal leaks, and oil that is not hot enough soaks them instead of blistering the crust. This is a dough pastry, not a filo roll.",
+            "tr": "Hamur hâlâ çıtırken hemen servis edin. İpucu: hamuru ince açmazsanız yarım aylar hamur kalır; gevşek mühür kaçar, yeterince sıcak olmayan yağ kabartmak yerine onları emer. Bu bir hamur böreğidir, yufka rulosu değil."
           },
-          "minutes": 12
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "cig-borek.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -65046,8 +65183,8 @@
       },
       "nativeName": "Talaş böreği",
       "summary": {
-        "en": "A square filo pie filled with mince and baked in the oven until the top shatters.",
-        "tr": "Kıymalı içli kare yufka böreği, üstü pul pul olana kadar fırında pişer."
+        "en": "A square filo pie filled with mince and baked until the top shatters into flakes.",
+        "tr": "Kıymalı içli kare yufka böreği, üstü pul pul olana kadar pişer."
       },
       "country": "TR",
       "category": "dinner",
@@ -65104,7 +65241,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -65116,7 +65256,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -65140,11 +65283,14 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "beaten, for the top",
+            "tr": "çırpılmış, üst için"
+          },
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -65171,37 +65317,48 @@
       "steps": [
         {
           "text": {
-            "en": "Cook onion, pepper and mince with salt and pepper until the mince is done. Cool.",
-            "tr": "Soğan, biber ve kıymayı tuz ve karabiberle kıyma pişene kadar pişirin. Soğutun."
+            "en": "Heat the oven to 190°C. Warm a spoon of the olive oil in a pan over medium-high heat and cook the onion, pepper and mince with salt and black pepper 8–10 minutes, until the mince has lost its raw colour and any liquid has evaporated. Cool the filling completely.",
+            "tr": "Fırını 190 dereceye ısıtın. Zeytinyağından bir kaşığı bir tavada orta-yüksek ateşte ısıtıp soğan, biber ve kıymayı tuz ve karabiberle 8–10 dakika, kıyma çiğ rengini kaybedene ve suyu çekene kadar pişirin. İçi tamamen soğutun."
           },
-          "minutes": 15
+          "minutes": 18
         },
         {
           "text": {
-            "en": "Stack oiled filo in a tray, leaving an overhang. Spread the filling.",
-            "tr": "Yağlanmış yufkaları taşacak şekilde tepsiye kat kat dizin. İçi yayın."
+            "en": "Lightly oil a square or rectangular tray. Stack half the filo in the tray, brushing each sheet with olive oil and leaving an overhang on all sides.",
+            "tr": "Kare veya dikdörtgen bir tepsiyi hafif yağlayın. Yufkanın yarısını, her yaprağı zeytinyağıyla sürüp her yandan taşacak şekilde, tepsiye kat kat dizin."
           },
-          "minutes": 12
+          "minutes": 8
         },
         {
           "text": {
-            "en": "Fold the overhang over the filling to make a closed pie and brush with egg.",
-            "tr": "Taşan yufkayı içe kapatıp kapalı bir börek yapın, yumurta sürün."
+            "en": "Spread the cooled filling evenly. Fold the overhang over the filling, then cover with the remaining oiled sheets, tucking the edges in to make a closed square pie. Brush the top with the beaten egg. Score the top lightly into squares if you like, without cutting through.",
+            "tr": "Soğumuş içi eşit yayın. Taşan yufkayı için üzerine katlayın, kalan yağlı yapraklarla örtüp kenarları içeri sokarak kapalı bir kare börek yapın. Üstünü çırpılmış yumurtayla sürün. İsterseniz üstü, basmadan, karelere hafifçe çizin."
           },
-          "minutes": 6
+          "minutes": 8
         },
         {
           "text": {
-            "en": "Bake in the oven at 190 °C until the top is flaky and brown.",
-            "tr": "Üstü pul pul kızarana kadar 190 °C fırında pişirin."
+            "en": "Bake 30–35 minutes, until the top is deep gold and shatters into fine flakes — the talaş that gives the pie its name. Rest 10 minutes, then cut into squares.",
+            "tr": "30–35 dakika pişirin; üstü koyu altın olsun ve ince pullara ayrılsın — börek adını bu talaştan alır. 10 dakika dinlendirip karelere kesin."
           },
-          "minutes": 32
+          "minutes": 35
+        },
+        {
+          "text": {
+            "en": "Serve warm. Tip: the filling must be cold and dry or the bottom filo turns soggy; a closed, well-oiled stack is what bakes into those shattering flakes, unlike a rolled cheese börek.",
+            "tr": "Ilık servis edin. İpucu: iç soğuk ve kuru olmalı, yoksa alt yufka ıslak kalır; kapalı, iyi yağlanmış katman o pul pul üstü verir, rulo peynirli börek gibi değil."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "talas-boregi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -65218,8 +65375,8 @@
       },
       "nativeName": "Gül böreği",
       "summary": {
-        "en": "Filo shaped into roses around a cheese filling and baked in the oven.",
-        "tr": "Peynirli iç, yufkadan gül biçiminde sarılıp fırında pişer."
+        "en": "Filo shaped into roses around a cheese filling and baked until the petals colour.",
+        "tr": "Peynirli iç, yufkadan gül biçiminde sarılıp yaprakları renklenene kadar pişer."
       },
       "country": "TR",
       "category": "dinner",
@@ -65266,7 +65423,10 @@
           "quantity": 250,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "mashed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -65278,7 +65438,10 @@
           "quantity": 15,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -65290,7 +65453,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "beaten with the milk, for the top",
+            "tr": "sütle çırpılmış, üst için"
+          },
           "trAliasCurated": true
         },
         {
@@ -65321,37 +65487,48 @@
       "steps": [
         {
           "text": {
-            "en": "Mash the cheese with parsley.",
-            "tr": "Peyniri maydanozla ezin."
+            "en": "Heat the oven to 180°C. Mash the cheese with the parsley until it is even, not a wet paste.",
+            "tr": "Fırını 180 dereceye ısıtın. Peyniri maydanozla, ıslak bir ezme olmadan, eşit olana kadar ezin."
           },
           "minutes": 6
         },
         {
           "text": {
-            "en": "Cut filo into strips, oil them, place a spoon of cheese and roll each strip into a rose.",
-            "tr": "Yufkayı şerit kesin, yağlayın, bir kaşık peynir koyup her şeridi gül biçiminde sarın."
+            "en": "Cut the filo into long strips about 8–10 cm wide. Keep unused strips under a slightly damp cloth. Brush a strip with olive oil, place a spoon of cheese at one end, and roll it up, then curve the roll into a loose rose, with the filling peeking in the centre. Pinch the tail underneath so it holds.",
+            "tr": "Yufkayı 8–10 cm genişliğinde uzun şeritler kesin. Kullanılmayanları hafif nemli bir bezin altında tutun. Bir şeridi zeytinyağıyla sürüp bir ucuna bir kaşık peynir koyun, rulo yapıp gevşek bir gül gibi kıvırın, iç ortaya görünsün. Kuyruğu alta sıkıştırıp tutturun."
           },
-          "minutes": 20
+          "minutes": 16
         },
         {
           "text": {
-            "en": "Stand the roses in a buttered tray and brush with egg and milk.",
-            "tr": "Gülleri yağlanmış tepsiye dikin, yumurta ve süt sürün."
+            "en": "Stand the roses in a lightly oiled or buttered tray, packed close enough that they support each other but not so tight that the petals cannot colour. Beat the egg with the milk and brush the tops and petals.",
+            "tr": "Gülleri hafif yağlı veya tereyağlı bir tepside, birbirine yaslansın ama yapraklar renk alacak kadar açık kalsın diye yerleştirin. Yumurtayı sütle çırpıp üstleri ve yaprakları sürün."
           },
           "minutes": 6
         },
         {
           "text": {
-            "en": "Bake in the oven at 180 °C until the petals colour.",
-            "tr": "Yapraklar renklenene kadar 180 °C fırında pişirin."
+            "en": "Bake 25–30 minutes, until the petals are gold and the centres look set, not wet. Rest 8–10 minutes in the tray.",
+            "tr": "25–30 dakika pişirin; yapraklar altın, ortalar oturmuş, ıslak olmasın. Tepsisinde 8–10 dakika dinlendirin."
           },
-          "minutes": 28
+          "minutes": 30
+        },
+        {
+          "text": {
+            "en": "Serve warm. Tip: roll the roses loosely or the centres stay raw and the petals pale; a tight pack turns this into a tray pie instead of individual roses.",
+            "tr": "Ilık servis edin. İpucu: gülleri gevşek sarmazsanız ortalar çiğ, yapraklar soluk kalır; sıkı yerleştirme bunu tek tek gül yerine tepsi böreğine çevirir."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "gul-boregi.jpg",
+        "author": "MealRoutine"
       }
     },
     {

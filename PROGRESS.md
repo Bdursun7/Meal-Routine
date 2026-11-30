@@ -1,33 +1,31 @@
-# V5.2 Original Recipes — progress (batch 5 in progress)
+# V5.2 Original Recipes — progress (batch 5 complete)
 
-Updated: 2026-11-30, 13:10 Europe/Istanbul (UTC+3).
+Updated: 2026-11-30, 13:15 Europe/Istanbul (UTC+3).
 
 Branch: `V5.2-Original-Recipes-b5`, stacked on `V5.2-Original-Recipes-b4` @ `a8c5954`.
 Batch 4 tip: `V5.2-Original-Recipes-b4` @ `a8c5954`. Batch 3 tip: `V5.2-Original-Recipes-b3` @ `981b421`. Batch 2 tip: `V5.2-Original-Recipes-b2` @ `3bae643`. Batch 1 tip: `V5.2-Original-Recipes` @ `7af9dde`. Base: `origin/V5.1-TestFlight` @ `b921872`. Never touch `V5.0`. Do not merge. Do not push this turn unless asked.
 
 ## Scope
 
-Batch 5 is the next 60 old 4-step MealRoutine originals in catalog order, starting at `arap-asi` and ending at `gul-boregi`. After those 60, the first remaining old original will be `ispanakli-gozleme`. **This tip: 50/60.**
+Batch 5 is the next 60 old 4-step MealRoutine originals in catalog order, starting at `arap-asi` and ending at `gul-boregi`. **This tip: 60/60. Batch 5 is complete.** After those 60, the first remaining old original is `ispanakli-gozleme`. Do not start it in this batch.
 
 Split: 0 UniTools + 325 MealRoutine originals. `schemaVersion` stays 1.
 
-## Texts rewritten this batch (50 / 60)
+## Texts rewritten this batch (60 / 60)
 
-arap-asi through cacik. Latest chunk: zeytinyagli-biber-dolmasi, zeytinyagli-kabak-dolmasi, zeytinyagli-patlican-dolmasi, zeytinyagli-havuc, ispanak-borani, havuc-tarator, koz-patlican, coban-salata, gavurdagi-salatasi, cacik.
+arap-asi through gul-boregi. Latest chunk: haydari, ezme, atom, patates-salatasi, mevsim-salatasi, peynirli-borek, patatesli-borek, cig-borek, talas-boregi, gul-boregi.
 
-Next text slug: **`haydari`**. 10 of the planned 60 remain (`haydari` through `gul-boregi`).
+Existing `trDogfoodScore` / `hardIngredientPenalty` kept. Börek pies use “baked”, not “oven”; filo supplies pie+bake. Çiğ börek keeps bread from the slug and fry from `assign_tags` ADD (summary avoids “fried”; dough is flour, not filo). Salads keep “a cold” where the cold tag is wanted. Peynirli, patatesli, talaş and gül keep baseServings 6. Commons photos on haydari, ezme and patates-salatasi were replaced.
 
-Existing `trDogfoodScore` / `hardIngredientPenalty` kept. Stuffed zeytinyağlı dolmas keep rice+stew+stuffed. Ispanak borani keeps skillet (one-pan) and yogurt spelling. Havuc tarator, coban, gavurdağı and cacık keep “a cold”. Koz patlıcan uses “coals”, not “grilled”. Commons photos on coban and cacık were replaced.
-
-## Photos this batch (50 / 60)
+## Photos this batch (60 / 60)
 
 All 1280×720 JPEG q78 under `MealRoutine/Recipes/Photos/`. Commons or empty photos on rewritten rows were replaced with bundled AI photos.
 
-## Remaining in batch 5 (10)
+## Remaining after batch 5
 
-haydari, ezme, atom, patates-salatasi, mevsim-salatasi, peynirli-borek, patatesli-borek, cig-borek, talas-boregi, gul-boregi.
+First remaining old original: **`ispanakli-gozleme`**.
 
-Helper: `/tmp/batch5/` (not in git). After the final 60/60 commit, create `/workspace/mealroutine-recipes-audit/V5.2-Original-Recipes-b5.bundle` from `V5.2-Original-Recipes-b4..V5.2-Original-Recipes-b5`. Do not commit the bundle. Do not push. Do not merge.
+Helper: `/tmp/batch5/` (not in git). After this final 60/60 commit, create `/workspace/mealroutine-recipes-audit/V5.2-Original-Recipes-b5.bundle` from `V5.2-Original-Recipes-b4..V5.2-Original-Recipes-b5`. Do not commit the bundle. Do not push. Do not merge.
 
 ## Checks
 
