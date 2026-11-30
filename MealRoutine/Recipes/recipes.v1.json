@@ -65593,7 +65593,10 @@
           "quantity": 300,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "washed, chopped",
+            "tr": "yıkanmış, doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -65605,7 +65608,10 @@
           "quantity": 150,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crumbled",
+            "tr": "ufalanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -65617,7 +65623,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -65641,7 +65650,10 @@
           "quantity": 220,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "lukewarm",
+            "tr": "ılık"
+          },
           "trAliasCurated": true
         },
         {
@@ -65660,37 +65672,48 @@
       "steps": [
         {
           "text": {
-            "en": "Knead flour, water and a pinch of salt into a soft dough. Rest it.",
-            "tr": "Un, su ve bir tutam tuzu yumuşak hamur yapın. Dinlendirin."
+            "en": "Knead the flour with the 220 ml of lukewarm water and a pinch of salt into a soft, smooth dough, 6–8 minutes. Cover and rest 20 minutes.",
+            "tr": "Unu 220 ml ılık su ve bir tutam tuzla 6–8 dakika, yumuşak ve pürüzsüz bir hamur olana kadar yoğurun. Örtüp 20 dakika dinlendirin."
           },
-          "minutes": 15
+          "minutes": 28
         },
         {
           "text": {
-            "en": "Wilt chopped spinach with onion in olive oil, cool, and mix with crumbled cheese.",
-            "tr": "Doğranmış ıspanağı soğanla zeytinyağında soldurun, soğutup ezilmiş peynire katın."
+            "en": "Warm the olive oil in a pan over medium heat and soften the onion 3–4 minutes. Add the chopped spinach and cook 4–5 minutes, until it has wilted and any liquid has evaporated. Cool, then mix in the crumbled cheese and a pinch of salt.",
+            "tr": "Zeytinyağını bir tavada orta ateşte ısıtıp soğanı 3–4 dakika yumuşatın. Doğranmış ıspanağı ekleyip 4–5 dakika, sönene ve suyu çekene kadar pişirin. Soğutup ufalanmış peynir ve bir tutam tuzu karıştırın."
+          },
+          "minutes": 12
+        },
+        {
+          "text": {
+            "en": "Divide the dough into 4 balls. Roll each into a thin round, about 25 cm. Spread filling on one half, leaving a rim, fold over and press the edge shut, then fold once more into a quarter if the round is large, so it will fit the pan.",
+            "tr": "Hamuru 4 bezeye bölün. Her birini yaklaşık 25 cm, ince bir yuvarlak açın. İçi bir yarısına, kenar bırakarak yayın, kapatıp kenarı bastırın; yuvarlak büyükse tavaya sığsın diye bir kez daha dörde katlayın."
           },
           "minutes": 10
         },
         {
           "text": {
-            "en": "Divide the dough, roll thin, fill and fold into quarters.",
-            "tr": "Hamuru bölün, ince açın, doldurup dörde katlayın."
+            "en": "Heat a dry skillet over medium heat and cook the gözleme 3–4 minutes a side, turning, until both sides are spotted brown and the cheese inside has softened. Do not oil the pan — a dry pan keeps the bread soft, not fried.",
+            "tr": "Kuru bir tavayı orta ateşte ısıtıp gözlemeleri her yüzünü 3–4 dakika, iki yüzü benek benek kahverengi ve içteki peynir yumuşayana kadar çevirerek pişirin. Tavayı yağlamayın — kuru tava ekmeği kızartmadan yumuşak tutar."
           },
-          "minutes": 15
+          "minutes": 16
         },
         {
           "text": {
-            "en": "Cook in a dry skillet, turning, until both sides spot brown.",
-            "tr": "Kuru tavada, çevirerek, iki yüzü benek benek kızarana kadar pişirin."
+            "en": "Serve at once, still warm. Tip: the spinach must be dry or the dough tears; roll thin, and keep the skillet dry so these stay soft flatbreads, not crisp fried pastry.",
+            "tr": "Hâlâ ılıkken hemen servis edin. İpucu: ıspanak kuru olmalı, yoksa hamur yırtılır; ince açın ve tavayı kuru tutun ki bunlar çıtır kızarmış hamur değil, yumuşak gözleme kalsın."
           },
-          "minutes": 12
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "ispanakli-gozleme.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -65750,12 +65773,15 @@
           "id": "cheese",
           "name": {
             "en": "Kaşar",
-            "tr": "Kaşar peyniri"
+            "tr": "Kaşar"
           },
           "quantity": 250,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "grated",
+            "tr": "rende"
+          },
           "trAliasCurated": true
         },
         {
@@ -65767,7 +65793,10 @@
           "quantity": 10,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -65779,7 +65808,10 @@
           "quantity": 220,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "lukewarm",
+            "tr": "ılık"
+          },
           "trAliasCurated": true
         },
         {
@@ -65798,37 +65830,48 @@
       "steps": [
         {
           "text": {
-            "en": "Knead a soft dough from flour, water and salt. Rest it.",
-            "tr": "Un, su ve tuzdan yumuşak hamur yoğurun. Dinlendirin."
+            "en": "Knead the flour with the 220 ml of lukewarm water and a pinch of salt into a soft dough, 6–8 minutes. Cover and rest 15–20 minutes.",
+            "tr": "Unu 220 ml ılık su ve bir tutam tuzla 6–8 dakika, yumuşak bir hamur olana kadar yoğurun. Örtüp 15–20 dakika dinlendirin."
           },
-          "minutes": 15
+          "minutes": 25
         },
         {
           "text": {
-            "en": "Grate the cheese and mix with parsley.",
-            "tr": "Kaşarı rendeleyip maydanozla karıştırın."
+            "en": "Grate the kaşar and mix it with the chopped parsley. The filling should be loose, not packed into a paste.",
+            "tr": "Kaşarı rendeleyip doğranmış maydanozla karıştırın. İç gevşek olmalı, ezme gibi bastırılmış değil."
           },
-          "minutes": 5
+          "minutes": 4
         },
         {
           "text": {
-            "en": "Roll, fill and fold.",
-            "tr": "Açın, doldurun ve katlayın."
+            "en": "Divide the dough into 4 balls and roll each into a thin round. Spread cheese on one half, leaving a rim, fold over and press the edge shut.",
+            "tr": "Hamuru 4 bezeye bölüp her birini ince bir yuvarlak açın. Peyniri bir yarısına, kenar bırakarak yayın, kapatıp kenarı bastırın."
           },
-          "minutes": 12
+          "minutes": 8
         },
         {
           "text": {
-            "en": "Cook in a dry skillet until the bread colours and the cheese melts.",
-            "tr": "Ekmek renklenip peynir eriyene kadar kuru tavada pişirin."
+            "en": "Cook in a dry skillet over medium heat 3–4 minutes a side, until both sides are spotted brown and the kaşar inside has melted and softened. Press gently with a spatula so the bread meets the pan.",
+            "tr": "Kuru bir tavada orta ateşte her yüzünü 3–4 dakika pişirin; iki yüzü benek benek kahverengi, içteki kaşar eriyip yumuşasın. Hamur tavaya değsin diye spatulayla hafifçe bastırın."
           },
-          "minutes": 10
+          "minutes": 14
+        },
+        {
+          "text": {
+            "en": "Serve at once, while the cheese still stretches. Tip: a dry skillet is the whole method — oil makes these crisp like a toast, and a thick roll leaves the centre doughy.",
+            "tr": "Peynir hâlâ uzarken hemen servis edin. İpucu: yöntem kuru tavadır — yağ bunları tost gibi çıtır yapar, kalın açılan ortası hamur kalır."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "kasarli-gozleme.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -65893,7 +65936,10 @@
           "quantity": 40,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -65905,7 +65951,10 @@
           "quantity": 20,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -65917,7 +65966,10 @@
           "quantity": 4,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "thinly sliced",
+            "tr": "ince dilim"
+          },
           "trAliasCurated": true
         },
         {
@@ -65929,7 +65981,10 @@
           "quantity": 150,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crumbled",
+            "tr": "ufalanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -65953,7 +66008,10 @@
           "quantity": 220,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "lukewarm",
+            "tr": "ılık"
+          },
           "trAliasCurated": true
         },
         {
@@ -65972,42 +66030,48 @@
       "steps": [
         {
           "text": {
-            "en": "Knead flour, water and salt. Rest the dough.",
-            "tr": "Un, su ve tuzu yoğurun. Hamuru dinlendirin."
+            "en": "Knead the flour with the 220 ml of lukewarm water and a pinch of salt into a soft dough, 6–8 minutes. Cover and rest 15–20 minutes.",
+            "tr": "Unu 220 ml ılık su ve bir tutam tuzla 6–8 dakika, yumuşak bir hamur olana kadar yoğurun. Örtüp 15–20 dakika dinlendirin."
           },
-          "minutes": 15
+          "minutes": 25
         },
         {
           "text": {
-            "en": "Chop the herbs and spring onion. Mix with crumbled cheese, olive oil and a little salt.",
-            "tr": "Otları ve taze soğanı doğrayın. Ezilmiş peynir, zeytinyağı ve az tuzla karıştırın."
+            "en": "Chop the parsley and dill, slice the spring onions, and mix them with the crumbled cheese, the olive oil and a pinch of salt. The herbs stay raw — they should look vividly green, not wilted like a spinach filling.",
+            "tr": "Maydanoz ve dereotunu doğrayın, taze soğanları dilimleyin; ufalanmış peynir, zeytinyağı ve bir tutam tuzla karıştırın. Otlar çiğ kalır — ıspanak içi gibi sönmüş değil, canlı yeşil görünmeli."
+          },
+          "minutes": 6
+        },
+        {
+          "text": {
+            "en": "Divide the dough into 4 balls, roll each thin, fill one half, fold and press the edge shut.",
+            "tr": "Hamuru 4 bezeye bölüp her birini ince açın, bir yarısını doldurup kapatın, kenarı bastırın."
           },
           "minutes": 8
         },
         {
           "text": {
-            "en": "Roll, fill and fold the rounds.",
-            "tr": "Yuvarlakları açıp doldurun ve katlayın."
+            "en": "Cook in a dry skillet over medium heat 3–4 minutes a side, until both sides are spotted brown and the cheese has softened. Serve at once.",
+            "tr": "Kuru bir tavada orta ateşte her yüzünü 3–4 dakika, iki yüzü benek benek kahverengi ve peynir yumuşayana kadar pişirin. Hemen servis edin."
           },
-          "minutes": 12
+          "minutes": 14
         },
         {
           "text": {
-            "en": "Cook in a skillet until both sides are spotted.",
-            "tr": "İki yüzü beneklenene kadar tavada pişirin."
+            "en": "Tip: do not cook the herbs first or they turn dull and wet; a dry skillet and a raw green filling are what set this apart from spinach gözleme.",
+            "tr": "İpucu: otları önce pişirmeyin, soluk ve ıslak olur; kuru tava ve çiğ yeşil iç, bunu ıspanaklı gözlemeden ayırır."
           },
-          "minutes": 10
+          "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Sac_%C3%BCst%C3%BCnde_pi%C5%9Firilen_otlu_g%C3%B6zleme.jpg/960px-Sac_%C3%BCst%C3%BCnde_pi%C5%9Firilen_otlu_g%C3%B6zleme.jpg",
-        "author": "Netameli",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "otlu-gozleme.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -66024,7 +66088,7 @@
       },
       "nativeName": "Konya etli ekmek",
       "summary": {
-        "en": "A long, thin bread topped with mince and pepper, baked in the oven. Longer and milder than lahmacun.",
+        "en": "A long, thin bread topped with mince and pepper, baked until the crust colours. Longer and milder than lahmacun.",
         "tr": "Kıyma ve biberle kaplı uzun ince pide, fırında pişer. Lahmacundan daha uzun ve daha az baharatlıdır."
       },
       "country": "TR",
@@ -66064,8 +66128,8 @@
         {
           "id": "yeast",
           "name": {
-            "en": "Yeast",
-            "tr": "Maya"
+            "en": "Dried yeast",
+            "tr": "Kuru maya"
           },
           "quantity": 5,
           "unit": "g",
@@ -66094,7 +66158,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "very finely chopped",
+            "tr": "çok ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -66106,7 +66173,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "very finely chopped",
+            "tr": "çok ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -66118,7 +66188,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "very finely chopped",
+            "tr": "çok ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -66130,7 +66203,10 @@
           "quantity": 10,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -66154,7 +66230,10 @@
           "quantity": 230,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "lukewarm",
+            "tr": "ılık"
+          },
           "trAliasCurated": true
         },
         {
@@ -66173,42 +66252,48 @@
       "steps": [
         {
           "text": {
-            "en": "Mix flour, yeast, salt and water into a soft dough. Rise until puffy.",
-            "tr": "Un, maya, tuz ve suyu yumuşak hamur yapın. Kabarana kadar bekletin."
+            "en": "Mix the flour, yeast, a pinch of salt and the 230 ml of lukewarm water into a soft dough and knead 8 minutes. Cover and leave until puffy, 25–30 minutes.",
+            "tr": "Un, maya, bir tutam tuz ve 230 ml ılık suyu yumuşak bir hamur olana kadar karıştırıp 8 dakika yoğurun. Örtüp kabarana kadar 25–30 dakika bekletin."
           },
-          "minutes": 40
+          "minutes": 35
         },
         {
           "text": {
-            "en": "Chop onion, pepper, tomato and parsley very fine and mix with the mince and a spoon of oil. Do not cook the topping first.",
-            "tr": "Soğan, biber, domates ve maydanozu çok ince doğrayıp kıyma ve bir kaşık yağla karıştırın. Harcı önceden pişirmeyin."
+            "en": "Chop the onion, peppers, tomatoes and parsley very fine and mix them with the raw mince, a spoon of the olive oil and a pinch of salt. Do not cook the topping first — it should be a thin, raw paste.",
+            "tr": "Soğan, biber, domates ve maydanozu çok ince doğrayıp çiğ kıyma, bir kaşık zeytinyağı ve bir tutam tuzla karıştırın. İç malı önce pişirmeyin — ince, çiğ bir ezme olmalı."
           },
-          "minutes": 12
+          "minutes": 8
         },
         {
           "text": {
-            "en": "Roll long ovals, spread the topping thin and oil the edges.",
-            "tr": "Uzun ovaller açın, harcı ince yayın, kenarlarını yağlayın."
+            "en": "Heat the oven to 220°C. Divide the dough into 2 or 4 pieces and roll each into a long, thin oval, thinner than a lahmacun. Spread the topping in a thin, even layer, almost to the edges, and brush the rims with the remaining oil.",
+            "tr": "Fırını 220 dereceye ısıtın. Hamuru 2 veya 4 parçaya bölüp her birini lahmacundan daha ince, uzun bir oval açın. İç malı kenarlara kadar ince ve eşit yayın, kenarları kalan yağla sürün."
           },
           "minutes": 10
         },
         {
           "text": {
-            "en": "Bake in the oven at 220 °C until the crust colours and the mince is cooked.",
-            "tr": "Kenar renklenip kıyma pişene kadar 220 °C fırında pişirin."
+            "en": "Bake 12–15 minutes, until the crust has coloured and the mince is cooked through, no longer pink. Cut into strips and serve at once.",
+            "tr": "12–15 dakika pişirin; kabuk renk alsın, kıyma içten pişsin, pembe kalmasın. Şeritler kesip hemen servis edin."
           },
           "minutes": 15
+        },
+        {
+          "text": {
+            "en": "Tip: the topping must be thin or the centre stays raw while the ends dry; this is a long, mild Konya bread, not a heavily spiced lahmacun.",
+            "tr": "İpucu: iç mal kalın olursa orta çiğ, uçlar kuru kalır; bu uzun ve yumuşak bir Konya ekmeğidir, baharatlı lahmacun değil."
+          },
+          "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Etli_ekmek_in_Konya_turkey_By_Mardetanha_%2811%29.JPG",
-        "author": "Mardetanha",
-        "license": "CC BY-SA 3.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "etli-ekmek.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -66225,8 +66310,8 @@
       },
       "nativeName": "Karadeniz pidesi",
       "summary": {
-        "en": "A boat-shaped bread filled with cheese, egg and butter, baked in the oven.",
-        "tr": "Peynir, yumurta ve tereyağlı, kayık biçimli pide, fırında pişer."
+        "en": "A boat-shaped bread filled with cheese, egg and butter, baked until the crust colours.",
+        "tr": "Peynir, yumurta ve tereyağlı kayık pide, kabuğu renklenene kadar pişer."
       },
       "country": "TR",
       "category": "dinner",
@@ -66267,8 +66352,8 @@
         {
           "id": "yeast",
           "name": {
-            "en": "Yeast",
-            "tr": "Maya"
+            "en": "Dried yeast",
+            "tr": "Kuru maya"
           },
           "quantity": 5,
           "unit": "g",
@@ -66280,12 +66365,15 @@
           "id": "cheese",
           "name": {
             "en": "Kolot cheese or mild white cheese",
-            "tr": "Kolot veya beyaz peynir"
+            "tr": "Kolot veya yumuşak beyaz peynir"
           },
           "quantity": 250,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crumbled",
+            "tr": "ufalanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -66321,7 +66409,10 @@
           "quantity": 50,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "lukewarm",
+            "tr": "ılık"
+          },
           "trAliasCurated": true
         },
         {
@@ -66333,7 +66424,10 @@
           "quantity": 200,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "lukewarm",
+            "tr": "ılık"
+          },
           "trAliasCurated": true
         },
         {
@@ -66352,37 +66446,48 @@
       "steps": [
         {
           "text": {
-            "en": "Knead flour, yeast, salt, milk and water. Rise until doubled.",
-            "tr": "Un, maya, tuz, süt ve suyu yoğurun. İki katına çıkana kadar bekletin."
+            "en": "Knead the flour with the yeast, a pinch of salt, the milk and the 200 ml of water into a soft dough, 8 minutes. Cover and leave until doubled, 25–30 minutes.",
+            "tr": "Unu maya, bir tutam tuz, süt ve 200 ml suyla 8 dakika, yumuşak bir hamur olana kadar yoğurun. Örtüp iki katına çıkana kadar 25–30 dakika bekletin."
           },
-          "minutes": 40
+          "minutes": 35
         },
         {
           "text": {
-            "en": "Roll ovals, crumble cheese down the centre and fold the sides into a boat.",
-            "tr": "Oval açın, peyniri ortaya ufalayın, kenarları kayık biçiminde kapatın."
-          },
-          "minutes": 12
-        },
-        {
-          "text": {
-            "en": "Bake in the oven at 200 °C for ten minutes.",
-            "tr": "200 °C fırında on dakika pişirin."
+            "en": "Heat the oven to 200°C. Divide the dough into 2 ovals, roll them, and crumble the cheese down the centre of each. Fold the long sides up into a boat and pinch the ends.",
+            "tr": "Fırını 200 dereceye ısıtın. Hamuru 2 oval açıp her birinin ortasına peyniri ufalayın. Uzun kenarları kayık gibi kaldırıp uçları sıkıştırın."
           },
           "minutes": 10
         },
         {
           "text": {
-            "en": "Break an egg into the centre, dot with butter and bake until the egg sets and the crust colours.",
-            "tr": "Ortasına yumurta kırın, tereyağı benekleri koyun, yumurta pişip kenar renklenene kadar fırınlayın."
+            "en": "Bake 10 minutes, until the dough has started to puff and the cheese has begun to melt, but the centre is still open.",
+            "tr": "10 dakika pişirin; hamur kabarmaya, peynir erimeye başlasın, orta hâlâ açık kalsın."
           },
           "minutes": 10
+        },
+        {
+          "text": {
+            "en": "Break an egg into the centre of each boat, dot with the butter, and bake 8–10 minutes more, until the egg white is just set, the yolk still soft, and the crust is deep gold.",
+            "tr": "Her kayığın ortasına bir yumurta kırıp tereyağını benekleyin, 8–10 dakika daha pişirin; beyazı yeni otursun, sarısı yumuşak, kabuk koyu altın olsun."
+          },
+          "minutes": 10
+        },
+        {
+          "text": {
+            "en": "Serve at once. Tip: the egg goes in late or it overcooks while the crust is still pale; kolot or a mild white cheese is the Black Sea filling, not a mince boat.",
+            "tr": "Hemen servis edin. İpucu: yumurta geç girmezse kabuk solukken fazla pişer; Karadeniz içi kolot veya yumuşak beyaz peynirdir, kıymalı kayık değil."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "karadeniz-pidesi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -66399,8 +66504,8 @@
       },
       "nativeName": "Yumurtalı pide",
       "summary": {
-        "en": "Cheese pide baked in the oven with an egg set in the middle at the end.",
-        "tr": "Ortasına sonunda yumurta kırılan, fırında kaşarlı pide."
+        "en": "Cheese pide baked with an egg set in the middle at the end.",
+        "tr": "Kaşarlı pide, sonda ortaya kırılan yumurtayla pişer."
       },
       "country": "TR",
       "category": "dinner",
@@ -66441,8 +66546,8 @@
         {
           "id": "yeast",
           "name": {
-            "en": "Yeast",
-            "tr": "Maya"
+            "en": "Dried yeast",
+            "tr": "Kuru maya"
           },
           "quantity": 5,
           "unit": "g",
@@ -66454,12 +66559,15 @@
           "id": "cheese",
           "name": {
             "en": "Kaşar",
-            "tr": "Kaşar peyniri"
+            "tr": "Kaşar"
           },
           "quantity": 200,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "grated",
+            "tr": "rende"
+          },
           "trAliasCurated": true
         },
         {
@@ -66495,7 +66603,10 @@
           "quantity": 230,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "lukewarm",
+            "tr": "ılık"
+          },
           "trAliasCurated": true
         },
         {
@@ -66514,42 +66625,48 @@
       "steps": [
         {
           "text": {
-            "en": "Make a soft dough with flour, yeast, salt and water. Rise it.",
-            "tr": "Un, maya, tuz ve sudan yumuşak hamur yapın. Mayalayın."
+            "en": "Knead the flour, yeast, a pinch of salt and the 230 ml of lukewarm water into a soft dough, 8 minutes. Cover and leave until puffy, 20–25 minutes.",
+            "tr": "Un, maya, bir tutam tuz ve 230 ml ılık suyu 8 dakika, yumuşak bir hamur olana kadar yoğurun. Örtüp kabarana kadar 20–25 dakika bekletin."
           },
-          "minutes": 35
+          "minutes": 30
         },
         {
           "text": {
-            "en": "Shape boats and fill with grated cheese.",
-            "tr": "Kayık biçimi verip rendelenmiş kaşarla doldurun."
-          },
-          "minutes": 12
-        },
-        {
-          "text": {
-            "en": "Bake in the oven at 210 °C until the cheese melts.",
-            "tr": "Peynir eriyene kadar 210 °C fırında pişirin."
+            "en": "Heat the oven to 210°C. Divide the dough into 4 boats, roll them, and fill each with grated kaşar. Fold the sides up and pinch the ends.",
+            "tr": "Fırını 210 dereceye ısıtın. Hamuru 4 kayık açıp her birini rende kaşarla doldurun. Kenarları kaldırıp uçları sıkıştırın."
           },
           "minutes": 10
         },
         {
           "text": {
-            "en": "Add an egg to each, dot with butter and bake until the white sets.",
-            "tr": "Her birine yumurta kırın, tereyağı koyun, beyazı pişene kadar fırınlayın."
+            "en": "Bake 10–12 minutes, until the cheese has melted and the crust is beginning to colour, but there is still a hollow in the centre.",
+            "tr": "10–12 dakika pişirin; peynir erisin, kabuk renklenmeye başlasın, ama ortada hâlâ bir çukur kalsın."
+          },
+          "minutes": 12
+        },
+        {
+          "text": {
+            "en": "Crack an egg into each boat, dot with butter, and bake 6–8 minutes more, until the white is just set and the yolk is still soft.",
+            "tr": "Her kayığa bir yumurta kırıp tereyağını benekleyin, 6–8 dakika daha pişirin; beyazı yeni otursun, sarısı hâlâ yumuşak kalsın."
           },
           "minutes": 8
+        },
+        {
+          "text": {
+            "en": "Serve at once. Tip: the egg is the last step — if you add it at the start the yolk sets hard before the pide is gold; this is a kaşar boat, not the white-cheese Karadeniz pide.",
+            "tr": "Hemen servis edin. İpucu: yumurta son adımdır — başta eklerseniz pide altın olmadan sarı sertleşir; bu kaşarlı bir kayıktır, beyaz peynirli Karadeniz pidesi değil."
+          },
+          "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Peynirli_ve_yumurtal%C4%B1_pide.jpg",
-        "author": "E4024",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "yumurtali-pide.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -66566,8 +66683,8 @@
       },
       "nativeName": "Kıymalı yumurtalı pide",
       "summary": {
-        "en": "A boat of bread baked in the oven with seasoned mince, finished with an egg.",
-        "tr": "Baharatlı kıymayla fırınlanan kayık pide, yumurtayla kapanır."
+        "en": "A boat of bread baked with seasoned mince, finished with an egg.",
+        "tr": "Baharatlı kıymalı kayık pide, yumurtayla tamamlanır."
       },
       "country": "TR",
       "category": "dinner",
@@ -66606,8 +66723,8 @@
         {
           "id": "yeast",
           "name": {
-            "en": "Yeast",
-            "tr": "Maya"
+            "en": "Dried yeast",
+            "tr": "Kuru maya"
           },
           "quantity": 5,
           "unit": "g",
@@ -66636,11 +66753,14 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "grated",
+            "tr": "rende"
+          },
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -66684,7 +66804,10 @@
           "quantity": 230,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "lukewarm",
+            "tr": "ılık"
+          },
           "trAliasCurated": true
         },
         {
@@ -66703,37 +66826,48 @@
       "steps": [
         {
           "text": {
-            "en": "Knead and rise a soft dough.",
-            "tr": "Yumuşak hamuru yoğurup mayalayın."
+            "en": "Knead the flour, yeast, a pinch of salt and the 230 ml of lukewarm water into a soft dough, 8 minutes. Cover and leave until puffy, 20–25 minutes.",
+            "tr": "Un, maya, bir tutam tuz ve 230 ml ılık suyu 8 dakika, yumuşak bir hamur olana kadar yoğurun. Örtüp kabarana kadar 20–25 dakika bekletin."
           },
-          "minutes": 35
+          "minutes": 30
         },
         {
           "text": {
-            "en": "Cook the mince with grated onion, pepper paste, pepper and salt until it loses its raw look. Cool slightly.",
-            "tr": "Kıymayı rendelenmiş soğan, biber salçası, karabiber ve tuzla çiğ görünümü gidene kadar pişirin. Ilıtın."
-          },
-          "minutes": 12
-        },
-        {
-          "text": {
-            "en": "Shape boats, fill with mince and bake in the oven at 210 °C.",
-            "tr": "Kayık açın, kıymayla doldurup 210 °C fırında pişirin."
+            "en": "Cook the mince with the grated onion, pepper paste, black pepper and a pinch of salt over medium-high heat 8–10 minutes, until it has lost its raw colour and any liquid has evaporated. Cool slightly.",
+            "tr": "Kıymayı rende soğan, biber salçası, karabiber ve bir tutam tuzla orta-yüksek ateşte 8–10 dakika, çiğ rengini kaybedene ve suyu çekene kadar pişirin. Biraz soğutun."
           },
           "minutes": 12
         },
         {
           "text": {
-            "en": "Crack an egg on each and bake until the white sets.",
-            "tr": "Her birine yumurta kırıp beyazı pişene kadar fırınlayın."
+            "en": "Heat the oven to 210°C. Shape 4 boats, fill them with the mince, and bake 10–12 minutes, until the crust is beginning to colour.",
+            "tr": "Fırını 210 dereceye ısıtın. 4 kayık yapıp kıymayla doldurun, 10–12 dakika, kabuk renklenmeye başlayana kadar pişirin."
+          },
+          "minutes": 12
+        },
+        {
+          "text": {
+            "en": "Crack an egg onto each boat and bake 6–8 minutes more, until the white is just set and the yolk is still soft.",
+            "tr": "Her kayığa bir yumurta kırıp 6–8 dakika daha pişirin; beyazı yeni otursun, sarısı hâlâ yumuşak kalsın."
           },
           "minutes": 8
+        },
+        {
+          "text": {
+            "en": "Serve at once. Tip: the mince must be cooked and fairly dry before it goes in, or the boat turns soggy; the egg finishes the pide, it does not cook the filling.",
+            "tr": "Hemen servis edin. İpucu: kıyma tepsiden önce pişmiş ve oldukça kuru olmalı, yoksa kayık ıslak kalır; yumurta pideyi tamamlar, içi pişirmez."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "kiymali-yumurtali-pide.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -66745,13 +66879,13 @@
         "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
-        "en": "Grilled mackerel",
+        "en": "Izgara uskumru",
         "tr": "Izgara uskumru"
       },
       "nativeName": "Izgara uskumru",
       "summary": {
-        "en": "Whole mackerel grilled with olive oil, lemon and onion.",
-        "tr": "Bütün uskumru zeytinyağı, limon ve soğanla ızgara yapılır."
+        "en": "Whole mackerel cooked over coals with olive oil, lemon and onion.",
+        "tr": "Bütün uskumru, zeytinyağı, limon ve soğanla közde pişer."
       },
       "country": "TR",
       "category": "dinner",
@@ -66787,7 +66921,10 @@
           "quantity": 4,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cleaned, left whole",
+            "tr": "ayıklanmış, bütün"
+          },
           "trAliasCurated": true
         },
         {
@@ -66823,7 +66960,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "thinly sliced",
+            "tr": "ince dilim"
+          },
           "trAliasCurated": true
         },
         {
@@ -66835,11 +66975,14 @@
           "quantity": 10,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -66866,37 +67009,48 @@
       "steps": [
         {
           "text": {
-            "en": "Score the mackerel, rub with salt, pepper and olive oil.",
-            "tr": "Uskumruyu çizik atıp tuz, karabiber ve zeytinyağıyla ovun."
+            "en": "Pat the mackerel dry. Score the skin on both sides in two or three places, and rub inside and out with salt, black pepper and the olive oil.",
+            "tr": "Uskumruları kurulayın. Deriyi her yandan iki-üç yerden çizin, içini ve dışını tuz, karabiber ve zeytinyağıyla ovun."
           },
-          "minutes": 10
+          "minutes": 8
         },
         {
           "text": {
-            "en": "Grill, turning once, until the skin blisters and the flesh turns opaque.",
-            "tr": "Deri kabarıp et opak olana kadar bir kez çevirerek ızgara yapın."
+            "en": "Set them over hot coals, turning once, 6–7 minutes a side, until the skin has blistered and taken colour and the flesh near the bone has turned opaque and flakes when pressed.",
+            "tr": "Kızgın közün üzerine koyup bir kez çevirerek her yüzünü 6–7 dakika pişirin; deri kabarcıklanıp renk alsın, kemiğe yakın et matlaşıp basınca pul pul ayrılsın."
           },
-          "minutes": 12
+          "minutes": 14
         },
         {
           "text": {
-            "en": "Rest a minute.",
-            "tr": "Bir dakika dinlendirin."
+            "en": "Rest a minute on a warm plate so the juices settle.",
+            "tr": "Suları otursun diye ılık bir tabakta bir dakika dinlendirin."
           },
-          "minutes": 2
+          "minutes": 1
         },
         {
           "text": {
-            "en": "Serve with lemon, sliced onion and parsley.",
-            "tr": "Limon, dilim soğan ve maydanozla servis edin."
+            "en": "Serve with lemon, the sliced onion and the parsley. Tip: uskumru is a whole striped mackerel, not palamut steaks; coals that are too timid leave the skin pale and the centre underdone.",
+            "tr": "Limon, dilim soğan ve maydanozla servis edin. İpucu: uskumru bütün, çizgili bir balıktır, palamut dilimi değil; çekingen köz deriyi soluk, ortayı çiğ bırakır."
           },
-          "minutes": 2
+          "minutes": 1
+        },
+        {
+          "text": {
+            "en": "If a fish sticks when you turn it, give it another minute — the skin releases when it is ready.",
+            "tr": "Çevirirken yapışırsa bir dakika daha verin — deri hazır olunca bırakır."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "izgara-uskumru.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -66913,8 +67067,8 @@
       },
       "nativeName": "Uskumru dolma",
       "summary": {
-        "en": "Mackerel stuffed with onion, walnut and rice, then baked in the oven.",
-        "tr": "Soğan, ceviz ve pirinçle doldurulmuş uskumru, fırında pişer."
+        "en": "Mackerel stuffed with onion, walnut and rice, then baked until the skin colours.",
+        "tr": "Uskumru, soğan, ceviz ve pirinçle doldurulup derisi renklenene kadar pişer."
       },
       "country": "TR",
       "category": "dinner",
@@ -66950,7 +67104,10 @@
           "quantity": 4,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "opened from the back, spine lifted out, kept whole",
+            "tr": "sırtından açılmış, kılçığı çıkarılmış, bütün"
+          },
           "trAliasCurated": true
         },
         {
@@ -66962,7 +67119,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -66974,7 +67134,10 @@
           "quantity": 40,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -66986,7 +67149,10 @@
           "quantity": 40,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "rinsed",
+            "tr": "yıkanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -66998,7 +67164,10 @@
           "quantity": 15,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -67026,7 +67195,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -67053,37 +67222,48 @@
       "steps": [
         {
           "text": {
-            "en": "Open the mackerel from the back and lift out the spine, keeping the fish whole.",
-            "tr": "Uskumruyu sırttan açıp bütün kalacak şekilde kılçığını çıkarın."
+            "en": "Open each mackerel from the back and lift out the spine, keeping the fish whole, like a pocket. Rinse, pat dry, and salt lightly inside. Rinse the rice.",
+            "tr": "Her uskumruyu sırttan açıp kılçığını çıkarın, balığı cep gibi bütün tutun. Yıkayıp kurulayın, içini hafifçe tuzlayın. Pirinci yıkayın."
           },
-          "minutes": 25
+          "minutes": 15
         },
         {
           "text": {
-            "en": "Cook onion, rice and chopped walnuts in olive oil until the rice turns clear at the edges. Add parsley, cinnamon, pepper and salt.",
-            "tr": "Soğan, pirinç ve doğranmış cevizi zeytinyağında pirincin kenarı şeffaflaşana kadar çevirin. Maydanoz, tarçın, karabiber ve tuz ekleyin."
+            "en": "Warm half the olive oil in a pan over medium heat and soften the onion 5 minutes. Add the rice and chopped walnuts and cook 3–4 minutes, until the rice turns translucent at the edges. Stir in the parsley, cinnamon, black pepper and a pinch of salt. Cool until only just warm.",
+            "tr": "Zeytinyağının yarısını bir tavada orta ateşte ısıtıp soğanı 5 dakika yumuşatın. Pirinç ve doğranmış cevizi ekleyip 3–4 dakika, pirincin kenarı camlaşana kadar pişirin. Maydanoz, tarçın, karabiber ve bir tutam tuzu karıştırın. Yalnızca ılık kalana kadar soğutun."
+          },
+          "minutes": 12
+        },
+        {
+          "text": {
+            "en": "Heat the oven to 190°C. Stuff the fish loosely — the rice will swell — and close them. Oil a tray and set the fish on it, then brush the remaining oil over the skins.",
+            "tr": "Fırını 190 dereceye ısıtın. Balıkları, pirinç şişeceği için, gevşek doldurup kapatın. Yağlı bir tepsiye yatırıp kalan yağı derilerine sürün."
           },
           "minutes": 10
         },
         {
           "text": {
-            "en": "Stuff the fish and close them. Oil a tray.",
-            "tr": "Balıkları doldurup kapatın. Tepsiyi yağlayın."
+            "en": "Bake 25–30 minutes, until the skin has coloured and a grain of rice in the centre is tender. Rest 5 minutes.",
+            "tr": "25–30 dakika pişirin; deri renk alsın, ortadan bir pirinç tanesi yumuşak olsun. 5 dakika dinlendirin."
           },
-          "minutes": 10
+          "minutes": 30
         },
         {
           "text": {
-            "en": "Bake in the oven at 190 °C until the skin colours and the filling is hot.",
-            "tr": "Deri renklenip iç ısınıncaya kadar 190 °C fırında pişirin."
+            "en": "Serve warm. Tip: lifting the spine from the back keeps the fish whole enough to stuff; a tight fill leaves the rice chalky, and this is a baked dolma, not a plain mackerel from the coals.",
+            "tr": "Ilık servis edin. İpucu: kılçığı sırttan almak balığı doldurulacak kadar bütün tutar; sıkı iç pirinci un gibi bırakır, bu közden düz bir uskumru değil, fırın dolmasıdır."
           },
-          "minutes": 25
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "uskumru-dolma.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -67095,13 +67275,13 @@
         "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
-        "en": "Grilled sea bream",
+        "en": "Izgara çipura",
         "tr": "Izgara çipura"
       },
       "nativeName": "Izgara çipura",
       "summary": {
-        "en": "Sea bream grilled with olive oil and oregano. A plain fish dinner.",
-        "tr": "Çipura zeytinyağı ve kekikle ızgara yapılır. Sade bir balık akşamı."
+        "en": "Sea bream cooked over coals with olive oil and oregano. A plain fish dinner.",
+        "tr": "Çipura, zeytinyağı ve kekikle közde pişer. Sade bir balık akşamı."
       },
       "country": "TR",
       "category": "dinner",
@@ -67137,7 +67317,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cleaned, left whole",
+            "tr": "ayıklanmış, bütün"
+          },
           "trAliasCurated": true
         },
         {
@@ -67173,7 +67356,10 @@
           "quantity": 1,
           "unit": "clove",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -67184,7 +67370,7 @@
           },
           "quantity": 1,
           "unit": "tsp",
-          "scaling": "linear",
+          "scaling": "damped",
           "note": null,
           "trAliasCurated": true
         },
@@ -67204,29 +67390,36 @@
       "steps": [
         {
           "text": {
-            "en": "Score the fish and rub with olive oil, garlic, oregano and salt.",
-            "tr": "Balığı çizip zeytinyağı, sarımsak, kekik ve tuzla ovun."
+            "en": "Pat the sea bream dry. Score the skin on both sides and rub with the olive oil, crushed garlic, oregano and salt, including the cavity.",
+            "tr": "Çipuraları kurulayın. Deriyi her yandan çizin, zeytinyağı, ezilmiş sarımsak, kekik ve tuzla, karnı dahil, ovun."
           },
-          "minutes": 8
+          "minutes": 6
         },
         {
           "text": {
-            "en": "Grill over a lively heat, turning once, until the flesh flakes.",
-            "tr": "Canlı ateşte, bir kez çevirerek, et lif lif ayrılana kadar ızgara yapın."
+            "en": "Set them over lively coals, turning once, 6–8 minutes a side, until the skin has blistered and the flesh flakes easily when you press near the backbone.",
+            "tr": "Canlı közün üzerine koyup bir kez çevirerek her yüzünü 6–8 dakika pişirin; deri kabarcıklansın, omurgaya yakın basınca et kolay pul pul ayrılsın."
           },
-          "minutes": 12
+          "minutes": 14
         },
         {
           "text": {
-            "en": "Rest briefly.",
-            "tr": "Kısa dinlendirin."
+            "en": "Rest a minute on a warm plate.",
+            "tr": "Ilık bir tabakta bir dakika dinlendirin."
           },
-          "minutes": 2
+          "minutes": 1
         },
         {
           "text": {
-            "en": "Serve with lemon.",
-            "tr": "Limonla servis edin."
+            "en": "Serve with lemon. Tip: çipura is a round, silvery bream, not a striped mackerel; wait until the flesh flakes — turning too early tears the skin.",
+            "tr": "Limonla servis edin. İpucu: çipura yuvarlak, gümüşi bir balıktır, çizgili uskumru değil; et pul pul ayrılana kadar bekleyin — erken çevirmek deriyi yırtar."
+          },
+          "minutes": 1
+        },
+        {
+          "text": {
+            "en": "If the coals flare, move the fish slightly to the side rather than leaving the skin to scorch.",
+            "tr": "Köz alevlenirse derinin yanmasına bırakmak yerine balığı biraz kenara kaydırın."
           },
           "minutes": 1
         }
@@ -67235,6 +67428,10 @@
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "cipura-izgara.jpg",
+        "author": "MealRoutine"
       }
     },
     {
