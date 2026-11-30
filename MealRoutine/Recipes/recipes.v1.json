@@ -55777,13 +55777,13 @@
         "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
-        "en": "Grilled lamb chops",
+        "en": "Izgara kuzu pirzola",
         "tr": "Izgara kuzu pirzola"
       },
       "nativeName": "Izgara kuzu pirzola",
       "summary": {
-        "en": "Lamb chops grilled simply with thyme, olive oil and bread.",
-        "tr": "Kekikli zeytinyağıyla ızgara kuzu pirzola. Yanında ekmek."
+        "en": "Lamb chops cooked over coals with thyme, olive oil and bread.",
+        "tr": "Kekikli zeytinyağıyla közde pişen kuzu pirzola. Yanında ekmek."
       },
       "country": "TR",
       "category": "dinner",
@@ -55841,7 +55841,10 @@
           "quantity": 2,
           "unit": "clove",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -55869,7 +55872,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -55896,37 +55899,48 @@
       "steps": [
         {
           "text": {
-            "en": "Rub the chops with olive oil, crushed garlic, thyme, pepper and salt.",
-            "tr": "Pirzolaları zeytinyağı, ezilmiş sarımsak, kekik, karabiber ve tuzla ovun."
+            "en": "Pat the chops dry. Rub them with the olive oil, crushed garlic, stripped thyme leaves, salt, and black pepper. Leave 8–10 minutes at room temperature.",
+            "tr": "Pirzolaları kurulayın. Zeytinyağı, ezilmiş sarımsak, kekik yaprakları, tuz ve karabiberle ovun. Oda sıcaklığında 8–10 dakika bekletin."
           },
-          "minutes": 8
+          "minutes": 10
         },
         {
           "text": {
-            "en": "Grill over high heat, a few minutes a side, until the fat colours and the centre is still juicy.",
-            "tr": "Yüksek ateşte, her yüz birkaç dakika, yağ renklenip içi sulu kalana kadar ızgara yapın."
+            "en": "Cook over hot coals, or on a very hot ridged pan, 3–4 minutes a side for medium, until the surfaces have char and the centres are still slightly pink and juicy. Thicker chops need a minute more; do not press them flat.",
+            "tr": "Közde, veya çok sıcak oluklu bir tavada, orta pişmiş için her yüzünü 3–4 dakika, yüzeyleri iz alsın, ortası biraz pembe ve sulu kalsın diye pişirin. Kalın olanlara bir dakika daha verin; üzerlerine basmayın."
           },
-          "minutes": 12
+          "minutes": 10
         },
         {
           "text": {
-            "en": "Rest them off the heat.",
-            "tr": "Ateşten alıp dinlendirin."
+            "en": "Rest the chops 3 minutes. Warm the somun briefly over the same heat until the crust is just crisp.",
+            "tr": "Pirzolaları 3 dakika dinlendirin. Somunları aynı sıcakta kabuğu yeni çıtır olana kadar ısıtın."
           },
-          "minutes": 3
+          "minutes": 4
         },
         {
           "text": {
-            "en": "Serve with bread and the pan juices.",
-            "tr": "Ekmek ve akan suyuyla servis edin."
+            "en": "Serve the chops at once, with the bread on the side, and a little of the thyme oil from the plate.",
+            "tr": "Pirzolaları yanında ekmek ve tabağındaki kekikli yağla hemen servis edin."
           },
-          "minutes": 2
+          "minutes": 1
+        },
+        {
+          "text": {
+            "en": "Tip: a short rest keeps the juices in the meat; chops left on the heat until fully grey dry out. The coals should be hot enough to mark them in those few minutes.",
+            "tr": "İpucu: kısa dinlenme suları ette tutar; ısıda tamamen gri olana kadar kalan pirzola kurur. Köz, o birkaç dakikada iz bırakacak kadar sıcak olmalıdır."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "kuzu-pirzola.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -55943,7 +55957,7 @@
       },
       "nativeName": "Fırın kuzu incik",
       "summary": {
-        "en": "Lamb shanks baked in the oven with onion and tomato until the meat slips.",
+        "en": "Lamb shanks baked with onion and tomato until the meat slips from the bone.",
         "tr": "Soğan ve domatesle fırında pişen kuzu incik. Et kemikten kayar."
       },
       "country": "TR",
@@ -55991,7 +56005,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "thickly sliced",
+            "tr": "kalın dilim"
+          },
           "trAliasCurated": true
         },
         {
@@ -56003,7 +56020,10 @@
           "quantity": 3,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "roughly chopped",
+            "tr": "iri doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -56015,7 +56035,10 @@
           "quantity": 4,
           "unit": "clove",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "left whole, smashed",
+            "tr": "bütün, ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -56051,11 +56074,14 @@
           "quantity": 300,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -56082,42 +56108,48 @@
       "steps": [
         {
           "text": {
-            "en": "Salt and pepper the shanks and brown them in olive oil.",
-            "tr": "İncikleri tuzlayıp karabiberleyin, zeytinyağında renklendirin."
+            "en": "Heat the oven to 170°C. Pat the shanks dry and salt them well. Thickly slice the onions, roughly chop the tomatoes, and smash the garlic cloves.",
+            "tr": "Fırını 170 dereceye ısıtın. İncikleri kurulayıp iyice tuzlayın. Soğanları kalın dilimleyin, domatesleri iri doğrayın, sarımsakları ezin."
           },
-          "minutes": 12
+          "minutes": 10
         },
         {
           "text": {
-            "en": "Add onion, garlic, tomato, bay and water. Cover.",
-            "tr": "Soğan, sarımsak, domates, defne ve suyu ekleyip kapatın."
+            "en": "Warm the olive oil in a wide, oven-safe pot or deep tray over medium-high heat and brown the shanks 3–4 minutes a side, until the surfaces have colour. Lift them out.",
+            "tr": "Zeytinyağını geniş, fırına girebilen bir tencere veya derin tepside orta-yüksek ateşte ısıtıp incikleri her yüzünü 3–4 dakika, yüzeyleri renk alana kadar mühürleyin. Çıkarın."
+          },
+          "minutes": 10
+        },
+        {
+          "text": {
+            "en": "In the same pot, soften the onion 4–5 minutes. Add the tomato, garlic, bay leaf, black pepper, and the 300 ml of hot water, and scrape up the browned bits. Return the shanks, nestling them into the vegetables so they sit halfway in the liquid.",
+            "tr": "Aynı tencerede soğanı 4–5 dakika yumuşatın. Domates, sarımsak, defne, karabiber ve 300 ml sıcak suyu ekleyip dibindeki renkli parçaları kazıyın. İncikleri geri koyup sebzelerin arasına, sıvıya yarı gömülecek şekilde yerleştirin."
           },
           "minutes": 8
         },
         {
           "text": {
-            "en": "Bake in the oven at 170 °C until the meat leaves the bone.",
-            "tr": "Et kemikten ayrılana kadar 170 °C fırında pişirin."
+            "en": "Cover tightly and bake 1 hour 20 minutes, until a knife slips in and the meat is beginning to pull from the bone. Uncover and bake 15–20 minutes more, until the surfaces have browned and the juices have tightened. The meat should slip from the bone with a fork.",
+            "tr": "Sıkı kapatıp 1 saat 20 dakika pişirin; bıçak girsin, et kemikten ayrılmaya başlasın. Kapağı açıp 15–20 dakika daha, yüzeyleri kahverengileşsin ve sular koyulaşsın diye pişirin. Et çatalla kemikten kaymalıdır."
           },
-          "minutes": 95
+          "minutes": 100
         },
         {
           "text": {
-            "en": "Reduce the juices on the hob if they are thin, and spoon them over.",
-            "tr": "Su seyrekse ocakta koyulaştırıp üzerine gezdirin."
+            "en": "Rest 10 minutes in the pot, then serve with the onions, tomato, and juices. Tip: a tight cover for most of the time is what keeps the shanks moist; if you leave them uncovered from the start they dry before the meat slips.",
+            "tr": "Tencerede 10 dakika dinlendirip soğan, domates ve sularıyla servis edin. İpucu: incikleri sulu tutan şey sürenin çoğunda sıkı kapaktır; baştan açık bırakılırsa et kaymadan kurur."
           },
-          "minutes": 8
+          "minutes": 10
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/F%C4%B1r%C4%B1nda_kuzu_incik.jpg",
-        "author": "E4024",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "kuzu-incik.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -56170,7 +56202,10 @@
           "quantity": 800,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "shoulder or neck, in large pieces",
+            "tr": "kol veya gerdan, iri parça"
+          },
           "trAliasCurated": true
         },
         {
@@ -56182,7 +56217,10 @@
           "quantity": 200,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "leaves left whole",
+            "tr": "yapraklar bütün"
+          },
           "trAliasCurated": true
         },
         {
@@ -56194,7 +56232,10 @@
           "quantity": 6,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "trimmed, left long",
+            "tr": "ayıklanmış, uzun bırakılmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -56206,7 +56247,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "sliced",
+            "tr": "dilimlenmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -56222,7 +56266,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -56249,37 +56293,48 @@
       "steps": [
         {
           "text": {
-            "en": "Season the lamb. Line the pot with onion, spring onion and lettuce.",
-            "tr": "Eti tuzlayın. Tencereyi soğan, taze soğan ve marulla döşeyin."
+            "en": "Cut the lamb into large pieces if it is not already, and salt it. Slice the onion. Trim the spring onions and wash the lettuce leaves, leaving them whole. Drain them well.",
+            "tr": "Kuzu büyük parçalar değilse iri doğrayıp tuzlayın. Soğanı dilimleyin. Taze soğanları ayıklayın, marul yapraklarını bütün yıkayıp iyice süzün."
           },
           "minutes": 12
         },
         {
           "text": {
-            "en": "Set the lamb on the greens, dot with butter and pepper, and cover tightly.",
-            "tr": "Eti yeşilliklerin üzerine alın, tereyağı ve karabiber serpip sıkıca kapatın."
+            "en": "Melt the butter in a heavy pot over medium-high heat and brown the lamb 6–8 minutes, until the surfaces have colour. Add the sliced onion and black pepper and cook 3 minutes, until the onion softens.",
+            "tr": "Tereyağını ağır bir tencerede orta-yüksek ateşte eritip kuzuyu 6–8 dakika, yüzeyleri renk alana kadar mühürleyin. Dilim soğan ve karabiberi ekleyip 3 dakika, soğan yumuşayana kadar pişirin."
           },
-          "minutes": 5
+          "minutes": 12
         },
         {
           "text": {
-            "en": "Braise on very low heat until the meat is tender and the greens have melted into a sauce.",
-            "tr": "Et yumuşayana ve yeşillik sos olana kadar çok kısık ateşte pişirin."
+            "en": "Lay the lettuce leaves and spring onions over the meat so they form a lid. Do not add water — the vegetables and the lamb will give enough juice. Cover the pot very tightly.",
+            "tr": "Marul yaprakları ve taze soğanları etin üzerine, bir kapak gibi yayın. Su eklemeyin — sebze ve kuzu yeterince su bırakır. Tencereyi çok sıkı kapatın."
+          },
+          "minutes": 3
+        },
+        {
+          "text": {
+            "en": "Braise on the lowest heat 1 hour 10 minutes to 1 hour 20 minutes, without lifting the lid, until the lamb yields to a fork and the lettuce has collapsed into the juices. Taste for salt.",
+            "tr": "En kısık ateşte, kapağı açmadan, 1 saat 10 dakika ile 1 saat 20 dakika pişirin; kuzu çatalla yayılsın, marul sulara çöksün. Tuzunu tadın."
           },
           "minutes": 80
         },
         {
           "text": {
-            "en": "Serve the lamb on the greens with the juices.",
-            "tr": "Eti yeşillik ve suyuyla servis edin."
+            "en": "Serve from the pot, with the wilted greens and the juices. Tip: the seal is the whole method — if you add water or keep lifting the lid, it is no longer kapama and the lamb boils instead of cooking in its own juice.",
+            "tr": "Tencereden, solmuş yeşillikler ve sularıyla servis edin. İpucu: yöntemin tümü sıkı kapaktır — su eklerseniz veya kapağı sık açarsanız bu kapama olmaktan çıkar, kuzu kendi suyunda değil haşlanarak pişer."
           },
-          "minutes": 3
+          "minutes": 2
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "kuzu-kapama.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -56296,7 +56351,7 @@
       },
       "nativeName": "Sucuklu kuru fasulye",
       "summary": {
-        "en": "White beans braised with sucuk instead of stew meat. A faster weekday pot.",
+        "en": "White beans braised with sucuk instead of kuşbaşı. A faster weekday pot.",
         "tr": "Kuşbaşı yerine sucukla pişen kuru fasulye. Daha kısa bir hafta içi tenceresi."
       },
       "country": "TR",
@@ -56343,7 +56398,10 @@
           "quantity": 200,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "sliced",
+            "tr": "dilimlenmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -56355,7 +56413,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -56403,7 +56464,10 @@
           "quantity": 400,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -56422,37 +56486,48 @@
       "steps": [
         {
           "text": {
-            "en": "Slice the sucuk and brown it in olive oil. Set it aside.",
-            "tr": "Sucuğu dilimleyip zeytinyağında renklendirin. Kenara alın."
+            "en": "Slice the sucuk. Finely chop the onion. Drain the cooked beans.",
+            "tr": "Sucuğu dilimleyin. Soğanı ince doğrayın. Haşlanmış fasulyeyi süzün."
+          },
+          "minutes": 8
+        },
+        {
+          "text": {
+            "en": "Warm the olive oil in a pot over medium heat and cook the sucuk 3–4 minutes, until the slices have coloured and given off some fat. Lift out most of the slices and set them aside, leaving the fat in the pot.",
+            "tr": "Zeytinyağını bir tencerede orta ateşte ısıtıp sucuğu 3–4 dakika, dilimler renk alıp yağ bırakana kadar pişirin. Dilimlerin çoğunu çıkarıp ayırın, yağı tencerede bırakın."
+          },
+          "minutes": 4
+        },
+        {
+          "text": {
+            "en": "Soften the onion in the sucuk fat 4–5 minutes. Stir in the tomato paste and pepper paste and cook 1 minute, until they smell toasted.",
+            "tr": "Soğanı sucuk yağında 4–5 dakika yumuşatın. Domates ve biber salçasını katıp 1 dakika, kavrulmuş kokana kadar pişirin."
           },
           "minutes": 6
         },
         {
           "text": {
-            "en": "Soften the onion in the same pan. Stir in both pastes.",
-            "tr": "Aynı tavada soğanı yumuşatın. İki salçayı kavurun."
-          },
-          "minutes": 6
-        },
-        {
-          "text": {
-            "en": "Add the beans and water and braise until the sauce clings.",
-            "tr": "Fasulye ve suyu ekleyip sos yemeğe yapışana kadar pişirin."
+            "en": "Add the beans, the 400 ml of hot water, and a cautious pinch of salt — the sucuk is already salty. Return the sucuk, bring to a simmer, and braise, partly covered, 20–25 minutes, until the sauce has thickened around the beans. Taste for salt.",
+            "tr": "Fasulye, 400 ml sıcak su ve temkinli bir tutam tuzu ekleyin — sucuğun kendisinde tuz vardır. Sucuğu geri koyup kaynama noktasına getirin, kapağı aralık 20–25 dakika, sos fasulyenin etrafında koyulaşana kadar pişirin. Tuzunu tadın."
           },
           "minutes": 25
         },
         {
           "text": {
-            "en": "Return the sucuk for the last few minutes. Salt carefully; sucuk is already salty.",
-            "tr": "Sucuğu son dakikalarda geri alın. Sucuk tuzlu olduğu için tuzu ölçerek ekleyin."
+            "en": "Serve hot. Tip: because the beans are already cooked, this pot is shorter than a kuşbaşı fasulye; if you salt it heavily at the start the sucuk makes it harsh. A little of the sucuk fat in the sauce is what gives it flavour.",
+            "tr": "Sıcak servis edin. İpucu: fasulye hazır haşlanmış olduğu için bu tencere kuşbaşılı fasulyeden kısadır; baştan bol tuzlarsanız sucuk sertleştirir. Sosa lezzet veren şey sucuğun bıraktığı yağdır."
           },
-          "minutes": 5
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "sucuklu-kuru-fasulye.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -56464,7 +56539,7 @@
         "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
-        "en": "Beef and potato stew",
+        "en": "Beef and potato",
         "tr": "Etli patates"
       },
       "nativeName": "Etli patates",
@@ -56499,13 +56574,16 @@
         {
           "id": "beef",
           "name": {
-            "en": "Stewing beef",
+            "en": "Beef stew meat",
             "tr": "Kuşbaşı dana"
           },
           "quantity": 400,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into 2–3 cm cubes",
+            "tr": "2–3 cm küp"
+          },
           "trAliasCurated": true
         },
         {
@@ -56517,7 +56595,10 @@
           "quantity": 4,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "peeled and cut into large chunks",
+            "tr": "soyulmuş, iri parça"
+          },
           "trAliasCurated": true
         },
         {
@@ -56529,7 +56610,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -56577,7 +56661,10 @@
           "quantity": 500,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -56596,42 +56683,48 @@
       "steps": [
         {
           "text": {
-            "en": "Brown the beef in olive oil. Add onion and both pastes.",
-            "tr": "Eti zeytinyağında renklendirin. Soğan ve iki salçayı ekleyin."
+            "en": "Cut the beef into 2–3 cm cubes. Peel the potatoes and cut them into large chunks. Finely chop the onion.",
+            "tr": "Eti 2–3 cm küp doğrayın. Patatesleri soyup iri parçalar kesin. Soğanı ince doğrayın."
           },
-          "minutes": 12
+          "minutes": 8
         },
         {
           "text": {
-            "en": "Add water, cover and braise until the beef is nearly tender.",
-            "tr": "Suyu ekleyip kapatın, et neredeyse yumuşayana kadar pişirin."
+            "en": "Warm the olive oil in a pot over medium-high heat and brown the beef 6–8 minutes, until the surfaces have colour. Add the onion and a pinch of salt and cook 4 minutes, until the onion softens. Stir in the tomato paste and pepper paste and cook 1 minute, until they smell toasted.",
+            "tr": "Zeytinyağını bir tencerede orta-yüksek ateşte ısıtıp eti 6–8 dakika, yüzeyleri renk alana kadar mühürleyin. Soğanı ve bir tutam tuzu ekleyip 4 dakika, soğan yumuşayana kadar pişirin. Domates ve biber salçasını katıp 1 dakika, kavrulmuş kokana kadar çevirin."
           },
-          "minutes": 30
+          "minutes": 13
         },
         {
           "text": {
-            "en": "Add chunky potato and more water if the pan is dry. Cook until the potato is soft.",
-            "tr": "İri patatesi ekleyin, tava kuruysa su tamamlayın. Patates yumuşayana kadar pişirin."
+            "en": "Add the 500 ml of hot water, bring to a simmer, cover, and cook on medium-low 15 minutes, until the beef is starting to yield.",
+            "tr": "500 ml sıcak suyu ekleyip kaynama noktasına getirin, kapağı kapatıp orta-kısık ateşte 15 dakika, et yumuşamaya başlayana kadar pişirin."
           },
-          "minutes": 18
+          "minutes": 15
         },
         {
           "text": {
-            "en": "Salt and rest a few minutes so the sauce settles.",
-            "tr": "Tuzlayıp sos otursun diye birkaç dakika dinlendirin."
+            "en": "Tuck the potato chunks into the sauce, cover again, and braise 18–20 minutes, until a knife slips into both the beef and the potato and the sauce has thickened around them. If the pot looks dry, add a splash of hot water; if it is watery, uncover for the last minutes. Taste for salt.",
+            "tr": "Patates parçalarını sosa yerleştirip kapağı yine kapatın, 18–20 dakika pişirin; bıçak hem ete hem patatese girsin, sos etraflarında koyulaşsın. Tencere kuru duruyorsa bir yudum sıcak su ekleyin; suluysa son dakikalarda kapağı açın. Tuzunu tadın."
           },
-          "minutes": 4
+          "minutes": 20
+        },
+        {
+          "text": {
+            "en": "Serve warm. Tip: the potatoes go in after the beef has had a head start, or they collapse while the meat is still tight; large chunks hold their shape in the sauce.",
+            "tr": "Ilık servis edin. İpucu: patates, et biraz yol aldıktan sonra girer, yoksa et hâlâ sıkıyken dağılır; iri parçalar sosta şeklini korur."
+          },
+          "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Etli_patates.jpg",
-        "author": "E4024",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "etli-patates.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -56677,13 +56770,16 @@
         {
           "id": "beef",
           "name": {
-            "en": "Stewing beef",
+            "en": "Beef stew meat",
             "tr": "Kuşbaşı dana"
           },
           "quantity": 350,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into 2–3 cm cubes",
+            "tr": "2–3 cm küp"
+          },
           "trAliasCurated": true
         },
         {
@@ -56695,7 +56791,10 @@
           "quantity": 4,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "white and light green parts, cut into 4–5 cm lengths",
+            "tr": "beyaz ve açık yeşil kısım, 4–5 cm"
+          },
           "trAliasCurated": true
         },
         {
@@ -56707,7 +56806,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into chunks",
+            "tr": "iri parça"
+          },
           "trAliasCurated": true
         },
         {
@@ -56719,7 +56821,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -56755,7 +56860,10 @@
           "quantity": 400,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -56774,37 +56882,48 @@
       "steps": [
         {
           "text": {
-            "en": "Brown the beef in olive oil with the onion.",
-            "tr": "Eti soğanla birlikte zeytinyağında renklendirin."
+            "en": "Cut the beef into 2–3 cm cubes. Trim the leeks, slit them, wash out any grit, and cut the white and light green parts into 4–5 cm lengths. Cut the carrot into chunks and finely chop the onion.",
+            "tr": "Eti 2–3 cm küp doğrayın. Pırasaları ayıklayıp yarın, kumunu yıkayın, beyaz ve açık yeşil kısımları 4–5 cm doğrayın. Havuçu iri, soğanı ince doğrayın."
           },
           "minutes": 10
         },
         {
           "text": {
-            "en": "Stir in tomato paste, then add sliced leek and carrot.",
-            "tr": "Salçayı kavurun, dilim pırasa ve havucu ekleyin."
+            "en": "Warm the olive oil in a pot over medium-high heat and brown the beef 6–8 minutes. Add the onion and a pinch of salt and cook 4 minutes. Stir in the tomato paste and cook 1 minute, until it smells toasted.",
+            "tr": "Zeytinyağını bir tencerede orta-yüksek ateşte ısıtıp eti 6–8 dakika mühürleyin. Soğanı ve bir tutam tuzu ekleyip 4 dakika pişirin. Salçayı katıp 1 dakika, kavrulmuş kokana kadar çevirin."
           },
-          "minutes": 6
+          "minutes": 13
         },
         {
           "text": {
-            "en": "Add water and braise until the beef is tender and the leek is silky.",
-            "tr": "Suyu ekleyip et yumuşayana ve pırasa ipeksi olana kadar pişirin."
+            "en": "Add the carrot and the 400 ml of hot water. Bring to a simmer, cover, and cook 12 minutes, until the beef is starting to yield.",
+            "tr": "Havuç ve 400 ml sıcak suyu ekleyin. Kaynama noktasına getirip kapağı kapatın, 12 dakika, et yumuşamaya başlayana kadar pişirin."
           },
-          "minutes": 35
+          "minutes": 12
         },
         {
           "text": {
-            "en": "Salt and serve with plenty of the juices.",
-            "tr": "Tuzlayıp suyuyla servis edin."
+            "en": "Lay the leeks on top, cover again, and braise 15–18 minutes, until the leeks are tender and sweet and a knife slips into the beef. Turn the leeks once, gently, so they stay in lengths. Taste for salt.",
+            "tr": "Pırasaları üzerine yerleştirip kapağı yine kapatın, 15–18 dakika pişirin; pırasalar yumuşak ve tatlı olsun, bıçak ete girsin. Pırasaları bir kez, nazikçe çevirin, parçalı kalsın. Tuzunu tadın."
           },
-          "minutes": 2
+          "minutes": 18
+        },
+        {
+          "text": {
+            "en": "Serve warm. Tip: leeks go in after the beef, or they overcook into threads; washing the grit out of the layers matters more than it seems.",
+            "tr": "Ilık servis edin. İpucu: pırasa etten sonra girer, yoksa lif lif dağılır; katmanlardaki kumu yıkamak göründüğünden önemlidir."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "etli-pirasa.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -56850,13 +56969,16 @@
         {
           "id": "beef",
           "name": {
-            "en": "Stewing beef",
+            "en": "Beef stew meat",
             "tr": "Kuşbaşı dana"
           },
           "quantity": 350,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into 2–3 cm cubes",
+            "tr": "2–3 cm küp"
+          },
           "trAliasCurated": true
         },
         {
@@ -56868,7 +56990,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "peeled and diced",
+            "tr": "soyulmuş, küp"
+          },
           "trAliasCurated": true
         },
         {
@@ -56880,7 +57005,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -56892,7 +57020,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "diced",
+            "tr": "küp"
+          },
           "trAliasCurated": true
         },
         {
@@ -56940,7 +57071,10 @@
           "quantity": 400,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -56959,42 +57093,48 @@
       "steps": [
         {
           "text": {
-            "en": "Peel and chunk the celeriac. Brown the beef in olive oil.",
-            "tr": "Kerevizi soyup iri doğrayın. Eti zeytinyağında renklendirin."
+            "en": "Cut the beef into 2–3 cm cubes. Peel the celeriac thickly and dice the white flesh; dice the carrot and finely chop the onion. If you need to pause, keep the celeriac in water with a squeeze of lemon so it stays pale.",
+            "tr": "Eti 2–3 cm küp doğrayın. Kerevizi kalın soyup beyaz etini küp doğrayın; havucu küp, soğanı ince doğrayın. Duraksarsanız kerevizi bir sıkım limonlu suda tutun, rengi açık kalsın."
           },
           "minutes": 12
         },
         {
           "text": {
-            "en": "Add onion, carrot and tomato paste, then the celeriac and water.",
-            "tr": "Soğan, havuç ve salçayı, ardından kereviz ve suyu ekleyin."
+            "en": "Warm the olive oil in a pot over medium-high heat and brown the beef 6–8 minutes. Add the onion and a pinch of salt and cook 4 minutes. Stir in the tomato paste and cook 1 minute.",
+            "tr": "Zeytinyağını bir tencerede orta-yüksek ateşte ısıtıp eti 6–8 dakika mühürleyin. Soğanı ve bir tutam tuzu ekleyip 4 dakika pişirin. Salçayı katıp 1 dakika çevirin."
           },
-          "minutes": 8
+          "minutes": 13
         },
         {
           "text": {
-            "en": "Braise until both meat and celeriac are tender.",
-            "tr": "Et de kereviz de yumuşayana kadar pişirin."
+            "en": "Add the celeriac, carrot, and the 400 ml of hot water. Bring to a simmer, cover, and braise 25–30 minutes, until the beef and the celeriac are both tender when pierced, and the celeriac still holds its cubes.",
+            "tr": "Kereviz, havuç ve 400 ml sıcak suyu ekleyin. Kaynama noktasına getirip kapağı kapatın, 25–30 dakika pişirin; et ve kereviz bıçakla yumuşak olsun, kereviz küplerini korusun."
           },
-          "minutes": 40
+          "minutes": 30
         },
         {
           "text": {
-            "en": "Finish with lemon juice and salt.",
-            "tr": "Limon suyu ve tuzla bitirin."
+            "en": "Squeeze in enough lemon to brighten the sauce, starting with half. Taste for salt and sourness.",
+            "tr": "Sosu canlandıracak kadar limon sıkın, yarısıyla başlayın. Tuzunu ve ekşisini tadın."
           },
           "minutes": 2
+        },
+        {
+          "text": {
+            "en": "Serve warm. Tip: the lemon goes in at the end so it stays sharp; if the celeriac is cut too small it turns to mash before the beef is done.",
+            "tr": "Ilık servis edin. İpucu: limon keskin kalsın diye en sonda girer; kereviz çok küçük kesilirse et bitmeden ezmeye döner."
+          },
+          "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Etli_kereviz.jpg",
-        "author": "E4024",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "etli-kereviz.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -57040,13 +57180,16 @@
         {
           "id": "beef",
           "name": {
-            "en": "Stewing beef",
+            "en": "Beef stew meat",
             "tr": "Kuşbaşı dana"
           },
           "quantity": 350,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into 2–3 cm cubes",
+            "tr": "2–3 cm küp"
+          },
           "trAliasCurated": true
         },
         {
@@ -57058,7 +57201,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into medium florets",
+            "tr": "orta boy çiçek"
+          },
           "trAliasCurated": true
         },
         {
@@ -57070,7 +57216,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -57082,7 +57231,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -57118,7 +57270,10 @@
           "quantity": 350,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -57137,37 +57292,48 @@
       "steps": [
         {
           "text": {
-            "en": "Brown the beef with onion in olive oil. Add tomato paste and chopped tomato.",
-            "tr": "Eti soğanla zeytinyağında renklendirin. Salça ve doğranmış domatesi ekleyin."
+            "en": "Cut the beef into 2–3 cm cubes. Cut the cauliflower into medium florets, rinse, and drain. Finely chop the onion and tomatoes.",
+            "tr": "Eti 2–3 cm küp doğrayın. Karnabaharı orta boy çiçeklerine ayırıp yıkayın, süzün. Soğan ve domatesi ince doğrayın."
+          },
+          "minutes": 8
+        },
+        {
+          "text": {
+            "en": "Warm the olive oil in a pot over medium-high heat and brown the beef 6–8 minutes. Add the onion and a pinch of salt and cook 4 minutes. Stir in the tomato paste and cook 1 minute, then add the tomato and cook 3–4 minutes, until it has loosened.",
+            "tr": "Zeytinyağını bir tencerede orta-yüksek ateşte ısıtıp eti 6–8 dakika mühürleyin. Soğanı ve bir tutam tuzu ekleyip 4 dakika pişirin. Salçayı katıp 1 dakika, sonra domatesi 3–4 dakika, açılasın diye pişirin."
+          },
+          "minutes": 16
+        },
+        {
+          "text": {
+            "en": "Add the 350 ml of hot water, bring to a simmer, cover, and cook 12 minutes, until the beef is starting to yield.",
+            "tr": "350 ml sıcak suyu ekleyip kaynama noktasına getirin, kapağı kapatıp 12 dakika, et yumuşamaya başlayana kadar pişirin."
           },
           "minutes": 12
         },
         {
           "text": {
-            "en": "Add water and braise the beef until it starts to soften.",
-            "tr": "Suyu ekleyip et yumuşamaya başlayana kadar pişirin."
-          },
-          "minutes": 25
-        },
-        {
-          "text": {
-            "en": "Nestle in cauliflower florets and cook until they are tender but not falling apart.",
-            "tr": "Karnabahar çiçeklerini yerleştirip dağılmadan yumuşayana kadar pişirin."
+            "en": "Tuck the florets into the sauce, cover again, and braise 12–15 minutes, until a knife slips into a floret but the pieces still hold their shape and the sauce has thickened. Taste for salt.",
+            "tr": "Çiçekleri sosa yerleştirip kapağı yine kapatın, 12–15 dakika pişirin; bıçak çiçeğe girsin ama parçalar şeklini korusun, sos koyulaşsın. Tuzunu tadın."
           },
           "minutes": 15
         },
         {
           "text": {
-            "en": "Salt and serve.",
-            "tr": "Tuzlayıp servis edin."
+            "en": "Serve warm. Tip: the cauliflower must go in after the beef, or the florets collapse; they should still look like florets on the plate.",
+            "tr": "Ilık servis edin. İpucu: karnabahar etten sonra girmeli, yoksa çiçekler dağılır; tabakta hâlâ çiçek gibi görünmelidir."
           },
-          "minutes": 2
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "etli-karnabahar.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -57213,13 +57379,16 @@
         {
           "id": "beef",
           "name": {
-            "en": "Stewing beef",
+            "en": "Beef stew meat",
             "tr": "Kuşbaşı dana"
           },
           "quantity": 350,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into 2–3 cm cubes",
+            "tr": "2–3 cm küp"
+          },
           "trAliasCurated": true
         },
         {
@@ -57231,7 +57400,10 @@
           "quantity": 500,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "shelled; peel the skins if they are tough",
+            "tr": "içinden çıkarılmış; kabuk sertse soyulmuş"
+          },
           "trAliasCurated": true
         },
         {
@@ -57243,7 +57415,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -57255,7 +57430,10 @@
           "quantity": 20,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped, some reserved to finish",
+            "tr": "doğranmış, bir kısmı sona"
+          },
           "trAliasCurated": true
         },
         {
@@ -57291,7 +57469,10 @@
           "quantity": 300,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -57310,37 +57491,48 @@
       "steps": [
         {
           "text": {
-            "en": "Brown the beef with onion in olive oil.",
-            "tr": "Eti soğanla zeytinyağında renklendirin."
+            "en": "Cut the beef into 2–3 cm cubes. Shell the broad beans; if the inner skins are tough, peel them. Finely chop the onion and chop the dill.",
+            "tr": "Eti 2–3 cm küp doğrayın. Baklaları için çıkarın; iç kabuk sertse soyun. Soğanı ince, dereotunu doğrayın."
           },
-          "minutes": 10
+          "minutes": 12
         },
         {
           "text": {
-            "en": "Add the beans, water and sugar. Cover and braise.",
-            "tr": "Baklayı, suyu ve şekeri ekleyip kapatın ve pişirin."
+            "en": "Warm the olive oil in a pot over medium-high heat and brown the beef 6–8 minutes. Add the onion and a pinch of salt and cook 4 minutes, until the onion softens.",
+            "tr": "Zeytinyağını bir tencerede orta-yüksek ateşte ısıtıp eti 6–8 dakika mühürleyin. Soğanı ve bir tutam tuzu ekleyip 4 dakika, soğan yumuşayana kadar pişirin."
           },
-          "minutes": 30
+          "minutes": 12
         },
         {
           "text": {
-            "en": "When the beans are tender, stir in most of the dill.",
-            "tr": "Bakla yumuşayınca dereotunun çoğunu karıştırın."
+            "en": "Add the broad beans, the sugar, most of the dill, and the 300 ml of hot water. Bring to a simmer, cover, and braise 20–25 minutes, until the beef is tender and the beans are soft but still hold their shape, a vivid green. Taste for salt.",
+            "tr": "Bakla, şeker, dereotunun çoğu ve 300 ml sıcak suyu ekleyin. Kaynama noktasına getirip kapağı kapatın, 20–25 dakika pişirin; et yumuşak, baklalar yumuşak ama şeklini koruyan, canlı yeşil kalsın. Tuzunu tadın."
           },
-          "minutes": 5
+          "minutes": 25
         },
         {
           "text": {
-            "en": "Salt and finish with the remaining dill.",
-            "tr": "Tuzlayıp kalan dereotuyla bitirin."
+            "en": "Stir in the remaining dill and take the pot off the heat.",
+            "tr": "Kalan dereotunu karıştırıp tencereyi ateşten alın."
           },
-          "minutes": 2
+          "minutes": 1
+        },
+        {
+          "text": {
+            "en": "Serve warm. Tip: the pinch of sugar is traditional and keeps the beans from tasting flat; a long boil after they are tender turns them grey. This is a spring pot of shelled beans, not the whole-pod zeytinyağlı.",
+            "tr": "Ilık servis edin. İpucu: bir tutam şeker gelenektendir ve baklanın yavan düşmesini tutar; yumuşadıktan sonra uzun kaynamak rengini bozar. Bu, iç baklanın bahar tenceresidir, bütün kabuklu zeytinyağlı değil."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "etli-bakla.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -57386,25 +57578,31 @@
         {
           "id": "beef",
           "name": {
-            "en": "Stewing beef",
+            "en": "Beef stew meat",
             "tr": "Kuşbaşı dana"
           },
           "quantity": 300,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into 2–3 cm cubes",
+            "tr": "2–3 cm küp"
+          },
           "trAliasCurated": true
         },
         {
           "id": "borlotti",
           "name": {
             "en": "Shelled borlotti beans",
-            "tr": "Taze iç barbunya"
+            "tr": "Taze barbunya"
           },
           "quantity": 500,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "shelled from fresh pods",
+            "tr": "taze kabuktan çıkarılmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -57416,7 +57614,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -57428,7 +57629,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -57464,7 +57668,10 @@
           "quantity": 400,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -57483,37 +57690,48 @@
       "steps": [
         {
           "text": {
-            "en": "Brown the beef with onion. Stir in tomato paste and chopped tomato.",
-            "tr": "Eti soğanla renklendirin. Salça ve doğranmış domatesi kavurun."
+            "en": "Cut the beef into 2–3 cm cubes. Shell the fresh borlotti beans. Finely chop the onion and tomatoes.",
+            "tr": "Eti 2–3 cm küp doğrayın. Taze barbunyayı kabuğundan çıkarın. Soğan ve domatesi ince doğrayın."
           },
           "minutes": 12
         },
         {
           "text": {
-            "en": "Add the beans and water.",
-            "tr": "Barbunya ve suyu ekleyin."
+            "en": "Warm the olive oil in a pot over medium-high heat and brown the beef 6–8 minutes. Add the onion and a pinch of salt and cook 4 minutes. Stir in the tomato paste and cook 1 minute, then add the tomato and cook 3–4 minutes, until it has loosened.",
+            "tr": "Zeytinyağını bir tencerede orta-yüksek ateşte ısıtıp eti 6–8 dakika mühürleyin. Soğanı ve bir tutam tuzu ekleyip 4 dakika pişirin. Salçayı katıp 1 dakika, sonra domatesi 3–4 dakika, açılasın diye pişirin."
           },
-          "minutes": 3
+          "minutes": 16
         },
         {
           "text": {
-            "en": "Braise until the beans are creamy and the beef is tender.",
-            "tr": "Barbunya kremamsı, et yumuşak olana kadar pişirin."
+            "en": "Add the beans and the 400 ml of hot water. Bring to a simmer, cover, and braise 25–30 minutes, until the beef is tender and the beans are soft but still whole, and the sauce has thickened around them. Taste for salt.",
+            "tr": "Barbunya ve 400 ml sıcak suyu ekleyin. Kaynama noktasına getirip kapağı kapatın, 25–30 dakika pişirin; et yumuşak, barbunya yumuşak ama bütün, sos etraflarında koyu olsun. Tuzunu tadın."
           },
-          "minutes": 40
+          "minutes": 30
         },
         {
           "text": {
-            "en": "Salt at the end so the skins do not toughen early.",
-            "tr": "Kabuk erken sertleşmesin diye tuzu sonda ekleyin."
+            "en": "If the pot looks dry before the beans are done, add a splash of hot water; if it is watery, uncover for the last minutes.",
+            "tr": "Barbunya bitmeden tencere kuru duruyorsa bir yudum sıcak su ekleyin; suluysa son dakikalarda kapağı açın."
           },
           "minutes": 2
+        },
+        {
+          "text": {
+            "en": "Serve warm. Tip: this is a meat pot, not the cold olive-oil pilaki; fresh shelled barbunya cook in this time, dried ones would need soaking and a longer simmer first.",
+            "tr": "Ilık servis edin. İpucu: bu etli bir tenceredir, soğuk zeytinyağlı pilaki değil; taze iç barbunya bu sürede pişer, kurusu ıslatılıp daha uzun kaynatılmalıdır."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "etli-barbunya.jpg",
+        "author": "MealRoutine"
       }
     },
     {
