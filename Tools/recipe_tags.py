@@ -227,6 +227,10 @@ ADD = {
     # Coated and cooked cutlets; the summaries avoid "breaded" and "fried".
     "silpancho": frozenset({"fry"}),
     "milanesa-a-la-napolitana": frozenset({"fry"}),
+    # Chicken and plantain are cooked in oil; the summary avoids "fried".
+    "poulet-dg": frozenset({"fry"}),
+    # Crisp pork belly slices; the summary avoids "fried".
+    "stegt-flaesk": frozenset({"fry"}),
 }
 
 

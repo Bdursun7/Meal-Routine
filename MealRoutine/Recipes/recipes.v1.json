@@ -21099,12 +21099,10 @@
     {
       "id": "khinkali",
       "source": {
-        "provider": "unitools",
+        "provider": "mealroutine",
         "slug": "khinkali",
-        "license": "CC BY-SA 4.0",
-        "attribution": "UniTools — theunitools.com",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "landingPage": "https://theunitools.com/en/data"
+        "license": "MealRoutine original",
+        "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
         "en": "Khinkali",
@@ -21112,8 +21110,8 @@
       },
       "nativeName": "ხინკალი",
       "summary": {
-        "en": "Purses of stiff dough holding chopped meat and broth. The broth appears on its own, from water worked into the filling.",
-        "tr": "Sert hamurdan keseler; içlerinde doğranmış et ve su durur. Su, içe katılan sudan kendiliğinden çıkar."
+        "en": "Pleated dumplings are filled with hand-chopped beef and pork, onion, and iced water, then boiled until the dough is tender and the inside is a hot, juicy broth. You hold the knot, drink the broth, and leave the knot on the plate. They are served very hot, with plenty of black pepper.",
+        "tr": "Kıvrımlı mantılar, elle doğranmış dana ve domuz, soğan ve buzlu suyla doldurulup, hamur yumuşak, içi sıcak ve sulu bir et suyu kalana kadar haşlanır. Düğümü tutup suyu içersiniz, düğümü tabakta bırakırsınız. Çok sıcak, bol karabiberle servis edilir."
       },
       "country": "GE",
       "category": "dinner",
@@ -21139,25 +21137,31 @@
         {
           "id": "flour",
           "name": {
-            "en": "Plain flour",
+            "en": "Flour",
             "tr": "Un"
           },
           "quantity": 500,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "plain, for the dough",
+            "tr": "un, hamur için"
+          },
           "trAliasCurated": true
         },
         {
           "id": "water",
           "name": {
-            "en": "Water for the dough",
+            "en": "Water",
             "tr": "Su"
           },
           "quantity": 220,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "lukewarm, for the dough",
+            "tr": "ılık, hamur için"
+          },
           "trAliasCurated": true
         },
         {
@@ -21170,8 +21174,8 @@
           "unit": "g",
           "scaling": "linear",
           "note": {
-            "en": "chopped by hand",
-            "tr": "elle doğranmış"
+            "en": "chopped by hand, not too finely minced",
+            "tr": "elle doğranmış, çok ince kıyılmış değil"
           },
           "trAliasCurated": true
         },
@@ -21208,31 +21212,37 @@
         {
           "id": "coldwater",
           "name": {
-            "en": "Iced water for the filling",
-            "tr": "Iced water for the filling"
+            "en": "Ice water",
+            "tr": "Buzlu su"
           },
           "quantity": 200,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
-          "trAliasCurated": false
+          "note": {
+            "en": "iced, for the filling",
+            "tr": "buzlu, iç için"
+          },
+          "trAliasCurated": true
         },
         {
-          "id": "coriander",
+          "id": "cilantro",
           "name": {
-            "en": "Coriander",
-            "tr": "Kişniş"
+            "en": "Cilantro",
+            "tr": "Kişniş (taze)"
           },
           "quantity": 1,
           "unit": "sprig",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "leaves, chopped",
+            "tr": "yaprak, kıymış"
+          },
           "trAliasCurated": true
         },
         {
           "id": "cumin",
           "name": {
-            "en": "Ground cumin",
+            "en": "Cumin",
             "tr": "Kimyon"
           },
           "quantity": 1,
@@ -21269,60 +21279,57 @@
       "steps": [
         {
           "text": {
-            "en": "Knead a dough from the flour, water and a pinch of salt. It should come out noticeably stiffer than a dumpling dough — hard work to knead. Wrap it and rest it for forty minutes.",
-            "tr": "Un, su ve bir tutam tuzdan hamur yoğurun. Mantı hamurundan belirgin olarak daha sert çıkmalı — yoğurması zor. Sarın, 40 dakika dinlendirin."
-          },
-          "minutes": 50
-        },
-        {
-          "text": {
-            "en": "Chop the meat by hand into pieces a few millimetres across. Mix it with the onion, coriander, cumin, salt and pepper.",
-            "tr": "Eti elle, birkaç milimetrelik parçalar halinde doğrayın. Soğan, kişniş, kimyon, tuz ve karabiberle karıştırın."
-          },
-          "minutes": 25
-        },
-        {
-          "text": {
-            "en": "Work the iced water into the filling a little at a time until the mixture turns sticky and stops taking any more. Chill it for twenty minutes.",
-            "tr": "Buzlu suyu içe azar azar yedirin; karışım yapışkanlaşıp daha su almayana kadar. 20 dakika buzdolabında bekletin."
-          },
-          "minutes": 25
-        },
-        {
-          "text": {
-            "en": "Roll out discs 12 cm across and about two millimetres thick. Put a tablespoon of filling in the middle and gather the edge in pleats all the way round — eighteen at the least. Twist the top and pinch it shut.",
-            "tr": "12 cm çapında, yaklaşık 2 mm kalınlığında yuvarlaklar açın. Ortaya bir yemek kaşığı iç koyun, kenarı çepeçevre pileyle toplayın — en az 18 pile. Tepesini burup sıkıca kapatın."
+            "en": "In a bowl, mix the flour with a pinch of salt. Add the lukewarm water and knead 8–10 minutes, until you have a smooth, firm dough that is not sticky. Cover and rest 30 minutes at room temperature, so the dough relaxes and is easier to roll.",
+            "tr": "Bir kâsede unu bir tutam tuzla karıştırın. Ilık suyu ekleyip 8–10 dakika, pürüzsüz, sıkı, yapışkan olmayan bir hamur olana kadar yoğurun. Örtüp oda sıcaklığında 30 dakika dinlendirin, hamur gevşeyip daha kolay açılsın."
           },
           "minutes": 30
         },
         {
           "text": {
-            "en": "Drop them into a large pot of salted boiling water, swirling the water with a slotted spoon first so they do not stick. Boil for seven or eight minutes after they float.",
-            "tr": "Geniş bir tencerede tuzlu kaynar suya bırakın; önce kevgirle suyu çevirin ki yapışmasınlar. Yüzdükten sonra 7-8 dakika kaynatın."
+            "en": "For the filling, chop the beef and pork by hand into a coarse mince — a very fine mince will make a tight filling and less broth. Mix with the onion, the cilantro, the cumin, a good pinch of salt, and plenty of black pepper. Beat in the iced water a little at a time, until the filling is loose, pale, and quite wet. It should look almost too wet; that liquid becomes the broth inside the dumpling. Keep the filling cold.",
+            "tr": "İç için dana ve domuzu elle irice kıyın — çok ince kıyma sıkı bir iç ve daha az su yapar. Soğan, kişniş, kimyon, iyi bir tutam tuz ve bol karabiberle karıştırın. Buzlu suyu azar azar çırparak katın, iç gevşek, soluk ve epey ıslak olana kadar. Neredeyse fazla ıslak görünmelidir; o sıvı mantının içindeki su olur. İçi soğuk tutun."
           },
-          "minutes": 10
+          "minutes": 15
+        },
+        {
+          "text": {
+            "en": "Divide the dough into pieces of about 30 g and roll each into a thin round, about 10 cm across, slightly thicker in the middle. Spoon a heaped tablespoon of filling into the centre. Pleat the edge up and around, pinching as you go, and twist the top into a tight knot, sealing well so the broth cannot escape. You should have a plump purse with a firm stem. Set them on a floured tray as you go, not touching.",
+            "tr": "Hamuru yaklaşık 30 g'lık parçalara bölüp her birini, ortası biraz daha kalın, yaklaşık 10 cm çapında ince bir daire olarak açın. Ortaya tepeleme bir yemek kaşığı iç koyun. Kenarı yukarı ve etrafına kıvırıp sıkarak kapatın, üstü sıkı bir düğüme burun, su kaçmasın diye iyice mühürleyin. Sıkı saplı, tombul bir kese olmalıdır. Unlanmış tepsiye, birbirine değmeden dizin."
+          },
+          "minutes": 25
+        },
+        {
+          "text": {
+            "en": "Bring a large pot of well-salted water to a rolling boil. Lower in the khinkali in batches, without crowding, and stir once so they do not stick. When they float, cook 6–8 minutes more, until the dough is tender and cooked through and the filling is hot and juicy. Do not boil them so hard that they burst. Lift them out with a slotted spoon and drain briefly.",
+            "tr": "Geniş bir tencerede iyice tuzlu suyu taşarak kaynatın. Khinkalileri partiler halinde, kalabalık etmeden indirin, yapışmasınlar diye bir kez karıştırın. Yüzünce 6–8 dakika daha, hamur yumuşak ve pişmiş, iç sıcak ve sulu kalana kadar haşlayın. Patlayacak kadar sert kaynatmayın. Kevgirle alıp kısa süzün."
+          },
+          "minutes": 12
+        },
+        {
+          "text": {
+            "en": "Serve immediately, very hot, with more black pepper. To eat, hold the knot, take a small bite, drink the broth, then eat the rest, leaving the knot on the plate — it is the handle, and often a little doughy. Leftovers can be reheated in a hot pan with a little butter until the bottoms are gold, though they are best the day they are made. An all-beef filling is a fair variation; keep the iced water or there will be no broth. Do not overfill, or they will not seal.",
+            "tr": "Hemen, çok sıcak, daha fazla karabiberle servis edin. Yerken düğümü tutun, küçük bir ısırık alıp suyu için, sonra kalanını yiyin, düğümü tabakta bırakın — o sabırdır ve çoğu zaman biraz hamurludur. Artanlar biraz tereyağıyla sıcak tavada, tabanları altın rengi olana kadar ısıtılabilir, ama yapıldıkları gün en iyisidir. Tümü dana bir iç yeterli bir çeşitlemedir; buzlu suyu koruyun, yoksa su olmaz. Fazla doldurmayın, kapanmazlar."
+          },
+          "minutes": 2
         }
       ],
-      "photo": {
-        "url": "https://theunitools.com/recipes/khinkali.jpg",
-        "author": "Luca Bezzi",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "khinkali.jpg",
+        "author": "MealRoutine"
       }
     },
     {
       "id": "machanka",
       "source": {
-        "provider": "unitools",
+        "provider": "mealroutine",
         "slug": "machanka",
-        "license": "CC BY-SA 4.0",
-        "attribution": "UniTools — theunitools.com",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "landingPage": "https://theunitools.com/en/data"
+        "license": "MealRoutine original",
+        "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
         "en": "Machanka",
@@ -21330,8 +21337,8 @@
       },
       "nativeName": "Мачанка",
       "summary": {
-        "en": "A thick pork and sausage gravy on soured cream, into which pancakes are dipped. Hence the name.",
-        "tr": "Ekşi kremalı, koyu domuz ve sosis sosu; krepler buna banılır. Adı da buradan gelir."
+        "en": "Pork, smoked sausage, and ribs cook in a thick sour-cream gravy until the meat is tender and the sauce is pale and rich. Thin pancakes are served alongside, to be dipped into the pot. It is a Belarusian plate for a slow evening, hearty and well seasoned.",
+        "tr": "Domuz, füme sosis ve kaburga, et yumuşak, sos soluk ve zengin kalana kadar koyu bir ekşi krema sosunda pişer. İnce krep yanında, tencereye banılarak servis edilir. Yavaş bir akşam için Belarus tabağıdır, doyurucu ve iyi baharatlıdır."
       },
       "country": "BY",
       "category": "dinner",
@@ -21358,14 +21365,14 @@
           "id": "pork",
           "name": {
             "en": "Pork shoulder",
-            "tr": "Domuz eti"
+            "tr": "Domuz küreği"
           },
           "quantity": 500,
           "unit": "g",
           "scaling": "linear",
           "note": {
-            "en": "diced",
-            "tr": "küp küp doğranmış"
+            "en": "shoulder, diced",
+            "tr": "kürek, küp doğranmış"
           },
           "trAliasCurated": true
         },
@@ -21373,25 +21380,31 @@
           "id": "sausage",
           "name": {
             "en": "Smoked sausage",
-            "tr": "Sosis"
+            "tr": "Füme sosis"
           },
           "quantity": 250,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "smoked, thickly sliced",
+            "tr": "füme, kalın dilim"
+          },
           "trAliasCurated": true
         },
         {
           "id": "ribs",
           "name": {
             "en": "Smoked ribs",
-            "tr": "Smoked ribs"
+            "tr": "Füme kaburga"
           },
           "quantity": 250,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
-          "trAliasCurated": false
+          "note": {
+            "en": "smoked, in short lengths",
+            "tr": "füme, kısa parçalar"
+          },
+          "trAliasCurated": true
         },
         {
           "id": "onion",
@@ -21402,19 +21415,25 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "sliced",
+            "tr": "dilimlenmiş"
+          },
           "trAliasCurated": true
         },
         {
           "id": "cream",
           "name": {
             "en": "Soured cream",
-            "tr": "Krema"
+            "tr": "Ekşi krema"
           },
           "quantity": 300,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "soured cream, or smetana",
+            "tr": "ekşi krema veya smetana"
+          },
           "trAliasCurated": true
         },
         {
@@ -21445,13 +21464,13 @@
           "id": "pancakeflour",
           "name": {
             "en": "Flour for pancakes",
-            "tr": "Flour for pancakes"
+            "tr": "Krep için un"
           },
           "quantity": 250,
           "unit": "g",
           "scaling": "linear",
           "note": null,
-          "trAliasCurated": false
+          "trAliasCurated": true
         },
         {
           "id": "milk",
@@ -21468,7 +21487,7 @@
         {
           "id": "egg",
           "name": {
-            "en": "Eggs",
+            "en": "Egg",
             "tr": "Yumurta"
           },
           "quantity": 2,
@@ -21480,7 +21499,7 @@
         {
           "id": "salt",
           "name": {
-            "en": "Salt and pepper",
+            "en": "Salt",
             "tr": "Tuz"
           },
           "quantity": null,
@@ -21493,74 +21512,57 @@
       "steps": [
         {
           "text": {
-            "en": "Brown the pork well, add the onion and fry until soft.",
-            "tr": "Domuzu iyice kızartın, soğanı ekleyip yumuşayana kadar kavurun."
+            "en": "For the pancakes, whisk the pancake flour with the milk, eggs, and a pinch of salt, until you have a thin, smooth batter. Rest 15 minutes. Heat a wide pan over medium heat with a smear of fat and cook thin pancakes, about 1 minute a side, until they are pale gold and cooked through. Stack them and keep them warm.",
+            "tr": "Krep için krep ununu süt, yumurta ve bir tutam tuzla, ince, pürüzsüz bir hamur olana kadar çırpın. 15 dakika dinlendirin. Geniş bir tavayı orta ateşte ince bir yağ tabakasıyla ısıtıp ince krep pişirin, her yüz yaklaşık 1 dakika, soluk altın rengi ve pişmiş olana kadar. Üst üste dizin, sıcak tutun."
+          },
+          "minutes": 20
+        },
+        {
+          "text": {
+            "en": "In a heavy pot over medium-high heat, brown the diced pork 6–8 minutes, until it has taken colour on most sides. Add the onion and a pinch of salt and cook 5 minutes, until the onion softens. Add the smoked ribs and the sausage and cook 2 minutes more, just to warm the smoked meats and pick up a little colour.",
+            "tr": "Ağır bir tencerede orta-yüksek ateşte küp domuzu 6–8 dakika, çoğu yüzü renk alana kadar mühürleyin. Soğan ve bir tutam tuz ekleyip 5 dakika, soğan yumuşayana kadar pişirin. Füme kaburga ve sosisi ekleyip 2 dakika daha, füme etler ısınıp biraz renk alana kadar pişirin."
           },
           "minutes": 15
         },
         {
           "text": {
-            "en": "Add the sliced sausage and ribs, pour in a cup of water, add the bay and stew twenty-five minutes.",
-            "tr": "Dilimlenmiş sosisi ve kaburgayı ekleyin, bir su bardağı su dökün, defneyi koyup 25 dakika pişirin."
+            "en": "Sprinkle in the flour and stir 1 minute. Stir in the soured cream, the bay leaves, and enough water to come about halfway up the meat — the sauce will thicken as it cooks. Bring to a gentle simmer, then lower the heat, cover partly, and cook 30–35 minutes, stirring now and then, until the pork is tender, the ribs come easily from the bone, and the gravy is pale, thick, and rich. If it gets too tight, loosen with a splash of water. Taste for salt.",
+            "tr": "Unu serpip 1 dakika karıştırın. Ekşi kremayı, defne yapraklarını ve eti yaklaşık yarıya kadar örtecek kadar suyu katın — sos pişerken koyulaşır. Hafif kaynamaya getirip ateşi kısın, yarı açık kapakla 30–35 dakika, ara sıra karıştırarak, domuz yumuşak, kaburga kemikten kolay ayrılsın ve sos soluk, koyu ve zengin kalana kadar pişirin. Çok sıkılaşırsa bir çırpım suyla gevşetin. Tuzunu tadın."
           },
-          "minutes": 27
+          "minutes": 35
         },
         {
           "text": {
-            "en": "Whisk the flour into the soured cream until smooth and stir it into the pot.",
-            "tr": "Unu ekşi kremaya pürüzsüz olana kadar çırpın, tencereye karıştırın."
+            "en": "Serve the gravy in the pot or in a deep bowl, with the pancakes alongside, to be torn and dipped. The sauce should coat the meat and cling to the pancake, not sit thin and watery.",
+            "tr": "Sosu tencerede veya derin bir kâsede, yanında yırtılıp banılacak krep ile servis edin. Sos eti kaplayıp krepe yapışmalı, ince ve sulu oturmamalıdır."
           },
-          "minutes": 6
+          "minutes": 2
         },
         {
           "text": {
-            "en": "Simmer ten minutes on a low heat, until the gravy thickens to the consistency of pouring cream.",
-            "tr": "Kısık ateşte 10 dakika pişirin, sos akıcı krema kıvamına gelene kadar."
+            "en": "Leftovers keep two days and reheat gently; the pancakes can be warmed in a dry pan. Smetana or a thick soured cream is the right fat — sweet pouring cream will make a flatter sauce. If smoked ribs are hard to find, use a little more smoked sausage and a small piece of smoked bacon, though the pot will be slightly less deep. Do not let the cream boil hard once it is in, or it may split.",
+            "tr": "Artanlar iki gün durur, usulca ısınır; krep kuru tavada ısıtılabilir. Doğru yağ smetana veya koyu ekşi kremadır — tatlı akışkan krema daha yassı bir sos yapar. Füme kaburga bulunamazsa biraz daha füme sosis ve küçük bir parça füme pastırma olur, tencere biraz daha az derin kalır. Krema girdikten sonra sert kaynamasın, kesilebilir."
           },
-          "minutes": 10
-        },
-        {
-          "text": {
-            "en": "Whisk a pancake batter from the flour, milk, eggs and salt and let it stand fifteen minutes.",
-            "tr": "Un, süt, yumurta ve tuzdan krep hamuru çırpın, 15 dakika dinlendirin."
-          },
-          "minutes": 20
-        },
-        {
-          "text": {
-            "en": "Cook thin unsweetened pancakes in a dry pan.",
-            "tr": "Kuru tavada ince, şekersiz krep pişirin."
-          },
-          "minutes": 20
-        },
-        {
-          "text": {
-            "en": "Serve the machanka in a deep bowl with the pancakes stacked beside it. You tear off a piece and dip.",
-            "tr": "Machankayı derin bir kâsede, krepleri yanında yığılmış servis edin. Bir parça koparıp banarsınız."
-          },
-          "minutes": 4
+          "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Machanka.jpg",
-        "author": "Kagor",
-        "license": "CC BY-SA 3.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "machanka.jpg",
+        "author": "MealRoutine"
       }
     },
     {
       "id": "poulet-dg",
       "source": {
-        "provider": "unitools",
+        "provider": "mealroutine",
         "slug": "poulet-dg",
-        "license": "CC BY-SA 4.0",
-        "attribution": "UniTools — theunitools.com",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "landingPage": "https://theunitools.com/en/data"
+        "license": "MealRoutine original",
+        "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
         "en": "Poulet DG",
@@ -21568,8 +21570,8 @@
       },
       "nativeName": "Poulet DG",
       "summary": {
-        "en": "Fried chicken with fried plantain and vegetables. The dish called \"the director general's chicken\".",
-        "tr": "Kızarmış tavuk, kızarmış plantain ve sebzeyle. “Genel müdürün tavuğu” denen yemek."
+        "en": "Chicken pieces and ripe plantain cook with carrot, green beans, and peppers in a tomato sauce until the plantain is soft, the chicken is cooked through, and the sauce is glossy. A scotch bonnet gives it a little heat. It is a Cameroonian celebration plate, served straight from the pan.",
+        "tr": "Tavuk parçaları ve olgun plantain, havuç, taze fasulye ve biberle bir domates sosunda, plantain yumuşak, tavuk pişmiş, sos parlak kalana kadar pişer. Bir scotch bonnet biraz acı katar. Kamerun'un kutlama tabağıdır, doğrudan tavadan servis edilir."
       },
       "country": "CM",
       "category": "dinner",
@@ -21613,28 +21615,31 @@
         {
           "id": "plantain",
           "name": {
-            "en": "Plantains",
-            "tr": "Plantain"
+            "en": "Plantain",
+            "tr": "Plantain (pişirmelik muz)"
           },
           "quantity": 4,
           "unit": "piece",
           "scaling": "linear",
           "note": {
-            "en": "ripe but firm",
-            "tr": "olgun ama diri"
+            "en": "ripe but firm, peeled and cut into chunks",
+            "tr": "olgun ama diri, soyulmuş, iri parçalar"
           },
           "trAliasCurated": true
         },
         {
           "id": "carrot",
           "name": {
-            "en": "Carrots",
+            "en": "Carrot",
             "tr": "Havuç"
           },
           "quantity": 3,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "sliced",
+            "tr": "dilimlenmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -21646,43 +21651,55 @@
           "quantity": 200,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "trimmed, in short lengths",
+            "tr": "uçları alınmış, kısa parçalar"
+          },
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "peppers",
           "name": {
             "en": "Bell peppers",
-            "tr": "Karabiber"
+            "tr": "Kapya / dolmalık biber"
           },
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "mixed colours, sliced",
+            "tr": "karışık renk, dilimlenmiş"
+          },
           "trAliasCurated": true
         },
         {
           "id": "onion",
           "name": {
-            "en": "Onions",
+            "en": "Onion",
             "tr": "Soğan"
           },
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "sliced",
+            "tr": "dilimlenmiş"
+          },
           "trAliasCurated": true
         },
         {
           "id": "tomato",
           "name": {
-            "en": "Tomatoes",
+            "en": "Tomato",
             "tr": "Domates"
           },
           "quantity": 3,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -21694,7 +21711,10 @@
           "quantity": 5,
           "unit": "clove",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -21706,7 +21726,10 @@
           "quantity": 30,
           "unit": "g",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "grated",
+            "tr": "rendelenmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -21718,8 +21741,11 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "damped",
-          "note": null,
-          "trAliasCurated": false
+          "note": {
+            "en": "left whole, or slit if you want more heat",
+            "tr": "bütün, veya daha fazla acı için yarılmış"
+          },
+          "trAliasCurated": true
         },
         {
           "id": "thyme",
@@ -21736,19 +21762,22 @@
         {
           "id": "oil",
           "name": {
-            "en": "Oil for frying",
+            "en": "Oil",
             "tr": "Yağ"
           },
           "quantity": 300,
           "unit": "ml",
           "scaling": "fixed",
-          "note": null,
+          "note": {
+            "en": "for cooking the chicken and plantain; not all stays in the dish",
+            "tr": "tavuk ve plantain için; hepsi yemekte kalmaz"
+          },
           "trAliasCurated": true
         },
         {
           "id": "salt",
           "name": {
-            "en": "Salt and pepper",
+            "en": "Salt",
             "tr": "Tuz"
           },
           "quantity": null,
@@ -21761,67 +21790,57 @@
       "steps": [
         {
           "text": {
-            "en": "Marinate the chicken in crushed garlic, ginger, thyme, salt and pepper for half an hour.",
-            "tr": "Tavuğu ezilmiş sarımsak, zencefil, kekik, tuz ve karabiberle yarım saat marine edin."
-          },
-          "minutes": 32
-        },
-        {
-          "text": {
-            "en": "Fry the chicken in oil until browned all over and lift it out.",
-            "tr": "Tavuğu yağda her tarafı kızarana kadar kızartın, çıkarın."
+            "en": "Pat the chicken dry and salt it. Peel the plantains and cut them into thick chunks. Slice the onion, carrot, and peppers, trim the green beans, chop the tomatoes, crush the garlic, and grate the ginger. Leave the scotch bonnet whole unless you want a fierce heat, in which case slit it.",
+            "tr": "Tavuğu kurulayıp tuzlayın. Plantainleri soyup kalın parçalara kesin. Soğan, havuç ve biberleri dilimleyin, taze fasulyenin uçlarını alın, domatesleri doğrayın, sarımsağı ezip zencefili rendeleyin. Scotch bonnet'i, şiddetli acı istemiyorsanız bütün bırakın; istiyorsanız yarın."
           },
           "minutes": 15
         },
         {
           "text": {
-            "en": "Cut the plantain into large pieces and fry it in the same oil, to caramelised edges.",
-            "tr": "Plantain'i iri parçalar halinde kesin, aynı yağda kenarları karamelize olana kadar kızartın."
+            "en": "Heat a good depth of the oil in a wide, heavy pan over medium-high heat. Cook the chicken in batches, 4–5 minutes a side, until the skin is gold and crisp at the edges. Lift it out. In the same oil, cook the plantain 2–3 minutes a side, until gold on the outside, still firm within. Lift it out and drain on paper. Pour off all but about 3 tablespoons of the oil.",
+            "tr": "Yağ, geniş, ağır bir tavada orta-yüksek ateşte, iyi bir derinlikle ısıtın. Tavuğu partiler halinde her yüz 4–5 dakika, deri altın rengi ve kenarları çıtır olana kadar pişirin. Alın. Aynı yağda plantaini her yüz 2–3 dakika, dışı altın rengi, içi hâlâ diri kalana kadar pişirin. Alıp kâğıtta süzün. Yağın 3 yemek kaşığı kadarını bırakıp kalanını dökün."
           },
-          "minutes": 12
+          "minutes": 18
         },
         {
           "text": {
-            "en": "Pour off most of the oil and fry the onion, tomatoes and pepper until soft.",
-            "tr": "Yağın çoğunu dökün; soğan, domates ve dolmalık biberi yumuşayana kadar kavurun."
+            "en": "Lower the heat to medium. Add the onion and a pinch of salt and cook 5 minutes, until soft. Add the garlic, ginger, thyme, and the scotch bonnet and stir 1 minute, until fragrant. Add the tomatoes and cook 6–8 minutes, until they break down into a thick sauce.",
+            "tr": "Ateşi orta seviyeye indirin. Soğan ve bir tutam tuz ekleyip 5 dakika, yumuşayana kadar pişirin. Sarımsak, zencefil, kekik ve scotch bonnet'i ekleyip 1 dakika, kokuları çıkana kadar karıştırın. Domatesi ekleyip 6–8 dakika, koyu bir sosa dağılana kadar pişirin."
           },
-          "minutes": 10
+          "minutes": 14
         },
         {
           "text": {
-            "en": "Return the chicken, add the carrot, beans and the whole scotch bonnet, pour in a cup of water and stew twenty minutes.",
-            "tr": "Tavuğu geri koyun, havuç, taze fasulye ve bütün scotch bonnet'i ekleyin, bir su bardağı su döküp 20 dakika pişirin."
+            "en": "Add the carrot, green beans, and peppers, then return the chicken and any juices. Stir, cover partly, and cook 12–15 minutes, until the chicken is cooked through at the bone and the vegetables are just tender. Add the plantain for the last 5 minutes, so it softens and takes up the sauce but does not collapse. The sauce should be glossy and coat everything, not watery. Taste for salt and heat; remove the scotch bonnet if it has done enough.",
+            "tr": "Havuç, taze fasulye ve biberi ekleyip tavuğu ve sularını geri koyun. Karıştırıp yarı açık kapakla 12–15 dakika, tavuk kemikte pişmiş, sebzeler yeni yumuşak olana kadar pişirin. Plantaini son 5 dakikada ekleyin, sosu çekip yumuşasın ama dağılmasın. Sos parlak olmalı ve her şeyi kaplamalı, sulu olmamalıdır. Tuzunu ve acısını tadın; scotch bonnet yeterince işini yaptıysa çıkarın."
           },
-          "minutes": 22
+          "minutes": 18
         },
         {
           "text": {
-            "en": "Remove the chilli, fold in the plantain and warm it three minutes. Serve at once.",
-            "tr": "Acı biberi çıkarın, plantain'i katın, 3 dakika ısıtın. Hemen servis edin."
+            "en": "Serve immediately, straight from the pan. Poulet DG is said to be a dish for a directeur général — a generous, slightly showy plate. Leftovers keep a day and reheat gently; the plantain will be softer. Ripe but firm plantains are essential: green ones stay hard, and very ripe ones collapse into the sauce. If you cannot find a scotch bonnet, a fresh red chilli is a fair stand-in, with a little less perfume.",
+            "tr": "Hemen, doğrudan tavadan servis edin. Poulet DG'nin bir directeur général yemeği olduğu söylenir — cömert, biraz gösterişli bir tabak. Artanlar bir gün durur, usulca ısınır; plantain daha yumuşak kalır. Olgun ama diri plantain şarttır: yeşiller sert kalır, çok olgunlar sosa dağılır. Scotch bonnet bulunamazsa taze kırmızı acı biber yeterli bir yedektir, kokusu biraz daha azdır."
           },
-          "minutes": 6
+          "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://theunitools.com/recipes/poulet-dg.jpg",
-        "author": "MarieroseNN",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "poulet-dg.jpg",
+        "author": "MealRoutine"
       }
     },
     {
       "id": "aji-de-gallina",
       "source": {
-        "provider": "unitools",
+        "provider": "mealroutine",
         "slug": "aji-de-gallina",
-        "license": "CC BY-SA 4.0",
-        "attribution": "UniTools — theunitools.com",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "landingPage": "https://theunitools.com/en/data"
+        "license": "MealRoutine original",
+        "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
         "en": "Ají de gallina",
@@ -21829,8 +21848,8 @@
       },
       "nativeName": "Ají de gallina",
       "summary": {
-        "en": "Shredded chicken in a creamy sauce of ají amarillo, nuts and bread.",
-        "tr": "Ají amarillo, kuruyemiş ve ekmekten kremsi bir sosta didiklenmiş tavuk."
+        "en": "Shredded chicken is folded through a thick, creamy sauce of ají amarillo, bread, milk, and walnuts, then served with rice, a boiled potato, a hard-boiled egg, and olives. The sauce should be loose enough to nap the rice, and warm with chilli rather than fierce. It is a Peruvian home staple.",
+        "tr": "Didilmiş tavuk, ají amarillo, ekmek, süt ve cevizden koyu, kremamsı bir sosa katılır; pilav, haşlanmış patates, haşlanmış yumurta ve zeytinle servis edilir. Sos pilavı kaplayacak kadar gevşek, acısı şiddetli değil ılık olmalıdır. Peru'nun ev yemeğidir."
       },
       "country": "PE",
       "category": "dinner",
@@ -21843,7 +21862,8 @@
       "totalMinutes": 80,
       "tags": [
         "spicy",
-        "rice"
+        "rice",
+        "potato"
       ],
       "trDogfoodScore": 43,
       "hardIngredientPenalty": 0,
@@ -21858,36 +21878,45 @@
           "id": "chicken",
           "name": {
             "en": "Chicken breast",
-            "tr": "Tavuk"
+            "tr": "Tavuk göğsü"
           },
           "quantity": 800,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "breast, or a mix of breast and thigh",
+            "tr": "göğüs, veya göğüs ve but karışımı"
+          },
           "trAliasCurated": true
         },
         {
           "id": "ajiamarillo",
           "name": {
             "en": "Ají amarillo paste",
-            "tr": "Ají amarillo paste"
+            "tr": "Ají amarillo salçası"
           },
           "quantity": 5,
           "unit": "tbsp",
           "scaling": "damped",
-          "note": null,
-          "trAliasCurated": false
+          "note": {
+            "en": "paste",
+            "tr": "salça"
+          },
+          "trAliasCurated": true
         },
         {
           "id": "bread",
           "name": {
             "en": "White bread",
-            "tr": "Ekmek"
+            "tr": "Beyaz ekmek"
           },
           "quantity": 4,
           "unit": "slice",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "white, crusts off",
+            "tr": "beyaz, kabuksuz"
+          },
           "trAliasCurated": true
         },
         {
@@ -21923,19 +21952,25 @@
           "quantity": 60,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "grated",
+            "tr": "rendelenmiş"
+          },
           "trAliasCurated": true
         },
         {
           "id": "onion",
           "name": {
-            "en": "Onions",
+            "en": "Onion",
             "tr": "Soğan"
           },
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -21947,7 +21982,10 @@
           "quantity": 5,
           "unit": "clove",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -21965,43 +22003,46 @@
         {
           "id": "potato",
           "name": {
-            "en": "Potatoes",
+            "en": "Potato",
             "tr": "Patates"
           },
           "quantity": 600,
           "unit": "g",
           "scaling": "linear",
           "note": {
-            "en": "boiled",
-            "tr": "haşlanmış"
+            "en": "boiled, to serve",
+            "tr": "haşlanmış, servis için"
           },
           "trAliasCurated": true
         },
         {
           "id": "egg",
           "name": {
-            "en": "Eggs",
+            "en": "Egg",
             "tr": "Yumurta"
           },
           "quantity": 4,
           "unit": "piece",
           "scaling": "linear",
           "note": {
-            "en": "hard-boiled",
-            "tr": "katı haşlanmış"
+            "en": "hard-boiled, to serve",
+            "tr": "haşlanmış, servis için"
           },
           "trAliasCurated": true
         },
         {
           "id": "olives",
           "name": {
-            "en": "Black olives",
+            "en": "Olives",
             "tr": "Zeytin"
           },
           "quantity": 60,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "black, to serve",
+            "tr": "siyah, servis için"
+          },
           "trAliasCurated": true
         },
         {
@@ -22014,15 +22055,15 @@
           "unit": "g",
           "scaling": "linear",
           "note": {
-            "en": "to serve",
-            "tr": "servis için"
+            "en": "uncooked, to serve",
+            "tr": "çiğ, servis için"
           },
           "trAliasCurated": true
         },
         {
           "id": "oil",
           "name": {
-            "en": "Vegetable oil",
+            "en": "Oil",
             "tr": "Yağ"
           },
           "quantity": 60,
@@ -22034,7 +22075,7 @@
         {
           "id": "salt",
           "name": {
-            "en": "Salt and pepper",
+            "en": "Salt",
             "tr": "Tuz"
           },
           "quantity": null,
@@ -22047,74 +22088,57 @@
       "steps": [
         {
           "text": {
-            "en": "Poach the chicken breast in salted water for twenty minutes and pull it into fine threads by hand.",
-            "tr": "Tavuk göğsünü tuzlu suda, hafif ateşte 20 dakika haşlayın, elle ince iplikler halinde didikleyin."
+            "en": "Put the rice on to cook. Cover the chicken with salted water, bring to a simmer, and poach 20–25 minutes, until it is just cooked through. Lift it out, reserve the cooking liquid, and shred the meat into bite-sized strands when it is cool enough to handle. Boil the potatoes in salted water until tender, 15–20 minutes, and hard-boil the eggs, 10 minutes, then peel.",
+            "tr": "Pirinci haşlamaya koyun. Tavuğu tuzlu suyla örtüp kaynayıp 20–25 dakika, yeni pişene kadar poşe edin. Alın, pişme suyunu saklayın, tutulacak kadar soğuyunca eti lokmalık tel tel didikleyin. Patatesleri tuzlu suda 15–20 dakika yumuşayana kadar haşlayın; yumurtaları 10 dakika haşlayıp soyun."
           },
-          "minutes": 30
+          "minutes": 25
         },
         {
           "text": {
-            "en": "Soak the crustless bread in the milk for ten minutes.",
-            "tr": "Kabuksuz ekmeği sütte 10 dakika ıslatın."
+            "en": "Tear the bread into a bowl, cover it with the milk, and leave 5 minutes, until soft. Blend the soaked bread with the walnuts and a ladle of the chicken liquid to a smooth, thick paste.",
+            "tr": "Ekmeği bir kâsede parçalayıp sütle örtün, 5 dakika, yumuşayana kadar bekletin. Islak ekmeği ceviz ve bir kepçe tavuk suyuyla pürüzsüz, koyu bir ezmeye çekin."
+          },
+          "minutes": 6
+        },
+        {
+          "text": {
+            "en": "Heat the oil in a wide pan over medium heat. Add the onion and a pinch of salt and cook 8–10 minutes, until soft and sweet. Add the garlic, the ají amarillo paste, and the turmeric, and stir 2 minutes, until the paste smells fruity and warm and has lost its raw edge.",
+            "tr": "Yağ, geniş tavada orta ateşte ısıtın. Soğan ve bir tutam tuz ekleyip 8–10 dakika, yumuşak ve tatlı olana kadar pişirin. Sarımsak, ají amarillo salçası ve zerdeçalı ekleyip 2 dakika, salça meyvemsi ve sıcak kokup ham kenarını kaybedene kadar karıştırın."
           },
           "minutes": 12
         },
         {
           "text": {
-            "en": "Fry the onion and garlic until soft, add the ají paste and turmeric and cook five minutes.",
-            "tr": "Soğan ve sarımsağı yumuşayana kadar kavurun, ají ezmesini ve zerdeçalı ekleyip 5 dakika pişirin."
-          },
-          "minutes": 12
-        },
-        {
-          "text": {
-            "en": "Blend the soaked bread with its milk, the walnuts and the fried onion until smooth.",
-            "tr": "Islanmış ekmeği sütüyle, ceviz ve kavrulmuş soğanla pürüzsüz olana kadar çekin."
+            "en": "Stir in the bread and walnut paste and a little more of the chicken liquid, then the parmesan. Simmer 5 minutes, stirring, until the sauce is thick, creamy, and a deep yellow. Fold in the shredded chicken and loosen with more cooking liquid until the sauce is loose enough to nap the rice, not a tight paste. Taste for salt and heat — it should be warm with chilli, not fierce.",
+            "tr": "Ekmek ve ceviz ezmesini ve biraz daha tavuk suyunu, sonra parmesanı katın. 5 dakika karıştırarak, sos koyu, kremamsı ve koyu sarı olana kadar kısık kaynatın. Didilmiş tavuğu katıp sos pilavı kaplayacak kadar gevşek, sıkı bir ezme olmayana kadar daha fazla pişme suyuyla açın. Tuzunu ve acısını tadın — acısı ılık olmalı, şiddetli değil."
           },
           "minutes": 8
         },
         {
           "text": {
-            "en": "Return the mixture to the pan and cook it ten minutes on a low heat, stirring.",
-            "tr": "Karışımı tavaya geri alın, kısık ateşte karıştırarak 10 dakika pişirin."
+            "en": "Serve over the rice, with a boiled potato, half a hard-boiled egg, and a few olives on each plate. Leftovers keep two days and reheat gently with a splash of milk or stock, as the sauce tightens as it sits. Ají amarillo paste is the colour and the fruit of the dish; a mix of a mild yellow chilli paste and a little turmeric is a rough stand-in if you cannot find it, though the flavour will be less distinctive. Parmesan stands in for the traditional Peruvian cheese; a mild, salty hard cheese also works.",
+            "tr": "Pilavın üzerinde, her tabağa bir haşlanmış patates, yarım haşlanmış yumurta ve birkaç zeytinle servis edin. Artanlar iki gün durur, sos durdukça sıkılaştığı için bir çırpım süt veya suyla usulca ısınır. Ají amarillo salçası yemeğin rengi ve meyvesidir; bulunamazsa hafif sarı biber salçası ve biraz zerdeçal kaba bir yedektir, tat daha az belirgin kalır. Parmesan geleneksel Peru peynirinin yerini tutar; hafif, tuzlu sert bir peynir de olur."
           },
-          "minutes": 12
-        },
-        {
-          "text": {
-            "en": "Stir in the chicken and parmesan, season and warm it five minutes to the thickness of soured cream.",
-            "tr": "Tavuk ve parmesanı karıştırın, tadını ayarlayın, ekşi krema kıvamına gelene kadar 5 dakika ısıtın."
-          },
-          "minutes": 8
-        },
-        {
-          "text": {
-            "en": "Serve over boiled potato and rice, garnished with egg and olives.",
-            "tr": "Haşlanmış patates ve pirincin üzerinde servis edin, yumurta ve zeytinle süsleyin."
-          },
-          "minutes": 10
+          "minutes": 2
         }
       ],
-      "photo": {
-        "url": "https://theunitools.com/recipes/aji-de-gallina.jpg",
-        "author": "Feralbt",
-        "license": "CC BY-SA 3.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "aji-de-gallina.jpg",
+        "author": "MealRoutine"
       }
     },
     {
       "id": "musakhan",
       "source": {
-        "provider": "unitools",
+        "provider": "mealroutine",
         "slug": "musakhan",
-        "license": "CC BY-SA 4.0",
-        "attribution": "UniTools — theunitools.com",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "landingPage": "https://theunitools.com/en/data"
+        "license": "MealRoutine original",
+        "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
         "en": "Musakhan",
@@ -22122,8 +22146,8 @@
       },
       "nativeName": "مسخن",
       "summary": {
-        "en": "Chicken with onion and sumac on taboon bread soaked in olive oil.",
-        "tr": "Soğan ve sumaklı tavuk, zeytinyağına batırılmış taboon ekmeğinin üzerinde."
+        "en": "Chicken pieces cook with a great quantity of onion, sumac, and olive oil until the skin is bronze and the onions are jammy and deep red. They are piled onto warm flatbreads, with toasted pine nuts and a bowl of yogurt on the side. The sumac should be generous and quite tart.",
+        "tr": "Tavuk parçaları bol soğan, sumak ve zeytinyağıyla, deri bronz, soğanlar reçelimsi ve koyu kırmızı kalana kadar pişer. Ilık lavaşların üzerine yığılır, kavrulmuş çam fıstığı ve kenarda bir kâse yoğurtla. Sumak cömert ve epey ekşi olmalıdır."
       },
       "country": "JO",
       "category": "dinner",
@@ -22166,13 +22190,16 @@
         {
           "id": "onion",
           "name": {
-            "en": "Onions",
+            "en": "Onion",
             "tr": "Soğan"
           },
           "quantity": 1.5,
           "unit": "kg",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "thinly sliced",
+            "tr": "ince dilimlenmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -22203,12 +22230,15 @@
           "id": "flatbread",
           "name": {
             "en": "Taboon flatbreads",
-            "tr": "Lavaş / pide"
+            "tr": "Taboon lavaş"
           },
           "quantity": 6,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "taboon, or a sturdy pitta or lavaş",
+            "tr": "taboon, veya sağlam pide veya lavaş"
+          },
           "trAliasCurated": true
         },
         {
@@ -22226,7 +22256,7 @@
         {
           "id": "allspice",
           "name": {
-            "en": "Ground allspice",
+            "en": "Allspice",
             "tr": "Yenibahar"
           },
           "quantity": 2,
@@ -22238,7 +22268,7 @@
         {
           "id": "cardamom",
           "name": {
-            "en": "Ground cardamom",
+            "en": "Cardamom",
             "tr": "Kakule"
           },
           "quantity": 1,
@@ -22250,7 +22280,7 @@
         {
           "id": "cinnamon",
           "name": {
-            "en": "Ground cinnamon",
+            "en": "Cinnamon",
             "tr": "Tarçın"
           },
           "quantity": 1,
@@ -22260,9 +22290,9 @@
           "trAliasCurated": true
         },
         {
-          "id": "yoghurt",
+          "id": "yogurt",
           "name": {
-            "en": "Yoghurt",
+            "en": "Yogurt",
             "tr": "Yoğurt"
           },
           "quantity": 300,
@@ -22277,7 +22307,7 @@
         {
           "id": "salt",
           "name": {
-            "en": "Salt and pepper",
+            "en": "Salt",
             "tr": "Tuz"
           },
           "quantity": null,
@@ -22290,74 +22320,57 @@
       "steps": [
         {
           "text": {
-            "en": "Rub the chicken with salt, pepper, allspice, cardamom and cinnamon and leave it half an hour.",
-            "tr": "Tavuğu tuz, karabiber, yenibahar, kakule ve tarçınla ovalayın, yarım saat bekletin."
+            "en": "Slice the onions thinly. Pat the chicken dry and toss it with 3 tablespoons of the olive oil, half the allspice, the cardamom, the cinnamon, a good pinch of salt, and 1 tablespoon of the sumac. Leave 15 minutes while you start the onions.",
+            "tr": "Soğanları ince dilimleyin. Tavuğu kurulayıp 3 yemek kaşığı zeytinyağı, yenibaharın yarısı, kakule, tarçın, iyi bir tutam tuz ve 1 yemek kaşığı sumakla harmanlayın. Soğanlara başlarken 15 dakika bekletin."
           },
-          "minutes": 35
+          "minutes": 15
         },
         {
           "text": {
-            "en": "Slice the onions into thin half-moons; a kilo and a half takes about twenty minutes.",
-            "tr": "Soğanları ince yarım ay dilimleyin; 1,5 kilo yaklaşık 20 dakika sürer."
+            "en": "Heat the remaining olive oil in a wide, heavy pan or a deep roasting tin over medium-low heat. Add the onions and a pinch of salt and cook 25–30 minutes, stirring often, until they are very soft, sweet, and reduced, without taking much colour. Stir in the remaining sumac and allspice and cook 2 minutes more — the onions should turn a deep red and smell tart and rich. Taste; they should be well seasoned and quite sharp with sumac.",
+            "tr": "Kalan zeytinyağını geniş, ağır bir tavada veya derin bir fırın tepsisinde orta-kısık ateşte ısıtın. Soğan ve bir tutam tuz ekleyip 25–30 dakika, sık sık karıştırarak, çok yumuşak, tatlı ve çekilmiş, fazla renk almadan pişirin. Kalan sumak ve yenibaharı katıp 2 dakika daha pişirin — soğanlar koyu kırmızı olmalı, ekşi ve zengin kokmalıdır. Tadına bakın: iyi baharatlı ve sumakla epey keskin olmalıdır."
           },
-          "minutes": 22
+          "minutes": 32
         },
         {
           "text": {
-            "en": "Stew the onions in the olive oil over a low heat for forty minutes, until translucent and sweet.",
-            "tr": "Soğanları zeytinyağında kısık ateşte 40 dakika pişirin, cam gibi olup tatlanana kadar."
+            "en": "Heat the oven to 180°C. Nestle the chicken pieces, skin-side up, into the onions, and spoon some of the onions over the meat. Cook 40–50 minutes, until the skin is bronze and crisp at the edges, the juices run clear at the thigh, and the onions are jammy and bubbling. If the onions threaten to catch, add a splash of water around the edge.",
+            "tr": "Fırını 180°C'ye ısıtın. Tavuk parçalarını deri üstte olacak şekilde soğanların arasına yerleştirin, soğanın bir kısmını etin üzerine kaşıkla yayın. 40–50 dakika, deri bronz ve kenarları çıtır, buttaki sular berrak, soğanlar reçelimsi ve kabarcıklı olana kadar pişirin. Soğanlar tutacak gibi olursa kenara bir çırpım su ekleyin."
           },
-          "minutes": 40
+          "minutes": 50
         },
         {
           "text": {
-            "en": "Stir two-thirds of the sumac and salt into the onions and give them five more minutes.",
-            "tr": "Sumağın üçte ikisini ve tuzu soğanlara karıştırın, 5 dakika daha pişirin."
+            "en": "Toast the pine nuts in a dry pan over medium heat 2–3 minutes, shaking, until they are gold. Warm the flatbreads briefly so they are pliable.",
+            "tr": "Çam fıstığını kuru tavada orta ateşte 2–3 dakika, sallayarak, altın rengi olana kadar kavurun. Lavaşları kısa süre ısıtıp esnek olsunlar."
           },
-          "minutes": 7
+          "minutes": 5
         },
         {
           "text": {
-            "en": "Brown the chicken and roast it at 200 °C for twenty-five minutes.",
-            "tr": "Tavuğu kızartın, 200 °C'de 25 dakika fırınlayın."
+            "en": "Pile the onions and chicken onto the warm breads, scatter the pine nuts over, and serve with a bowl of yogurt. Tear the bread and eat it with the onions and the chicken. Leftovers keep two days; reheat the chicken and onions, then pile them onto fresh bread. Taboon is the traditional bread; a sturdy pitta or a thick lavaş is a fair stand-in. Do not be shy with the sumac — a timid spoonful will not taste like musakhan.",
+            "tr": "Soğan ve tavuğu ılık lavaşların üzerine yığıp çam fıstığını serpin, bir kâse yoğurtla servis edin. Lavaşları yırtıp soğan ve tavukla yiyin. Artanlar iki gün durur; tavuk ve soğanı ısıtıp taze lavaşa yığın. Geleneksel ekmek taboondur; sağlam pide veya kalın lavaş yeterli bir yedektir. Sumakta çekingen olmayın — ürkek bir kaşık musakhan tadı vermez."
           },
-          "minutes": 40
-        },
-        {
-          "text": {
-            "en": "Toast the pine nuts in a dry pan until golden, watching that they do not scorch.",
-            "tr": "Çam fıstığını kuru tavada altın rengine kadar kavurun, yanmamasına dikkat edin."
-          },
-          "minutes": 6
-        },
-        {
-          "text": {
-            "en": "Lay down the bread, the onions on it, the chicken on top, spoon over the pan oil and scatter with sumac and nuts.",
-            "tr": "Ekmeği serin, üzerine soğanı, onun üstüne tavuğu koyun, tavadaki yağı kaşıkla gezdirin, sumak ve çam fıstığı serpin."
-          },
-          "minutes": 10
+          "minutes": 3
         }
       ],
-      "photo": {
-        "url": "https://theunitools.com/recipes/musakhan.jpg",
-        "author": "Kokaly",
-        "license": "CC BY-SA 3.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "musakhan.jpg",
+        "author": "MealRoutine"
       }
     },
     {
       "id": "paella-valenciana",
       "source": {
-        "provider": "unitools",
+        "provider": "mealroutine",
         "slug": "paella-valenciana",
-        "license": "CC BY-SA 4.0",
-        "attribution": "UniTools — theunitools.com",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "landingPage": "https://theunitools.com/en/data"
+        "license": "MealRoutine original",
+        "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
         "en": "Paella valenciana",
@@ -22365,8 +22378,8 @@
       },
       "nativeName": "Paella valenciana",
       "summary": {
-        "en": "Rice in a wide pan with chicken, rabbit and beans. It is never stirred once, and the crust on the bottom depends on that.",
-        "tr": "Geniş tavada, tavuk, tavşan ve fasulyeyle pirinç. Bir kez bile karıştırılmaz; dipteki kabuk buna bağlıdır."
+        "en": "Short-grain rice cooks in a wide pan with chicken, rabbit, flat green beans, and large white beans, coloured with paprika and saffron, until the stock is absorbed and a thin crust of toasted rice forms on the base. There is no seafood in a Valencian paella. Serve from the pan, after a short rest.",
+        "tr": "Kısa taneli pirinç, tavuk, tavşan, yassı taze fasulye ve iri beyaz fasulyeyle geniş bir tavada, toz biber ve safranla renklenerek, su çekilip tabanda ince bir kavruk pirinç kabuğu oluşana kadar pişer. Valensiya paellasunda deniz ürünü yoktur. Kısa bir dinlenmeden sonra tavadan servis edilir."
       },
       "country": "ES",
       "category": "dinner",
@@ -22393,59 +22406,68 @@
         {
           "id": "rice",
           "name": {
-            "en": "Bomba rice, or another short grain",
+            "en": "Rice",
             "tr": "Pirinç"
           },
           "quantity": 320,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "bomba, or another short-grain rice that holds its shape",
+            "tr": "bomba, veya şeklini koruyan başka kısa taneli pirinç"
+          },
           "trAliasCurated": true
         },
         {
           "id": "chicken",
           "name": {
-            "en": "Chicken, in pieces",
+            "en": "Chicken",
             "tr": "Tavuk"
           },
           "quantity": 400,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "in pieces",
+            "tr": "parçalar halinde"
+          },
           "trAliasCurated": true
         },
         {
           "id": "rabbit",
           "name": {
-            "en": "Rabbit, in pieces",
-            "tr": "Rabbit, in pieces"
+            "en": "Rabbit",
+            "tr": "Tavşan"
           },
           "quantity": 300,
           "unit": "g",
           "scaling": "linear",
           "note": {
-            "en": "chicken will do instead",
-            "tr": "tavuk da olur"
+            "en": "in pieces; chicken will do instead",
+            "tr": "parçalar halinde; tavuk da olur"
           },
-          "trAliasCurated": false
+          "trAliasCurated": true
         },
         {
           "id": "greenbeans",
           "name": {
             "en": "Flat green beans",
-            "tr": "Taze fasulye"
+            "tr": "Yassı taze fasulye"
           },
           "quantity": 200,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "flat green beans, in short lengths",
+            "tr": "yassı taze fasulye, kısa parçalar"
+          },
           "trAliasCurated": true
         },
         {
           "id": "butterbeans",
           "name": {
             "en": "Large white beans",
-            "tr": "İri fasulye"
+            "tr": "İri beyaz fasulye"
           },
           "quantity": 100,
           "unit": "g",
@@ -22466,16 +22488,16 @@
           "unit": "piece",
           "scaling": "linear",
           "note": {
-            "en": "grated",
-            "tr": "rendelenmiş"
+            "en": "grated, skin discarded",
+            "tr": "rendelenmiş, kabuğu atılmış"
           },
           "trAliasCurated": true
         },
         {
-          "id": "oil",
+          "id": "oliveoil",
           "name": {
             "en": "Olive oil",
-            "tr": "Yağ"
+            "tr": "Zeytinyağı"
           },
           "quantity": 60,
           "unit": "ml",
@@ -22486,13 +22508,16 @@
         {
           "id": "paprika",
           "name": {
-            "en": "Sweet paprika",
+            "en": "Paprika",
             "tr": "Toz biber"
           },
           "quantity": 1,
           "unit": "tsp",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "sweet",
+            "tr": "tatlı"
+          },
           "trAliasCurated": true
         },
         {
@@ -22522,13 +22547,16 @@
         {
           "id": "stock",
           "name": {
-            "en": "Chicken stock or water",
+            "en": "Stock",
             "tr": "Et suyu"
           },
           "quantity": 900,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chicken stock or water, hot",
+            "tr": "tavuk suyu veya su, sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -22547,67 +22575,64 @@
       "steps": [
         {
           "text": {
-            "en": "Heat the oil in a wide pan and brown the chicken and rabbit on every side. This is not a five-minute job: it takes a good quarter of an hour, and there is no point rushing it — the flavour of the whole dish is laid down here.",
-            "tr": "Geniş tavada yağı ısıtın, tavuk ve tavşanı her yüzünden kızartın. Bu 5 dakikalık iş değil: tam bir çeyrek saat sürer, aceleye gelmez — yemeğin bütün lezzeti burada oturur."
-          },
-          "minutes": 15
-        },
-        {
-          "text": {
-            "en": "Push the meat to the edges, put the green beans in the middle and fry them for a couple of minutes. Add the grated tomato and the paprika and cook until the tomato darkens and stops smelling raw.",
-            "tr": "Eti kenarlara çekin, taze fasulyeyi ortaya koyup bir iki dakika kavurun. Rendelenmiş domatesi ve tatlı toz biberi ekleyin, domates koyulaşıp çiğ kokusu gidene kadar pişirin."
-          },
-          "minutes": 6
-        },
-        {
-          "text": {
-            "en": "Pour in the stock, add the rosemary, saffron and white beans, salt it noticeably harder than feels right and let it boil for ten minutes. This is the last moment you can correct the seasoning.",
-            "tr": "Suyu dökün, biberiye, safran ve beyaz fasulyeyi ekleyin, tuzu tam kararından belirgin şekilde fazla koyun ve 10 dakika kaynatın. Tadı ayarlayabileceğiniz son an bu."
+            "en": "Warm the stock and steep the saffron in it for 10 minutes, so the liquid is a deep gold. Season the chicken and rabbit with salt.",
+            "tr": "Suyu ısıtıp safranı 10 dakika içinde demlendirin, sıvı koyu altın rengi olsun. Tavuk ve tavşanı tuzlayın."
           },
           "minutes": 10
         },
         {
           "text": {
-            "en": "Scatter the rice in an even layer and level it once with a spoon. After that do not touch the pan again — no stirring, no smoothing.",
-            "tr": "Pirinci düzgün bir kat halinde serpin, kaşıkla bir kez düzleyin. Ondan sonra tavaya dokunmayın — karıştırmayın, düzlemeyin."
+            "en": "Heat the olive oil in a wide, shallow paella pan, or the widest frying pan you have, over medium-high heat. Brown the chicken and rabbit 6–8 minutes, turning, until they are gold on most sides. Push them to the edges.",
+            "tr": "Zeytinyağını geniş, sığ bir paella tavasında, veya elinizdeki en geniş tavada, orta-yüksek ateşte ısıtın. Tavuk ve tavşanı 6–8 dakika çevirerek, çoğu yüzü altın rengi olana kadar mühürleyin. Kenara itin."
           },
-          "minutes": null
+          "minutes": 8
         },
         {
           "text": {
-            "en": "Cook on a high flame for ten minutes, then drop to medium for another eight, until the stock is gone. The rice should be showing above the surface.",
-            "tr": "Yüksek ateşte 10 dakika, ardından orta ateşte 8 dakika daha pişirin, su çekilene kadar. Pirinç yüzeyin üstünde görünmeli."
+            "en": "Add the green beans and cook 3 minutes, then add the tomato and the paprika and stir 1–2 minutes, until the tomato has cooked down and the paprika smells sweet, not raw. Stir in the cooked white beans.",
+            "tr": "Taze fasulyeyi ekleyip 3 dakika pişirin, sonra domates ve toz biberi ekleyip 1–2 dakika, domates çekilip toz biber tatlı, ham değil kokana kadar karıştırın. Pişmiş beyaz fasulyeyi katın."
+          },
+          "minutes": 6
+        },
+        {
+          "text": {
+            "en": "Scatter the rice evenly across the pan and stir once or twice so it is coated. Pour in the hot saffron stock; it should come about a finger above the rice. Add the rosemary and a pinch of salt, shake the pan once to settle everything, and do not stir again. Cook over medium heat 15–18 minutes, until the stock is almost absorbed and the rice is just tender, still with a little bite at the centre.",
+            "tr": "Pirinci tavaya eşit serpip kaplansın diye bir iki kez karıştırın. Sıcak safranlı suyu dökün; pirincin yaklaşık bir parmak üstüne gelmelidir. Biberiye ve bir tutam tuz ekleyin, tavayı bir kez sallayıp her şeyi oturtun ve bir daha karıştırmayın. Orta ateşte 15–18 dakika, su neredeyse çekilip pirinç yeni yumuşak, ortasında hâlâ biraz ısırık kalana kadar pişirin."
           },
           "minutes": 18
         },
         {
           "text": {
-            "en": "Turn the heat up for half a minute and listen: the moment the sound turns from bubbling to a dry crackle, take it off. That is the socarrat. Cover with a cloth and let it stand for five minutes.",
-            "tr": "Ateşi yarım dakika yükseltin ve dinleyin: ses fokurdamadan kuru çıtırtıya döndüğü an ocaktan alın. Socarrat budur. Bir bezle örtüp 5 dakika dinlendirin."
+            "en": "For the socarrat, the toasted crust on the base, raise the heat to medium-high for 1–2 minutes, until you can smell the rice toasting and hear a faint crackle, but do not let it burn. Take the pan off the heat, cover loosely with a clean cloth, and rest 5 minutes. The rice will finish and the crust will release more cleanly.",
+            "tr": "Tabandaki kavruk kabuk, socarrat için ateşi 1–2 dakika orta-yükseğe çıkarın, pirincin kavrulduğunu koklayıp hafif bir çatırtı duyana, ama yanmadan. Tavayı ateşten alıp temiz bir bezle gevşek örtün, 5 dakika dinlendirin. Pirinç biter, kabuk daha temiz kalkar."
           },
-          "minutes": 6
+          "minutes": 7
+        },
+        {
+          "text": {
+            "en": "Serve from the pan. A Valencian paella has no seafood, no chorizo, and is not stirred like a risotto — those are other dishes. Leftovers keep a day; the crust softens, but a hot pan will revive it a little. Bomba rice is the usual grain; another short-grain rice that holds its shape will do. If rabbit is hard to find, use more chicken, though the pot will be a little less gamey. Saffron matters; a pinch of turmeric will colour the rice but will not taste the same.",
+            "tr": "Tavadan servis edin. Valensiya paellasında deniz ürünü ve chorizo yoktur, risotto gibi karıştırılmaz — onlar başka yemeklerdir. Artanlar bir gün durur; kabuk yumuşar, ama sıcak bir tava biraz toparlar. Alışılmış tane bombadır; şeklini koruyan başka kısa taneli pirinç de olur. Tavşan bulunamazsa daha fazla tavuk kullanın, tencere biraz daha az yabani kalır. Safran önemlidir; bir tutam zerdeçal pirinci boyar ama aynı tadı vermez."
+          },
+          "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://theunitools.com/recipes/paella-valenciana.jpg",
-        "author": "Jan Harenburg",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "paella-valenciana.jpg",
+        "author": "MealRoutine"
       }
     },
     {
       "id": "pierogi-ruskie",
       "source": {
-        "provider": "unitools",
+        "provider": "mealroutine",
         "slug": "pierogi-ruskie",
-        "license": "CC BY-SA 4.0",
-        "attribution": "UniTools — theunitools.com",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "landingPage": "https://theunitools.com/en/data"
+        "license": "MealRoutine original",
+        "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
         "en": "Pierogi ruskie",
@@ -22615,8 +22640,8 @@
       },
       "nativeName": "Pierogi ruskie",
       "summary": {
-        "en": "Dumplings of potato and curd cheese, served with fried onion and soured cream.",
-        "tr": "Patates ve lor peynirinden mantı; kızarmış soğan ve ekşi kremayla servis edilir."
+        "en": "Half-moon dumplings are filled with mashed potato and dry curd cheese, then boiled until they float and the dough is tender. They are served with onions cooked in butter until gold, and a spoon of sour cream. The filling should be well seasoned and quite dry, so it stays inside.",
+        "tr": "Yarım ay mantılar, patates püresi ve kuru lorla doldurulup yüzer ve hamur yumuşak kalana kadar haşlanır. Tereyağında altın rengi olana kadar pişmiş soğan ve bir kaşık ekşi krema ile servis edilir. İç iyi baharatlı ve epey kuru olmalı, içinde kalsın."
       },
       "country": "PL",
       "category": "dinner",
@@ -22645,51 +22670,60 @@
         {
           "id": "flour",
           "name": {
-            "en": "Plain flour",
+            "en": "Flour",
             "tr": "Un"
           },
           "quantity": 400,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "plain, for the dough",
+            "tr": "un, hamur için"
+          },
           "trAliasCurated": true
         },
         {
           "id": "water",
           "name": {
-            "en": "Boiling water",
+            "en": "Water",
             "tr": "Su"
           },
           "quantity": 200,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "boiling, for the dough",
+            "tr": "kaynar, hamur için"
+          },
           "trAliasCurated": true
         },
         {
           "id": "oil",
           "name": {
-            "en": "Neutral oil",
+            "en": "Oil",
             "tr": "Yağ"
           },
           "quantity": 2,
           "unit": "tbsp",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "neutral, for the dough",
+            "tr": "nötr, hamur için"
+          },
           "trAliasCurated": true
         },
         {
           "id": "potato",
           "name": {
-            "en": "Potatoes",
+            "en": "Potato",
             "tr": "Patates"
           },
           "quantity": 500,
           "unit": "g",
           "scaling": "linear",
           "note": {
-            "en": "boiled",
-            "tr": "haşlanmış"
+            "en": "floury, boiled and mashed",
+            "tr": "unlu, haşlanmış ve ezilmiş"
           },
           "trAliasCurated": true
         },
@@ -22697,24 +22731,30 @@
           "id": "curd",
           "name": {
             "en": "Dry curd cheese",
-            "tr": "Dry curd cheese"
+            "tr": "Kuru lor"
           },
           "quantity": 250,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
-          "trAliasCurated": false
+          "note": {
+            "en": "dry curd cheese, or twaróg",
+            "tr": "kuru lor, veya twaróg"
+          },
+          "trAliasCurated": true
         },
         {
-          "id": "onions",
+          "id": "onion",
           "name": {
-            "en": "Onions",
+            "en": "Onion",
             "tr": "Soğan"
           },
           "quantity": 3,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "sliced, to cook in butter",
+            "tr": "dilimlenmiş, tereyağında pişirmek için"
+          },
           "trAliasCurated": true
         },
         {
@@ -22732,19 +22772,22 @@
         {
           "id": "sourcream",
           "name": {
-            "en": "Soured cream",
+            "en": "Sour cream",
             "tr": "Ekşi krema"
           },
           "quantity": null,
           "unit": "toTaste",
           "scaling": "fixed",
-          "note": null,
+          "note": {
+            "en": "to serve",
+            "tr": "servis için"
+          },
           "trAliasCurated": true
         },
         {
           "id": "salt",
           "name": {
-            "en": "Salt and pepper",
+            "en": "Salt",
             "tr": "Tuz"
           },
           "quantity": null,
@@ -22757,67 +22800,57 @@
       "steps": [
         {
           "text": {
-            "en": "Pour the boiling water with the oil and salt over the flour, work it with a spoon and then, once it cools, by hand for eight minutes. Cover and rest it half an hour.",
-            "tr": "Kaynar suyu yağ ve tuzla birlikte unun üzerine dökün, kaşıkla karıştırın; soğuyunca elle 8 dakika yoğurun. Örtüp yarım saat dinlendirin."
-          },
-          "minutes": 40
-        },
-        {
-          "text": {
-            "en": "Fry two of the onions in butter to a deep gold. Half goes into the filling and half is kept for serving.",
-            "tr": "Soğanlardan ikisini tereyağında koyu altın rengine kadar kızartın. Yarısı içe gider, yarısı servise ayrılır."
+            "en": "Put the flour and a pinch of salt in a bowl. Pour in the boiling water and the oil and stir with a spoon until it comes together, then knead as soon as you can handle it, 5 minutes, until smooth and elastic. Cover and rest 20 minutes.",
+            "tr": "Unu ve bir tutam tuzu bir kâseye alın. Kaynar su ve yağı döküp kaşıkla toparlanana kadar karıştırın, sonra tutulur tutulmaz 5 dakika, pürüzsüz ve esnek olana kadar yoğurun. Örtüp 20 dakika dinlendirin."
           },
           "minutes": 20
         },
         {
           "text": {
-            "en": "Mash the warm potato with the curd and the fried onion, and season generously. The filling has to be firm enough to hold its shape.",
-            "tr": "Ilık patatesi lor ve kızarmış soğanla ezin, tadını bolca ayarlayın. İç, şeklini tutacak kadar diri olmalı."
+            "en": "Boil the potatoes in salted water until tender, 15–20 minutes, then drain well and mash them while they are hot, until smooth and quite dry. Beat in the curd cheese and a good pinch of salt. Taste; the filling should be well seasoned and not wet, or it will leak. Let it cool.",
+            "tr": "Patatesleri tuzlu suda 15–20 dakika yumuşayana kadar haşlayın, iyice süzüp sıcakken pürüzsüz ve epey kuru olana kadar ezin. Lor ve iyi bir tutam tuzu çırparak katın. Tadına bakın: iç iyi baharatlı ve ıslak olmamalı, yoksa sızar. Soğutun."
           },
-          "minutes": 10
+          "minutes": 20
         },
         {
           "text": {
-            "en": "Roll the dough to two millimetres, cut discs with a glass, add a teaspoon of filling and pinch the edges dry — wet dough will not seal.",
-            "tr": "Hamuru 2 mm kalınlığına açın, bardakla yuvarlak kesin, bir tatlı kaşığı iç koyun, kenarları kuruyken sıkıştırın — ıslak hamur kapanmaz."
+            "en": "Roll the dough about 2 mm thick and cut rounds of 7–8 cm. Place a teaspoon of filling in the centre of each, fold into a half-moon, and pinch the edge tightly, or crimp with a fork, so they are well sealed. Set them on a floured tray, not touching.",
+            "tr": "Hamuru yaklaşık 2 mm kalınlığında açıp 7–8 cm'lik daireler kesin. Her birinin ortasına bir çay kaşığı iç koyup yarım ay katlayın, kenarı sıkıca sıkıştırın veya çatalla kıvırın, iyice kapansın. Unlanmış tepsiye, birbirine değmeden dizin."
           },
-          "minutes": 30
+          "minutes": 20
         },
         {
           "text": {
-            "en": "Boil in batches in a wide pot of salted water. Lift them out a minute after they float.",
-            "tr": "Geniş bir tencerede, tuzlu suda partiler halinde haşlayın. Yüzdükten 1 dakika sonra çıkarın."
+            "en": "Bring a large pot of salted water to a boil. Cook the pierogi in batches, 3–4 minutes after they float, until the dough is tender and the filling is hot. Lift them out with a slotted spoon. Meanwhile, cook the onions in the butter over medium heat 10–12 minutes, until they are soft and gold.",
+            "tr": "Geniş bir tencerede tuzlu suyu kaynatın. Pierogileri partiler halinde, yüzdükten 3–4 dakika sonra, hamur yumuşak, iç sıcak olana kadar haşlayın. Kevgirle alın. Bu arada soğanları tereyağında orta ateşte 10–12 dakika, yumuşak ve altın rengi olana kadar pişirin."
           },
-          "minutes": 12
+          "minutes": 15
         },
         {
           "text": {
-            "en": "Serve with the rest of the fried onion and soured cream. Plenty of people fry the boiled pierogi in butter afterwards, which is equally correct.",
-            "tr": "Kalan kızarmış soğan ve ekşi kremayla servis edin. Birçok kişi haşlanmış pierogiyi ardından tereyağında kızartır; bu da aynı derecede doğrudur."
+            "en": "Serve the pierogi immediately, with the buttered onions and a spoon of sour cream. Leftovers keep two days and are very good reheated in a pan with a little butter until the bottoms are gold. Uncooked pierogi freeze well on a tray, then in a bag; cook them from frozen, adding a minute or two. Twaróg or a dry lor is the right cheese; a wet ricotta will make a loose filling — drain it thoroughly if that is what you have.",
+            "tr": "Pierogileri hemen, tereyağlı soğan ve bir kaşık ekşi krema ile servis edin. Artanlar iki gün durur, biraz tereyağıyla tavada tabanları altın rengi olana kadar ısıtılarak çok iyidir. Çiğ pierogi tepside, sonra bir torbada iyi donar; dondurulmuş halden haşlayın, bir iki dakika ekleyin. Doğru peynir twaróg veya kuru lordur; ıslak ricotta gevşek bir iç yapar — elinizde o varsa iyice süzün."
           },
-          "minutes": null
+          "minutes": 2
         }
       ],
-      "photo": {
-        "url": "https://theunitools.com/recipes/pierogi-ruskie.jpg",
-        "author": "MOs810",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "pierogi-ruskie.jpg",
+        "author": "MealRoutine"
       }
     },
     {
       "id": "sabich",
       "source": {
-        "provider": "unitools",
+        "provider": "mealroutine",
         "slug": "sabich",
-        "license": "CC BY-SA 4.0",
-        "attribution": "UniTools — theunitools.com",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "landingPage": "https://theunitools.com/en/data"
+        "license": "MealRoutine original",
+        "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
         "en": "Sabich",
@@ -22825,8 +22858,8 @@
       },
       "nativeName": "סביח",
       "summary": {
-        "en": "Pita with fried aubergine, boiled egg, amba and salad. The Iraqi-Israeli street classic.",
-        "tr": "Kızarmış patlıcan, haşlanmış yumurta, amba ve salatayla pita. Irak-İsrail sokak klasiği."
+        "en": "A warm pita is filled with slices of aubergine cooked in oil until soft and gold, a hard-boiled egg, amba, tahini, chopped tomato and cucumber, and a spoon of zhug. It should be messy, sharp, and a little hot. This is an Iraqi-Israeli breakfast that makes a full plate at any hour.",
+        "tr": "Ilık bir pide, yağda yumuşak ve altın rengi olana kadar pişmiş patlıcan dilimleri, haşlanmış yumurta, amba, tahin, doğranmış domates ve salatalık ve bir kaşık zhug ile doldurulur. Dağınık, keskin ve biraz acı olmalıdır. Bu, her saatte doyurucu bir tabak olan Irak-İsrail kahvaltısıdır."
       },
       "country": "IL",
       "category": "dinner",
@@ -22842,8 +22875,7 @@
       "tags": [
         "slow",
         "spicy",
-        "bread",
-        "fry"
+        "bread"
       ],
       "trDogfoodScore": 43,
       "hardIngredientPenalty": 0,
@@ -22857,37 +22889,46 @@
         {
           "id": "aubergine",
           "name": {
-            "en": "Aubergines",
+            "en": "Aubergine",
             "tr": "Patlıcan"
           },
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "sliced about 1 cm thick",
+            "tr": "yaklaşık 1 cm dilim"
+          },
           "trAliasCurated": true
         },
         {
           "id": "egg",
           "name": {
-            "en": "Eggs",
+            "en": "Egg",
             "tr": "Yumurta"
           },
           "quantity": 4,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hard-boiled",
+            "tr": "haşlanmış"
+          },
           "trAliasCurated": true
         },
         {
           "id": "pita",
           "name": {
-            "en": "Pita bread",
-            "tr": "Pide"
+            "en": "Pita",
+            "tr": "Pita ekmeği"
           },
           "quantity": 4,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "to warm and fill",
+            "tr": "ısıtılıp doldurulacak"
+          },
           "trAliasCurated": true
         },
         {
@@ -22899,8 +22940,11 @@
           "quantity": 4,
           "unit": "tbsp",
           "scaling": "damped",
-          "note": null,
-          "trAliasCurated": false
+          "note": {
+            "en": "mango pickle sauce",
+            "tr": "mango turşusu sosu"
+          },
+          "trAliasCurated": true
         },
         {
           "id": "tahini",
@@ -22917,25 +22961,31 @@
         {
           "id": "tomato",
           "name": {
-            "en": "Tomatoes",
+            "en": "Tomato",
             "tr": "Domates"
           },
           "quantity": 3,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
           "id": "cucumber",
           "name": {
-            "en": "Cucumbers",
+            "en": "Cucumber",
             "tr": "Salatalık"
           },
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -22947,7 +22997,10 @@
           "quantity": 30,
           "unit": "g",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "kıymış"
+          },
           "trAliasCurated": true
         },
         {
@@ -22959,7 +23012,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "juice",
+            "tr": "suyu"
+          },
           "trAliasCurated": true
         },
         {
@@ -22971,25 +23027,31 @@
           "quantity": 2,
           "unit": "tbsp",
           "scaling": "damped",
-          "note": null,
-          "trAliasCurated": false
+          "note": {
+            "en": "a hot green chilli sauce",
+            "tr": "sıcak yeşil biber sosu"
+          },
+          "trAliasCurated": true
         },
         {
           "id": "oil",
           "name": {
-            "en": "Oil for frying",
+            "en": "Oil",
             "tr": "Yağ"
           },
           "quantity": 200,
           "unit": "ml",
           "scaling": "fixed",
-          "note": null,
+          "note": {
+            "en": "for cooking the aubergine; not all stays in the dish",
+            "tr": "patlıcan için; hepsi yemekte kalmaz"
+          },
           "trAliasCurated": true
         },
         {
           "id": "salt",
           "name": {
-            "en": "Salt and pepper",
+            "en": "Salt",
             "tr": "Tuz"
           },
           "quantity": null,
@@ -23002,83 +23064,73 @@
       "steps": [
         {
           "text": {
-            "en": "Cook the eggs at the barest simmer for an hour, then cool them in cold water and peel them.",
-            "tr": "Yumurtaları en hafif fokurtuda 1 saat pişirin, sonra soğuk suda soğutup soyun."
+            "en": "Slice the aubergines about 1 cm thick, salt them on both sides, and leave 15 minutes in a colander, so some of the moisture comes out. Pat them dry. Hard-boil the eggs 10–12 minutes, then cool and peel — a slightly firm, creamy yolk is what you want, not a dry chalky one.",
+            "tr": "Patlıcanları yaklaşık 1 cm dilimleyip iki yüzünü tuzlayın, neminin bir kısmı çıksın diye 15 dakika bir süzgeçte bekletin. Kurulayın. Yumurtaları 10–12 dakika haşlayıp soğutup soyun — biraz sıkı, kremamsı bir sarı istersiniz, kuru tebeşirimsi değil."
           },
-          "minutes": 60
+          "minutes": 20
         },
         {
           "text": {
-            "en": "Slice the aubergines a centimetre thick, salt them and press them under a weight for half an hour.",
-            "tr": "Patlıcanları 1 cm kalınlığında dilimleyin, tuzlayın, yarım saat ağırlık altında bekletin."
+            "en": "Heat a depth of oil in a wide pan over medium heat. Cook the aubergine in batches, 4–5 minutes a side, until the slices are deep gold, soft all the way through, and a little caramelised at the edges. Drain on paper and salt them lightly.",
+            "tr": "Geniş bir tavada orta ateşte bir miktar yağ ısıtın. Patlıcanı partiler halinde her yüz 4–5 dakika, dilimler koyu altın rengi, içine kadar yumuşak ve kenarları biraz karamelize olana kadar pişirin. Kâğıtta süzüp hafif tuzlayın."
           },
-          "minutes": 35
+          "minutes": 25
         },
         {
           "text": {
-            "en": "Pat the slices dry and fry them in oil to a deep gold on both sides.",
-            "tr": "Dilimleri kurulayın, yağda iki yüzü de koyu altın olana kadar kızartın."
-          },
-          "minutes": 18
-        },
-        {
-          "text": {
-            "en": "Whisk the tahini with lemon juice, water and salt to the thickness of pouring cream.",
-            "tr": "Tahini limon suyu, su ve tuzla, akıcı krema kıvamına gelene kadar çırpın."
-          },
-          "minutes": 6
-        },
-        {
-          "text": {
-            "en": "Dice the tomatoes and cucumbers small and mix them with the parsley, lemon and salt.",
-            "tr": "Domates ve salatalığı ufak ufak küp doğrayın, maydanoz, limon ve tuzla karıştırın."
-          },
-          "minutes": 10
-        },
-        {
-          "text": {
-            "en": "Warm the pitas, cut them into pockets and spread tahini inside.",
-            "tr": "Pitaları ısıtın, cep açacak biçimde kesin, içine tahin sürün."
-          },
-          "minutes": 6
-        },
-        {
-          "text": {
-            "en": "Layer in the aubergine, sliced egg and salad, and spoon over the amba, tahini and zhug.",
-            "tr": "Patlıcan, dilimlenmiş yumurta ve salatayı kat kat koyun; amba, tahin ve zhugu kaşıkla gezdirin."
+            "en": "Chop the tomato, cucumber, and parsley, and dress them with a little lemon juice and a pinch of salt. In a bowl, whisk the tahini with the remaining lemon juice, a pinch of salt, and enough cold water to make a loose, pale sauce that just pours.",
+            "tr": "Domates, salatalık ve maydanozu doğrayıp biraz limon suyu ve bir tutam tuzla harmanlayın. Bir kâsede tahini kalan limon suyu, bir tutam tuz ve ancak aksın diye yeterince soğuk suyla, gevşek, soluk bir sos olana kadar çırpın."
           },
           "minutes": 8
+        },
+        {
+          "text": {
+            "en": "Warm the pitas in a dry pan, 30–40 seconds a side, until they are pliable and a little toasted, then open a pocket in each.",
+            "tr": "Pideleri kuru tavada her yüz 30–40 saniye, esnek ve biraz tost olmuş olana kadar ısıtıp her birinde bir cep açın."
+          },
+          "minutes": 4
+        },
+        {
+          "text": {
+            "en": "Spread a spoon of tahini and a spoon of amba inside each pita. Fill with the aubergine, a sliced egg, the chopped salad, more tahini, and a spoon of zhug. It should be messy and overfilled. Serve immediately.",
+            "tr": "Her pidenin içine bir kaşık tahin ve bir kaşık amba sürün. Patlıcan, dilimlenmiş yumurta, doğranmış salata, daha fazla tahin ve bir kaşık zhug ile doldurun. Dağınık ve fazla dolu olmalıdır. Hemen servis edin."
+          },
+          "minutes": 3
+        },
+        {
+          "text": {
+            "en": "Amba is a pickled mango sauce and is worth seeking out; a sharp mango pickle, loosened with a little lemon, is a rough stand-in. Zhug is a hot green chilli and coriander sauce — a little harissa or a chopped green chilli with garlic will carry the heat if you cannot find it. Leftover aubergine keeps a day and is good at room temperature. The long cook time is the aubergine; once it is done, the rest is assembly.",
+            "tr": "Amba turşu mango sosudur ve aranmaya değer; biraz limonla açılmış keskin bir mango turşusu kaba bir yedektir. Zhug sıcak yeşil biber ve kişniş sosudur — bulunamazsa biraz harissa veya sarımsaklı kıyılmış yeşil acı biber acıyı taşır. Artan patlıcan bir gün durur, oda sıcaklığında iyidir. Uzun süre patlıcandandır; o bitince kalanı birleştirmektir."
+          },
+          "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Sabich.jpg",
-        "author": "Gilabrand",
-        "license": "CC BY-SA 3.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "sabich.jpg",
+        "author": "MealRoutine"
       }
     },
     {
       "id": "sri-lankan-fish-curry",
       "source": {
-        "provider": "unitools",
+        "provider": "mealroutine",
         "slug": "sri-lankan-fish-curry",
-        "license": "CC BY-SA 4.0",
-        "attribution": "UniTools — theunitools.com",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "landingPage": "https://theunitools.com/en/data"
+        "license": "MealRoutine original",
+        "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
         "en": "Sri Lankan fish curry",
-        "tr": "Sri Lankan fish curry"
+        "tr": "Sri Lanka balık körisi"
       },
       "nativeName": "Malu kariya",
       "summary": {
-        "en": "Fish in a coconut curry soured with goraka and built on roasted curry powder.",
-        "tr": "Goraka ile ekşitilmiş, kavrulmuş köri tozuyla kurulan hindistan cevizi körisinde balık."
+        "en": "Fish steaks simmer in a roasted curry-powder and coconut milk sauce, sharpened with goraka, curry leaves, and pandan, until the fish is just opaque and the sauce is thick, dark, and quite hot. It is served with rice. This is a sour, deep Sri Lankan curry, not a mild yellow one.",
+        "tr": "Balık dilimleri, kavrulmuş köri tozu ve hindistan cevizi sütü sosunda, goraka, köri yaprağı ve pandanla keskinleştirilerek, balık yeni mat, sos koyu, koyu renkli ve epey acı kalana kadar durur. Pilavla servis edilir. Bu, ekşi ve derin bir Sri Lanka körisidir, hafif sarı bir köri değil."
       },
       "country": "LK",
       "category": "dinner",
@@ -23109,29 +23161,32 @@
         {
           "id": "fish",
           "name": {
-            "en": "Tuna or mackerel",
-            "tr": "Balık"
+            "en": "Fish steaks",
+            "tr": "Balık dilimi"
           },
           "quantity": 900,
           "unit": "g",
           "scaling": "linear",
           "note": {
-            "en": "in steaks",
-            "tr": "biftek halinde"
+            "en": "in steaks; tuna or mackerel are the usual fish",
+            "tr": "dilim; alışılmış balık orkinos veya uskumrudur"
           },
           "trAliasCurated": true
         },
         {
           "id": "goraka",
           "name": {
-            "en": "Goraka or tamarind",
-            "tr": "Goraka or tamarind"
+            "en": "Goraka",
+            "tr": "Goraka"
           },
           "quantity": 3,
           "unit": "piece",
           "scaling": "damped",
-          "note": null,
-          "trAliasCurated": false
+          "note": {
+            "en": "soaked; tamarind paste if goraka is not available",
+            "tr": "ıslatılmış; goraka yoksa demirhindi salçası"
+          },
+          "trAliasCurated": true
         },
         {
           "id": "coconutmilk",
@@ -23148,13 +23203,16 @@
         {
           "id": "currypowder",
           "name": {
-            "en": "Roasted curry powder",
+            "en": "Curry powder",
             "tr": "Köri tozu"
           },
           "quantity": 3,
           "unit": "tbsp",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "roasted Sri Lankan curry powder if you can find it",
+            "tr": "mümkünse kavrulmuş Sri Lanka köri tozu"
+          },
           "trAliasCurated": true
         },
         {
@@ -23167,7 +23225,7 @@
           "unit": "tsp",
           "scaling": "damped",
           "note": null,
-          "trAliasCurated": false
+          "trAliasCurated": true
         },
         {
           "id": "turmeric",
@@ -23184,13 +23242,16 @@
         {
           "id": "onion",
           "name": {
-            "en": "Onions",
+            "en": "Onion",
             "tr": "Soğan"
           },
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "sliced",
+            "tr": "dilimlenmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -23202,7 +23263,10 @@
           "quantity": 6,
           "unit": "clove",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -23214,7 +23278,10 @@
           "quantity": 30,
           "unit": "g",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "grated",
+            "tr": "rendelenmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -23233,50 +23300,59 @@
           "id": "pandan",
           "name": {
             "en": "Pandan leaf",
-            "tr": "Pandan"
+            "tr": "Pandan yaprağı"
           },
           "quantity": 1,
           "unit": "piece",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "a short length, knotted or folded",
+            "tr": "kısa bir parça, düğümlenmiş veya katlanmış"
+          },
           "trAliasCurated": true
         },
         {
           "id": "cinnamon",
           "name": {
-            "en": "Cinnamon stick",
+            "en": "Cinnamon",
             "tr": "Tarçın"
           },
           "quantity": 1,
           "unit": "piece",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "a stick",
+            "tr": "bir çubuk"
+          },
           "trAliasCurated": true
         },
         {
           "id": "fenugreek",
           "name": {
-            "en": "Fenugreek seeds",
+            "en": "Fenugreek",
             "tr": "Çemen otu"
           },
           "quantity": 1,
           "unit": "tsp",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "seeds",
+            "tr": "tohum"
+          },
           "trAliasCurated": true
         },
         {
           "id": "rice",
           "name": {
-            "en": "Red rice",
+            "en": "Rice",
             "tr": "Pirinç"
           },
           "quantity": 400,
           "unit": "g",
           "scaling": "linear",
           "note": {
-            "en": "to serve",
-            "tr": "servis için"
+            "en": "uncooked, red rice if you can find it, to serve",
+            "tr": "çiğ, mümkünse kırmızı pirinç, servis için"
           },
           "trAliasCurated": true
         },
@@ -23296,69 +23372,64 @@
       "steps": [
         {
           "text": {
-            "en": "Soak the goraka in a cup of warm water for twenty minutes and keep the water.",
-            "tr": "Gorakayı bir su bardağı ılık suda 20 dakika ıslatın, suyunu saklayın."
+            "en": "Put the rice on to cook. Soak the goraka in a little warm water 10 minutes, until it is pliable, or stir tamarind paste into a splash of water if you are using that instead. Pat the fish dry and salt it lightly.",
+            "tr": "Pirinci haşlamaya koyun. Gorakayı 10 dakika biraz ılık suda, esneyene kadar ıslatın, veya onun yerine demirhindi salçası kullanıyorsanız bir çırpım suya açın. Balığı kurulayıp hafif tuzlayın."
           },
-          "minutes": 22
+          "minutes": 12
         },
         {
           "text": {
-            "en": "Rub the fish with salt, turmeric and half the curry powder and leave it fifteen minutes.",
-            "tr": "Balığı tuz, zerdeçal ve köri tozunun yarısıyla ovalayın, 15 dakika bekletin."
+            "en": "Heat a wide, heavy pan over medium heat with a little of the thick coconut cream from the top of the tin, or a spoon of oil if the milk is thin. Add the onion, curry leaves, pandan, cinnamon stick, and fenugreek, and cook 6–8 minutes, until the onion is soft and the leaves are fragrant and a little crisp at the edges.",
+            "tr": "Geniş, ağır bir tavayı orta ateşte, kutunun üstündeki koyu hindistan cevizi kaymağının bir azıyla, veya süt inceyse bir kaşık yağla ısıtın. Soğan, köri yaprağı, pandan, tarçın çubuğu ve çemen tohumunu ekleyip 6–8 dakika, soğan yumuşak, yapraklar kokulu ve kenarları biraz çıtır olana kadar pişirin."
           },
-          "minutes": 18
+          "minutes": 8
         },
         {
           "text": {
-            "en": "Fry the onion, garlic, ginger, curry leaves, pandan, cinnamon and fenugreek until fragrant.",
-            "tr": "Soğan, sarımsak, zencefil, köri yaprağı, pandan, tarçın ve çemen otunu kokusu çıkana kadar kavurun."
-          },
-          "minutes": 10
-        },
-        {
-          "text": {
-            "en": "Add the remaining curry powder and chilli and warm them a minute without letting them scorch.",
-            "tr": "Kalan köri tozunu ve acı biber tozunu ekleyip yanmadan 1 dakika ısıtın."
+            "en": "Add the garlic, ginger, roasted curry powder, chilli powder, and turmeric, and stir 1–2 minutes over medium-low heat, until the spices smell deep and toasted, not raw. Do not let them burn.",
+            "tr": "Sarımsak, zencefil, kavrulmuş köri tozu, pul biber ve zerdeçalı ekleyip orta-kısık ateşte 1–2 dakika, baharatlar derin ve kavrulmuş, ham değil kokana kadar karıştırın. Yakmayın."
           },
           "minutes": 3
         },
         {
           "text": {
-            "en": "Add the thinned coconut milk with the goraka water and bring it to the boil.",
-            "tr": "İnceltilmiş hindistan cevizi sütünü goraka suyuyla ekleyin, kaynatın."
+            "en": "Add the goraka and its soaking liquid (or the tamarind), then the coconut milk and a pinch of salt. Simmer 8–10 minutes, until the sauce is thick, dark, and quite sharp. Taste; it should be sour and hot, not mild.",
+            "tr": "Goraka ve ıslatma suyunu (veya demirhindiyi) ekleyin, sonra hindistan cevizi sütü ve bir tutam tuz. 8–10 dakika, sos koyu, koyu renkli ve epey keskin olana kadar kısık kaynatın. Tadına bakın: ekşi ve acı olmalı, hafif değil."
           },
-          "minutes": 6
+          "minutes": 10
         },
         {
           "text": {
-            "en": "Lay the fish steaks in a single layer, add the goraka and cook twelve minutes, rocking the pan.",
-            "tr": "Balık bifteklerini tek kat dizin, gorakayı ekleyin, tavayı hafifçe öne arkaya eğerek 12 dakika pişirin."
-          },
-          "minutes": 14
-        },
-        {
-          "text": {
-            "en": "Add the thick coconut milk and warm it five minutes without boiling. Serve with red rice.",
-            "tr": "Koyu hindistan cevizi sütünü ekleyin, kaynatmadan 5 dakika ısıtın. Kırmızı pirinçle servis edin."
+            "en": "Slide in the fish and cook, partly covered, 6–8 minutes, until the steaks are just opaque at the bone and the sauce has clung to them. Do not stir roughly or the fish will break. Rest 2 minutes.",
+            "tr": "Balığı kaydırarak ekleyip yarı açık kapakla 6–8 dakika, dilimler kemiğin yanında yeni mat, sos onlara yapışmış olana kadar pişirin. Kaba karıştırmayın, balık dağılır. 2 dakika dinlendirin."
           },
           "minutes": 8
+        },
+        {
+          "text": {
+            "en": "Serve with the rice, spooning the sauce over both. Leftovers keep a day and are often better the next day, reheated very gently so the fish does not dry. Goraka is a smoked, sour dried fruit and is the authentic sharpener; tamarind is the usual stand-in, a little brighter. Roasted Sri Lankan curry powder is darker and more toasted than a generic blend — use it if you can, or toast a mild curry powder in a dry pan for a minute before it goes in. Tuna or mackerel are the usual fish; a firm white fish will also work.",
+            "tr": "Pilavla, sosu ikisinin de üzerine kaşık kaşık vererek servis edin. Artanlar bir gün durur ve çoğu zaman ertesi gün daha iyidir, balık kurumasın diye çok usulca ısınır. Goraka tütsülenmiş, ekşi kuru bir meyvedir ve özgün ekşiticidir; demirhindi alışılmış yedektir, biraz daha parlaktır. Kavrulmuş Sri Lanka köri tozu, sıradan bir karışımdan daha koyu ve daha kavrulmuştur — bulabilirseniz onu kullanın, veya hafif bir köri tozunu girmeden önce kuru tavada bir dakika kavurun. Alışılmış balık orkinos veya uskumrudur; sıkı bir beyaz balık da olur."
+          },
+          "minutes": 2
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "sri-lankan-fish-curry.jpg",
+        "author": "MealRoutine"
       }
     },
     {
       "id": "stegt-flaesk",
       "source": {
-        "provider": "unitools",
+        "provider": "mealroutine",
         "slug": "stegt-flaesk",
-        "license": "CC BY-SA 4.0",
-        "attribution": "UniTools — theunitools.com",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "landingPage": "https://theunitools.com/en/data"
+        "license": "MealRoutine original",
+        "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
         "en": "Stegt flæsk",
@@ -23366,8 +23437,8 @@
       },
       "nativeName": "Stegt flæsk med persillesovs",
       "summary": {
-        "en": "Slices of pork belly fried crisp, with potatoes and a parsley sauce.",
-        "tr": "Çıtır kızartılmış domuz göbeği dilimleri; patates ve maydanoz sosuyla."
+        "en": "Slices of pork belly are cooked until the fat is rendered and the meat is deep gold and crisp, then served with boiled potatoes, a generous parsley sauce, and pickled beetroot. The sauce should be pale, loose, and full of parsley, and it goes on the potatoes, not the pork, so the pork stays crisp.",
+        "tr": "Domuz göbeği dilimleri, yağ eriyip et koyu altın rengi ve çıtır kalana kadar pişer; haşlanmış patates, cömert bir maydanoz sosu ve pancar turşusuyla servis edilir. Sos soluk, gevşek ve maydanoz dolu olmalı, patateslerin üzerine konur, etin değil, et çıtır kalsın."
       },
       "country": "DK",
       "category": "dinner",
@@ -23383,7 +23454,7 @@
         "fry"
       ],
       "trDogfoodScore": 43,
-      "hardIngredientPenalty": 2,
+      "hardIngredientPenalty": 0,
       "nutritionPerServing": {
         "calories": 880,
         "protein": 36,
@@ -23409,13 +23480,16 @@
         {
           "id": "potato",
           "name": {
-            "en": "Potatoes",
+            "en": "Potato",
             "tr": "Patates"
           },
           "quantity": 1,
           "unit": "kg",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "waxy, similar in size, peeled",
+            "tr": "etli, benzer boy, soyulmuş"
+          },
           "trAliasCurated": true
         },
         {
@@ -23463,7 +23537,10 @@
           "quantity": 100,
           "unit": "g",
           "scaling": "damped",
-          "note": null,
+          "note": {
+            "en": "finely chopped, a generous amount",
+            "tr": "ince kıyılmış, cömert miktar"
+          },
           "trAliasCurated": true
         },
         {
@@ -23482,21 +23559,21 @@
           "id": "beetroot",
           "name": {
             "en": "Pickled beetroot",
-            "tr": "Pancar"
+            "tr": "Pancar turşusu"
           },
           "quantity": 200,
           "unit": "g",
           "scaling": "linear",
           "note": {
-            "en": "to serve",
-            "tr": "servis için"
+            "en": "pickled, to serve",
+            "tr": "turşu, servis için"
           },
           "trAliasCurated": true
         },
         {
           "id": "salt",
           "name": {
-            "en": "Salt and pepper",
+            "en": "Salt",
             "tr": "Tuz"
           },
           "quantity": null,
@@ -23509,63 +23586,48 @@
       "steps": [
         {
           "text": {
-            "en": "Pat the belly slices dry with paper and salt them on both sides.",
-            "tr": "Göbek dilimlerini kâğıt havluyla kurulayın, iki yüzünü de tuzlayın."
+            "en": "Peel the potatoes and boil them in salted water until just tender, 15–20 minutes. Drain and keep them warm. Finely chop the parsley.",
+            "tr": "Patatesleri soyup tuzlu suda 15–20 dakika, yeni yumuşak olana kadar haşlayın. Süzüp sıcak tutun. Maydanozu ince kıyın."
           },
-          "minutes": 8
+          "minutes": 20
         },
         {
           "text": {
-            "en": "Lay them in a single layer in a cold dry pan and turn the heat to medium.",
-            "tr": "Soğuk kuru tavaya tek sıra dizin, ateşi ortaya alın."
-          },
-          "minutes": 5
-        },
-        {
-          "text": {
-            "en": "Fry eight minutes a side, pouring the rendered fat off into a cup as it collects.",
-            "tr": "Her yüzünü 8 dakika kızartın; eriyen yağı biriktikçe bir fincana dökün."
-          },
-          "minutes": 16
-        },
-        {
-          "text": {
-            "en": "Boil the potatoes in their skins until tender and peel them hot.",
-            "tr": "Patatesleri kabuğuyla yumuşayana kadar haşlayın, sıcakken soyun."
+            "en": "Pat the pork belly slices dry and salt them lightly. Lay them in a single layer in a cold, dry, heavy pan and set the heat to medium. Cook 8–12 minutes a side, pouring off fat as it renders, until the slices are deep gold, the fat is translucent and crisp, and the meat is cooked through. Do not rush them on a high heat or the outside will colour before the fat has rendered. Work in batches if needed, and keep the cooked slices warm in a low oven.",
+            "tr": "Domuz göbeği dilimlerini kurulayıp hafif tuzlayın. Soğuk, kuru, ağır bir tavaya tek kat dizin, ateşi ortaya alın. Her yüz 8–12 dakika, eriyen yağı dökerek, dilimler koyu altın rengi, yağ saydam ve çıtır, et pişmiş olana kadar pişirin. Yüksek ateşte acele etmeyin, yağ erimeden dışı renk alır. Gerekirse partiler halinde çalışın, pişen dilimleri kısık fırında sıcak tutun."
           },
           "minutes": 25
         },
         {
           "text": {
-            "en": "Melt the butter, stir in the flour and cook it two minutes without letting it colour.",
-            "tr": "Tereyağını eritin, unu karıştırın, renk almadan 2 dakika pişirin."
-          },
-          "minutes": 5
-        },
-        {
-          "text": {
-            "en": "Pour in the milk in a thin stream, whisking until smooth, and cook the sauce five minutes.",
-            "tr": "Sütü ince bir şerit halinde, pürüzsüz olana kadar çırparak dökün; sosu 5 dakika pişirin."
+            "en": "For the parsley sauce, melt the butter in a saucepan over medium heat, stir in the flour, and cook 1 minute, without letting it brown. Whisk in the milk a little at a time and simmer 4–5 minutes, until the sauce is pale, smooth, and loose enough to pour, not a tight paste. Season with salt and the nutmeg, then take it off the heat and stir in almost all of the parsley. It should be very green and taste clearly of the herb.",
+            "tr": "Maydanoz sosu için tereyağını bir sos tenceresinde orta ateşte eritip unu katın, 1 dakika, renk almadan pişirin. Sütü azar azar çırparak ekleyip 4–5 dakika, sos soluk, pürüzsüz ve akacak kadar gevşek, sıkı bir ezme olmayana kadar kısık kaynatın. Tuz ve muskatla baharatlayıp ateşten alın, maydanozun neredeyse tamamını katın. Çok yeşil olmalı ve otu net tadı vermelidir."
           },
           "minutes": 8
         },
         {
           "text": {
-            "en": "Stir in the mountain of chopped parsley, the nutmeg, salt and pepper and serve with the pork, potatoes and beetroot.",
-            "tr": "Bir yığın doğranmış maydanozu, muskatı, tuzu ve karabiberi karıştırın; domuz göbeği, patates ve pancarla servis edin."
+            "en": "Serve the crisp pork with the potatoes, pour the sauce over the potatoes, and put the pickled beetroot on the side. The pork should stay crisp, so do not sauce it. Eat at once.",
+            "tr": "Çıtır eti patatesle servis edin, sosu patateslerin üzerine dökün, pancar turşusunu kenara koyun. Et çıtır kalsın diye üzerine sos dökmeyin. Hemen yiyin."
           },
-          "minutes": 8
+          "minutes": 2
+        },
+        {
+          "text": {
+            "en": "Leftover pork keeps a day and can be warmed in a hot pan to bring the crisp back; the sauce tightens and wants a splash of milk. Ready-pickled beetroot is the usual accompaniment and is fine from a jar. A leaner pork loin will not give the same crisp fat — belly is the point of the dish. If you need to hold the pork, a low oven is better than a covered pan, which would steam the crust.",
+            "tr": "Artan et bir gün durur, çıtırlığı geri gelsin diye sıcak tavada ısıtılabilir; sos sıkılaşır, bir çırpım süt ister. Hazır pancar turşusu alışılmış yanıdır ve kavanozdan iyidir. Daha yağsız bir domuz filetosu aynı çıtır yağı vermez — yemeğin aslı göbektir. Eti bekletmeniz gerekirse, kabuğu buharlayacak kapalı bir tavadan kısık fırın daha iyidir."
+          },
+          "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://theunitools.com/recipes/stegt-flaesk.jpg",
-        "author": "Original uploader was ChildofMidnight at en.wikipedia",
-        "license": "CC BY 2.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "stegt-flaesk.jpg",
+        "author": "MealRoutine"
       }
     },
     {
