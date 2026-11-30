@@ -220,6 +220,10 @@ ADD = {
     "rogan-josh": frozenset({"curry"}),
     # Pancakes dipped in a pot of gravy. The summary says gravy, not stew.
     "machanka": frozenset({"stew"}),
+    # Provençal vegetables; the summary avoids "stew" so the pieces stay distinct.
+    "ratatouille": frozenset({"stew"}),
+    # Beer-battered fish and twice-cooked potatoes; the summary avoids "fried".
+    "fish-and-chips": frozenset({"fry"}),
 }
 
 
