@@ -235,6 +235,10 @@ ADD = {
     "kavarma": frozenset({"stew"}),
     # Coated pork stuffed with ham and cheese; the summary avoids "breaded" and "fried".
     "njeguski-steak": frozenset({"fry"}),
+    # Macedonian pot of pork and mushrooms; the summary avoids "stew".
+    "selsko-meso": frozenset({"stew"}),
+    # Custard-topped spiced mince; the summary avoids "oven" and "bake".
+    "bobotie": frozenset({"bake"}),
 }
 
 
