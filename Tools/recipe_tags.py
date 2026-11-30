@@ -245,6 +245,8 @@ ADD = {
     "tave-kosi": frozenset({"bake"}),
     # Beef cooked in butter until the juices dry; the summary avoids "fried".
     "sac-kavurma": frozenset({"fry"}),
+    # Floured liver turned in hot oil; the summary and name avoid "fried".
+    "arnavut-cigeri": frozenset({"fry"}),
 }
 
 

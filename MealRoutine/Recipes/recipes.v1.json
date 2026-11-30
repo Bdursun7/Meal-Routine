@@ -36356,8 +36356,8 @@
       },
       "nativeName": "Kuzu güveç",
       "summary": {
-        "en": "Lamb, aubergine and pepper are baked covered, with only a little water in the pot.",
-        "tr": "Kuzu, patlıcan ve biber güveç kabında kapağı kapalı fırınlanır. Su az konur."
+        "en": "Cubed lamb, aubergine and pepper are baked covered in a clay pot with only a little water, then uncovered at the end so the surface dries a little.",
+        "tr": "Kuşbaşı kuzu, patlıcan ve biber, az suyla kapağı kapalı güveçte pişer; sonda kapak açılır, yüzey biraz kurur."
       },
       "country": "TR",
       "category": "dinner",
@@ -36386,13 +36386,16 @@
         {
           "id": "lamb",
           "name": {
-            "en": "Lamb shoulder",
-            "tr": "Kuzu kuşbaşı"
+            "en": "Lamb",
+            "tr": "Kuzu eti"
           },
           "quantity": 600,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into 3 cm cubes",
+            "tr": "3 cm küp"
+          },
           "trAliasCurated": true
         },
         {
@@ -36404,31 +36407,40 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into 3 cm chunks",
+            "tr": "3 cm parça"
+          },
           "trAliasCurated": true
         },
         {
           "id": "greenpepper",
           "name": {
-            "en": "Green peppers",
+            "en": "Green pepper",
             "tr": "Yeşil biber"
           },
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into wide strips",
+            "tr": "geniş şerit"
+          },
           "trAliasCurated": true
         },
         {
           "id": "tomato",
           "name": {
-            "en": "Tomatoes",
+            "en": "Tomato",
             "tr": "Domates"
           },
           "quantity": 3,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into chunks",
+            "tr": "iri doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -36440,7 +36452,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "roughly chopped",
+            "tr": "iri doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -36452,7 +36467,10 @@
           "quantity": 3,
           "unit": "clove",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "left whole or halved",
+            "tr": "bütün veya ikiye bölünmüş"
+          },
           "trAliasCurated": true
         },
         {
@@ -36504,7 +36522,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -36519,42 +36537,48 @@
       "steps": [
         {
           "text": {
-            "en": "Cut the lamb, vegetables and garlic into the pot.",
-            "tr": "Eti, sebzeleri ve sarımsağı güveç kabına doğrayın."
+            "en": "Heat the oven to 180°C. Cut the lamb into 3 cm cubes. Cut the aubergine, peppers, tomatoes, and onion into similar-sized chunks; leave the garlic whole or halved.",
+            "tr": "Fırını 180 dereceye ısıtın. Kuzuyu 3 cm küp doğrayın. Patlıcan, biber, domates ve soğanı yakın irilikte parçalayın; sarımsağı bütün veya ikiye bölünmüş bırakın."
           },
-          "minutes": 15
+          "minutes": 12
         },
         {
           "text": {
-            "en": "Add olive oil, thyme, salt, pepper and a little water.",
-            "tr": "Zeytinyağı, kekik, tuz, karabiber ve az suyu gezdirin."
+            "en": "Put everything into a güveç or a heavy, lidded casserole. Add the olive oil, thyme, salt, black pepper, and the 150 ml of water — it should moisten the pot, not swim. Toss once so the oil coats the meat and vegetables.",
+            "tr": "Her şeyi güvece veya kapaklı ağır bir kaba koyun. Zeytinyağı, kekik, tuz, karabiber ve 150 ml suyu ekleyin — tencereyi ıslatmalı, boğmamalıdır. Yağ et ve sebzeleri kaplasın diye bir kez karıştırın."
           },
-          "minutes": 3
+          "minutes": 5
         },
         {
           "text": {
-            "en": "Cover and bake at 180°C for 70 minutes.",
-            "tr": "Kapağını kapatıp 180 derecede 70 dakika fırınlayın."
+            "en": "Cover tightly and bake 60 minutes, until a fork slides into a lamb cube with only light resistance and the vegetables have collapsed into a sauce.",
+            "tr": "Kapağı sıkı kapatıp 60 dakika pişirin; çatal bir kuzu küpüne hafif dirençle girmeli, sebzeler sosa çökmüş olmalıdır."
           },
-          "minutes": 70
+          "minutes": 60
         },
         {
           "text": {
-            "en": "Uncover for the last 10 minutes so the surface dries a little.",
-            "tr": "Kapağı son 10 dakika açıp yüzeyi kurutun."
+            "en": "Uncover and bake 8–10 minutes more, until the surface has dried a little and the juices look glossy and reduced, not watery.",
+            "tr": "Kapağı açıp 8–10 dakika daha pişirin; yüzey biraz kurusun, sular parlak ve koyulaşmış, sulu kalmasın."
           },
           "minutes": 10
+        },
+        {
+          "text": {
+            "en": "Rest 5 minutes before serving, still in the pot. Tip: if the pot looks dry at the 40-minute mark, add a spoon of hot water; if it is too loose at the end, give it a few more minutes uncovered.",
+            "tr": "Servisten önce 5 dakika, hâlâ güveçte dinlendirin. İpucu: 40. dakikada kap kuru görünürse bir kaşık sıcak su ekleyin; sonda çok suluysa kapağı açık birkaç dakika daha tutun."
+          },
+          "minutes": 5
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Kuzu_G%C3%BCve%C3%A7_in_Espoo.jpg/960px-Kuzu_G%C3%BCve%C3%A7_in_Espoo.jpg",
-        "author": "JIP",
-        "license": "CC BY-SA 3.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "kuzu-guvec.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -36566,13 +36590,13 @@
         "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
-        "en": "Fried lamb liver",
+        "en": "Arnavut ciğeri",
         "tr": "Arnavut ciğeri"
       },
       "nativeName": "Arnavut ciğeri",
       "summary": {
-        "en": "Lamb liver is floured and fried briefly in very hot oil, with onion and sumac on the side.",
-        "tr": "Ciğer una bulanır, çok kızgın yağda kısa süre çevrilir. Soğan ve sumak yanında durur."
+        "en": "Cubed lamb liver is floured and turned briefly in very hot oil so the centre stays pink, then eaten at once with sumac onion, parsley and pul biber.",
+        "tr": "Küp kuzu ciğeri una bulanıp çok kızgın yağda, içi pembe kalacak kadar kısa süre çevrilir; sumaklı soğan, maydanoz ve pul biberle hemen yenir."
       },
       "country": "TR",
       "category": "dinner",
@@ -36606,7 +36630,10 @@
           "quantity": 500,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "lamb liver, membrane trimmed, cut into 2 cm cubes",
+            "tr": "kuzu ciğeri, zarı ayıklanmış, 2 cm küp"
+          },
           "trAliasCurated": true
         },
         {
@@ -36630,7 +36657,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "thinly sliced",
+            "tr": "ince dilim"
+          },
           "trAliasCurated": true
         },
         {
@@ -36654,7 +36684,10 @@
           "quantity": 10,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "kıyılmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -36697,42 +36730,48 @@
       "steps": [
         {
           "text": {
-            "en": "Trim the liver, cut it into small cubes and salt it.",
-            "tr": "Ciğeri zarından ayırıp küçük küp kesin. Tuzlayın."
+            "en": "Peel off any silvery membrane from the liver and cut it into 2 cm cubes. Salt the cubes lightly. Slice the onion thinly and toss it with the sumac, parsley, and a pinch of salt.",
+            "tr": "Ciğerin gümüş zarını ayırıp 2 cm küp doğrayın. Küpleri hafif tuzlayın. Soğanı ince dilimleyip sumak, maydanoz ve bir tutam tuzla harmanlayın."
           },
           "minutes": 10
         },
         {
           "text": {
-            "en": "Coat the cubes in flour and shake off the extra.",
-            "tr": "Una bulayın, fazlasını silkeleyin."
+            "en": "Put the flour in a wide dish and toss the liver cubes so they are thinly coated. Shake off the excess — a heavy coat turns pasty in the pan.",
+            "tr": "Unu geniş bir kaba koyup ciğer küplerini ince bir tabaka kaplayacak şekilde bulayın. Fazlasını silkeleyin — kalın un tavada hamur gibi olur."
           },
           "minutes": 3
         },
         {
           "text": {
-            "en": "Fry for about two minutes in very hot oil so the centre stays pink.",
-            "tr": "Çok kızgın yağda iki dakika, içi pembe kalacak kadar çevirin."
+            "en": "Heat the oil in a wide pan over high heat until a pinch of flour sizzles at once. Cook the liver in two batches, 1½–2 minutes, turning once, until the outside is browned and the centre of a cube is still pink and tender, not grey and dry. Do not crowd the pan.",
+            "tr": "Yağın, bir tutam unun hemen cızırdayacağı kadar yüksek ateşte ısınmasını bekleyin. Ciğeri iki partide, 1½–2 dakika, bir kez çevirerek, dışı kahverengi ve küpün ortası hâlâ pembe ve yumuşak, gri ve kuru değil kalana kadar pişirin. Tavayı doldurmayın."
           },
-          "minutes": 4
+          "minutes": 6
         },
         {
           "text": {
-            "en": "Serve at once with sumac onion, parsley and pul biber.",
-            "tr": "Sumaklı soğan, maydanoz ve pul biberle hemen servis edin."
+            "en": "Lift the liver onto a warm plate as soon as it is done. Sprinkle with pul biber and serve at once, with the sumac onion beside it. Tip: leftover liver goes tough if it sits; this is a last-minute dish, and a second, very hot batch is better than one crowded pan.",
+            "tr": "Ciğeri biter bitmez ılık bir tabağa alın. Pul biber serpip hemen servis edin, yanında sumaklı soğan olsun. İpucu: bekleyen ciğer sertleşir; bu son anda yapılan bir yemektir ve kalabalık bir tava yerine ikinci, çok sıcak bir parti daha iyidir."
           },
-          "minutes": 3
+          "minutes": 2
+        },
+        {
+          "text": {
+            "en": "If a first batch has cooled while you cook the second, you can flash it back in the hot pan for 15 seconds only — any longer and the pink centre is gone.",
+            "tr": "İlk parti ikincisi pişerken soğuduysa, yalnız 15 saniye kızgın tavaya geri atabilirsiniz — daha uzun tutulursa pembe orta kaybolur."
+          },
+          "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Arnavut_ci%C4%9Feri.jpg",
-        "author": "E4024",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "arnavut-cigeri.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -36749,8 +36788,8 @@
       },
       "nativeName": "Etli yaprak sarma",
       "summary": {
-        "en": "Vine leaves are stuffed with rice and beef and simmered in their own pot. This is the meat version, separate from the olive-oil sarma.",
-        "tr": "Asma yaprağı pirinç ve kıymayla sarılır, tencerede kendi suyunda pişer. Zeytinyağlı sarmadan ayrıdır; etlidir."
+        "en": "Vine leaves are stuffed with rice and minced beef and simmered in their own pot under a plate, until the rice swells. This is the meat version, separate from the olive-oil sarma.",
+        "tr": "Asma yaprağı pirinç ve kıymayla sarılır, tencereye dizilip bir tabak altında, pirinç şişene kadar kendi suyunda pişer. Zeytinyağlı sarmadan ayrı, etli bir tabaktır."
       },
       "country": "TR",
       "category": "dinner",
@@ -36786,7 +36825,10 @@
           "quantity": 250,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "minced",
+            "tr": "kıyma"
+          },
           "trAliasCurated": true
         },
         {
@@ -36799,8 +36841,8 @@
           "unit": "piece",
           "scaling": "linear",
           "note": {
-            "en": "brined, rinsed",
-            "tr": "salamura, yıkanmış"
+            "en": "brined, rinsed and stems trimmed",
+            "tr": "salamura, yıkanmış, sapları kesilmiş"
           },
           "trAliasCurated": true
         },
@@ -36813,7 +36855,10 @@
           "quantity": 200,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "rinsed",
+            "tr": "yıkanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -36825,7 +36870,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "grated",
+            "tr": "rendelenmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -36837,7 +36885,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -36849,7 +36900,10 @@
           "quantity": 15,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "kıyılmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -36885,7 +36939,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "juiced, plus a few slices if you like",
+            "tr": "suyu sıkılmış, istenirse birkaç dilim"
+          },
           "trAliasCurated": true
         },
         {
@@ -36897,7 +36954,10 @@
           "quantity": 500,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -36913,7 +36973,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -36928,42 +36988,48 @@
       "steps": [
         {
           "text": {
-            "en": "Trim the stems and blanch the leaves for a minute.",
-            "tr": "Yaprakların sapını kesin, sıcak suda bir dakika tutup süzün."
+            "en": "Rinse the brined vine leaves under cold water, then blanch them in boiling water 1 minute and drain. Trim any thick stems. Rinse the rice. Grate the onion and chop the tomato and parsley.",
+            "tr": "Salamura yaprakları soğuk suyun altında durulayın, ardından 1 dakika kaynar suda tutup süzün. Kalın sapları kesin. Pirinci yıkayın. Soğanı rendeleyin, domates ve maydanozu doğrayın."
           },
-          "minutes": 10
+          "minutes": 12
         },
         {
           "text": {
-            "en": "Mix rice, mince, grated onion, tomato, parsley, mint, salt, pepper and half the oil.",
-            "tr": "Pirinç, kıyma, rendelenmiş soğan, domates, maydanoz, nane, tuz, karabiber ve yağın yarısını harç yapın."
+            "en": "In a bowl, mix the rice, mince, grated onion, tomato, parsley, dried mint, salt, black pepper, and half the olive oil. The filling should be loose, not a tight paste — the rice will swell.",
+            "tr": "Bir kasede pirinç, kıyma, rendelenmiş soğan, domates, maydanoz, kuru nane, tuz, karabiber ve zeytinyağının yarısını karıştırın. Harç gevşek olmalı, sıkı bir hamur değil — pirinç şişecektir."
           },
-          "minutes": 10
+          "minutes": 8
         },
         {
           "text": {
-            "en": "Put a spoon of filling on each leaf and roll tightly. Pack the pot, add the rest of the oil, lemon and water.",
-            "tr": "Her yaprağa bir tatlı kaşığı harç koyup sıkı sarın. Tencereye dizin, kalan yağ, limon ve suyu ekleyin."
+            "en": "Lay a leaf vein-side up. Put about a teaspoon of filling near the stem end, fold in the sides, and roll tightly into a short cigar. Repeat. Line the pot with a few torn leaves so the rolls do not scorch, then pack the sarmas snugly in layers.",
+            "tr": "Yaprağı damarlı yüzü üste gelecek şekilde yayın. Sap tarafına yaklaşık bir tatlı kaşığı harç koyup kenarları katlayın ve kısa bir puro gibi sıkı sarın. Tekrarlayın. Tencerenin tabanına, sarmalar tutmasın diye birkaç yırtık yaprak serin, ardından sarmaları katman katman, sıkıca dizin."
           },
-          "minutes": 25
+          "minutes": 20
         },
         {
           "text": {
-            "en": "Weight them with a plate and simmer until the rice swells.",
-            "tr": "Üzerine bir tabak bastırıp kısık ateşte pirinç şişene kadar pişirin."
+            "en": "Drizzle over the remaining oil, the lemon juice, and the hot water — it should come about two-thirds of the way up the rolls, not drown them. Set a heatproof plate on top to keep them from unravelling.",
+            "tr": "Kalan yağı, limon suyunu ve sıcak suyu gezdirin — sarmaların yaklaşık üçte ikisine gelmeli, boğmamalıdır. Açılmasınlar diye üzerine ısıya dayanıklı bir tabak bastırın."
+          },
+          "minutes": 5
+        },
+        {
+          "text": {
+            "en": "Bring to a gentle simmer, cover, and cook 40–45 minutes, until a roll is tender and the rice inside is swollen and cooked through. Rest 10 minutes off the heat before lifting the plate. Tip: if the pot dries, add a splash of hot water at the edge; do not stir, or the rolls will unwrap.",
+            "tr": "Usulca kaynatıp kapağı kapatın; 40–45 dakika, bir sarma yumuşak ve içindeki pirinç şişip pişmiş olana kadar pişirin. Tabağı kaldırmadan önce 10 dakika ateşten uzak dinlendirin. İpucu: tencere kurursa kenardan bir kepçe sıcak su ekleyin; karıştırmayın, yoksa sarmalar açılır."
           },
           "minutes": 45
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Etli_yaprak_sarma_%28Ankara%29.jpg",
-        "author": "E4024",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "etli-yaprak-sarma.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -36980,8 +37046,8 @@
       },
       "nativeName": "Lahana sarması",
       "summary": {
-        "en": "Blanched cabbage leaves are stuffed with rice and beef and simmered under a tomato broth.",
-        "tr": "Haşlanmış lahana yaprağı pirinç ve kıymayla sarılır. Üstüne salçalı su dökülür."
+        "en": "Blanched cabbage leaves are stuffed with rice and minced beef and simmered under a tomato broth until the rice is cooked and the leaves are tender.",
+        "tr": "Haşlanmış lahana yaprağı pirinç ve kıymayla sarılır, salçalı suyun altında pirinç pişip yapraklar yumuşayana kadar pişer."
       },
       "country": "TR",
       "category": "dinner",
@@ -37017,19 +37083,25 @@
           "quantity": 250,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "minced",
+            "tr": "kıyma"
+          },
           "trAliasCurated": true
         },
         {
           "id": "cabbage",
           "name": {
-            "en": "White cabbage",
-            "tr": "Beyaz lahana"
+            "en": "Cabbage",
+            "tr": "Lahana"
           },
           "quantity": 800,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "1 medium white cabbage",
+            "tr": "1 orta boy beyaz lahana"
+          },
           "trAliasCurated": true
         },
         {
@@ -37041,7 +37113,10 @@
           "quantity": 200,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "rinsed",
+            "tr": "yıkanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -37053,7 +37128,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "grated",
+            "tr": "rendelenmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -37077,7 +37155,10 @@
           "quantity": 10,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "kıyılmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -37101,7 +37182,10 @@
           "quantity": 500,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -37117,7 +37201,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -37132,29 +37216,36 @@
       "steps": [
         {
           "text": {
-            "en": "Core the cabbage and soften the leaves in boiling water. Shave down the thick ribs.",
-            "tr": "Lahananın kökünü çıkarıp yaprakları kaynar suda yumuşatın. Damarları inceyin."
+            "en": "Cut out the cabbage core. Lower the head into a pot of boiling salted water and peel off the leaves as they soften, 8–10 minutes in all. Drain, then shave down the thick central rib on each leaf so it will roll without snapping.",
+            "tr": "Lahananın kökünü kesin. Başını kaynar tuzlu suya indirip yapraklar yumuşadıkça ayırın; toplam 8–10 dakika. Süzün, ardından her yaprağın kalın orta damarını, kırılmadan sarılsın diye inceltin."
           },
           "minutes": 15
         },
         {
           "text": {
-            "en": "Mix the rice, mince, onion, parsley, salt and pepper.",
-            "tr": "Pirinç, kıyma, soğan, maydanoz, tuz ve karabiberle harç yapın."
+            "en": "Rinse the rice. Mix it with the mince, grated onion, parsley, salt, black pepper, and half the olive oil. The filling should be loose so the rice can swell.",
+            "tr": "Pirinci yıkayın. Kıymayla, rendelenmiş soğan, maydanoz, tuz, karabiber ve zeytinyağının yarısıyla karıştırın. Pirinç şişebilsin diye harç gevşek olmalıdır."
           },
-          "minutes": 10
+          "minutes": 8
         },
         {
           "text": {
-            "en": "Roll the leaves and pack them into the pot.",
-            "tr": "Yaprakları sarın, tencereye sıkı dizin."
+            "en": "Put a heaped teaspoon of filling on each leaf, fold in the sides, and roll into a short, tight bundle. Line the pot with a few torn leaves, then pack the rolls snugly in layers.",
+            "tr": "Her yaprağa silme bir tatlı kaşığı harç koyup kenarları katlayın ve kısa, sıkı bir rulo yapın. Tencerenin tabanına birkaç yırtık yaprak serip sarmaları katman katman, sıkıca dizin."
           },
-          "minutes": 20
+          "minutes": 15
         },
         {
           "text": {
-            "en": "Dissolve the paste in water, pour it over and simmer until the rice is cooked.",
-            "tr": "Salçayı suda açıp üzerine dökün. Kısık ateşte pirinç pişene kadar kaynatın."
+            "en": "Stir the tomato paste and the remaining oil into the hot water with a pinch of salt. Pour this over the rolls so they are moistened, then set a heatproof plate on top.",
+            "tr": "Salçayı ve kalan yağı bir tutam tuzla sıcak suya karıştırın. Sarmaların üzerine, nemlenecek kadar dökün, ardından ısıya dayanıklı bir tabak bastırın."
+          },
+          "minutes": 4
+        },
+        {
+          "text": {
+            "en": "Bring to a gentle simmer, cover, and cook 45–50 minutes, until the rice inside a roll is tender and the cabbage is soft all the way through. Rest 10 minutes off the heat. Tip: very thick leaves need the rib shaved well, or the rolls stay bulky and undercook in the middle.",
+            "tr": "Usulca kaynatıp kapağı kapatın; 45–50 dakika, bir sarmanın içindeki pirinç yumuşak ve lahana sonuna kadar yumuşak olana kadar pişirin. 10 dakika ateşten uzak dinlendirin. İpucu: çok kalın yaprakların damarı iyi inceltilmezse rulolar kaba kalır ve ortası çiğ kalır."
           },
           "minutes": 50
         }
@@ -37163,6 +37254,10 @@
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "lahana-sarmasi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -37179,8 +37274,8 @@
       },
       "nativeName": "Etli biber dolması",
       "summary": {
-        "en": "Long peppers are stuffed with rice and beef and simmered in tomato sauce.",
-        "tr": "Sivri biberin içi pirinç ve kıymayla doldurulur, domates sosunda pişer."
+        "en": "Long peppers are stuffed loosely with rice and minced beef and simmered in a tomato sauce until the rice swells and the peppers are tender.",
+        "tr": "Sivri biberler pirinç ve kıymayla gevşek doldurulur, pirinç şişip biberler yumuşayana kadar domates sosunda pişer."
       },
       "country": "TR",
       "category": "dinner",
@@ -37215,19 +37310,25 @@
           "quantity": 250,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "minced",
+            "tr": "kıyma"
+          },
           "trAliasCurated": true
         },
         {
           "id": "peppers",
           "name": {
-            "en": "Long green peppers",
-            "tr": "Sivri biber"
+            "en": "Peppers",
+            "tr": "Biber"
           },
           "quantity": 8,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "long, pale green stuffing peppers, stems cut and seeds emptied",
+            "tr": "uzun, açık yeşil dolmalık biber, sapı kesilmiş, çekirdeği boşaltılmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -37239,7 +37340,10 @@
           "quantity": 200,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "rinsed",
+            "tr": "yıkanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -37251,19 +37355,25 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "grated",
+            "tr": "rendelenmiş"
+          },
           "trAliasCurated": true
         },
         {
           "id": "tomato",
           "name": {
-            "en": "Tomatoes",
+            "en": "Tomato",
             "tr": "Domates"
           },
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "grated or finely chopped",
+            "tr": "rendelenmiş veya ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -37287,7 +37397,10 @@
           "quantity": 15,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "kıyılmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -37311,7 +37424,10 @@
           "quantity": 400,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -37327,7 +37443,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -37342,42 +37458,48 @@
       "steps": [
         {
           "text": {
-            "en": "Cut off the stems and empty the seeds.",
-            "tr": "Biberlerin sapını kesin, çekirdeğini boşaltın."
+            "en": "Cut the stems off the peppers and empty the seeds, keeping the peppers whole. Rinse the rice. Grate the onion and chop or grate the tomatoes.",
+            "tr": "Biberlerin sapını kesip çekirdeğini boşaltın; biberler bütün kalsın. Pirinci yıkayın. Soğanı rendeleyin, domatesleri doğrayın veya rendeleyin."
           },
           "minutes": 10
         },
         {
           "text": {
-            "en": "Mix rice, mince, onion, parsley, salt, pepper and half the oil. Fill the peppers without packing them hard.",
-            "tr": "Pirinç, kıyma, soğan, maydanoz, tuz, karabiber ve yağın yarısını harç yapın. Biberleri çok sıkıştırmadan doldurun."
+            "en": "Mix the rice, mince, onion, parsley, salt, black pepper, and half the olive oil. The filling should be loose. Fill each pepper no more than three-quarters full — packed hard, they split as the rice swells.",
+            "tr": "Pirinç, kıyma, soğan, maydanoz, tuz, karabiber ve zeytinyağının yarısını karıştırın. Harç gevşek olmalıdır. Her biberi en fazla dörtte üç doldurun — sıkı doldurulursa pirinç şişince çatlar."
           },
-          "minutes": 15
+          "minutes": 10
         },
         {
           "text": {
-            "en": "Stand them in the pot. Pour tomato, paste, the rest of the oil and water over them.",
-            "tr": "Tencereye dizin. Domates, salça, kalan yağ ve suyu üstüne dökün."
+            "en": "Stand the peppers upright in a wide pot, packed so they support each other. Stir the tomato, tomato paste, remaining oil, and hot water with a pinch of salt, and pour this around and over them.",
+            "tr": "Biberleri geniş bir tencereye, birbirine yaslanacak şekilde dik durdurun. Domates, salça, kalan yağ ve sıcak suyu bir tutam tuzla karıştırıp etrafına ve üzerine dökün."
           },
           "minutes": 5
         },
         {
           "text": {
-            "en": "Cover and simmer gently until the rice swells.",
-            "tr": "Kapağı kapalı, kısık ateşte pirinç şişene kadar pişirin."
+            "en": "Cover and simmer gently 35–40 minutes, until the peppers are tender when pierced and a little filling scooped from the top shows swollen, cooked rice.",
+            "tr": "Kapağı kapatıp kısık ateşte 35–40 dakika, biberler batırınca yumuşak ve tepeden alınan bir az harçta pirinç şişip pişmiş görünene kadar pişirin."
           },
           "minutes": 40
+        },
+        {
+          "text": {
+            "en": "Rest 5 minutes before lifting them out, so the filling settles. Tip: if a pepper will not stand, trim a thin slice from the base, taking care not to make a hole, or lean it against its neighbours.",
+            "tr": "Doldurmanın oturması için çıkarmadan önce 5 dakika dinlendirin. İpucu: bir biber durmuyorsa tabanından, delik açmadan ince bir dilim alın veya komşularına yaslayın."
+          },
+          "minutes": 5
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Etli_biber_dolmas%C4%B1.jpg",
-        "author": "E4024",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "etli-biber-dolmasi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -37394,8 +37516,8 @@
       },
       "nativeName": "Etli kabak dolması",
       "summary": {
-        "en": "Courgettes are hollowed, filled loosely with rice and beef, and simmered until the filling swells.",
-        "tr": "Kabak oyulur, pirinçli kıyma ile doldurulur. İçi boşken çatlamasın diye sıkı doldurulmaz."
+        "en": "Courgettes are hollowed, filled loosely with rice and minced beef, and simmered with tomato until the filling swells and the walls are tender.",
+        "tr": "Kabaklar oyulup pirinç ve kıymayla gevşek doldurulur, iç şişip cidarlar yumuşayana kadar domatesle pişer."
       },
       "country": "TR",
       "category": "dinner",
@@ -37430,19 +37552,25 @@
           "quantity": 200,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "minced",
+            "tr": "kıyma"
+          },
           "trAliasCurated": true
         },
         {
           "id": "courgette",
           "name": {
-            "en": "Pale courgettes",
-            "tr": "Sakız kabağı"
+            "en": "Courgette",
+            "tr": "Kabak"
           },
           "quantity": 4,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "medium, even, hollowed",
+            "tr": "orta boy, eşit, oyulmuş"
+          },
           "trAliasCurated": true
         },
         {
@@ -37454,7 +37582,10 @@
           "quantity": 150,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "rinsed",
+            "tr": "yıkanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -37466,7 +37597,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "grated",
+            "tr": "rendelenmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -37478,7 +37612,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -37490,7 +37627,10 @@
           "quantity": 10,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "kıyılmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -37514,7 +37654,10 @@
           "quantity": 300,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -37530,7 +37673,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -37545,37 +37688,48 @@
       "steps": [
         {
           "text": {
-            "en": "Hollow the courgettes, soak them in salted water and drain.",
-            "tr": "Kabakların içini oyup tuzlu suda bekletin, kurulayın."
+            "en": "Cut a lid from one end of each courgette and hollow the inside with a small spoon, leaving a wall about 7–8 mm thick so they do not split. Soak the shells 5 minutes in salted water, then drain and pat dry. Rinse the rice.",
+            "tr": "Her kabağın bir ucundan kapak kesin ve küçük bir kaşıkla içini, çatlamasınlar diye yaklaşık 7–8 mm cidar bırakarak oyunun. Kabukları 5 dakika tuzlu suda bekletip süzün ve kurulayın. Pirinci yıkayın."
           },
           "minutes": 15
         },
         {
           "text": {
-            "en": "Mix rice, mince, onion, dill, salt and pepper.",
-            "tr": "Pirinç, kıyma, soğan, dereotu, tuz ve karabiberle harç yapın."
+            "en": "Mix the rice, mince, grated onion, dill, salt, and black pepper with half the olive oil. The filling should be loose.",
+            "tr": "Pirinç, kıyma, rendelenmiş soğan, dereotu, tuz ve karabiberi zeytinyağının yarısıyla karıştırın. Harç gevşek olmalıdır."
           },
-          "minutes": 8
+          "minutes": 5
         },
         {
           "text": {
-            "en": "Fill them loosely and lay them in the pot.",
-            "tr": "Kabakları gevşek doldurun, tencereye yatırın."
+            "en": "Fill the courgettes no more than three-quarters full and set the lids back on if they fit. Lay them in a wide pot in a single layer.",
+            "tr": "Kabakları en fazla dörtte üç doldurun; kapaklar uyuyorsa yerine koyun. Geniş bir tencereye tek kat yatırın."
           },
-          "minutes": 8
+          "minutes": 5
         },
         {
           "text": {
-            "en": "Add tomato, oil and water and simmer covered.",
-            "tr": "Domates, yağ ve suyu ekleyip kapağı kapalı pişirin."
+            "en": "Add the chopped tomato, the remaining oil, the hot water, and a pinch of salt. The liquid should come about halfway up the courgettes. Cover.",
+            "tr": "Doğranmış domates, kalan yağ, sıcak su ve bir tutam tuzu ekleyin. Su kabakların yaklaşık yarısına gelmelidir. Kapağı kapatın."
           },
-          "minutes": 30
+          "minutes": 3
+        },
+        {
+          "text": {
+            "en": "Simmer gently 28–32 minutes, until a knife slips through the wall and the rice inside is swollen and tender. Rest 5 minutes. Tip: overfilled courgettes burst; if one splits, leave it in the pot — the filling will still cook in the sauce.",
+            "tr": "Kısık ateşte 28–32 dakika, bıçak cidara kayana ve içindeki pirinç şişip yumuşak olana kadar pişirin. 5 dakika dinlendirin. İpucu: fazla doldurulmuş kabak patlar; biri yarılırsa tencerede bırakın — harç sosta yine pişer."
+          },
+          "minutes": 32
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "etli-kabak-dolmasi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -37592,8 +37746,8 @@
       },
       "nativeName": "Tavuk sote",
       "summary": {
-        "en": "Chicken thighs, peppers and tomato cook in one skillet until the sauce tightens.",
-        "tr": "Tavuk but, biber ve domates tek tavada kısa sürede pişer. Sos koyulaşınca biter."
+        "en": "Chicken thighs, peppers and tomato cook in one skillet until the sauce tightens and the chicken is cooked through. Pul biber finishes the pan.",
+        "tr": "Tavuk but, biber ve domates tek tavada, sos koyulaşıp tavuk içi pişene kadar pişer. Pul biber tavayı kapatır."
       },
       "country": "TR",
       "category": "dinner",
@@ -37622,37 +37776,46 @@
         {
           "id": "chicken",
           "name": {
-            "en": "Chicken thighs",
-            "tr": "Tavuk but"
+            "en": "Chicken",
+            "tr": "Tavuk"
           },
           "quantity": 700,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "boneless thigh, cut into 3 cm pieces",
+            "tr": "kemiksiz but, 3 cm parça"
+          },
           "trAliasCurated": true
         },
         {
           "id": "greenpepper",
           "name": {
-            "en": "Green peppers",
+            "en": "Green pepper",
             "tr": "Yeşil biber"
           },
           "quantity": 3,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into 2 cm pieces",
+            "tr": "2 cm parça"
+          },
           "trAliasCurated": true
         },
         {
           "id": "tomato",
           "name": {
-            "en": "Tomatoes",
+            "en": "Tomato",
             "tr": "Domates"
           },
           "quantity": 3,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -37664,7 +37827,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "sliced",
+            "tr": "dilim"
+          },
           "trAliasCurated": true
         },
         {
@@ -37676,7 +37842,10 @@
           "quantity": 2,
           "unit": "clove",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -37731,29 +37900,36 @@
       "steps": [
         {
           "text": {
-            "en": "Cut the thighs off the bone and brown them in olive oil.",
-            "tr": "Tavuğu kemiksiz doğrayıp zeytinyağında rengi dönene kadar çevirin."
+            "en": "Cut the thigh meat into 3 cm pieces and pat them dry. Slice the onion, cut the peppers, crush the garlic, and chop the tomatoes.",
+            "tr": "But etini 3 cm parça doğrayıp kurulayın. Soğanı dilimleyin, biberleri doğrayın, sarımsağı ezin, domatesleri doğrayın."
+          },
+          "minutes": 10
+        },
+        {
+          "text": {
+            "en": "Heat the olive oil in a wide skillet over medium-high heat. Brown the chicken 6–7 minutes, turning, until the surfaces have taken colour.",
+            "tr": "Zeytinyağını geniş tavada orta-yüksek ateşte ısıtın. Tavuğu 6–7 dakika çevirerek, yüzeyleri renklenene kadar mühürleyin."
+          },
+          "minutes": 7
+        },
+        {
+          "text": {
+            "en": "Add the onion, peppers, and garlic and cook 4–5 minutes, until the peppers have lost their raw crunch at the edges but still have bite.",
+            "tr": "Soğan, biber ve sarımsağı ekleyip 4–5 dakika, biberlerin kenarı çiğ çıtırlığını yitirip hâlâ diri kalana kadar pişirin."
+          },
+          "minutes": 5
+        },
+        {
+          "text": {
+            "en": "Stir in the tomato paste for 1 minute, then add the tomato and a pinch of salt. Cook 10–12 minutes, until the sauce has tightened, looks glossy, and the chicken is cooked through — a cut piece shows no raw centre.",
+            "tr": "Salçayı 1 dakika çevirin, ardından domatesi ve bir tutam tuzu ekleyin. 10–12 dakika, sos koyulaşıp parlak görünene ve tavuk içi pişene kadar — kesilen parçada çiğ orta kalmamalıdır — pişirin."
           },
           "minutes": 12
         },
         {
           "text": {
-            "en": "Add the onion, peppers and garlic.",
-            "tr": "Soğan, biber ve sarımsağı ekleyin."
-          },
-          "minutes": 6
-        },
-        {
-          "text": {
-            "en": "Add the tomato and paste and cook until the sauce tightens.",
-            "tr": "Domates ve salçayı katıp sos koyulaşana kadar pişirin."
-          },
-          "minutes": 15
-        },
-        {
-          "text": {
-            "en": "Finish with salt and pul biber.",
-            "tr": "Tuz ve pul biberle kapatın."
+            "en": "Finish with pul biber, taste for salt, and serve at once from the skillet. Tip: a crowded pan steams the chicken; if your skillet is small, brown the meat in two batches, then return it all for the sauce.",
+            "tr": "Pul biberle kapatın, tuzunu tadın ve tavadan hemen servis edin. İpucu: kalabalık tava tavuğu buğular; tavanız küçükse eti iki partide mühürleyip sos için hepsini geri koyun."
           },
           "minutes": 2
         }
@@ -37762,6 +37938,10 @@
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "tavuk-sote.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -37778,8 +37958,8 @@
       },
       "nativeName": "Fırın tavuk",
       "summary": {
-        "en": "Chicken thighs and potato are baked in the oven on one tray with lemon and thyme.",
-        "tr": "Tavuk but ve patates aynı tepside, limon ve kekikle fırınlanır. Çevirmeye gerek kalmaz."
+        "en": "Chicken thighs and potato are baked on one tray with lemon, garlic and thyme until the skin is golden and a knife slips through the potato.",
+        "tr": "Tavuk but ve patates aynı tepside limon, sarımsak ve kekikle, deri altın rengine dönüp bıçak patatese kayana kadar pişer."
       },
       "country": "TR",
       "category": "dinner",
@@ -37808,25 +37988,31 @@
         {
           "id": "chicken",
           "name": {
-            "en": "Chicken thighs",
-            "tr": "Tavuk but"
+            "en": "Chicken",
+            "tr": "Tavuk"
           },
           "quantity": 800,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "bone-in thighs, skin on",
+            "tr": "kemikli but, derili"
+          },
           "trAliasCurated": true
         },
         {
           "id": "potato",
           "name": {
-            "en": "Potatoes",
+            "en": "Potato",
             "tr": "Patates"
           },
           "quantity": 4,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "peeled and cut into thick wedges",
+            "tr": "soyulmuş, kalın dilim"
+          },
           "trAliasCurated": true
         },
         {
@@ -37838,7 +38024,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into thick wedges",
+            "tr": "kalın dilim"
+          },
           "trAliasCurated": true
         },
         {
@@ -37850,7 +38039,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "juiced, then cut into slices",
+            "tr": "suyu sıkılmış, ardından dilimlenmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -37862,7 +38054,10 @@
           "quantity": 3,
           "unit": "clove",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -37892,8 +38087,8 @@
         {
           "id": "paprika",
           "name": {
-            "en": "Mild paprika",
-            "tr": "Tatlı toz biber"
+            "en": "Paprika",
+            "tr": "Toz biber"
           },
           "quantity": 1,
           "unit": "tsp",
@@ -37914,7 +38109,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -37929,42 +38124,48 @@
       "steps": [
         {
           "text": {
-            "en": "Rub the chicken with lemon, garlic, thyme, paprika, salt, pepper and oil.",
-            "tr": "Tavuğu limon, sarımsak, kekik, toz biber, tuz, karabiber ve yağla ovun."
-          },
-          "minutes": 10
-        },
-        {
-          "text": {
-            "en": "Spread large potato and onion slices on the tray and set the chicken on them.",
-            "tr": "İri patates ve soğan dilimlerini tepsiye yayın, tavuğu üzerine koyun."
+            "en": "Heat the oven to 200°C. Peel the potatoes and cut them, with the onion, into thick wedges. Juice the lemon, then slice the squeezed halves.",
+            "tr": "Fırını 200 dereceye ısıtın. Patatesleri soyup soğanla birlikte kalın dilimleyin. Limonun suyunu sıkıp kalan yarıları dilimleyin."
           },
           "minutes": 8
         },
         {
           "text": {
-            "en": "Bake at 200°C for 50 minutes.",
-            "tr": "200 derecede 50 dakika fırınlayın."
+            "en": "In a bowl, rub the chicken thighs with the lemon juice, crushed garlic, paprika, salt, black pepper, and olive oil until every piece is coated.",
+            "tr": "Bir kasede tavuk butlarını limon suyu, ezilmiş sarımsak, toz biber, tuz, karabiber ve zeytinyağıyla, her parça kaplanana kadar ovun."
           },
-          "minutes": 50
+          "minutes": 5
         },
         {
           "text": {
-            "en": "If the thighs have released juice, give the potato five more minutes in it.",
-            "tr": "Butun suyu tepsiye akmışsa patatesi o suyla bir beş dakika daha tutun."
+            "en": "Spread the potato and onion wedges on a tray in a single layer, season them with a pinch of salt, and nestle the chicken on top, skin side up. Tuck in the thyme sprigs and the lemon slices.",
+            "tr": "Patates ve soğan dilimlerini tepsiye tek kat yayın, bir tutam tuz serpin, tavukları derisi üste gelecek şekilde üzerlerine yerleştirin. Kekik dallarını ve limon dilimlerini aralarına sıkıştırın."
+          },
+          "minutes": 4
+        },
+        {
+          "text": {
+            "en": "Bake 50–55 minutes, until the chicken skin is golden, the juices run clear when you pierce a thigh at the bone, and a knife slips through a potato wedge. If the potato still feels firm, spoon the tray juices over it and give it 5 minutes more.",
+            "tr": "50–55 dakika, tavuk derisi altın rengine dönene, kemiğe yakın delince suları berrak akana ve bıçak bir patates dilimine kayana kadar pişirin. Patates hâlâ diri hissedilirse tepsi suyunu üzerine gezdirip 5 dakika daha tutun."
+          },
+          "minutes": 55
+        },
+        {
+          "text": {
+            "en": "Rest 5 minutes on the tray before serving, so the juices settle. Tip: if the skin is pale at 40 minutes but the potato is already tender, move the tray up a shelf for the last stretch rather than adding more time at the same height.",
+            "tr": "Sular otursun diye tepside 5 dakika dinlendirip servis edin. İpucu: 40. dakikada deri soluk, patates ise çoktan yumuşaksa, süreyi uzatmak yerine tepsiyi son kısımda bir raf yukarı alın."
           },
           "minutes": 5
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/F%C4%B1r%C4%B1n_tavuk.jpg",
-        "author": "E4024",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "firin-tavuk.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -37981,8 +38182,8 @@
       },
       "nativeName": "Tavuk güveç",
       "summary": {
-        "en": "Chicken, aubergine and pepper bake covered until the sauce is thick.",
-        "tr": "Tavuk, patlıcan ve biber güveçte kapağı kapalı pişer. Fırından çıkınca sosu koyu olur."
+        "en": "Chicken, aubergine and pepper are baked covered in a clay pot with only a little water until the sauce is thick, then uncovered so the top dries a little.",
+        "tr": "Tavuk, patlıcan ve biber, az suyla kapağı kapalı güveçte, sos koyulaşana kadar pişer; sonra kapak açılır, yüzey biraz kurur."
       },
       "country": "TR",
       "category": "dinner",
@@ -38010,13 +38211,16 @@
         {
           "id": "chicken",
           "name": {
-            "en": "Chicken thighs",
-            "tr": "Tavuk but"
+            "en": "Chicken",
+            "tr": "Tavuk"
           },
           "quantity": 700,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "bone-in pieces, or boneless thigh in large chunks",
+            "tr": "kemikli parça, veya kemiksiz but iri parça"
+          },
           "trAliasCurated": true
         },
         {
@@ -38028,31 +38232,40 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into 3 cm chunks",
+            "tr": "3 cm parça"
+          },
           "trAliasCurated": true
         },
         {
           "id": "greenpepper",
           "name": {
-            "en": "Green peppers",
+            "en": "Green pepper",
             "tr": "Yeşil biber"
           },
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into wide strips",
+            "tr": "geniş şerit"
+          },
           "trAliasCurated": true
         },
         {
           "id": "tomato",
           "name": {
-            "en": "Tomatoes",
+            "en": "Tomato",
             "tr": "Domates"
           },
           "quantity": 3,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into chunks",
+            "tr": "iri doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -38064,7 +38277,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "roughly chopped",
+            "tr": "iri doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -38076,7 +38292,10 @@
           "quantity": 2,
           "unit": "clove",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "left whole or halved",
+            "tr": "bütün veya ikiye bölünmüş"
+          },
           "trAliasCurated": true
         },
         {
@@ -38116,7 +38335,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -38131,29 +38350,36 @@
       "steps": [
         {
           "text": {
-            "en": "Cut the chicken and vegetables into the pot.",
-            "tr": "Tavuk ve sebzeleri güveç kabına doğrayın."
+            "en": "Heat the oven to 180°C. Cut the chicken into large pieces if needed. Cut the aubergine, peppers, tomatoes, and onion into similar-sized chunks; leave the garlic whole or halved.",
+            "tr": "Fırını 180 dereceye ısıtın. Gerekiyorsa tavuğu iri parçalayın. Patlıcan, biber, domates ve soğanı yakın irilikte doğrayın; sarımsağı bütün veya ikiye bölünmüş bırakın."
           },
-          "minutes": 12
+          "minutes": 10
         },
         {
           "text": {
-            "en": "Add oil, salt, pepper and a little water and cover.",
-            "tr": "Yağ, tuz, karabiber ve az suyu ekleyip kapağı kapatın."
+            "en": "Put everything into a güveç or a heavy, lidded casserole. Add the olive oil, salt, black pepper, and the 100 ml of water. Toss once so the oil coats the chicken and vegetables, then cover tightly.",
+            "tr": "Her şeyi güvece veya kapaklı ağır bir kaba koyun. Zeytinyağı, tuz, karabiber ve 100 ml suyu ekleyin. Yağ tavuk ve sebzeleri kaplasın diye bir kez karıştırıp kapağı sıkı kapatın."
           },
-          "minutes": 3
+          "minutes": 4
         },
         {
           "text": {
-            "en": "Bake at 180°C for 40 minutes.",
-            "tr": "180 derecede 40 dakika fırınlayın."
+            "en": "Bake 35–40 minutes, until the chicken is cooked through at the bone or in the thickest piece and the vegetables have collapsed into a thick sauce.",
+            "tr": "35–40 dakika, tavuk kemikte veya en kalın yerinde pişene ve sebzeler koyu bir sosa çökene kadar pişirin."
           },
           "minutes": 40
         },
         {
           "text": {
-            "en": "Uncover for five minutes so the top dries.",
-            "tr": "Kapağı açıp beş dakika daha tutun ki yüzeyi kurusun."
+            "en": "Uncover and bake 5 minutes more, until the surface has dried a little and the sauce looks glossy, not watery.",
+            "tr": "Kapağı açıp 5 dakika daha pişirin; yüzey biraz kurusun, sos parlak, sulu değil görünsün."
+          },
+          "minutes": 5
+        },
+        {
+          "text": {
+            "en": "Rest 5 minutes in the pot. Tip: aubergine drinks oil and liquid; if the pot looks dry at 25 minutes, add a spoon of hot water at the edge rather than uncovering early.",
+            "tr": "Güveçte 5 dakika dinlendirin. İpucu: patlıcan yağ ve su çeker; 25. dakikada kap kuru görünürse kapağı erken açmak yerine kenardan bir kaşık sıcak su ekleyin."
           },
           "minutes": 5
         }
@@ -38162,6 +38388,10 @@
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "tavuk-guvec.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -38178,8 +38408,8 @@
       },
       "nativeName": "Çerkez tavuğu",
       "summary": {
-        "en": "Poached chicken is coated in a walnut and garlic sauce and served as a cold plate, finished with red oil.",
-        "tr": "Haşlanmış tavuk, ceviz ve sarımsaklı sosla kaplanır. Üstüne kırmızı yağ gezdirilir."
+        "en": "Poached chicken is coated in a thick walnut and garlic sauce and served as a cold plate, finished with a red paprika oil.",
+        "tr": "Haşlanmış tavuk, koyu ceviz ve sarımsak sosuyla kaplanır; kırmızı toz biberli yağla biten soğuk bir tabak olarak sunulur."
       },
       "country": "TR",
       "category": "dinner",
@@ -38207,13 +38437,16 @@
         {
           "id": "chicken",
           "name": {
-            "en": "Whole chicken legs",
-            "tr": "Tavuk but"
+            "en": "Chicken",
+            "tr": "Tavuk"
           },
           "quantity": 800,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "bone-in pieces, or a small whole chicken",
+            "tr": "kemikli parça, veya küçük bütün tavuk"
+          },
           "trAliasCurated": true
         },
         {
@@ -38225,7 +38458,10 @@
           "quantity": 150,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "shelled",
+            "tr": "iç"
+          },
           "trAliasCurated": true
         },
         {
@@ -38237,7 +38473,10 @@
           "quantity": 2,
           "unit": "clove",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -38255,8 +38494,8 @@
         {
           "id": "paprika",
           "name": {
-            "en": "Mild paprika",
-            "tr": "Tatlı toz biber"
+            "en": "Paprika",
+            "tr": "Toz biber"
           },
           "quantity": 1,
           "unit": "tsp",
@@ -38292,29 +38531,36 @@
       "steps": [
         {
           "text": {
-            "en": "Poach the chicken, keep the broth and shred the meat.",
-            "tr": "Tavuğu suda haşlayın, suyunu saklayın, eti didikleyin."
+            "en": "Put the chicken in a pot with the water and a good pinch of salt. Bring to a boil, skim the foam, then simmer gently 25–30 minutes, until the meat leaves the bone. Lift the chicken out and let it cool just enough to handle. Keep the broth.",
+            "tr": "Tavuğu tencereye su ve iyi bir tutam tuzla koyun. Kaynatıp köpüğünü alın, ardından kısık ateşte 25–30 dakika, et kemikten ayrılana kadar pişirin. Tavuğu çıkarıp ele gelebilecek kadar soğutun. Suyu saklayın."
           },
           "minutes": 30
         },
         {
           "text": {
-            "en": "Blend walnuts, garlic and salt with some broth into a thick sauce.",
-            "tr": "Ceviz, sarımsak ve tuzu haşlama suyuyla ezerek koyu bir sos yapın."
+            "en": "Shred the meat into bite-size strands, discarding the bones and any large pieces of skin. Taste the broth and keep it warm.",
+            "tr": "Eti lokmalık tellere didikleyin; kemikleri ve iri deri parçalarını atın. Suyu tadıp ılık tutun."
+          },
+          "minutes": 5
+        },
+        {
+          "text": {
+            "en": "Pound or blend the walnuts with the garlic and a pinch of salt, then beat in the warm broth a ladle at a time, until you have a thick, spreadable sauce that just holds a trail from the spoon — not a soup, not a paste. Taste: it should be nutty, garlicky, and well salted.",
+            "tr": "Cevizi sarımsak ve bir tutam tuzla dövün veya çekin, ardından ılık sudan bir kepçe bir kepçe yedirin; kaşığın izini tutan, yayılabilir koyu bir sos olsun — çorba değil, hamur da değil. Tadına bakın: cevizli, sarımsaklı ve iyi tuzlanmış olmalıdır."
           },
           "minutes": 8
         },
         {
           "text": {
-            "en": "Coat the shredded chicken with the sauce.",
-            "tr": "Didiklenmiş eti sosla kaplayın."
+            "en": "Fold most of the sauce through the shredded chicken, then spread the rest on a plate and set the chicken on top, or coat it all and pile it. The plate should not be served hot.",
+            "tr": "Sosun çoğunu didiklenmiş tavuğa yedirin, kalanını tabağa yayıp tavuğu üzerine koyun, ya da hepsini kaplayıp yığın. Tabak sıcak servis edilmemelidir."
           },
           "minutes": 3
         },
         {
           "text": {
-            "en": "Heat the olive oil with paprika and spoon it over.",
-            "tr": "Zeytinyağını toz biberle kızdırıp üzerine gezdirin."
+            "en": "Heat the olive oil in a small pan until it is warm, stir in the paprika, swirl 10 seconds until the oil turns red, and pull it off so the spice does not blacken. Spoon this over the chicken. Chill or leave at cool room temperature until you serve. Tip: the sauce thickens as it stands; loosen with a spoon of the reserved broth if it sets too firm.",
+            "tr": "Zeytinyağını küçük tavada ısınıncaya kadar ısıtın, toz biberi katıp 10 saniye, yağ kırmızıya dönene kadar çevirin ve baharat kararmasın diye alın. Tavuğun üzerine gezdirin. Servis edene kadar buzdolabında veya serin oda sıcaklığında tutun. İpucu: sos bekleyince koyulaşır; fazla kesilirse ayrılmış sudan bir kaşıkla açın."
           },
           "minutes": 3
         }
@@ -38323,6 +38569,10 @@
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "cerkez-tavugu.jpg",
+        "author": "MealRoutine"
       }
     },
     {
