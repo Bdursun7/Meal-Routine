@@ -53802,7 +53802,7 @@
       },
       "nativeName": "Arap aşı",
       "summary": {
-        "en": "A yoghurt and meatball soup with chickpeas, common in the southeast. Pul biber oil closes it.",
+        "en": "A yogurt and meatball soup with chickpeas, common in the southeast. Pul biber oil closes it.",
         "tr": "Güneydoğuda yaygın, nohutlu köfteli yoğurt çorbası. Pul biber yağıyla kapanır."
       },
       "country": "TR",
@@ -53865,9 +53865,9 @@
           "trAliasCurated": true
         },
         {
-          "id": "yoghurt",
+          "id": "yogurt",
           "name": {
-            "en": "Yoghurt",
+            "en": "Yogurt",
             "tr": "Yoğurt"
           },
           "quantity": 400,
@@ -53952,37 +53952,48 @@
       "steps": [
         {
           "text": {
-            "en": "Knead mince, bulgur and salt. Rest ten minutes, then roll small balls.",
-            "tr": "Kıyma, bulgur ve tuzu yoğurun. On dakika dinlendirip küçük köfte yuvarlayın."
+            "en": "Knead the mince with the fine bulgur and a pinch of salt 3–4 minutes, until the mixture is smooth and holds together. Rest it, covered, 10 minutes, then roll it into small meatballs about the size of a hazelnut.",
+            "tr": "Kıymayı ince bulgur ve bir tutam tuzla 3–4 dakika, pürüzsüz ve bir arada durana kadar yoğurun. Üstünü kapatıp 10 dakika dinlendirin, sonra fındık büyüklüğünde küçük köfteler yuvarlayın."
           },
           "minutes": 15
         },
         {
           "text": {
-            "en": "Boil the meatballs and chickpeas in salted water until the meatballs are cooked through.",
-            "tr": "Köfte ve nohutu tuzlu suda köfteler içine kadar pişene kadar kaynatın."
+            "en": "Bring the 1.2 litres of water to a simmer with a pinch of salt. Add the meatballs and the drained chickpeas and cook 12–15 minutes, until the meatballs are cooked through and no longer pink in the middle.",
+            "tr": "1,2 litre suyu bir tutam tuzla kaynama noktasına getirin. Köfte ve süzülmüş nohutu ekleyip 12–15 dakika, köfteler içten pişip ortası pembe kalmayana kadar pişirin."
           },
-          "minutes": 18
+          "minutes": 15
         },
         {
           "text": {
-            "en": "Temper yoghurt, egg and flour into the pot on low heat and stir until it thickens a little.",
-            "tr": "Yoğurt, yumurta ve unu kısık ateşte tencereye alıştırıp hafif koyulaşana kadar karıştırın."
+            "en": "Whisk the yogurt with the flour and the egg until completely smooth. Temper the mixture with a ladle of hot broth, whisking, then stir it back into the pot over very low heat. Warm 3–4 minutes, stirring, until the soup thickens slightly — do not let it boil hard after the yogurt goes in, or it splits. Taste for salt.",
+            "tr": "Yoğurdu un ve yumurtayla tamamen pürüzsüz çırpın. Bir kepçe sıcak suyla, çırparak ılıtıp çok kısık ateşte tencereye geri karıştırın. 3–4 dakika, karıştırarak, hafif koyulaşana kadar ısıtın — yoğurt girdikten sonra sert kaynatmayın, ayrılır. Tuzunu tadın."
           },
           "minutes": 8
         },
         {
           "text": {
-            "en": "Fry the pul biber in butter and pour it over the soup.",
-            "tr": "Pul biberi tereyağında kızdırıp çorbanın üzerine dökün."
+            "en": "Melt the butter in a small pan over medium heat, stir in the pul biber, and cook 15–20 seconds, until the butter is deep red and smells toasted. Do not let the flakes blacken.",
+            "tr": "Tereyağını küçük bir tavada orta ateşte eritip pul biberi katın, 15–20 saniye, yağ koyu kırmızı ve kavrulmuş kokana kadar pişirin. Pul kararmasın."
           },
-          "minutes": 3
+          "minutes": 2
+        },
+        {
+          "text": {
+            "en": "Ladle the soup and spoon the pul biber oil over each bowl. Tip: hazelnut-sized meatballs cook in the same time as the chickpeas warm through; larger ones stay raw in the middle. Keep the heat low once the yogurt is in.",
+            "tr": "Çorbayı kepçeleyip her kaseye pul biber yağını gezin. İpucu: fındık büyüklüğündeki köfteler nohut ısınırken pişer; daha irileri ortada çiğ kalır. Yoğurt girince ateş kısık kalmalı."
+          },
+          "minutes": 2
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "arap-asi.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -53999,8 +54010,8 @@
       },
       "nativeName": "İnegöl köfte",
       "summary": {
-        "en": "Grilled meatballs with very little onion, the İnegöl way. Bread on the side.",
-        "tr": "İnegöl usulü, soğanı az tutulan ızgara köfte. Yanında ekmek."
+        "en": "Meatballs cooked over coals with very little onion, the İnegöl way. Bread on the side.",
+        "tr": "İnegöl usulü, soğanı az tutulan, közde pişen köfte. Yanında ekmek."
       },
       "country": "TR",
       "category": "dinner",
@@ -54045,7 +54056,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "grated, squeezed dry — use only a little",
+            "tr": "rendelenmiş, suyu sıkılmış — az kullanılır"
+          },
           "trAliasCurated": true
         },
         {
@@ -54057,11 +54071,14 @@
           "quantity": 40,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "soaked and squeezed",
+            "tr": "ıslatılıp sıkılmış"
+          },
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -54100,37 +54117,48 @@
       "steps": [
         {
           "text": {
-            "en": "Grate the onion, squeeze it dry and mix with mince, soaked bread, pepper and salt.",
-            "tr": "Soğanı rendeleyip suyunu sıkın. Kıyma, ıslatılmış ekmek, karabiber ve tuzla yoğurun."
+            "en": "Soak the stale bread in a little water, then squeeze it dry. Grate the onion and squeeze it very firmly so almost no juice remains — İnegöl köfte uses only a little onion. Knead the mince with the bread, a spoon or two of the onion, salt, and black pepper 5–6 minutes, until the mixture is smooth and slightly sticky. Rest it, covered, 10 minutes.",
+            "tr": "Bayat ekmeği biraz suda ıslatıp sıkın. Soğanı rendeleyip neredeyse suyu kalmayana kadar sıkın — İnegöl köftede soğan az tutulur. Kıymayı ekmek, bir iki kaşık soğan, tuz ve karabiberle 5–6 dakika, pürüzsüz ve biraz yapışkan olana kadar yoğurun. Üstünü kapatıp 10 dakika dinlendirin."
+          },
+          "minutes": 18
+        },
+        {
+          "text": {
+            "en": "With wet hands, shape the mixture into slightly oval köfte, even in size, not too thick, so they cook through over the heat.",
+            "tr": "Islak ellerle harcı hafif oval, eşit büyüklükte, fazla kalın olmayan köfteler yapın, közde içleri pişsin."
+          },
+          "minutes": 4
+        },
+        {
+          "text": {
+            "en": "Cook over hot coals, or on a very hot ridged pan, 3–4 minutes a side, until the surfaces have char and the centres are just cooked through, still juicy. Do not press them flat.",
+            "tr": "Közde, veya çok sıcak oluklu bir tavada, her yüzünü 3–4 dakika, yüzeyleri iz alsın, ortası yeni pişsin ama sulu kalsın diye pişirin. Üzerine basıp yassılaştırmayın."
           },
           "minutes": 12
         },
         {
           "text": {
-            "en": "Rest the mix, then shape thick ovals. Do not pack them hard.",
-            "tr": "Harçı dinlendirin, kalın oval köfteler biçin. Sert sıkıştırmayın."
-          },
-          "minutes": 10
-        },
-        {
-          "text": {
-            "en": "Grill, turning once, until the outside colours and the centre is just done.",
-            "tr": "Dışı renklenip içi yeni pişene kadar bir kez çevirerek ızgara yapın."
-          },
-          "minutes": 12
-        },
-        {
-          "text": {
-            "en": "Serve with the bread while they are hot.",
-            "tr": "Sıcakken ekmekle servis edin."
+            "en": "Warm the somun briefly over the same heat, 20–30 seconds a side, until the crust is just crisp.",
+            "tr": "Somunları aynı sıcakta her yüzünü 20–30 saniye, kabuğu yeni çıtır olana kadar ısıtın."
           },
           "minutes": 2
+        },
+        {
+          "text": {
+            "en": "Serve the köfte at once, with the bread on the side. Tip: the onion must stay scant and dry, or the mixture turns loose and the flavour is no longer İnegöl; a second hot batch is better than a crowded pan that steams them.",
+            "tr": "Köfteleri ekmekle hemen servis edin. İpucu: soğan az ve kuru kalmalı, yoksa harç gevşer, tat İnegöl olmaktan çıkar; buharlayan kalabalık bir tava yerine ikinci, sıcak bir parti daha iyidir."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "inegol-kofte.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -54147,8 +54175,8 @@
       },
       "nativeName": "Tekirdağ köftesi",
       "summary": {
-        "en": "Grilled meatballs with more onion than İnegöl, shaped long and served with bread.",
-        "tr": "İnegöl'den daha soğanlı, uzun biçilmiş ızgara köfte. Ekmekle gelir."
+        "en": "Meatballs cooked over coals with more onion than İnegöl, shaped long and served with bread.",
+        "tr": "İnegöl'den daha soğanlı, uzun biçilmiş, közde pişen köfte. Ekmekle gelir."
       },
       "country": "TR",
       "category": "dinner",
@@ -54193,7 +54221,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely grated",
+            "tr": "ince rendelenmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -54221,7 +54252,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -54253,7 +54284,10 @@
           "quantity": 10,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -54272,42 +54306,48 @@
       "steps": [
         {
           "text": {
-            "en": "Grate and squeeze the onion. Knead it with mince, crumbs, cumin, pepper, parsley and salt.",
-            "tr": "Soğanı rendeleyip sıkın. Kıyma, galeta, kimyon, karabiber, maydanoz ve tuzla yoğurun."
+            "en": "Finely grate the onions and chop the parsley. Knead the mince with the onion, breadcrumbs, cumin, parsley, salt, and black pepper 5–6 minutes, until the mixture is smooth and holds a long shape. Rest it, covered, 10 minutes.",
+            "tr": "Soğanları ince rendeleyin, maydanozu doğrayın. Kıymayı soğan, galeta, kimyon, maydanoz, tuz ve karabiberle 5–6 dakika, pürüzsüz ve uzun şekli tutana kadar yoğurun. Üstünü kapatıp 10 dakika dinlendirin."
+          },
+          "minutes": 16
+        },
+        {
+          "text": {
+            "en": "With wet hands, shape the mixture into long, finger-like köfte, thinner than İnegöl, even in size.",
+            "tr": "Islak ellerle harcı İnegöl'den daha ince, parmak gibi uzun, eşit köfteler yapın."
+          },
+          "minutes": 5
+        },
+        {
+          "text": {
+            "en": "Cook over hot coals, or on a very hot ridged pan, 3–4 minutes a side, turning, until the surfaces have char and the centres are just cooked through, still juicy.",
+            "tr": "Közde, veya çok sıcak oluklu bir tavada, çevirerek her yüzünü 3–4 dakika, yüzeyleri iz alsın, ortası yeni pişsin ama sulu kalsın diye pişirin."
           },
           "minutes": 12
         },
         {
           "text": {
-            "en": "Shape long fingers and press a shallow groove along each one.",
-            "tr": "Uzun parmaklar biçin, her birinin üzerine sığ bir oluk bastırın."
-          },
-          "minutes": 8
-        },
-        {
-          "text": {
-            "en": "Grill over a lively heat, turning, until browned and cooked through.",
-            "tr": "Canlı ateşte, çevirerek, kızarıp içi pişene kadar ızgara yapın."
-          },
-          "minutes": 12
-        },
-        {
-          "text": {
-            "en": "Rest a minute and serve with bread.",
-            "tr": "Bir dakika dinlendirip ekmekle servis edin."
+            "en": "Warm the somun briefly over the same heat until the crust is just crisp.",
+            "tr": "Somunları aynı sıcakta kabuğu yeni çıtır olana kadar ısıtın."
           },
           "minutes": 2
+        },
+        {
+          "text": {
+            "en": "Serve at once, with the bread. Tip: Tekirdağ köfte is longer and more onion-forward than İnegöl; if the onions are not finely grated the köfte splits over the heat. Do not crowd the pan.",
+            "tr": "Ekmekle hemen servis edin. İpucu: Tekirdağ köftesi İnegöl'den daha uzun ve soğanlıdır; soğan ince rendelenmezse közde çatlar. Tavayı doldurmayın."
+          },
+          "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Tekirda%C4%9FKofte.JPG",
-        "author": "CeeGee",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "tekirdag-kofte.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -54382,7 +54422,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -54394,7 +54437,10 @@
           "quantity": 3,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -54442,7 +54488,10 @@
           "quantity": 2,
           "unit": "clove",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -54454,7 +54503,10 @@
           "quantity": 400,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -54473,42 +54525,48 @@
       "steps": [
         {
           "text": {
-            "en": "Knead the mince with salt and half a grated onion. Shape small balls.",
-            "tr": "Kıymayı tuz ve yarım rendelenmiş soğanla yoğurup küçük köfteler yapın."
+            "en": "Finely chop the onion and tomatoes and crush the garlic. Season the mince with salt, knead briefly, and shape it into even, walnut-sized meatballs.",
+            "tr": "Soğan ve domatesi ince doğrayın, sarımsağı ezin. Kıymayı tuzlayıp kısaca yoğurun, ceviz büyüklüğünde eşit köfteler yapın."
+          },
+          "minutes": 10
+        },
+        {
+          "text": {
+            "en": "Warm the olive oil in a wide pan over medium-high heat and brown the meatballs 5–6 minutes, turning, until the surfaces have colour but the centres are still slightly soft. Lift them out.",
+            "tr": "Zeytinyağını geniş bir tavada orta-yüksek ateşte ısıtıp köfteleri 5–6 dakika, çevirerek, yüzeyleri renk alsın ama ortası biraz yumuşak kalsın diye mühürleyin. Çıkarın."
+          },
+          "minutes": 6
+        },
+        {
+          "text": {
+            "en": "In the same pan, soften the onion 4 minutes. Add the garlic, tomato paste, and pepper paste and cook 1 minute, until they smell toasted. Add the tomato, the 400 ml of hot water, and a pinch of salt, and simmer 6–8 minutes, until the sauce has loosened and slightly thickened.",
+            "tr": "Aynı tavada soğanı 4 dakika yumuşatın. Sarımsak, domates ve biber salçasını katıp 1 dakika, kavrulmuş kokana kadar pişirin. Domates, 400 ml sıcak su ve bir tutam tuzu ekleyip 6–8 dakika, sos açılarak biraz koyulaşana kadar kaynatın."
           },
           "minutes": 12
         },
         {
           "text": {
-            "en": "Brown the meatballs in olive oil and set them aside.",
-            "tr": "Köfteleri zeytinyağında renklendirip kenara alın."
-          },
-          "minutes": 8
-        },
-        {
-          "text": {
-            "en": "In the same pan cook the rest of the onion, garlic and both pastes, then add chopped tomato and water. Simmer into a braised sauce.",
-            "tr": "Aynı tavada kalan soğan, sarımsak ve salçaları pişirin, doğranmış domates ve suyu ekleyip sos olana kadar pişirin."
+            "en": "Return the meatballs to the sauce, cover, and braise on medium-low 10–12 minutes, until they are cooked through and the sauce coats a spoon. Taste for salt.",
+            "tr": "Köfteleri sosa geri koyup kapağı kapatın, orta-kısık ateşte 10–12 dakika, içten pişene ve sos kaşığı kaplayana kadar pişirin. Tuzunu tadın."
           },
           "minutes": 12
         },
         {
           "text": {
-            "en": "Return the meatballs until they are cooked. Spoon over toasted pide pieces.",
-            "tr": "Köfteleri pişene kadar sosun içine alın. Kızarmış pide parçalarının üzerine kaşıklayın."
+            "en": "Tear the pide into wide pieces, arrange them on a platter, and spoon the meatballs and sauce over so the bread soaks it up. Serve at once. Tip: the pide should go under the sauce at the last moment, or it turns to mush; brown the meatballs first so they hold in the sauce.",
+            "tr": "Pideyi geniş parçalar koparıp bir tabağa dizin, köfte ve sosu üzerine, ekmek çeksin diye gezin. Hemen servis edin. İpucu: pide sosun altına en son girmeli, yoksa dağılır; köfteleri önce mühürlemek sosta bütün kalmalarını sağlar."
           },
-          "minutes": 12
+          "minutes": 2
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Pideli_K%C3%B6fte.jpg",
-        "author": "Selimoloji",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "pideli-kofte.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -54571,7 +54629,10 @@
           "quantity": 4,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "torn into large pieces",
+            "tr": "iri parça"
+          },
           "trAliasCurated": true
         },
         {
@@ -54583,7 +54644,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -54619,7 +54683,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -54643,7 +54710,10 @@
           "quantity": 500,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -54662,42 +54732,48 @@
       "steps": [
         {
           "text": {
-            "en": "Knead mince with grated onion and salt. Shape oval meatballs.",
-            "tr": "Kıymayı rendelenmiş soğan ve tuzla yoğurup oval köfteler biçin."
-          },
-          "minutes": 12
-        },
-        {
-          "text": {
-            "en": "Brown them in olive oil. Stir in both pastes and chopped tomato.",
-            "tr": "Zeytinyağında renklendirin. İki salçayı ve doğranmış domatesi ekleyin."
+            "en": "Finely chop the onion and tomatoes. Season the mince with salt, knead briefly, and shape it into even, slightly oval meatballs. Tear the somun into large pieces.",
+            "tr": "Soğan ve domatesi ince doğrayın. Kıymayı tuzlayıp kısaca yoğurun, eşit, hafif oval köfteler yapın. Somunları iri parçalar koparın."
           },
           "minutes": 10
         },
         {
           "text": {
-            "en": "Add water and braise until the meatballs are done and the sauce is thick.",
-            "tr": "Suyu ekleyip köfteler pişene ve sos koyulaşana kadar pişirin."
+            "en": "Warm the olive oil in a wide, shallow pan over medium-high heat and brown the meatballs 5–6 minutes, turning, until the surfaces have colour. Lift them out.",
+            "tr": "Zeytinyağını geniş, sığ bir tavada orta-yüksek ateşte ısıtıp köfteleri 5–6 dakika, çevirerek, yüzeyleri renk alana kadar mühürleyin. Çıkarın."
           },
-          "minutes": 20
+          "minutes": 6
         },
         {
           "text": {
-            "en": "Tuck torn bread into the tray for a few minutes so it soaks up the sauce.",
-            "tr": "Parçalanmış ekmeği birkaç dakika tepsiye bastırıp sosu çektirin."
+            "en": "In the same pan, soften the onion 4 minutes. Stir in the pepper paste and tomato paste and cook 1 minute, until they smell toasted. Add the tomato, the 500 ml of hot water, and a pinch of salt, and simmer 5–6 minutes, until you have a loose, peppery sauce.",
+            "tr": "Aynı tavada soğanı 4 dakika yumuşatın. Biber ve domates salçasını katıp 1 dakika, kavrulmuş kokana kadar pişirin. Domates, 500 ml sıcak su ve bir tutam tuzu ekleyip 5–6 dakika, gevşek, biberli bir sos olana kadar kaynatın."
           },
-          "minutes": 6
+          "minutes": 11
+        },
+        {
+          "text": {
+            "en": "Return the meatballs to the sauce, nestle the bread pieces among them so they sit in the liquid, and braise, partly covered, on medium-low 12–15 minutes, until the meatballs are cooked through and the bread has drunk the sauce but still holds its shape. Taste for salt.",
+            "tr": "Köfteleri sosa geri koyun, ekmek parçalarını aralarına, sıvının içinde duracak şekilde yerleştirin, kapağı aralık orta-kısık ateşte 12–15 dakika, köfteler içten pişene ve ekmek sosu çekip şeklini koruyana kadar pişirin. Tuzunu tadın."
+          },
+          "minutes": 15
+        },
+        {
+          "text": {
+            "en": "Serve from the tray, so each plate gets meatballs, soaked bread, and sauce. Tip: this is not pide underneath a finished sauce — the bread cooks in the tray; if it is sliced too thin it collapses, and if the sauce is too tight the bread stays dry.",
+            "tr": "Tepsiden servis edin; her tabağa köfte, sosu çekmiş ekmek ve sos düşsün. İpucu: bu, hazır sosun altına konmuş pide değil — ekmek tepside pişer; çok ince kesilirse dağılır, sos fazla koyuysa ekmek kuru kalır."
+          },
+          "minutes": 2
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Islama_k%C3%B6fte.jpg",
-        "author": "Bahar",
-        "license": "CC BY-SA 3.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "islama-kofte.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -54714,8 +54790,8 @@
       },
       "nativeName": "Ekşili köfte",
       "summary": {
-        "en": "Bulgur meatballs braised in a lemon and tomato sauce. Antep sourness, not a grill.",
-        "tr": "Limon ve domates sosunda pişen bulgurlu köfte. Antep ekşisi."
+        "en": "Bulgur meatballs braised in a lemon and tomato sauce. Antep sourness, cooked in the pot.",
+        "tr": "Limon ve domates sosunda pişen bulgurlu köfte. Antep ekşisi, tencerede pişer."
       },
       "country": "TR",
       "category": "dinner",
@@ -54728,7 +54804,6 @@
       "totalMinutes": 55,
       "tags": [
         "bulgur",
-        "grill",
         "stew"
       ],
       "trDogfoodScore": 83,
@@ -54773,7 +54848,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped, half for the köfte, half for the sauce",
+            "tr": "ince doğranmış, yarısı köfteye, yarısı sosa"
+          },
           "trAliasCurated": true
         },
         {
@@ -54813,10 +54891,10 @@
           "trAliasCurated": true
         },
         {
-          "id": "driedmint",
+          "id": "mint",
           "name": {
             "en": "Dried mint",
-            "tr": "Kuru nane"
+            "tr": "Nane"
           },
           "quantity": 1,
           "unit": "tsp",
@@ -54833,7 +54911,10 @@
           "quantity": 800,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -54852,42 +54933,48 @@
       "steps": [
         {
           "text": {
-            "en": "Knead mince, bulgur, salt and a splash of water. Rest until the bulgur softens, then roll small balls.",
-            "tr": "Kıyma, bulgur, tuz ve bir miktar suyu yoğurun. Bulgur yumuşayana kadar dinlendirip küçük köfte yuvarlayın."
+            "en": "Put the fine bulgur in a bowl with a pinch of salt and a splash of hot water, cover, and leave 10 minutes, until it has swollen. Finely chop the onion. Knead the swollen bulgur with the mince, half the onion, and salt 5–6 minutes, wetting your hands, until the mixture is smooth. Roll it into small, even balls, a little larger than a hazelnut.",
+            "tr": "İnce bulguru bir tutam tuz ve bir yudum sıcak suyla bir kaseye alıp kapatın, 10 dakika, şişene kadar bırakın. Soğanı ince doğrayın. Şişmiş bulguru kıyma, soğanın yarısı ve tuzla, ellerinizi ıslatarak, 5–6 dakika, pürüzsüz olana kadar yoğurun. Fındıktan biraz iri, eşit köfteler yuvarlayın."
+          },
+          "minutes": 20
+        },
+        {
+          "text": {
+            "en": "Warm the olive oil in a pot over medium heat and soften the remaining onion 4 minutes. Stir in the tomato paste and cook 1 minute, until it smells toasted. Add the 800 ml of hot water and a pinch of salt and bring to a simmer.",
+            "tr": "Zeytinyağını bir tencerede orta ateşte ısıtıp kalan soğanı 4 dakika yumuşatın. Salçayı katıp 1 dakika, kavrulmuş kokana kadar pişirin. 800 ml sıcak su ve bir tutam tuzu ekleyip kaynama noktasına getirin."
+          },
+          "minutes": 6
+        },
+        {
+          "text": {
+            "en": "Slip the meatballs into the sauce and braise gently, partly covered, 12–15 minutes, until they are cooked through and the sauce has slightly thickened around them. Do not stir hard, or they break.",
+            "tr": "Köfteleri sosa kaydırıp kapağı aralık 12–15 dakika, içten pişene ve sos etraflarında biraz koyulaşana kadar kısık pişirin. Sert karıştırmayın, dağılır."
           },
           "minutes": 15
         },
         {
           "text": {
-            "en": "Soften the onion in olive oil, add tomato paste and water and bring to a simmer.",
-            "tr": "Soğanı zeytinyağında yumuşatın, salça ve suyu ekleyip kaynatın."
-          },
-          "minutes": 8
-        },
-        {
-          "text": {
-            "en": "Slide in the meatballs and braise gently until they are cooked and the sauce thickens.",
-            "tr": "Köfteleri bırakıp pişene ve sos koyulaşana kadar kısık ateşte pişirin."
-          },
-          "minutes": 22
-        },
-        {
-          "text": {
-            "en": "Finish with lemon juice and mint.",
-            "tr": "Limon suyu ve naneyle bitirin."
+            "en": "Squeeze in the lemon, stir in the dried mint, and taste — the sauce should be distinctly sour, bright, not only tomato-sweet. Simmer 1 minute more.",
+            "tr": "Limonu sıkıp kuru naneyi karıştırın, tadın — sos belirgin ekşi ve canlı olmalı, yalnızca domates tatlısı değil. 1 dakika daha kaynatın."
           },
           "minutes": 2
+        },
+        {
+          "text": {
+            "en": "Serve hot in bowls, with the sauce. Tip: these are pot köfte, not köfte from the coals; the bulgur must swell before you knead, or the balls stay hard, and the lemon goes in at the end so it stays sharp.",
+            "tr": "Sosuyla birlikte kaselerde sıcak servis edin. İpucu: bunlar tencere köftesidir, köz köftesi değil; bulgur yoğrulmadan şişmeli, yoksa köfte sert kalır, limon keskin kalsın diye en sonda girer."
+          },
+          "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Eksili_kofte.jpg",
-        "author": "E4024",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "eksili-kofte.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -54899,12 +54986,12 @@
         "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
-        "en": "Meatballs in yoghurt",
+        "en": "Meatballs in yogurt",
         "tr": "Yoğurtlu köfte"
       },
       "nativeName": "Yoğurtlu köfte",
       "summary": {
-        "en": "Meatballs braised, then set on garlic yoghurt with pepper butter.",
+        "en": "Meatballs are braised, then set on garlic yogurt with pepper butter.",
         "tr": "Köfteler sotelenir, sarımsaklı yoğurdun üzerine alınır, biber yağı gezdirilir."
       },
       "country": "TR",
@@ -54949,7 +55036,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped or grated",
+            "tr": "ince doğranmış veya rendelenmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -54965,9 +55055,9 @@
           "trAliasCurated": true
         },
         {
-          "id": "yoghurt",
+          "id": "yogurt",
           "name": {
-            "en": "Yoghurt",
+            "en": "Yogurt",
             "tr": "Yoğurt"
           },
           "quantity": 400,
@@ -54985,7 +55075,10 @@
           "quantity": 2,
           "unit": "clove",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -55040,37 +55133,48 @@
       "steps": [
         {
           "text": {
-            "en": "Knead mince, grated onion, crumbs and salt. Shape round meatballs.",
-            "tr": "Kıymayı rendelenmiş soğan, galeta ve tuzla yoğurup yuvarlak köfteler yapın."
+            "en": "Finely chop or grate the onion. Knead the mince with the onion, breadcrumbs, and salt 3–4 minutes, until the mixture holds together. Shape it into even, walnut-sized meatballs.",
+            "tr": "Soğanı ince doğrayın veya rendeleyin. Kıymayı soğan, galeta ve tuzla 3–4 dakika, bir arada durana kadar yoğurun. Ceviz büyüklüğünde eşit köfteler yapın."
           },
-          "minutes": 12
+          "minutes": 10
         },
         {
           "text": {
-            "en": "Brown them in olive oil and cook through. They should stay juicy.",
-            "tr": "Zeytinyağında renklendirip içlerini pişirin. Suyu içinde kalsın."
+            "en": "Warm the olive oil in a wide pan over medium-high heat and brown the meatballs 6–8 minutes, turning, until the surfaces have colour. Add a splash of water, cover, and braise on medium-low 8–10 minutes, until they are cooked through and still juicy. Taste for salt.",
+            "tr": "Zeytinyağını geniş bir tavada orta-yüksek ateşte ısıtıp köfteleri 6–8 dakika, çevirerek, yüzeyleri renk alana kadar mühürleyin. Bir yudum su ekleyip kapağı kapatın, orta-kısık ateşte 8–10 dakika, içten pişip sulu kalana kadar pişirin. Tuzunu tadın."
           },
-          "minutes": 15
+          "minutes": 16
         },
         {
           "text": {
-            "en": "Crush garlic into the yoghurt with a pinch of salt and spread it on the plate.",
-            "tr": "Sarımsağı bir tutam tuzla yoğurda ezip tabağa yayın."
+            "en": "Crush the garlic into the yogurt with a pinch of salt and stir until smooth. Spread this on a warm platter.",
+            "tr": "Sarımsağı bir tutam tuzla yoğurda ezip pürüzsüz karıştırın. Ilık bir tabağa yayın."
           },
-          "minutes": 4
+          "minutes": 3
         },
         {
           "text": {
-            "en": "Set the meatballs on the yoghurt. Warm paprika in butter and spoon it over.",
-            "tr": "Köfteleri yoğurdun üzerine alın. Toz biberi tereyağında ısıtıp gezdirin."
+            "en": "Set the hot meatballs on the yogurt. Melt the butter in a small pan over medium heat, stir in the paprika, and cook 15–20 seconds, until the butter is red and smells toasted. Spoon it over the köfte.",
+            "tr": "Sıcak köfteleri yoğurdun üzerine alın. Tereyağını küçük bir tavada orta ateşte eritip toz biberi katın, 15–20 saniye, yağ kırmızı ve kavrulmuş kokana kadar pişirin. Köftelerin üzerine gezin."
           },
-          "minutes": 4
+          "minutes": 3
+        },
+        {
+          "text": {
+            "en": "Serve at once, while the yogurt is still cool against the hot köfte and the butter. Tip: the yogurt stays off the heat — if you warm it in the pan it splits; the meatballs should be fully cooked before they go on the plate.",
+            "tr": "Yoğurt hâlâ serin, köfte ve yağ sıcakken hemen servis edin. İpucu: yoğurt ateşe girmez — tavada ısıtılırsa ayrılır; köfteler tabağa gitmeden içten pişmiş olmalıdır."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "yogurtlu-kofte.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -55087,8 +55191,8 @@
       },
       "nativeName": "Kuzu şiş",
       "summary": {
-        "en": "Cubes of lamb grilled on skewers, with flatbread and onion salad.",
-        "tr": "Şişte ızgara kuzu kuşbaşı. Lavaş ve soğan salatasıyla."
+        "en": "Cubes of lamb cooked over coals, with an onion salad.",
+        "tr": "Közde pişen kuzu kuşbaşı. Yanında soğan salatası."
       },
       "country": "TR",
       "category": "dinner",
@@ -55122,7 +55226,10 @@
           "quantity": 600,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into 3 cm cubes",
+            "tr": "3 cm küp"
+          },
           "trAliasCurated": true
         },
         {
@@ -55134,7 +55241,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "1 grated for the marinade, 1 sliced for the salad",
+            "tr": "1 rende, marine için; 1 dilim, salata için"
+          },
           "trAliasCurated": true
         },
         {
@@ -55150,7 +55260,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -55194,7 +55304,10 @@
           "quantity": 15,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped",
+            "tr": "doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -55213,37 +55326,48 @@
       "steps": [
         {
           "text": {
-            "en": "Toss the lamb with one grated onion, olive oil, paprika, pepper and salt. Rest while the grill heats.",
-            "tr": "Kuzuyu bir rendelenmiş soğan, zeytinyağı, toz biber, karabiber ve tuzla harmanlayın. Izgara ısınırken dinlendirin."
+            "en": "Cut the lamb into 3 cm cubes. Grate one onion and mix it with the olive oil, paprika, black pepper, and salt. Rub this into the lamb and leave 10 minutes at room temperature. Slice the second onion thin and toss it with the sumac, parsley, and a pinch of salt.",
+            "tr": "Kuzuyu 3 cm küp doğrayın. Bir soğanı rendeleyip zeytinyağı, toz biber, karabiber ve tuzla karıştırın, kuzu etine yedirip oda sıcaklığında 10 dakika bekletin. İkinci soğanı ince dilimleyip sumak, maydanoz ve bir tutam tuzla harmanlayın."
           },
           "minutes": 15
         },
         {
           "text": {
-            "en": "Thread onto skewers without crowding.",
-            "tr": "Şişlere sıkıştırmadan dizin."
+            "en": "Thread the cubes onto skewers, shaking off excess onion so it does not burn, leaving a little space between the pieces.",
+            "tr": "Küpleri şişe dizin, fazla soğanı silkin ki yanmasın, parçalar arasında biraz boşluk bırakın."
           },
-          "minutes": 5
+          "minutes": 3
         },
         {
           "text": {
-            "en": "Grill, turning, until browned and still a little pink inside if you like them juicy.",
-            "tr": "Çevirerek ızgara yapın. Sulu kalsın isterseniz içi hafif pembe kalabilir."
+            "en": "Cook over hot coals, or on a very hot ridged pan, 3–4 minutes a side, turning, until the surfaces have char and the centres are just pink to just cooked, still juicy. Do not leave them until they dry out.",
+            "tr": "Közde, veya çok sıcak oluklu bir tavada, çevirerek her yüzünü 3–4 dakika, yüzeyleri iz alsın, ortası yeni pembe veya yeni pişmiş, sulu kalsın diye pişirin. Kuruyana kadar bekletmeyin."
           },
           "minutes": 12
         },
         {
           "text": {
-            "en": "Serve with sliced onion, sumac and parsley. Flatbread is usual if you have it.",
-            "tr": "Dilim soğan, sumak ve maydanozla servis edin. Varsa lavaş yakışır."
+            "en": "Rest the skewers 2 minutes, then slide the cubes off or serve them on the şiş, with the onion salad alongside.",
+            "tr": "Şişleri 2 dakika dinlendirip küpleri kaydırın veya şişte, yanında soğan salatasıyla servis edin."
           },
-          "minutes": 3
+          "minutes": 2
+        },
+        {
+          "text": {
+            "en": "Serve at once. Tip: cubes larger than 3 cm stay raw in the middle while the outside chars; a hot bed of coals cooks them in those few minutes. This plate is the lamb and the onion salad — there is no separate bread on the ingredient list.",
+            "tr": "Hemen servis edin. İpucu: 3 cm'den iri küpler dışı iz alırken ortada çiğ kalır; sıcak köz onları o birkaç dakikada pişirir. Bu tabak kuzu ve soğan salatasıdır — malzeme listesinde ayrı ekmek yoktur."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "kuzu-sis.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -55260,8 +55384,8 @@
       },
       "nativeName": "Beyti kebap",
       "summary": {
-        "en": "Grilled minced lamb rolled in flatbread, with garlic yoghurt and tomato butter.",
-        "tr": "Kıyma kebabı lavaşla sarılır. Sarımsaklı yoğurt ve domates yağıyla gelir."
+        "en": "Minced lamb cooked over coals, rolled in lavash, with garlic yogurt and tomato butter.",
+        "tr": "Közde pişen kıyma kebabı lavaşla sarılır. Sarımsaklı yoğurt ve domates yağıyla gelir."
       },
       "country": "TR",
       "category": "dinner",
@@ -55289,7 +55413,7 @@
           "id": "lamb",
           "name": {
             "en": "Minced lamb",
-            "tr": "Kuzu kıyma"
+            "tr": "Kıyma kuzu"
           },
           "quantity": 500,
           "unit": "g",
@@ -55306,7 +55430,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely grated, squeezed dry",
+            "tr": "ince rendelenmiş, suyu sıkılmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -55322,9 +55449,9 @@
           "trAliasCurated": true
         },
         {
-          "id": "yoghurt",
+          "id": "yogurt",
           "name": {
-            "en": "Yoghurt",
+            "en": "Yogurt",
             "tr": "Yoğurt"
           },
           "quantity": 300,
@@ -55342,7 +55469,10 @@
           "quantity": 2,
           "unit": "clove",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -55354,7 +55484,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -55370,7 +55503,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -55397,42 +55530,48 @@
       "steps": [
         {
           "text": {
-            "en": "Knead lamb with grated onion, pepper and salt. Shape into long kebabs.",
-            "tr": "Kuzu kıymayı rendelenmiş soğan, karabiber ve tuzla yoğurup uzun kebaplar biçin."
+            "en": "Grate the onion and squeeze it dry. Knead the minced lamb with the onion, salt, and black pepper 4–5 minutes, until the mixture is smooth and sticky. With wet hands, shape it into long, even logs, about the thickness of a thumb.",
+            "tr": "Soğanı rendeleyip suyunu sıkın. Kıyma kuzuyu soğan, tuz ve karabiberle 4–5 dakika, pürüzsüz ve yapışkan olana kadar yoğurun. Islak ellerle başparmak kalınlığında uzun, eşit rulolar yapın."
           },
           "minutes": 12
         },
         {
           "text": {
-            "en": "Grill until browned and cooked through.",
-            "tr": "Kızarıp içi pişene kadar ızgara yapın."
+            "en": "Cook the logs over hot coals, or on a very hot ridged pan, turning, 8–10 minutes, until the surfaces have char and the centres are just cooked through, still juicy.",
+            "tr": "Ruloları közde, veya çok sıcak oluklu bir tavada, çevirerek 8–10 dakika, yüzeyleri iz alsın, ortası yeni pişsin ama sulu kalsın diye pişirin."
           },
-          "minutes": 12
+          "minutes": 10
         },
         {
           "text": {
-            "en": "Roll each kebab in warm lavash. Spread garlic yoghurt over the rolls.",
-            "tr": "Her kebabı ılık lavaşa sarın. Sarımsaklı yoğurdu üzerlerine yayın."
+            "en": "Warm the lavash briefly over the same heat until pliable. Roll each kebab tightly in lavash and cut into thick slices.",
+            "tr": "Lavaşları aynı sıcakta esneyene kadar ısıtın. Her kebabı lavaşa sıkı sarın, kalın dilimler kesin."
           },
-          "minutes": 8
+          "minutes": 5
         },
         {
           "text": {
-            "en": "Cook chopped tomato in butter and spoon it across the plate.",
-            "tr": "Doğranmış domatesi tereyağında pişirip tabağa gezdirin."
+            "en": "Crush the garlic into the yogurt with a pinch of salt. Melt the butter in a small pan over medium heat, add the tomato, and cook 4–5 minutes, until it has loosened into a spoonable sauce. Taste for salt.",
+            "tr": "Sarımsağı bir tutam tuzla yoğurda ezin. Tereyağını küçük bir tavada orta ateşte eritip domatesi ekleyin, 4–5 dakika, kaşıklanabilir bir sosa açılasın diye pişirin. Tuzunu tadın."
           },
           "minutes": 6
+        },
+        {
+          "text": {
+            "en": "Spread the yogurt on a platter, arrange the sliced rolls on it, and spoon the tomato butter over. Serve at once. Tip: the lavash must be warm and flexible or it cracks; the kebab should be cooked through before you roll it, or the bread turns soggy while you wait.",
+            "tr": "Yoğurdu bir tabağa yayın, dilimleri üzerine dizin, domates yağını gezin. Hemen servis edin. İpucu: lavaş ılık ve esnek olmalı, yoksa çatlar; kebap sarılmadan pişmiş olmalı, yoksa beklerken ekmek ıslaklaşır."
+          },
+          "minutes": 2
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Beyti.jpg",
-        "author": "E4024",
-        "license": "CC BY-SA 3.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "beyti-kebap.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -55449,8 +55588,8 @@
       },
       "nativeName": "Çökertme kebabı",
       "summary": {
-        "en": "Fried shoestring potatoes under grilled beef strips, yoghurt and a pepper butter.",
-        "tr": "İnce patatesin üzerinde ızgara et şeritleri, yoğurt ve biber yağı."
+        "en": "Shoestring potatoes cooked in hot oil sit under beef strips from the coals, with yogurt and a pepper butter.",
+        "tr": "Kızgın yağda pişen ince patatesin üzerinde közden et şeritleri, yoğurt ve biber yağı."
       },
       "country": "TR",
       "category": "dinner",
@@ -55485,25 +55624,31 @@
           "quantity": 500,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into thin strips",
+            "tr": "ince şerit"
+          },
           "trAliasCurated": true
         },
         {
           "id": "potato",
           "name": {
-            "en": "Potatoes",
+            "en": "Potato",
             "tr": "Patates"
           },
           "quantity": 4,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into matchsticks",
+            "tr": "kibrit çöpü"
+          },
           "trAliasCurated": true
         },
         {
-          "id": "yoghurt",
+          "id": "yogurt",
           "name": {
-            "en": "Yoghurt",
+            "en": "Yogurt",
             "tr": "Yoğurt"
           },
           "quantity": 300,
@@ -55521,7 +55666,10 @@
           "quantity": 1,
           "unit": "clove",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -55576,42 +55724,48 @@
       "steps": [
         {
           "text": {
-            "en": "Cut the potatoes into matchsticks, rinse, dry and fry in the oil until golden. Salt them.",
-            "tr": "Patatesi kibrit çöpü doğrayın, yıkayıp kurulayın, yağda altın rengine kızartıp tuzlayın."
+            "en": "Cut the potatoes into thin matchsticks, rinse them in cold water until the water runs clearer, and dry them very thoroughly. Cut the beef into thin strips and salt it lightly. Crush the garlic into the yogurt with a pinch of salt.",
+            "tr": "Patatesleri ince kibrit çöpü doğrayıp suyu berraklaşana kadar soğuk suda yıkayın, iyice kurulayın. Eti ince şerit doğrayıp hafifçe tuzlayın. Sarımsağı bir tutam tuzla yoğurda ezin."
           },
-          "minutes": 18
+          "minutes": 15
         },
         {
           "text": {
-            "en": "Season the beef and grill it quickly so it stays tender.",
-            "tr": "Eti tuzlayıp yumuşak kalsın diye çabuk ızgara yapın."
+            "en": "Heat the sunflower oil in a wide pan over medium-high heat, until a stick of potato sizzles at once. Cook the potatoes in batches 4–6 minutes, turning, until they are deep gold and crisp. Drain on paper and salt them at once. Keep them warm.",
+            "tr": "Ayçiçek yağını geniş bir tavada orta-yüksek ateşte, bir patates çöpü hemen cızırdayana kadar ısıtın. Patatesleri partiler halinde 4–6 dakika, çevirerek, koyu altın ve çıtır olana kadar pişirin. Kağıt havluda süzüp hemen tuzlayın. Ilık tutun."
           },
-          "minutes": 10
+          "minutes": 15
         },
         {
           "text": {
-            "en": "Spread the potatoes, then garlic yoghurt, then the beef.",
-            "tr": "Patatesi yayın, sarımsaklı yoğurdu, sonra eti yerleştirin."
+            "en": "Cook the beef strips over hot coals, or in a very hot pan, 2–3 minutes, keeping them moving, until they have just changed colour and are still tender. Do not crowd them or they will steam.",
+            "tr": "Et şeritlerini közde, veya çok sıcak bir tavada, 2–3 dakika sürekli çevirerek, yeni renk değiştirip yumuşak kalana kadar pişirin. Kalabalık tutmayın, buharlanır."
           },
           "minutes": 5
         },
         {
           "text": {
-            "en": "Melt pul biber in butter and pour it over.",
-            "tr": "Pul biberi tereyağında eritip üzerine dökün."
+            "en": "Melt the butter in a small pan over medium heat, stir in the pul biber, and cook 15–20 seconds, until the butter is deep red and smells toasted.",
+            "tr": "Tereyağını küçük bir tavada orta ateşte eritip pul biberi katın, 15–20 saniye, yağ koyu kırmızı ve kavrulmuş kokana kadar pişirin."
           },
-          "minutes": 3
+          "minutes": 1
+        },
+        {
+          "text": {
+            "en": "Pile the potatoes on a platter, spoon over the garlic yogurt, lay the beef on top, and pour the pepper butter over. Serve at once. Tip: the potatoes must be dry before they meet the oil, or they stay soft; the beef is the last thing to cook, so it stays tender over the crisp potatoes.",
+            "tr": "Patatesi bir tabağa yığıp sarımsaklı yoğurdu gezin, eti üzerine yayın, biber yağını dökün. Hemen servis edin. İpucu: patates yağla buluşmadan kuru olmalı, yoksa yumuşak kalır; et en son pişer ki çıtır patatesin üzerinde yumuşak kalsın."
+          },
+          "minutes": 2
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/%C3%87%C3%B6kertme.jpg",
-        "author": "E4024",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "cokertme-kebabi.jpg",
+        "author": "MealRoutine"
       }
     },
     {

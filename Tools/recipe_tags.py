@@ -263,6 +263,8 @@ ADD = {
     "icli-kofte": frozenset({"fry"}),
     # Spooned courgette patties cooked in hot oil; summary avoids "fried".
     "kabak-mucver": frozenset({"fry"}),
+    # Shoestring potatoes cooked in hot oil under beef from the coals; summary avoids "fried".
+    "cokertme-kebabi": frozenset({"fry"}),
 }
 
 

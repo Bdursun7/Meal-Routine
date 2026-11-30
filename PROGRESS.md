@@ -1,31 +1,33 @@
-# V5.2 Original Recipes — progress (batch 4 complete)
+# V5.2 Original Recipes — progress (batch 5 in progress)
 
-Updated: 2026-11-30, 13:00 Europe/Istanbul (UTC+3).
+Updated: 2026-11-30, 13:05 Europe/Istanbul (UTC+3).
 
-Branch: `V5.2-Original-Recipes-b4`, stacked on `V5.2-Original-Recipes-b3` @ `981b421`.
-Batch 3 tip: `V5.2-Original-Recipes-b3` @ `981b421`. Batch 2 tip: `V5.2-Original-Recipes-b2` @ `3bae643`. Batch 1 tip: `V5.2-Original-Recipes` @ `7af9dde`. Base: `origin/V5.1-TestFlight` @ `b921872`. Never touch `V5.0`. Do not merge. Do not push this turn unless asked.
+Branch: `V5.2-Original-Recipes-b5`, stacked on `V5.2-Original-Recipes-b4` @ `a8c5954`.
+Batch 4 tip: `V5.2-Original-Recipes-b4` @ `a8c5954`. Batch 3 tip: `V5.2-Original-Recipes-b3` @ `981b421`. Batch 2 tip: `V5.2-Original-Recipes-b2` @ `3bae643`. Batch 1 tip: `V5.2-Original-Recipes` @ `7af9dde`. Base: `origin/V5.1-TestFlight` @ `b921872`. Never touch `V5.0`. Do not merge. Do not push this turn unless asked.
 
 ## Scope
 
-Batch 4 is the next 60 old 4-step MealRoutine originals in catalog order, starting at `etli-taze-fasulye` and ending at `toyga-corbasi`. **This tip: 60/60. Batch 4 is complete.** After these 60, the first remaining old original is `arap-asi` (not started).
+Batch 5 is the next 60 old 4-step MealRoutine originals in catalog order, starting at `arap-asi` and ending at `gul-boregi`. After those 60, the first remaining old original will be `ispanakli-gozleme`. **This tip: 10/60.**
 
 Split: 0 UniTools + 325 MealRoutine originals. `schemaVersion` stays 1.
 
-## Texts rewritten this batch (60 / 60)
+## Texts rewritten this batch (10 / 60)
 
-etli-taze-fasulye through toyga-corbasi. Latest chunk: mantar-corbasi, kabak-corbasi, kereviz-corbasi, balik-corbasi, hamsi-corbasi, karalahana-corbasi, misir-corbasi, eriste-corbasi, yuksuk-corbasi, toyga-corbasi.
+arap-asi through cokertme-kebabi.
 
-Existing `trDogfoodScore` / `hardIngredientPenalty` kept (`kelle-paca` and `hamsi-corbasi` hard=1). Commons photos on yüksük and toyga were replaced with bundled AI photos.
+Next text slug: **`kuzu-pirzola`**. 50 of the planned 60 remain (`kuzu-pirzola` through `gul-boregi`).
 
-## Photos this batch (60 / 60)
+Existing `trDogfoodScore` / `hardIngredientPenalty` kept. Grill recovered with “coals” (İnegöl, Tekirdağ, kuzu şiş, beyti, çökertme). Çökertme gets fry from `assign_tags` ADD (summary avoids “fried”). Ekşili köfte no longer says “grill” in the summary, so the incorrect grill tag is gone (now bulgur+stew only).
+
+## Photos this batch (10 / 60)
 
 All 1280×720 JPEG q78 under `MealRoutine/Recipes/Photos/`. Commons or empty photos on rewritten rows were replaced with bundled AI photos.
 
-## After batch 4
+## Remaining in batch 5 (50)
 
-First remaining old original: **`arap-asi`**. Do not start it as part of this batch.
+kuzu-pirzola, kuzu-incik, kuzu-kapama, sucuklu-kuru-fasulye, etli-patates, etli-pirasa, etli-kereviz, etli-karnabahar, etli-bakla, etli-barbunya, etli-patlican-dolmasi, etli-domates-dolmasi, pazi-sarma, karalahana-sarmasi, ev-usulu-et-doner, dana-rosto, sac-tava, patlican-oturtma, edirne-cigeri, tavuk-but-firin, tavuklu-nohut, tavuklu-bezelye, kori-soslu-tavuk, firin-sebze-tavuk, tavuk-ciger-sote, tavuk-kapama, yogurtlu-tavuk, zeytinyagli-taze-bakla, zeytinyagli-kereviz, zeytinyagli-kabak, zeytinyagli-biber-dolmasi, zeytinyagli-kabak-dolmasi, zeytinyagli-patlican-dolmasi, zeytinyagli-havuc, ispanak-borani, havuc-tarator, koz-patlican, coban-salata, gavurdagi-salatasi, cacik, haydari, ezme, atom, patates-salatasi, mevsim-salatasi, peynirli-borek, patatesli-borek, cig-borek, talas-boregi, gul-boregi.
 
-Helper: `/tmp/batch4/` (not in git). Bundle: `/workspace/mealroutine-recipes-audit/V5.2-Original-Recipes-b4.bundle` from `V5.2-Original-Recipes-b3..V5.2-Original-Recipes-b4`. Do not commit the bundle. Do not push. Do not merge.
+Helper: `/tmp/batch5/` (not in git). After the final 60/60 commit, create `/workspace/mealroutine-recipes-audit/V5.2-Original-Recipes-b5.bundle` from `V5.2-Original-Recipes-b4..V5.2-Original-Recipes-b5`. Do not commit the bundle. Do not push. Do not merge.
 
 ## Checks
 
@@ -33,4 +35,4 @@ Helper: `/tmp/batch4/` (not in git). Bundle: `/workspace/mealroutine-recipes-aud
 
 ## Do not commit
 
-`NOTES.md`, `sample-menemen.*`, `Tools/__pycache__/`, `/tmp/batch4/` helpers, `V5.2-Original-Recipes.bundle`, `V5.2-Original-Recipes-b2.bundle`, `V5.2-Original-Recipes-b3.bundle`, `V5.2-Original-Recipes-b4.bundle`.
+`NOTES.md`, `sample-menemen.*`, `Tools/__pycache__/`, `/tmp/batch5/` helpers, `V5.2-Original-Recipes.bundle`, `V5.2-Original-Recipes-b2.bundle`, `V5.2-Original-Recipes-b3.bundle`, `V5.2-Original-Recipes-b4.bundle`, `V5.2-Original-Recipes-b5.bundle`.
