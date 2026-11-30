@@ -257,6 +257,10 @@ ADD = {
     "pacanga-boregi": frozenset({"fry"}),
     # Floured anchovies turned in a pan; name and summary avoid "fried".
     "hamsi-tava": frozenset({"fry"}),
+    # Cooked very quickly on a hot pan, wrapped in lavash; summary avoids "fried".
+    "tantuni": frozenset({"fry"}),
+    # Stuffed bulgur shells cooked in hot oil; summary avoids "fried".
+    "icli-kofte": frozenset({"fry"}),
 }
 
 
