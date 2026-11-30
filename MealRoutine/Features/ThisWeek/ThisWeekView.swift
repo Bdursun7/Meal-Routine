@@ -492,6 +492,7 @@ private struct WeekMealCard: View {
                             }
                             if isPhotoShown {
                                 RecipePhotoCreditText(
+                                    urlString: recipe?.photoURL ?? "",
                                     author: recipe?.photoAuthor ?? "",
                                     license: recipe?.photoLicense ?? "",
                                     style: .compact
@@ -696,11 +697,12 @@ private struct TonightDinnerCard: View {
             .allowsHitTesting(false)
         }
         .overlay(alignment: .topLeading) {
-            if isPhotoShown, let credit = RecipePhoto.creditLine(
+            if isPhotoShown, let credit = RecipePhoto.visibleCredit(
+                urlString: recipe?.photoURL ?? "",
                 author: recipe?.photoAuthor ?? "",
                 license: recipe?.photoLicense ?? ""
             ) {
-                Text("Fotoğraf: \(credit)")
+                Text(credit)
                     .font(.caption2)
                     .foregroundStyle(Color.white.opacity(0.85))
                     .lineLimit(2)

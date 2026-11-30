@@ -2,10 +2,15 @@
 
 UniTools kataloğu duruyor. Yanına MealRoutine’un yazdığı akşam paketi eklendi; bu turda paket ikinci sürüme çıktı. UniTools satırlarının metni silinmedi, değiştirilmedi ve CC BY-SA atıfları yerinde. Katalogda zaten duran UniTools fotoğraf adresleri de aynı kaldı.
 
+## V5.2 özgün yeniden yazım
+
+Katalogdaki UniTools satırları, atıf yükümlülüğünü kaldırmak için MealRoutine özgün metinleriyle sırayla değiştiriliyor. Slug’lar aynı kalır. İlk yeniden yazılan satır `menemen`dir. Paket içi yapay zekâ yemek fotoğrafları `MealRoutine/Recipes/Photos/{slug}.jpg` olarak durur (16:9, yaklaşık 1280×720 JPEG). Katalog alanı `photo.bundle` kullanılır; kredi satırı tam olarak `Görsel: MealRoutine` olur. Kişisel içe aktarılan tarifler ve henüz yeniden yazılmamış uzak fotoğraflar eski Commons / UniTools yolunu kullanmaya devam eder. About ve README’deki UniTools cümlesi, katalogda UniTools satırı kaldığı sürece durur.
+
+
 ## Sayı
 
-- UniTools: 125 tarif (`source.provider` = `unitools`)
-- Özgün paket: 200 tarif (`source.provider` = `mealroutine`, ülke `TR`)
+- UniTools: 124 tarif (`source.provider` = `unitools`)
+- Özgün paket + yeniden yazılan satırlar: 201 tarif (`source.provider` = `mealroutine`)
 - Katalog toplamı: 325
 - `curation.originalPack.id`: `mealroutine-tr-aksam-v2` (önceki sürüm `mealroutine-tr-aksam-v1`, 100 tarif)
 
@@ -19,7 +24,7 @@ Katalogda zaten duran UniTools yemekleri yeniden eklenmedi: Menemen, Mercimek ç
 
 ## Fotoğraf
 
-Fotoğraf, tarif lisansından ayrı bir kredidir. Detayda fotoğraf satırı `yazar · lisans` olur. UniTools cümlesi (`Recipe data: UniTools — theunitools.com (CC BY-SA 4.0)`) yalnız `unitools` sağlayıcısında gösterilir.
+Fotoğraf, tarif lisansından ayrı bir kredidir. Paket içi MealRoutine görsellerinde kredi satırı tam olarak `Görsel: MealRoutine` olur. Uzak Commons veya UniTools görsellerinde detayda fotoğraf satırı `Fotoğraf: yazar · lisans` olur. UniTools cümlesi (`Recipe data: UniTools — theunitools.com (CC BY-SA 4.0)`) yalnız `unitools` sağlayıcısında gösterilir.
 
 Açık lisanslı kare Wikimedia Commons’tan, `https://upload.wikimedia.org/` adresinden alındı. Kabul edilen lisanslar CC0, CC BY ve CC BY-SA (her sürüm). NC ve ND yok. Yazar ve lisans, dosya sayfasındaki kayıttır. `RecipePhoto` yalnız `theunitools.com` ve `upload.wikimedia.org` adreslerini açar. `http`, `file`, kullanıcı adı veya parola taşıyan adresler ve `thumb.wikimedia.org` gibi başka hostlar yer tutucuya düşer.
 

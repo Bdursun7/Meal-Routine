@@ -41,7 +41,8 @@
       "Penalize hard-to-find ingredients",
       "No commercial scrape",
       "MealRoutine original Turkish dinners sit alongside UniTools and do not carry CC BY-SA",
-      "Second original pack mealroutine-tr-aksam-v2 adds 100 more Turkish dinners"
+      "Second original pack mealroutine-tr-aksam-v2 adds 100 more Turkish dinners",
+      "V5.2 rewrite: catalog rows are being rewritten as MealRoutine originals with bundled AI photos (credit Görsel: MealRoutine). Batch work is incremental."
     ],
     "originalPack": {
       "id": "mealroutine-tr-aksam-v2",
@@ -55,12 +56,10 @@
     {
       "id": "menemen",
       "source": {
-        "provider": "unitools",
+        "provider": "mealroutine",
         "slug": "menemen",
-        "license": "CC BY-SA 4.0",
-        "attribution": "UniTools — theunitools.com",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "landingPage": "https://theunitools.com/en/data"
+        "license": "MealRoutine original",
+        "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
         "en": "Menemen",
@@ -68,8 +67,8 @@
       },
       "nativeName": "Menemen",
       "summary": {
-        "en": "Eggs cooked into tomatoes and green pepper. They are never beaten and rarely stirred, or you end up with ordinary scrambled eggs.",
-        "tr": "Yumurta, domates ve yeşil biberle pişer. Yumurta çırpılmaz, neredeyse karıştırılmaz; yoksa sıradan sahanda yumurtaya döner."
+        "en": "Long green peppers and ripe tomatoes cook down in butter and olive oil until they make a thick sauce. Eggs go into the pan whole, then finish over low heat so the whites set and the yolks stay runny. Serve with pul biber, dried oregano, and white cheese if you like.",
+        "tr": "Sivri biber ve olgun domates, tereyağıyla zeytinyağının karışımında yumuşayıp koyu bir sos olana kadar pişirilir. Yumurtalar çırpılmadan sahanın içine kırılır; kısık ateşte beyazı tutar, sarısı akışkan kalır. Pul biber, kekik ve isteğe bağlı beyaz peynirle servis edilir."
       },
       "country": "TR",
       "category": "dinner",
@@ -83,18 +82,22 @@
       "prepMinutes": 10,
       "cookMinutes": 20,
       "totalMinutes": 30,
-      "tags": ["quick", "spicy", "one-pan"],
-      "trDogfoodScore": 91,
+      "tags": [
+        "quick",
+        "spicy",
+        "one-pan"
+      ],
+      "trDogfoodScore": 90,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
-        "calories": 310,
-        "protein": 16,
-        "fat": 22,
+        "calories": 330,
+        "protein": 17,
+        "fat": 24,
         "carbs": 12
       },
       "ingredients": [
         {
-          "id": "tomatoes",
+          "id": "tomato",
           "name": {
             "en": "Ripe tomatoes",
             "tr": "Domates"
@@ -103,8 +106,8 @@
           "unit": "piece",
           "scaling": "linear",
           "note": {
-            "en": "peeled and chopped",
-            "tr": "soyulmuş ve doğranmış"
+            "en": "ripe and peeled, roughly chopped",
+            "tr": "olgun, kabuğu soyulmuş, iri doğranmış"
           },
           "trAliasCurated": true
         },
@@ -112,16 +115,19 @@
           "id": "peppers",
           "name": {
             "en": "Long green peppers",
-            "tr": "Biber"
+            "tr": "Sivri biber"
           },
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "sivri or çarliston, cut into rings",
+            "tr": "sivri veya çarliston, halka doğranmış"
+          },
           "trAliasCurated": true
         },
         {
-          "id": "eggs",
+          "id": "egg",
           "name": {
             "en": "Eggs",
             "tr": "Yumurta"
@@ -145,10 +151,10 @@
           "trAliasCurated": true
         },
         {
-          "id": "oil",
+          "id": "oliveoil",
           "name": {
             "en": "Olive oil",
-            "tr": "Yağ"
+            "tr": "Zeytinyağı"
           },
           "quantity": 1,
           "unit": "tbsp",
@@ -159,7 +165,7 @@
         {
           "id": "pepperflakes",
           "name": {
-            "en": "Pul biber flakes",
+            "en": "Pul biber",
             "tr": "Pul biber"
           },
           "quantity": 1,
@@ -189,7 +195,10 @@
           "quantity": null,
           "unit": "toTaste",
           "scaling": "fixed",
-          "note": null,
+          "note": {
+            "en": "optional, crumbled on top",
+            "tr": "isteğe bağlı, üzerine ufalanmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -208,42 +217,55 @@
       "steps": [
         {
           "text": {
-            "en": "Slice the peppers into rings and fry them in the two fats for three or four minutes, until the edges start to darken.",
-            "tr": "Biberleri halka doğrayın. İki yağda, kenarları koyulaşana kadar 3-4 dakika kızartın."
-          },
-          "minutes": 4
-        },
-        {
-          "text": {
-            "en": "Add the tomatoes, salt them and cook over medium heat for ten minutes. Wait for the oil to separate and glisten at the edges — that is the sign the water has gone.",
-            "tr": "Domatesleri ekleyip tuzlayın, orta ateşte 10 dakika pişirin. Yağın kenarlarda ayrılıp parlamasını bekleyin; suyun uçtuğunun işareti budur."
+            "en": "Score a shallow cross on each tomato, dip them in boiling water for 30 seconds, then in cold water, and peel. Chop them roughly; you can leave the seeds, but press out excess juice. Trim the peppers, discard any large seeds, and cut them into 1 cm rings.",
+            "tr": "Domateslerin üzerine hafif bir çarpı çizin, 30 saniye kaynar suya, ardından soğuk suya alıp kabuklarını soyun. İri doğrayın; çekirdek kalabilir, fazla suyunu sıkın. Sivri biberlerin sapını ve iri çekirdeklerini ayıklayıp 1 cm’lik halkalar halinde kesin."
           },
           "minutes": 10
         },
         {
           "text": {
-            "en": "Lower the heat, break the eggs straight into the sauce and scatter the pepper flakes. Stir slowly and only two or three times, leaving streaks of yolk.",
-            "tr": "Ateşi kısın. Yumurtaları doğrudan sosa kırın, pul biberi serpin. Yavaşça ve yalnızca 2-3 kez karıştırın; sarısının izi kalsın."
+            "en": "Heat a wide, shallow sahan or heavy skillet over medium heat. Melt the butter with the olive oil. Cook the peppers for 4–5 minutes, stirring, until the edges take a little colour and they smell sweet. They should no longer be raw, but they should not blacken.",
+            "tr": "Geniş, alçak bir sahanı veya kalın tabanlı tavayı orta ateşte ısıtın. Tereyağı ile zeytinyağını birlikte eritin. Biberleri 4–5 dakika, halkaların kenarı hafif renk alıp tatlı bir koku çıkana kadar çevirin. Çiğ kalmamalı, kararmamalı."
           },
-          "minutes": 4
+          "minutes": 5
         },
         {
           "text": {
-            "en": "Take it off when the white has set and the yolk is still loose: the pan finishes the job. Scatter over the oregano and the cheese.",
-            "tr": "Beyazı oturup sarısı hâlâ akışkan iken ateşten alın; tava pişirmeyi tamamlar. Üzerine kekik ve peyniri serpin."
+            "en": "Add the tomatoes and a pinch of salt. Cook over medium heat, stirring now and then, for 8–10 minutes. The sauce should thicken and a thin ring of oil should appear at the edge of the pan; if it is still watery, give it a few more minutes. Leave the lid off so the steam can escape.",
+            "tr": "Domatesleri ve bir tutam tuzu ekleyin. Orta ateşte, ara sıra karıştırarak 8–10 dakika pişirin. Sos koyulaşmalı ve tavanın kenarında ince bir yağ halkası görünmeli; hâlâ suluysa birkaç dakika daha verin. Kapağı kapalı tutmayın, buharın kaçması gerekir."
+          },
+          "minutes": 10
+        },
+        {
+          "text": {
+            "en": "Turn the heat down to low. Sprinkle in the pul biber and stir once. Crack the eggs into the pan a little apart from one another. Do not beat them first. If you like, nudge each white gently into the sauce with the tip of a spoon, but leave the yolks whole.",
+            "tr": "Ateşi kısın. Pul biberi serpip bir tur karıştırın. Yumurtaları sahanın üzerine, birbirinden biraz aralıklı kırın. Önce çırpmayın. İsterseniz her yumurtanın beyazını kaşığın ucuyla hafifçe sosa doğru çekin, sarıları bütün bırakın."
+          },
+          "minutes": 2
+        },
+        {
+          "text": {
+            "en": "Cook for 3–5 minutes, until the whites turn opaque and set while the yolks stay soft. For a more blended menemen, fold the sauce slowly two or three times without breaking the yolks. If you want firmer yolks, cover the pan for a minute. Do not leave it over high heat; the bottom will catch.",
+            "tr": "3–5 dakika, beyazlar matlaşıp tutana ve sarılar hâlâ yumuşak kalana kadar pişirin. Daha karışık bir kıvam istiyorsanız sarıları patlatmadan sosu iki üç kez yavaşça katlayın. Daha sert sarı için kapağı bir dakika kapatın. Yüksek ateşte uzun bırakmayın, dip tutar."
+          },
+          "minutes": 5
+        },
+        {
+          "text": {
+            "en": "Turn off the heat. Scatter the oregano over the top and add crumbled white cheese if you are using it. Rest for a minute; the pan’s residual heat finishes the cooking. If you prefer onion, add half a finely sliced one with the peppers next time. Serve in the sahan, with bread.",
+            "tr": "Ocağı kapatın. Üzerine kekik serpin, isteğe göre ufalanmış beyaz peynir ekleyin. Bir dakika dinlendirin; sahanın sıcaklığı pişirmeyi tamamlar. Soğanlı sevenler bir sonraki sefere biberle birlikte yarım ince doğranmış soğan ekleyebilir. Ekmekle, sahanın içinde servis edin."
           },
           "minutes": 2
         }
       ],
-      "photo": {
-        "url": "https://theunitools.com/recipes/menemen.jpg",
-        "author": "E4024",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "menemen.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -276,7 +298,9 @@
       "prepMinutes": 10,
       "cookMinutes": 35,
       "totalMinutes": 45,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 89,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -491,7 +515,9 @@
       "prepMinutes": 30,
       "cookMinutes": 30,
       "totalMinutes": 60,
-      "tags": ["bread"],
+      "tags": [
+        "bread"
+      ],
       "trDogfoodScore": 85,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -742,7 +768,11 @@
       "prepMinutes": 60,
       "cookMinutes": 20,
       "totalMinutes": 80,
-      "tags": ["spicy", "bread", "bake"],
+      "tags": [
+        "spicy",
+        "bread",
+        "bake"
+      ],
       "trDogfoodScore": 77,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -980,7 +1010,10 @@
       "prepMinutes": 20,
       "cookMinutes": 15,
       "totalMinutes": 35,
-      "tags": ["bread", "grill"],
+      "tags": [
+        "bread",
+        "grill"
+      ],
       "trDogfoodScore": 71,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -1184,7 +1217,10 @@
       "prepMinutes": 25,
       "cookMinutes": 20,
       "totalMinutes": 45,
-      "tags": ["spicy", "fry"],
+      "tags": [
+        "spicy",
+        "fry"
+      ],
       "trDogfoodScore": 68,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -1418,7 +1454,10 @@
       "prepMinutes": 10,
       "cookMinutes": 35,
       "totalMinutes": 45,
-      "tags": ["spicy", "stew"],
+      "tags": [
+        "spicy",
+        "stew"
+      ],
       "trDogfoodScore": 68,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -1653,7 +1692,11 @@
       "prepMinutes": 20,
       "cookMinutes": 25,
       "totalMinutes": 45,
-      "tags": ["spicy", "one-pan", "curry"],
+      "tags": [
+        "spicy",
+        "one-pan",
+        "curry"
+      ],
       "trDogfoodScore": 68,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -1887,7 +1930,10 @@
       "prepMinutes": 100,
       "cookMinutes": 25,
       "totalMinutes": 125,
-      "tags": ["slow", "dumpling"],
+      "tags": [
+        "slow",
+        "dumpling"
+      ],
       "trDogfoodScore": 67,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -2138,7 +2184,10 @@
       "prepMinutes": 15,
       "cookMinutes": 30,
       "totalMinutes": 45,
-      "tags": ["spicy", "stew"],
+      "tags": [
+        "spicy",
+        "stew"
+      ],
       "trDogfoodScore": 66,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -2386,7 +2435,9 @@
       "prepMinutes": 20,
       "cookMinutes": 25,
       "totalMinutes": 45,
-      "tags": ["one-pan"],
+      "tags": [
+        "one-pan"
+      ],
       "trDogfoodScore": 64,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -2625,7 +2676,11 @@
       "prepMinutes": 15,
       "cookMinutes": 35,
       "totalMinutes": 50,
-      "tags": ["spicy", "bread", "one-pan"],
+      "tags": [
+        "spicy",
+        "bread",
+        "one-pan"
+      ],
       "trDogfoodScore": 63,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -2827,7 +2882,10 @@
       "prepMinutes": 20,
       "cookMinutes": 25,
       "totalMinutes": 45,
-      "tags": ["potato", "fry"],
+      "tags": [
+        "potato",
+        "fry"
+      ],
       "trDogfoodScore": 62,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -2996,7 +3054,11 @@
       "prepMinutes": 20,
       "cookMinutes": 15,
       "totalMinutes": 35,
-      "tags": ["spicy", "bread", "one-pan"],
+      "tags": [
+        "spicy",
+        "bread",
+        "one-pan"
+      ],
       "trDogfoodScore": 62,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -3241,7 +3303,10 @@
       "prepMinutes": 10,
       "cookMinutes": 25,
       "totalMinutes": 35,
-      "tags": ["rice", "one-pan"],
+      "tags": [
+        "rice",
+        "one-pan"
+      ],
       "trDogfoodScore": 62,
       "hardIngredientPenalty": 1,
       "nutritionPerServing": {
@@ -3443,7 +3508,10 @@
       "prepMinutes": 30,
       "cookMinutes": 15,
       "totalMinutes": 45,
-      "tags": ["bread", "grill"],
+      "tags": [
+        "bread",
+        "grill"
+      ],
       "trDogfoodScore": 61,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -3674,7 +3742,10 @@
       "prepMinutes": 25,
       "cookMinutes": 15,
       "totalMinutes": 40,
-      "tags": ["potato", "steam"],
+      "tags": [
+        "potato",
+        "steam"
+      ],
       "trDogfoodScore": 61,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -3884,7 +3955,12 @@
       "prepMinutes": 20,
       "cookMinutes": 15,
       "totalMinutes": 35,
-      "tags": ["spicy", "rice", "one-pan", "stir-fry"],
+      "tags": [
+        "spicy",
+        "rice",
+        "one-pan",
+        "stir-fry"
+      ],
       "trDogfoodScore": 61,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -4127,7 +4203,9 @@
       "prepMinutes": 20,
       "cookMinutes": 30,
       "totalMinutes": 50,
-      "tags": ["bake"],
+      "tags": [
+        "bake"
+      ],
       "trDogfoodScore": 61,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -4354,7 +4432,10 @@
       "prepMinutes": 20,
       "cookMinutes": 0,
       "totalMinutes": 20,
-      "tags": ["quick", "cold"],
+      "tags": [
+        "quick",
+        "cold"
+      ],
       "trDogfoodScore": 61,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -4551,7 +4632,10 @@
       "prepMinutes": 40,
       "cookMinutes": 0,
       "totalMinutes": 40,
-      "tags": ["cold", "bulgur"],
+      "tags": [
+        "cold",
+        "bulgur"
+      ],
       "trDogfoodScore": 60,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -4754,7 +4838,9 @@
       "prepMinutes": 25,
       "cookMinutes": 20,
       "totalMinutes": 45,
-      "tags": ["bread"],
+      "tags": [
+        "bread"
+      ],
       "trDogfoodScore": 60,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -4959,7 +5045,10 @@
       "prepMinutes": 25,
       "cookMinutes": 20,
       "totalMinutes": 45,
-      "tags": ["dumpling", "potato"],
+      "tags": [
+        "dumpling",
+        "potato"
+      ],
       "trDogfoodScore": 59,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -5134,7 +5223,10 @@
       "prepMinutes": 20,
       "cookMinutes": 0,
       "totalMinutes": 20,
-      "tags": ["quick", "cold"],
+      "tags": [
+        "quick",
+        "cold"
+      ],
       "trDogfoodScore": 59,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -5316,7 +5408,10 @@
       "prepMinutes": 25,
       "cookMinutes": 15,
       "totalMinutes": 40,
-      "tags": ["one-pan", "stir-fry"],
+      "tags": [
+        "one-pan",
+        "stir-fry"
+      ],
       "trDogfoodScore": 59,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -5584,7 +5679,11 @@
       "prepMinutes": 20,
       "cookMinutes": 0,
       "totalMinutes": 20,
-      "tags": ["quick", "spicy", "cold"],
+      "tags": [
+        "quick",
+        "spicy",
+        "cold"
+      ],
       "trDogfoodScore": 58,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -5778,7 +5877,11 @@
       "prepMinutes": 15,
       "cookMinutes": 20,
       "totalMinutes": 35,
-      "tags": ["spicy", "rice", "stew"],
+      "tags": [
+        "spicy",
+        "rice",
+        "stew"
+      ],
       "trDogfoodScore": 58,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -5974,7 +6077,9 @@
       "prepMinutes": 20,
       "cookMinutes": 25,
       "totalMinutes": 45,
-      "tags": ["fry"],
+      "tags": [
+        "fry"
+      ],
       "trDogfoodScore": 58,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -6203,7 +6308,11 @@
       "prepMinutes": 25,
       "cookMinutes": 10,
       "totalMinutes": 35,
-      "tags": ["spicy", "one-pan", "stir-fry"],
+      "tags": [
+        "spicy",
+        "one-pan",
+        "stir-fry"
+      ],
       "trDogfoodScore": 58,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -6451,7 +6560,9 @@
       "prepMinutes": 20,
       "cookMinutes": 15,
       "totalMinutes": 35,
-      "tags": ["steam"],
+      "tags": [
+        "steam"
+      ],
       "trDogfoodScore": 58,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -6664,7 +6775,10 @@
       "prepMinutes": 15,
       "cookMinutes": 0,
       "totalMinutes": 15,
-      "tags": ["quick", "cold"],
+      "tags": [
+        "quick",
+        "cold"
+      ],
       "trDogfoodScore": 57,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -6859,7 +6973,10 @@
       "prepMinutes": 30,
       "cookMinutes": 25,
       "totalMinutes": 55,
-      "tags": ["rice", "grill"],
+      "tags": [
+        "rice",
+        "grill"
+      ],
       "trDogfoodScore": 57,
       "hardIngredientPenalty": 1,
       "nutritionPerServing": {
@@ -7103,7 +7220,9 @@
       "prepMinutes": 40,
       "cookMinutes": 15,
       "totalMinutes": 55,
-      "tags": ["grill"],
+      "tags": [
+        "grill"
+      ],
       "trDogfoodScore": 57,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -7315,7 +7434,9 @@
       "prepMinutes": 25,
       "cookMinutes": 20,
       "totalMinutes": 45,
-      "tags": ["bread"],
+      "tags": [
+        "bread"
+      ],
       "trDogfoodScore": 55,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -7566,7 +7687,10 @@
       "prepMinutes": 20,
       "cookMinutes": 10,
       "totalMinutes": 30,
-      "tags": ["quick", "bread"],
+      "tags": [
+        "quick",
+        "bread"
+      ],
       "trDogfoodScore": 55,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -7831,7 +7955,11 @@
       "prepMinutes": 15,
       "cookMinutes": 15,
       "totalMinutes": 30,
-      "tags": ["quick", "spicy", "one-pan"],
+      "tags": [
+        "quick",
+        "spicy",
+        "one-pan"
+      ],
       "trDogfoodScore": 55,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -8061,7 +8189,11 @@
       "prepMinutes": 40,
       "cookMinutes": 50,
       "totalMinutes": 90,
-      "tags": ["slow", "bake", "pie"],
+      "tags": [
+        "slow",
+        "bake",
+        "pie"
+      ],
       "trDogfoodScore": 55,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -8269,7 +8401,11 @@
       "prepMinutes": 25,
       "cookMinutes": 0,
       "totalMinutes": 25,
-      "tags": ["quick", "cold", "bulgur"],
+      "tags": [
+        "quick",
+        "cold",
+        "bulgur"
+      ],
       "trDogfoodScore": 55,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -8469,7 +8605,10 @@
       "prepMinutes": 15,
       "cookMinutes": 35,
       "totalMinutes": 50,
-      "tags": ["potato", "one-pan"],
+      "tags": [
+        "potato",
+        "one-pan"
+      ],
       "trDogfoodScore": 55,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -8625,7 +8764,12 @@
       "prepMinutes": 25,
       "cookMinutes": 10,
       "totalMinutes": 35,
-      "tags": ["spicy", "noodle", "one-pan", "stir-fry"],
+      "tags": [
+        "spicy",
+        "noodle",
+        "one-pan",
+        "stir-fry"
+      ],
       "trDogfoodScore": 54,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -8888,7 +9032,10 @@
       "prepMinutes": 20,
       "cookMinutes": 10,
       "totalMinutes": 30,
-      "tags": ["quick", "grill"],
+      "tags": [
+        "quick",
+        "grill"
+      ],
       "trDogfoodScore": 54,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -9077,7 +9224,13 @@
       "prepMinutes": 20,
       "cookMinutes": 20,
       "totalMinutes": 40,
-      "tags": ["spicy", "rice", "potato", "one-pan", "stir-fry"],
+      "tags": [
+        "spicy",
+        "rice",
+        "potato",
+        "one-pan",
+        "stir-fry"
+      ],
       "trDogfoodScore": 54,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -9307,7 +9460,9 @@
       "prepMinutes": 30,
       "cookMinutes": 25,
       "totalMinutes": 55,
-      "tags": ["potato"],
+      "tags": [
+        "potato"
+      ],
       "trDogfoodScore": 53,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -9525,7 +9680,10 @@
       "prepMinutes": 35,
       "cookMinutes": 45,
       "totalMinutes": 80,
-      "tags": ["bake", "pie"],
+      "tags": [
+        "bake",
+        "pie"
+      ],
       "trDogfoodScore": 53,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -9712,7 +9870,10 @@
       "prepMinutes": 25,
       "cookMinutes": 50,
       "totalMinutes": 75,
-      "tags": ["spicy", "stew"],
+      "tags": [
+        "spicy",
+        "stew"
+      ],
       "trDogfoodScore": 53,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -9962,7 +10123,10 @@
       "prepMinutes": 30,
       "cookMinutes": 35,
       "totalMinutes": 65,
-      "tags": ["spicy", "bake"],
+      "tags": [
+        "spicy",
+        "bake"
+      ],
       "trDogfoodScore": 53,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -10185,7 +10349,10 @@
       "prepMinutes": 30,
       "cookMinutes": 50,
       "totalMinutes": 80,
-      "tags": ["bake", "pie"],
+      "tags": [
+        "bake",
+        "pie"
+      ],
       "trDogfoodScore": 53,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -10394,7 +10561,13 @@
       "prepMinutes": 10,
       "cookMinutes": 8,
       "totalMinutes": 18,
-      "tags": ["quick", "spicy", "rice", "one-pan", "stir-fry"],
+      "tags": [
+        "quick",
+        "spicy",
+        "rice",
+        "one-pan",
+        "stir-fry"
+      ],
       "trDogfoodScore": 53,
       "hardIngredientPenalty": 1,
       "nutritionPerServing": {
@@ -10618,7 +10791,9 @@
       "prepMinutes": 15,
       "cookMinutes": 20,
       "totalMinutes": 35,
-      "tags": ["bread"],
+      "tags": [
+        "bread"
+      ],
       "trDogfoodScore": 52,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -10829,7 +11004,11 @@
       "prepMinutes": 25,
       "cookMinutes": 15,
       "totalMinutes": 40,
-      "tags": ["spicy", "bread", "grill"],
+      "tags": [
+        "spicy",
+        "bread",
+        "grill"
+      ],
       "trDogfoodScore": 52,
       "hardIngredientPenalty": 1,
       "nutritionPerServing": {
@@ -11079,7 +11258,9 @@
       "prepMinutes": 20,
       "cookMinutes": 15,
       "totalMinutes": 35,
-      "tags": ["fry"],
+      "tags": [
+        "fry"
+      ],
       "trDogfoodScore": 52,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -11256,7 +11437,12 @@
       "prepMinutes": 10,
       "cookMinutes": 20,
       "totalMinutes": 30,
-      "tags": ["quick", "spicy", "pasta", "one-pan"],
+      "tags": [
+        "quick",
+        "spicy",
+        "pasta",
+        "one-pan"
+      ],
       "trDogfoodScore": 51,
       "hardIngredientPenalty": 4,
       "nutritionPerServing": {
@@ -11436,7 +11622,13 @@
       "prepMinutes": 45,
       "cookMinutes": 80,
       "totalMinutes": 125,
-      "tags": ["slow", "rice", "potato", "bake", "stuffed"],
+      "tags": [
+        "slow",
+        "rice",
+        "potato",
+        "bake",
+        "stuffed"
+      ],
       "trDogfoodScore": 51,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -11671,7 +11863,10 @@
       "prepMinutes": 20,
       "cookMinutes": 35,
       "totalMinutes": 55,
-      "tags": ["spicy", "rice"],
+      "tags": [
+        "spicy",
+        "rice"
+      ],
       "trDogfoodScore": 51,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -11895,7 +12090,9 @@
       "prepMinutes": 25,
       "cookMinutes": 30,
       "totalMinutes": 55,
-      "tags": ["pasta"],
+      "tags": [
+        "pasta"
+      ],
       "trDogfoodScore": 51,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -12086,7 +12283,10 @@
       "prepMinutes": 60,
       "cookMinutes": 10,
       "totalMinutes": 70,
-      "tags": ["bread", "bake"],
+      "tags": [
+        "bread",
+        "bake"
+      ],
       "trDogfoodScore": 51,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -12282,7 +12482,9 @@
       "prepMinutes": 20,
       "cookMinutes": 10,
       "totalMinutes": 30,
-      "tags": ["quick"],
+      "tags": [
+        "quick"
+      ],
       "trDogfoodScore": 51,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -12491,7 +12693,12 @@
       "prepMinutes": 15,
       "cookMinutes": 10,
       "totalMinutes": 25,
-      "tags": ["quick", "rice", "one-pan", "stir-fry"],
+      "tags": [
+        "quick",
+        "rice",
+        "one-pan",
+        "stir-fry"
+      ],
       "trDogfoodScore": 51,
       "hardIngredientPenalty": 2,
       "nutritionPerServing": {
@@ -12719,7 +12926,10 @@
       "prepMinutes": 20,
       "cookMinutes": 35,
       "totalMinutes": 55,
-      "tags": ["potato", "stew"],
+      "tags": [
+        "potato",
+        "stew"
+      ],
       "trDogfoodScore": 50,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -12924,7 +13134,9 @@
       "prepMinutes": 10,
       "cookMinutes": 40,
       "totalMinutes": 50,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 50,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -13126,7 +13338,10 @@
       "prepMinutes": 15,
       "cookMinutes": 45,
       "totalMinutes": 60,
-      "tags": ["rice", "stew"],
+      "tags": [
+        "rice",
+        "stew"
+      ],
       "trDogfoodScore": 49,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -13336,7 +13551,11 @@
       "prepMinutes": 25,
       "cookMinutes": 30,
       "totalMinutes": 55,
-      "tags": ["spicy", "grill", "steam"],
+      "tags": [
+        "spicy",
+        "grill",
+        "steam"
+      ],
       "trDogfoodScore": 49,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -13575,7 +13794,9 @@
       "prepMinutes": 25,
       "cookMinutes": 30,
       "totalMinutes": 55,
-      "tags": ["grill"],
+      "tags": [
+        "grill"
+      ],
       "trDogfoodScore": 49,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -13802,7 +14023,11 @@
       "prepMinutes": 20,
       "cookMinutes": 90,
       "totalMinutes": 110,
-      "tags": ["slow", "bread", "fry"],
+      "tags": [
+        "slow",
+        "bread",
+        "fry"
+      ],
       "trDogfoodScore": 49,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -14052,7 +14277,10 @@
       "prepMinutes": 25,
       "cookMinutes": 35,
       "totalMinutes": 60,
-      "tags": ["potato", "fry"],
+      "tags": [
+        "potato",
+        "fry"
+      ],
       "trDogfoodScore": 49,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -14259,7 +14487,11 @@
       "prepMinutes": 15,
       "cookMinutes": 30,
       "totalMinutes": 45,
-      "tags": ["spicy", "rice", "stew"],
+      "tags": [
+        "spicy",
+        "rice",
+        "stew"
+      ],
       "trDogfoodScore": 49,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -14457,7 +14689,12 @@
       "prepMinutes": 30,
       "cookMinutes": 60,
       "totalMinutes": 90,
-      "tags": ["slow", "spicy", "pasta", "rice"],
+      "tags": [
+        "slow",
+        "spicy",
+        "pasta",
+        "rice"
+      ],
       "trDogfoodScore": 49,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -14703,7 +14940,10 @@
       "prepMinutes": 30,
       "cookMinutes": 40,
       "totalMinutes": 70,
-      "tags": ["spicy", "curry"],
+      "tags": [
+        "spicy",
+        "curry"
+      ],
       "trDogfoodScore": 49,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -14966,7 +15206,9 @@
       "prepMinutes": 20,
       "cookMinutes": 35,
       "totalMinutes": 55,
-      "tags": ["potato"],
+      "tags": [
+        "potato"
+      ],
       "trDogfoodScore": 49,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -15190,7 +15432,9 @@
       "prepMinutes": 20,
       "cookMinutes": 45,
       "totalMinutes": 65,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 49,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -15416,7 +15660,11 @@
       "prepMinutes": 45,
       "cookMinutes": 20,
       "totalMinutes": 65,
-      "tags": ["spicy", "bread", "grill"],
+      "tags": [
+        "spicy",
+        "bread",
+        "grill"
+      ],
       "trDogfoodScore": 49,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -15688,7 +15936,11 @@
       "prepMinutes": 30,
       "cookMinutes": 30,
       "totalMinutes": 60,
-      "tags": ["rice", "potato", "fry"],
+      "tags": [
+        "rice",
+        "potato",
+        "fry"
+      ],
       "trDogfoodScore": 49,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -15930,7 +16182,9 @@
       "prepMinutes": 25,
       "cookMinutes": 30,
       "totalMinutes": 55,
-      "tags": ["fry"],
+      "tags": [
+        "fry"
+      ],
       "trDogfoodScore": 48,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -16166,7 +16420,11 @@
       "prepMinutes": 30,
       "cookMinutes": 10,
       "totalMinutes": 40,
-      "tags": ["noodle", "one-pan", "stir-fry"],
+      "tags": [
+        "noodle",
+        "one-pan",
+        "stir-fry"
+      ],
       "trDogfoodScore": 48,
       "hardIngredientPenalty": 2,
       "nutritionPerServing": {
@@ -16429,7 +16687,10 @@
       "prepMinutes": 25,
       "cookMinutes": 50,
       "totalMinutes": 75,
-      "tags": ["rice", "one-pan"],
+      "tags": [
+        "rice",
+        "one-pan"
+      ],
       "trDogfoodScore": 47,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -16660,7 +16921,9 @@
       "prepMinutes": 5,
       "cookMinutes": 15,
       "totalMinutes": 20,
-      "tags": ["quick"],
+      "tags": [
+        "quick"
+      ],
       "trDogfoodScore": 47,
       "hardIngredientPenalty": 2,
       "nutritionPerServing": {
@@ -16844,7 +17107,11 @@
       "prepMinutes": 10,
       "cookMinutes": 15,
       "totalMinutes": 25,
-      "tags": ["quick", "pasta", "one-pan"],
+      "tags": [
+        "quick",
+        "pasta",
+        "one-pan"
+      ],
       "trDogfoodScore": 47,
       "hardIngredientPenalty": 4,
       "nutritionPerServing": {
@@ -17031,7 +17298,9 @@
       "prepMinutes": 30,
       "cookMinutes": 30,
       "totalMinutes": 60,
-      "tags": ["fry"],
+      "tags": [
+        "fry"
+      ],
       "trDogfoodScore": 46,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -17291,7 +17560,10 @@
       "prepMinutes": 15,
       "cookMinutes": 70,
       "totalMinutes": 85,
-      "tags": ["spicy", "stew"],
+      "tags": [
+        "spicy",
+        "stew"
+      ],
       "trDogfoodScore": 46,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -17494,7 +17766,11 @@
       "prepMinutes": 20,
       "cookMinutes": 70,
       "totalMinutes": 90,
-      "tags": ["slow", "rice", "stew"],
+      "tags": [
+        "slow",
+        "rice",
+        "stew"
+      ],
       "trDogfoodScore": 46,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -17736,7 +18012,9 @@
       "prepMinutes": 20,
       "cookMinutes": 35,
       "totalMinutes": 55,
-      "tags": ["potato"],
+      "tags": [
+        "potato"
+      ],
       "trDogfoodScore": 46,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -17942,7 +18220,9 @@
       "prepMinutes": 30,
       "cookMinutes": 25,
       "totalMinutes": 55,
-      "tags": ["spicy"],
+      "tags": [
+        "spicy"
+      ],
       "trDogfoodScore": 45,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -18229,7 +18509,9 @@
       "prepMinutes": 15,
       "cookMinutes": 45,
       "totalMinutes": 60,
-      "tags": ["potato"],
+      "tags": [
+        "potato"
+      ],
       "trDogfoodScore": 45,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -18407,7 +18689,11 @@
       "prepMinutes": 50,
       "cookMinutes": 45,
       "totalMinutes": 95,
-      "tags": ["slow", "bulgur", "bake"],
+      "tags": [
+        "slow",
+        "bulgur",
+        "bake"
+      ],
       "trDogfoodScore": 45,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -18625,7 +18911,10 @@
       "prepMinutes": 25,
       "cookMinutes": 35,
       "totalMinutes": 60,
-      "tags": ["spicy", "curry"],
+      "tags": [
+        "spicy",
+        "curry"
+      ],
       "trDogfoodScore": 45,
       "hardIngredientPenalty": 1,
       "nutritionPerServing": {
@@ -18871,7 +19160,9 @@
       "prepMinutes": 15,
       "cookMinutes": 25,
       "totalMinutes": 40,
-      "tags": ["potato"],
+      "tags": [
+        "potato"
+      ],
       "trDogfoodScore": 45,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -19057,7 +19348,12 @@
       "prepMinutes": 30,
       "cookMinutes": 60,
       "totalMinutes": 90,
-      "tags": ["slow", "potato", "bake", "pie"],
+      "tags": [
+        "slow",
+        "potato",
+        "bake",
+        "pie"
+      ],
       "trDogfoodScore": 45,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -19313,7 +19609,11 @@
       "prepMinutes": 25,
       "cookMinutes": 25,
       "totalMinutes": 50,
-      "tags": ["spicy", "rice", "steam"],
+      "tags": [
+        "spicy",
+        "rice",
+        "steam"
+      ],
       "trDogfoodScore": 45,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -19519,7 +19819,10 @@
       "prepMinutes": 30,
       "cookMinutes": 20,
       "totalMinutes": 50,
-      "tags": ["spicy", "bread"],
+      "tags": [
+        "spicy",
+        "bread"
+      ],
       "trDogfoodScore": 45,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -19756,7 +20059,9 @@
       "prepMinutes": 25,
       "cookMinutes": 25,
       "totalMinutes": 50,
-      "tags": ["potato"],
+      "tags": [
+        "potato"
+      ],
       "trDogfoodScore": 45,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -20004,7 +20309,9 @@
       "prepMinutes": 60,
       "cookMinutes": 15,
       "totalMinutes": 75,
-      "tags": ["dumpling"],
+      "tags": [
+        "dumpling"
+      ],
       "trDogfoodScore": 44,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -20220,7 +20527,9 @@
       "prepMinutes": 25,
       "cookMinutes": 50,
       "totalMinutes": 75,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 44,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -20458,7 +20767,10 @@
       "prepMinutes": 30,
       "cookMinutes": 45,
       "totalMinutes": 75,
-      "tags": ["spicy", "fry"],
+      "tags": [
+        "spicy",
+        "fry"
+      ],
       "trDogfoodScore": 44,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -20714,7 +21026,10 @@
       "prepMinutes": 30,
       "cookMinutes": 50,
       "totalMinutes": 80,
-      "tags": ["spicy", "rice"],
+      "tags": [
+        "spicy",
+        "rice"
+      ],
       "trDogfoodScore": 43,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -21004,7 +21319,11 @@
       "prepMinutes": 35,
       "cookMinutes": 90,
       "totalMinutes": 125,
-      "tags": ["slow", "bread", "bake"],
+      "tags": [
+        "slow",
+        "bread",
+        "bake"
+      ],
       "trDogfoodScore": 43,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -21243,7 +21562,10 @@
       "prepMinutes": 25,
       "cookMinutes": 45,
       "totalMinutes": 70,
-      "tags": ["rice", "one-pan"],
+      "tags": [
+        "rice",
+        "one-pan"
+      ],
       "trDogfoodScore": 43,
       "hardIngredientPenalty": 1,
       "nutritionPerServing": {
@@ -21492,7 +21814,10 @@
       "prepMinutes": 50,
       "cookMinutes": 20,
       "totalMinutes": 70,
-      "tags": ["dumpling", "potato"],
+      "tags": [
+        "dumpling",
+        "potato"
+      ],
       "trDogfoodScore": 43,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -21699,7 +22024,12 @@
       "prepMinutes": 30,
       "cookMinutes": 75,
       "totalMinutes": 105,
-      "tags": ["slow", "spicy", "bread", "fry"],
+      "tags": [
+        "slow",
+        "spicy",
+        "bread",
+        "fry"
+      ],
       "trDogfoodScore": 43,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -21947,7 +22277,11 @@
       "prepMinutes": 30,
       "cookMinutes": 35,
       "totalMinutes": 65,
-      "tags": ["spicy", "rice", "curry"],
+      "tags": [
+        "spicy",
+        "rice",
+        "curry"
+      ],
       "trDogfoodScore": 43,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -22229,7 +22563,10 @@
       "prepMinutes": 15,
       "cookMinutes": 45,
       "totalMinutes": 60,
-      "tags": ["potato", "fry"],
+      "tags": [
+        "potato",
+        "fry"
+      ],
       "trDogfoodScore": 43,
       "hardIngredientPenalty": 2,
       "nutritionPerServing": {
@@ -22444,7 +22781,10 @@
       "prepMinutes": 20,
       "cookMinutes": 70,
       "totalMinutes": 90,
-      "tags": ["slow", "stew"],
+      "tags": [
+        "slow",
+        "stew"
+      ],
       "trDogfoodScore": 42,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -22706,7 +23046,9 @@
       "prepMinutes": 20,
       "cookMinutes": 40,
       "totalMinutes": 60,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 42,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -22929,7 +23271,10 @@
       "prepMinutes": 15,
       "cookMinutes": 60,
       "totalMinutes": 75,
-      "tags": ["bread", "stew"],
+      "tags": [
+        "bread",
+        "stew"
+      ],
       "trDogfoodScore": 42,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -23144,7 +23489,11 @@
       "prepMinutes": 20,
       "cookMinutes": 35,
       "totalMinutes": 55,
-      "tags": ["spicy", "potato", "stew"],
+      "tags": [
+        "spicy",
+        "potato",
+        "stew"
+      ],
       "trDogfoodScore": 42,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -23409,7 +23758,10 @@
       "prepMinutes": 25,
       "cookMinutes": 70,
       "totalMinutes": 95,
-      "tags": ["slow", "stew"],
+      "tags": [
+        "slow",
+        "stew"
+      ],
       "trDogfoodScore": 42,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -23666,7 +24018,11 @@
       "prepMinutes": 40,
       "cookMinutes": 30,
       "totalMinutes": 70,
-      "tags": ["spicy", "cold", "bread"],
+      "tags": [
+        "spicy",
+        "cold",
+        "bread"
+      ],
       "trDogfoodScore": 42,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -23922,7 +24278,10 @@
       "prepMinutes": 20,
       "cookMinutes": 35,
       "totalMinutes": 55,
-      "tags": ["potato", "stew"],
+      "tags": [
+        "potato",
+        "stew"
+      ],
       "trDogfoodScore": 42,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -24170,7 +24529,10 @@
       "prepMinutes": 20,
       "cookMinutes": 40,
       "totalMinutes": 60,
-      "tags": ["potato", "stew"],
+      "tags": [
+        "potato",
+        "stew"
+      ],
       "trDogfoodScore": 42,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -24402,7 +24764,10 @@
       "prepMinutes": 30,
       "cookMinutes": 25,
       "totalMinutes": 55,
-      "tags": ["fry", "stuffed"],
+      "tags": [
+        "fry",
+        "stuffed"
+      ],
       "trDogfoodScore": 42,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -24631,7 +24996,10 @@
       "prepMinutes": 20,
       "cookMinutes": 40,
       "totalMinutes": 60,
-      "tags": ["cold", "potato"],
+      "tags": [
+        "cold",
+        "potato"
+      ],
       "trDogfoodScore": 42,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -24845,7 +25213,11 @@
       "prepMinutes": 40,
       "cookMinutes": 25,
       "totalMinutes": 65,
-      "tags": ["spicy", "rice", "grill"],
+      "tags": [
+        "spicy",
+        "rice",
+        "grill"
+      ],
       "trDogfoodScore": 42,
       "hardIngredientPenalty": 1,
       "nutritionPerServing": {
@@ -25117,7 +25489,10 @@
       "prepMinutes": 25,
       "cookMinutes": 70,
       "totalMinutes": 95,
-      "tags": ["slow", "stew"],
+      "tags": [
+        "slow",
+        "stew"
+      ],
       "trDogfoodScore": 42,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -25367,7 +25742,9 @@
       "prepMinutes": 25,
       "cookMinutes": 20,
       "totalMinutes": 45,
-      "tags": ["fry"],
+      "tags": [
+        "fry"
+      ],
       "trDogfoodScore": 42,
       "hardIngredientPenalty": 4,
       "nutritionPerServing": {
@@ -25601,7 +25978,11 @@
       "prepMinutes": 20,
       "cookMinutes": 45,
       "totalMinutes": 65,
-      "tags": ["spicy", "rice", "one-pan"],
+      "tags": [
+        "spicy",
+        "rice",
+        "one-pan"
+      ],
       "trDogfoodScore": 41,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -25858,7 +26239,10 @@
       "prepMinutes": 40,
       "cookMinutes": 20,
       "totalMinutes": 60,
-      "tags": ["spicy", "rice"],
+      "tags": [
+        "spicy",
+        "rice"
+      ],
       "trDogfoodScore": 41,
       "hardIngredientPenalty": 2,
       "nutritionPerServing": {
@@ -26095,7 +26479,11 @@
       "prepMinutes": 30,
       "cookMinutes": 60,
       "totalMinutes": 90,
-      "tags": ["slow", "bake", "curry"],
+      "tags": [
+        "slow",
+        "bake",
+        "curry"
+      ],
       "trDogfoodScore": 41,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -26376,7 +26764,9 @@
       "prepMinutes": 35,
       "cookMinutes": 40,
       "totalMinutes": 75,
-      "tags": ["rice"],
+      "tags": [
+        "rice"
+      ],
       "trDogfoodScore": 41,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -26653,7 +27043,10 @@
       "prepMinutes": 20,
       "cookMinutes": 35,
       "totalMinutes": 55,
-      "tags": ["potato", "stew"],
+      "tags": [
+        "potato",
+        "stew"
+      ],
       "trDogfoodScore": 41,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -26903,7 +27296,11 @@
       "prepMinutes": 20,
       "cookMinutes": 45,
       "totalMinutes": 65,
-      "tags": ["spicy", "rice", "stew"],
+      "tags": [
+        "spicy",
+        "rice",
+        "stew"
+      ],
       "trDogfoodScore": 41,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -27143,7 +27540,10 @@
       "prepMinutes": 25,
       "cookMinutes": 45,
       "totalMinutes": 70,
-      "tags": ["spicy", "grill"],
+      "tags": [
+        "spicy",
+        "grill"
+      ],
       "trDogfoodScore": 41,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -27367,7 +27767,11 @@
       "prepMinutes": 30,
       "cookMinutes": 90,
       "totalMinutes": 120,
-      "tags": ["slow", "rice", "bake"],
+      "tags": [
+        "slow",
+        "rice",
+        "bake"
+      ],
       "trDogfoodScore": 41,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -27609,7 +28013,10 @@
       "prepMinutes": 30,
       "cookMinutes": 35,
       "totalMinutes": 65,
-      "tags": ["spicy", "bake"],
+      "tags": [
+        "spicy",
+        "bake"
+      ],
       "trDogfoodScore": 41,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -27850,7 +28257,9 @@
       "prepMinutes": 25,
       "cookMinutes": 60,
       "totalMinutes": 85,
-      "tags": ["curry"],
+      "tags": [
+        "curry"
+      ],
       "trDogfoodScore": 41,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -28081,7 +28490,11 @@
       "prepMinutes": 25,
       "cookMinutes": 100,
       "totalMinutes": 125,
-      "tags": ["slow", "rice", "curry"],
+      "tags": [
+        "slow",
+        "rice",
+        "curry"
+      ],
       "trDogfoodScore": 41,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -28335,7 +28748,11 @@
       "prepMinutes": 30,
       "cookMinutes": 90,
       "totalMinutes": 120,
-      "tags": ["slow", "rice", "bake"],
+      "tags": [
+        "slow",
+        "rice",
+        "bake"
+      ],
       "trDogfoodScore": 41,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -28547,7 +28964,12 @@
       "prepMinutes": 15,
       "cookMinutes": 25,
       "totalMinutes": 40,
-      "tags": ["spicy", "rice", "bulgur", "stew"],
+      "tags": [
+        "spicy",
+        "rice",
+        "bulgur",
+        "stew"
+      ],
       "trDogfoodScore": 87,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -28772,7 +29194,10 @@
       "prepMinutes": 10,
       "cookMinutes": 25,
       "totalMinutes": 35,
-      "tags": ["rice", "stew"],
+      "tags": [
+        "rice",
+        "stew"
+      ],
       "trDogfoodScore": 86,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -28936,7 +29361,10 @@
       "prepMinutes": 5,
       "cookMinutes": 20,
       "totalMinutes": 25,
-      "tags": ["quick", "spicy"],
+      "tags": [
+        "quick",
+        "spicy"
+      ],
       "trDogfoodScore": 86,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -29088,7 +29516,9 @@
       "prepMinutes": 5,
       "cookMinutes": 18,
       "totalMinutes": 23,
-      "tags": ["quick"],
+      "tags": [
+        "quick"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -29253,7 +29683,10 @@
       "prepMinutes": 10,
       "cookMinutes": 20,
       "totalMinutes": 30,
-      "tags": ["quick", "rice"],
+      "tags": [
+        "quick",
+        "rice"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -29425,7 +29858,9 @@
       "prepMinutes": 20,
       "cookMinutes": 40,
       "totalMinutes": 60,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 83,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -29618,7 +30053,9 @@
       "prepMinutes": 15,
       "cookMinutes": 30,
       "totalMinutes": 45,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 85,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -29790,7 +30227,10 @@
       "prepMinutes": 15,
       "cookMinutes": 30,
       "totalMinutes": 45,
-      "tags": ["potato", "stew"],
+      "tags": [
+        "potato",
+        "stew"
+      ],
       "trDogfoodScore": 82,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -29975,7 +30415,9 @@
       "prepMinutes": 15,
       "cookMinutes": 25,
       "totalMinutes": 40,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 80,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -30168,7 +30610,11 @@
       "prepMinutes": 20,
       "cookMinutes": 70,
       "totalMinutes": 90,
-      "tags": ["slow", "spicy", "stew"],
+      "tags": [
+        "slow",
+        "spicy",
+        "stew"
+      ],
       "trDogfoodScore": 74,
       "hardIngredientPenalty": 1,
       "nutritionPerServing": {
@@ -30342,7 +30788,11 @@
       "prepMinutes": 20,
       "cookMinutes": 70,
       "totalMinutes": 90,
-      "tags": ["slow", "rice", "stew"],
+      "tags": [
+        "slow",
+        "rice",
+        "stew"
+      ],
       "trDogfoodScore": 90,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -30569,7 +31019,9 @@
       "prepMinutes": 15,
       "cookMinutes": 55,
       "totalMinutes": 70,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 86,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -30772,7 +31224,10 @@
       "prepMinutes": 20,
       "cookMinutes": 60,
       "totalMinutes": 80,
-      "tags": ["potato", "stew"],
+      "tags": [
+        "potato",
+        "stew"
+      ],
       "trDogfoodScore": 88,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -30989,7 +31444,10 @@
       "prepMinutes": 25,
       "cookMinutes": 50,
       "totalMinutes": 75,
-      "tags": ["bake", "stew"],
+      "tags": [
+        "bake",
+        "stew"
+      ],
       "trDogfoodScore": 87,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -31201,7 +31659,10 @@
       "prepMinutes": 20,
       "cookMinutes": 40,
       "totalMinutes": 60,
-      "tags": ["bake", "stuffed"],
+      "tags": [
+        "bake",
+        "stuffed"
+      ],
       "trDogfoodScore": 88,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -31413,7 +31874,9 @@
       "prepMinutes": 20,
       "cookMinutes": 40,
       "totalMinutes": 60,
-      "tags": ["bake"],
+      "tags": [
+        "bake"
+      ],
       "trDogfoodScore": 86,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -31608,7 +32071,10 @@
       "prepMinutes": 20,
       "cookMinutes": 35,
       "totalMinutes": 55,
-      "tags": ["potato", "bake"],
+      "tags": [
+        "potato",
+        "bake"
+      ],
       "trDogfoodScore": 85,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -31803,7 +32269,10 @@
       "prepMinutes": 25,
       "cookMinutes": 35,
       "totalMinutes": 60,
-      "tags": ["potato", "bake"],
+      "tags": [
+        "potato",
+        "bake"
+      ],
       "trDogfoodScore": 87,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -32022,7 +32491,10 @@
       "prepMinutes": 20,
       "cookMinutes": 25,
       "totalMinutes": 45,
-      "tags": ["rice", "fry"],
+      "tags": [
+        "rice",
+        "fry"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -32203,7 +32675,9 @@
       "prepMinutes": 20,
       "cookMinutes": 25,
       "totalMinutes": 45,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 86,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -32410,7 +32884,9 @@
       "prepMinutes": 20,
       "cookMinutes": 25,
       "totalMinutes": 45,
-      "tags": ["rice"],
+      "tags": [
+        "rice"
+      ],
       "trDogfoodScore": 85,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -32603,7 +33079,11 @@
       "prepMinutes": 20,
       "cookMinutes": 15,
       "totalMinutes": 35,
-      "tags": ["spicy", "bread", "grill"],
+      "tags": [
+        "spicy",
+        "bread",
+        "grill"
+      ],
       "trDogfoodScore": 88,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -32796,7 +33276,11 @@
       "prepMinutes": 20,
       "cookMinutes": 15,
       "totalMinutes": 35,
-      "tags": ["spicy", "bread", "grill"],
+      "tags": [
+        "spicy",
+        "bread",
+        "grill"
+      ],
       "trDogfoodScore": 86,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -32970,7 +33454,10 @@
       "prepMinutes": 20,
       "cookMinutes": 15,
       "totalMinutes": 35,
-      "tags": ["bread", "grill"],
+      "tags": [
+        "bread",
+        "grill"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -33129,7 +33616,9 @@
       "prepMinutes": 20,
       "cookMinutes": 30,
       "totalMinutes": 50,
-      "tags": ["spicy"],
+      "tags": [
+        "spicy"
+      ],
       "trDogfoodScore": 85,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -33305,7 +33794,10 @@
       "prepMinutes": 20,
       "cookMinutes": 50,
       "totalMinutes": 70,
-      "tags": ["potato", "stew"],
+      "tags": [
+        "potato",
+        "stew"
+      ],
       "trDogfoodScore": 83,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -33505,7 +33997,9 @@
       "prepMinutes": 15,
       "cookMinutes": 20,
       "totalMinutes": 35,
-      "tags": ["spicy"],
+      "tags": [
+        "spicy"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -33676,7 +34170,10 @@
       "prepMinutes": 10,
       "cookMinutes": 30,
       "totalMinutes": 40,
-      "tags": ["spicy", "fry"],
+      "tags": [
+        "spicy",
+        "fry"
+      ],
       "trDogfoodScore": 85,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -33835,7 +34332,10 @@
       "prepMinutes": 15,
       "cookMinutes": 75,
       "totalMinutes": 90,
-      "tags": ["slow", "stew"],
+      "tags": [
+        "slow",
+        "stew"
+      ],
       "trDogfoodScore": 82,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -34035,7 +34535,10 @@
       "prepMinutes": 15,
       "cookMinutes": 75,
       "totalMinutes": 90,
-      "tags": ["slow", "potato"],
+      "tags": [
+        "slow",
+        "potato"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -34223,7 +34726,10 @@
       "prepMinutes": 20,
       "cookMinutes": 70,
       "totalMinutes": 90,
-      "tags": ["slow", "bake"],
+      "tags": [
+        "slow",
+        "bake"
+      ],
       "trDogfoodScore": 86,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -34433,7 +34939,11 @@
       "prepMinutes": 15,
       "cookMinutes": 10,
       "totalMinutes": 25,
-      "tags": ["quick", "spicy", "fry"],
+      "tags": [
+        "quick",
+        "spicy",
+        "fry"
+      ],
       "trDogfoodScore": 78,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -34609,7 +35119,11 @@
       "prepMinutes": 40,
       "cookMinutes": 50,
       "totalMinutes": 90,
-      "tags": ["slow", "rice", "stuffed"],
+      "tags": [
+        "slow",
+        "rice",
+        "stuffed"
+      ],
       "trDogfoodScore": 88,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -34836,7 +35350,11 @@
       "prepMinutes": 30,
       "cookMinutes": 60,
       "totalMinutes": 90,
-      "tags": ["slow", "rice", "stuffed"],
+      "tags": [
+        "slow",
+        "rice",
+        "stuffed"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -35031,7 +35549,10 @@
       "prepMinutes": 25,
       "cookMinutes": 45,
       "totalMinutes": 70,
-      "tags": ["rice", "stuffed"],
+      "tags": [
+        "rice",
+        "stuffed"
+      ],
       "trDogfoodScore": 86,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -35243,7 +35764,10 @@
       "prepMinutes": 25,
       "cookMinutes": 35,
       "totalMinutes": 60,
-      "tags": ["rice", "stuffed"],
+      "tags": [
+        "rice",
+        "stuffed"
+      ],
       "trDogfoodScore": 82,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -35438,7 +35962,10 @@
       "prepMinutes": 15,
       "cookMinutes": 25,
       "totalMinutes": 40,
-      "tags": ["spicy", "one-pan"],
+      "tags": [
+        "spicy",
+        "one-pan"
+      ],
       "trDogfoodScore": 87,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -35621,7 +36148,10 @@
       "prepMinutes": 15,
       "cookMinutes": 55,
       "totalMinutes": 70,
-      "tags": ["potato", "bake"],
+      "tags": [
+        "potato",
+        "bake"
+      ],
       "trDogfoodScore": 86,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -35821,7 +36351,9 @@
       "prepMinutes": 15,
       "cookMinutes": 45,
       "totalMinutes": 60,
-      "tags": ["bake"],
+      "tags": [
+        "bake"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -36016,7 +36548,9 @@
       "prepMinutes": 20,
       "cookMinutes": 30,
       "totalMinutes": 50,
-      "tags": ["cold"],
+      "tags": [
+        "cold"
+      ],
       "trDogfoodScore": 78,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -36173,7 +36707,11 @@
       "prepMinutes": 15,
       "cookMinutes": 15,
       "totalMinutes": 30,
-      "tags": ["quick", "bread", "grill"],
+      "tags": [
+        "quick",
+        "bread",
+        "grill"
+      ],
       "trDogfoodScore": 85,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -36373,7 +36911,9 @@
       "prepMinutes": 10,
       "cookMinutes": 25,
       "totalMinutes": 35,
-      "tags": ["one-pan"],
+      "tags": [
+        "one-pan"
+      ],
       "trDogfoodScore": 82,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -36556,7 +37096,9 @@
       "prepMinutes": 15,
       "cookMinutes": 30,
       "totalMinutes": 45,
-      "tags": ["rice"],
+      "tags": [
+        "rice"
+      ],
       "trDogfoodScore": 83,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -36739,7 +37281,9 @@
       "prepMinutes": 15,
       "cookMinutes": 30,
       "totalMinutes": 45,
-      "tags": ["rice"],
+      "tags": [
+        "rice"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -36912,7 +37456,10 @@
       "prepMinutes": 20,
       "cookMinutes": 40,
       "totalMinutes": 60,
-      "tags": ["bake", "stuffed"],
+      "tags": [
+        "bake",
+        "stuffed"
+      ],
       "trDogfoodScore": 86,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -37102,7 +37649,10 @@
       "prepMinutes": 35,
       "cookMinutes": 40,
       "totalMinutes": 75,
-      "tags": ["rice", "stuffed"],
+      "tags": [
+        "rice",
+        "stuffed"
+      ],
       "trDogfoodScore": 85,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -37314,7 +37864,9 @@
       "prepMinutes": 15,
       "cookMinutes": 35,
       "totalMinutes": 50,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 87,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -37480,7 +38032,9 @@
       "prepMinutes": 15,
       "cookMinutes": 25,
       "totalMinutes": 40,
-      "tags": ["rice"],
+      "tags": [
+        "rice"
+      ],
       "trDogfoodScore": 82,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -37658,7 +38212,9 @@
       "prepMinutes": 15,
       "cookMinutes": 40,
       "totalMinutes": 55,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 86,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -37851,7 +38407,9 @@
       "prepMinutes": 25,
       "cookMinutes": 25,
       "totalMinutes": 50,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 76,
       "hardIngredientPenalty": 1,
       "nutritionPerServing": {
@@ -38041,7 +38599,9 @@
       "prepMinutes": 10,
       "cookMinutes": 20,
       "totalMinutes": 30,
-      "tags": ["quick"],
+      "tags": [
+        "quick"
+      ],
       "trDogfoodScore": 80,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -38207,7 +38767,9 @@
       "prepMinutes": 15,
       "cookMinutes": 25,
       "totalMinutes": 40,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 81,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -38380,7 +38942,9 @@
       "prepMinutes": 20,
       "cookMinutes": 20,
       "totalMinutes": 40,
-      "tags": ["fry"],
+      "tags": [
+        "fry"
+      ],
       "trDogfoodScore": 83,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -38558,7 +39122,9 @@
       "prepMinutes": 20,
       "cookMinutes": 40,
       "totalMinutes": 60,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -38741,7 +39307,10 @@
       "prepMinutes": 20,
       "cookMinutes": 35,
       "totalMinutes": 55,
-      "tags": ["potato", "bake"],
+      "tags": [
+        "potato",
+        "bake"
+      ],
       "trDogfoodScore": 82,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -38924,7 +39493,9 @@
       "prepMinutes": 15,
       "cookMinutes": 35,
       "totalMinutes": 50,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 86,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -39088,7 +39659,9 @@
       "prepMinutes": 15,
       "cookMinutes": 30,
       "totalMinutes": 45,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 82,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -39264,7 +39837,10 @@
       "prepMinutes": 15,
       "cookMinutes": 40,
       "totalMinutes": 55,
-      "tags": ["spicy", "stew"],
+      "tags": [
+        "spicy",
+        "stew"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -39452,7 +40028,9 @@
       "prepMinutes": 15,
       "cookMinutes": 25,
       "totalMinutes": 40,
-      "tags": ["rice"],
+      "tags": [
+        "rice"
+      ],
       "trDogfoodScore": 83,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -39637,7 +40215,10 @@
       "prepMinutes": 10,
       "cookMinutes": 20,
       "totalMinutes": 30,
-      "tags": ["quick", "rice"],
+      "tags": [
+        "quick",
+        "rice"
+      ],
       "trDogfoodScore": 80,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -39806,7 +40387,10 @@
       "prepMinutes": 25,
       "cookMinutes": 25,
       "totalMinutes": 50,
-      "tags": ["bread", "bake"],
+      "tags": [
+        "bread",
+        "bake"
+      ],
       "trDogfoodScore": 88,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -40016,7 +40600,10 @@
       "prepMinutes": 30,
       "cookMinutes": 25,
       "totalMinutes": 55,
-      "tags": ["bread", "bake"],
+      "tags": [
+        "bread",
+        "bake"
+      ],
       "trDogfoodScore": 82,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -40223,7 +40810,10 @@
       "prepMinutes": 25,
       "cookMinutes": 20,
       "totalMinutes": 45,
-      "tags": ["bread", "bake"],
+      "tags": [
+        "bread",
+        "bake"
+      ],
       "trDogfoodScore": 80,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -40411,7 +41001,10 @@
       "prepMinutes": 25,
       "cookMinutes": 30,
       "totalMinutes": 55,
-      "tags": ["bake", "pie"],
+      "tags": [
+        "bake",
+        "pie"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -40597,7 +41190,10 @@
       "prepMinutes": 25,
       "cookMinutes": 30,
       "totalMinutes": 55,
-      "tags": ["bake", "pie"],
+      "tags": [
+        "bake",
+        "pie"
+      ],
       "trDogfoodScore": 85,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -40792,7 +41388,11 @@
       "prepMinutes": 30,
       "cookMinutes": 60,
       "totalMinutes": 90,
-      "tags": ["slow", "bake", "pie"],
+      "tags": [
+        "slow",
+        "bake",
+        "pie"
+      ],
       "trDogfoodScore": 80,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -40951,7 +41551,9 @@
       "prepMinutes": 20,
       "cookMinutes": 15,
       "totalMinutes": 35,
-      "tags": ["bread"],
+      "tags": [
+        "bread"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -41096,7 +41698,9 @@
       "prepMinutes": 20,
       "cookMinutes": 15,
       "totalMinutes": 35,
-      "tags": ["bread"],
+      "tags": [
+        "bread"
+      ],
       "trDogfoodScore": 83,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -41284,7 +41888,10 @@
       "prepMinutes": 20,
       "cookMinutes": 15,
       "totalMinutes": 35,
-      "tags": ["potato", "bread"],
+      "tags": [
+        "potato",
+        "bread"
+      ],
       "trDogfoodScore": 81,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -41455,7 +42062,10 @@
       "prepMinutes": 20,
       "cookMinutes": 15,
       "totalMinutes": 35,
-      "tags": ["bake", "pie"],
+      "tags": [
+        "bake",
+        "pie"
+      ],
       "trDogfoodScore": 82,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -41617,7 +42227,10 @@
       "prepMinutes": 20,
       "cookMinutes": 15,
       "totalMinutes": 35,
-      "tags": ["bake", "pie"],
+      "tags": [
+        "bake",
+        "pie"
+      ],
       "trDogfoodScore": 78,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -41793,7 +42406,10 @@
       "prepMinutes": 25,
       "cookMinutes": 30,
       "totalMinutes": 55,
-      "tags": ["bake", "pie"],
+      "tags": [
+        "bake",
+        "pie"
+      ],
       "trDogfoodScore": 80,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -41952,7 +42568,10 @@
       "prepMinutes": 20,
       "cookMinutes": 10,
       "totalMinutes": 30,
-      "tags": ["quick", "fry"],
+      "tags": [
+        "quick",
+        "fry"
+      ],
       "trDogfoodScore": 82,
       "hardIngredientPenalty": 1,
       "nutritionPerServing": {
@@ -42120,7 +42739,10 @@
       "prepMinutes": 15,
       "cookMinutes": 15,
       "totalMinutes": 30,
-      "tags": ["quick", "steam"],
+      "tags": [
+        "quick",
+        "steam"
+      ],
       "trDogfoodScore": 80,
       "hardIngredientPenalty": 1,
       "nutritionPerServing": {
@@ -42295,7 +42917,11 @@
       "prepMinutes": 25,
       "cookMinutes": 30,
       "totalMinutes": 55,
-      "tags": ["rice", "bake", "steam"],
+      "tags": [
+        "rice",
+        "bake",
+        "steam"
+      ],
       "trDogfoodScore": 81,
       "hardIngredientPenalty": 1,
       "nutritionPerServing": {
@@ -42487,7 +43113,10 @@
       "prepMinutes": 10,
       "cookMinutes": 20,
       "totalMinutes": 30,
-      "tags": ["quick", "steam"],
+      "tags": [
+        "quick",
+        "steam"
+      ],
       "trDogfoodScore": 83,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -42683,7 +43312,10 @@
       "prepMinutes": 10,
       "cookMinutes": 12,
       "totalMinutes": 22,
-      "tags": ["quick", "grill"],
+      "tags": [
+        "quick",
+        "grill"
+      ],
       "trDogfoodScore": 80,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -42848,7 +43480,10 @@
       "prepMinutes": 10,
       "cookMinutes": 12,
       "totalMinutes": 22,
-      "tags": ["quick", "grill"],
+      "tags": [
+        "quick",
+        "grill"
+      ],
       "trDogfoodScore": 78,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -43005,7 +43640,10 @@
       "prepMinutes": 5,
       "cookMinutes": 10,
       "totalMinutes": 15,
-      "tags": ["quick", "one-pan"],
+      "tags": [
+        "quick",
+        "one-pan"
+      ],
       "trDogfoodScore": 87,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -43131,7 +43769,10 @@
       "prepMinutes": 5,
       "cookMinutes": 8,
       "totalMinutes": 13,
-      "tags": ["quick", "one-pan"],
+      "tags": [
+        "quick",
+        "one-pan"
+      ],
       "trDogfoodScore": 80,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -43257,7 +43898,11 @@
       "prepMinutes": 5,
       "cookMinutes": 12,
       "totalMinutes": 17,
-      "tags": ["quick", "spicy", "one-pan"],
+      "tags": [
+        "quick",
+        "spicy",
+        "one-pan"
+      ],
       "trDogfoodScore": 82,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -43405,7 +44050,11 @@
       "prepMinutes": 15,
       "cookMinutes": 15,
       "totalMinutes": 30,
-      "tags": ["quick", "spicy", "bake"],
+      "tags": [
+        "quick",
+        "spicy",
+        "bake"
+      ],
       "trDogfoodScore": 79,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -43585,7 +44234,10 @@
       "prepMinutes": 20,
       "cookMinutes": 20,
       "totalMinutes": 40,
-      "tags": ["spicy", "bulgur"],
+      "tags": [
+        "spicy",
+        "bulgur"
+      ],
       "trDogfoodScore": 85,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -43846,7 +44498,11 @@
       "prepMinutes": 15,
       "cookMinutes": 10,
       "totalMinutes": 25,
-      "tags": ["quick", "spicy", "bulgur"],
+      "tags": [
+        "quick",
+        "spicy",
+        "bulgur"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -44071,7 +44727,10 @@
       "prepMinutes": 10,
       "cookMinutes": 25,
       "totalMinutes": 35,
-      "tags": ["rice", "steam"],
+      "tags": [
+        "rice",
+        "steam"
+      ],
       "trDogfoodScore": 83,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -44231,7 +44890,10 @@
       "prepMinutes": 10,
       "cookMinutes": 20,
       "totalMinutes": 30,
-      "tags": ["quick", "bulgur"],
+      "tags": [
+        "quick",
+        "bulgur"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -44414,7 +45076,9 @@
       "prepMinutes": 15,
       "cookMinutes": 30,
       "totalMinutes": 45,
-      "tags": ["rice"],
+      "tags": [
+        "rice"
+      ],
       "trDogfoodScore": 80,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -44619,7 +45283,10 @@
       "prepMinutes": 20,
       "cookMinutes": 30,
       "totalMinutes": 50,
-      "tags": ["pasta", "bake"],
+      "tags": [
+        "pasta",
+        "bake"
+      ],
       "trDogfoodScore": 85,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -44812,7 +45479,11 @@
       "prepMinutes": 10,
       "cookMinutes": 20,
       "totalMinutes": 30,
-      "tags": ["quick", "pasta", "one-pan"],
+      "tags": [
+        "quick",
+        "pasta",
+        "one-pan"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -44995,7 +45666,12 @@
       "prepMinutes": 10,
       "cookMinutes": 15,
       "totalMinutes": 25,
-      "tags": ["quick", "spicy", "noodle", "one-pan"],
+      "tags": [
+        "quick",
+        "spicy",
+        "noodle",
+        "one-pan"
+      ],
       "trDogfoodScore": 78,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -45164,7 +45840,12 @@
       "prepMinutes": 15,
       "cookMinutes": 12,
       "totalMinutes": 27,
-      "tags": ["quick", "spicy", "bread", "fry"],
+      "tags": [
+        "quick",
+        "spicy",
+        "bread",
+        "fry"
+      ],
       "trDogfoodScore": 83,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -45350,7 +46031,10 @@
       "prepMinutes": 20,
       "cookMinutes": 35,
       "totalMinutes": 55,
-      "tags": ["bread", "bake"],
+      "tags": [
+        "bread",
+        "bake"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -45545,7 +46229,10 @@
       "prepMinutes": 20,
       "cookMinutes": 25,
       "totalMinutes": 45,
-      "tags": ["spicy", "stew"],
+      "tags": [
+        "spicy",
+        "stew"
+      ],
       "trDogfoodScore": 82,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -45726,7 +46413,13 @@
       "prepMinutes": 40,
       "cookMinutes": 50,
       "totalMinutes": 90,
-      "tags": ["slow", "spicy", "bulgur", "fry", "stuffed"],
+      "tags": [
+        "slow",
+        "spicy",
+        "bulgur",
+        "fry",
+        "stuffed"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -45948,7 +46641,10 @@
       "prepMinutes": 25,
       "cookMinutes": 30,
       "totalMinutes": 55,
-      "tags": ["bake", "stuffed"],
+      "tags": [
+        "bake",
+        "stuffed"
+      ],
       "trDogfoodScore": 79,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -46158,7 +46854,10 @@
       "prepMinutes": 25,
       "cookMinutes": 25,
       "totalMinutes": 50,
-      "tags": ["potato", "bake"],
+      "tags": [
+        "potato",
+        "bake"
+      ],
       "trDogfoodScore": 80,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -46363,7 +47062,9 @@
       "prepMinutes": 20,
       "cookMinutes": 55,
       "totalMinutes": 75,
-      "tags": ["bake"],
+      "tags": [
+        "bake"
+      ],
       "trDogfoodScore": 80,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -46540,7 +47241,9 @@
       "prepMinutes": 15,
       "cookMinutes": 15,
       "totalMinutes": 30,
-      "tags": ["quick"],
+      "tags": [
+        "quick"
+      ],
       "trDogfoodScore": 80,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -46726,7 +47429,10 @@
       "prepMinutes": 15,
       "cookMinutes": 15,
       "totalMinutes": 30,
-      "tags": ["quick", "fry"],
+      "tags": [
+        "quick",
+        "fry"
+      ],
       "trDogfoodScore": 81,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -46909,7 +47615,9 @@
       "prepMinutes": 15,
       "cookMinutes": 30,
       "totalMinutes": 45,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 79,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -47090,7 +47798,10 @@
       "prepMinutes": 25,
       "cookMinutes": 120,
       "totalMinutes": 145,
-      "tags": ["slow", "stew"],
+      "tags": [
+        "slow",
+        "stew"
+      ],
       "trDogfoodScore": 82,
       "hardIngredientPenalty": 1,
       "nutritionPerServing": {
@@ -47264,7 +47975,12 @@
       "prepMinutes": 20,
       "cookMinutes": 70,
       "totalMinutes": 90,
-      "tags": ["slow", "spicy", "rice", "stew"],
+      "tags": [
+        "slow",
+        "spicy",
+        "rice",
+        "stew"
+      ],
       "trDogfoodScore": 86,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -47438,7 +48154,9 @@
       "prepMinutes": 25,
       "cookMinutes": 30,
       "totalMinutes": 55,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -47624,7 +48342,10 @@
       "prepMinutes": 20,
       "cookMinutes": 30,
       "totalMinutes": 50,
-      "tags": ["rice", "stew"],
+      "tags": [
+        "rice",
+        "stew"
+      ],
       "trDogfoodScore": 83,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -47824,7 +48545,10 @@
       "prepMinutes": 10,
       "cookMinutes": 25,
       "totalMinutes": 35,
-      "tags": ["rice", "stew"],
+      "tags": [
+        "rice",
+        "stew"
+      ],
       "trDogfoodScore": 80,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -47995,7 +48719,10 @@
       "prepMinutes": 10,
       "cookMinutes": 25,
       "totalMinutes": 35,
-      "tags": ["potato", "stew"],
+      "tags": [
+        "potato",
+        "stew"
+      ],
       "trDogfoodScore": 80,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -48178,7 +48905,10 @@
       "prepMinutes": 10,
       "cookMinutes": 25,
       "totalMinutes": 35,
-      "tags": ["rice", "stew"],
+      "tags": [
+        "rice",
+        "stew"
+      ],
       "trDogfoodScore": 79,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -48350,7 +49080,10 @@
       "prepMinutes": 15,
       "cookMinutes": 30,
       "totalMinutes": 45,
-      "tags": ["potato", "stew"],
+      "tags": [
+        "potato",
+        "stew"
+      ],
       "trDogfoodScore": 80,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -48522,7 +49255,9 @@
       "prepMinutes": 15,
       "cookMinutes": 25,
       "totalMinutes": 40,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 82,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -48718,7 +49453,10 @@
       "prepMinutes": 20,
       "cookMinutes": 25,
       "totalMinutes": 45,
-      "tags": ["potato", "stew"],
+      "tags": [
+        "potato",
+        "stew"
+      ],
       "trDogfoodScore": 81,
       "hardIngredientPenalty": 1,
       "nutritionPerServing": {
@@ -48890,7 +49628,9 @@
       "prepMinutes": 15,
       "cookMinutes": 40,
       "totalMinutes": 55,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 83,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -49062,7 +49802,9 @@
       "prepMinutes": 10,
       "cookMinutes": 40,
       "totalMinutes": 50,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 80,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -49209,7 +49951,10 @@
       "prepMinutes": 10,
       "cookMinutes": 20,
       "totalMinutes": 30,
-      "tags": ["quick", "noodle"],
+      "tags": [
+        "quick",
+        "noodle"
+      ],
       "trDogfoodScore": 81,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -49368,7 +50113,10 @@
       "prepMinutes": 10,
       "cookMinutes": 25,
       "totalMinutes": 35,
-      "tags": ["pasta", "stew"],
+      "tags": [
+        "pasta",
+        "stew"
+      ],
       "trDogfoodScore": 80,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -49544,7 +50292,10 @@
       "prepMinutes": 10,
       "cookMinutes": 30,
       "totalMinutes": 40,
-      "tags": ["rice", "stew"],
+      "tags": [
+        "rice",
+        "stew"
+      ],
       "trDogfoodScore": 82,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -49730,7 +50481,11 @@
       "prepMinutes": 25,
       "cookMinutes": 30,
       "totalMinutes": 55,
-      "tags": ["spicy", "bulgur", "stew"],
+      "tags": [
+        "spicy",
+        "bulgur",
+        "stew"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -49923,7 +50678,10 @@
       "prepMinutes": 20,
       "cookMinutes": 15,
       "totalMinutes": 35,
-      "tags": ["bread", "grill"],
+      "tags": [
+        "bread",
+        "grill"
+      ],
       "trDogfoodScore": 85,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -50068,7 +50826,10 @@
       "prepMinutes": 20,
       "cookMinutes": 15,
       "totalMinutes": 35,
-      "tags": ["bread", "grill"],
+      "tags": [
+        "bread",
+        "grill"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -50242,7 +51003,10 @@
       "prepMinutes": 20,
       "cookMinutes": 30,
       "totalMinutes": 50,
-      "tags": ["bread", "stew"],
+      "tags": [
+        "bread",
+        "stew"
+      ],
       "trDogfoodScore": 85,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -50440,7 +51204,10 @@
       "prepMinutes": 20,
       "cookMinutes": 35,
       "totalMinutes": 55,
-      "tags": ["bread", "stew"],
+      "tags": [
+        "bread",
+        "stew"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -50626,7 +51393,11 @@
       "prepMinutes": 25,
       "cookMinutes": 30,
       "totalMinutes": 55,
-      "tags": ["bulgur", "grill", "stew"],
+      "tags": [
+        "bulgur",
+        "grill",
+        "stew"
+      ],
       "trDogfoodScore": 83,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -50812,7 +51583,9 @@
       "prepMinutes": 20,
       "cookMinutes": 25,
       "totalMinutes": 45,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -50995,7 +51768,9 @@
       "prepMinutes": 20,
       "cookMinutes": 15,
       "totalMinutes": 35,
-      "tags": ["grill"],
+      "tags": [
+        "grill"
+      ],
       "trDogfoodScore": 85,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -51164,7 +51939,10 @@
       "prepMinutes": 25,
       "cookMinutes": 20,
       "totalMinutes": 45,
-      "tags": ["bread", "grill"],
+      "tags": [
+        "bread",
+        "grill"
+      ],
       "trDogfoodScore": 85,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -51350,7 +52128,12 @@
       "prepMinutes": 25,
       "cookMinutes": 25,
       "totalMinutes": 50,
-      "tags": ["spicy", "potato", "grill", "fry"],
+      "tags": [
+        "spicy",
+        "potato",
+        "grill",
+        "fry"
+      ],
       "trDogfoodScore": 85,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -51524,7 +52307,11 @@
       "prepMinutes": 10,
       "cookMinutes": 15,
       "totalMinutes": 25,
-      "tags": ["quick", "bread", "grill"],
+      "tags": [
+        "quick",
+        "bread",
+        "grill"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -51683,7 +52470,10 @@
       "prepMinutes": 20,
       "cookMinutes": 100,
       "totalMinutes": 120,
-      "tags": ["slow", "bake"],
+      "tags": [
+        "slow",
+        "bake"
+      ],
       "trDogfoodScore": 86,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -51871,7 +52661,10 @@
       "prepMinutes": 20,
       "cookMinutes": 80,
       "totalMinutes": 100,
-      "tags": ["slow", "stew"],
+      "tags": [
+        "slow",
+        "stew"
+      ],
       "trDogfoodScore": 85,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -52030,7 +52823,9 @@
       "prepMinutes": 15,
       "cookMinutes": 40,
       "totalMinutes": 55,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -52201,7 +52996,10 @@
       "prepMinutes": 15,
       "cookMinutes": 45,
       "totalMinutes": 60,
-      "tags": ["potato", "stew"],
+      "tags": [
+        "potato",
+        "stew"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -52377,7 +53175,9 @@
       "prepMinutes": 15,
       "cookMinutes": 40,
       "totalMinutes": 55,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 82,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -52548,7 +53348,9 @@
       "prepMinutes": 20,
       "cookMinutes": 45,
       "totalMinutes": 65,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 82,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -52736,7 +53538,9 @@
       "prepMinutes": 15,
       "cookMinutes": 40,
       "totalMinutes": 55,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 82,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -52907,7 +53711,9 @@
       "prepMinutes": 20,
       "cookMinutes": 40,
       "totalMinutes": 60,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 81,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -53078,7 +53884,9 @@
       "prepMinutes": 20,
       "cookMinutes": 40,
       "totalMinutes": 60,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 83,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -53247,7 +54055,11 @@
       "prepMinutes": 30,
       "cookMinutes": 45,
       "totalMinutes": 75,
-      "tags": ["rice", "stew", "stuffed"],
+      "tags": [
+        "rice",
+        "stew",
+        "stuffed"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -53442,7 +54254,11 @@
       "prepMinutes": 25,
       "cookMinutes": 40,
       "totalMinutes": 65,
-      "tags": ["rice", "stew", "stuffed"],
+      "tags": [
+        "rice",
+        "stew",
+        "stuffed"
+      ],
       "trDogfoodScore": 83,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -53613,7 +54429,11 @@
       "prepMinutes": 35,
       "cookMinutes": 40,
       "totalMinutes": 75,
-      "tags": ["rice", "stew", "stuffed"],
+      "tags": [
+        "rice",
+        "stew",
+        "stuffed"
+      ],
       "trDogfoodScore": 82,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -53801,7 +54621,11 @@
       "prepMinutes": 30,
       "cookMinutes": 50,
       "totalMinutes": 80,
-      "tags": ["rice", "stew", "stuffed"],
+      "tags": [
+        "rice",
+        "stew",
+        "stuffed"
+      ],
       "trDogfoodScore": 83,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -53987,7 +54811,10 @@
       "prepMinutes": 20,
       "cookMinutes": 40,
       "totalMinutes": 60,
-      "tags": ["bread", "bake"],
+      "tags": [
+        "bread",
+        "bake"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -54158,7 +54985,10 @@
       "prepMinutes": 15,
       "cookMinutes": 90,
       "totalMinutes": 105,
-      "tags": ["slow", "bake"],
+      "tags": [
+        "slow",
+        "bake"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -54329,7 +55159,11 @@
       "prepMinutes": 15,
       "cookMinutes": 25,
       "totalMinutes": 40,
-      "tags": ["spicy", "one-pan", "fry"],
+      "tags": [
+        "spicy",
+        "one-pan",
+        "fry"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -54498,7 +55332,10 @@
       "prepMinutes": 25,
       "cookMinutes": 35,
       "totalMinutes": 60,
-      "tags": ["fry", "bake"],
+      "tags": [
+        "fry",
+        "bake"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -54679,7 +55516,10 @@
       "prepMinutes": 15,
       "cookMinutes": 10,
       "totalMinutes": 25,
-      "tags": ["quick", "fry"],
+      "tags": [
+        "quick",
+        "fry"
+      ],
       "trDogfoodScore": 83,
       "hardIngredientPenalty": 1,
       "nutritionPerServing": {
@@ -54855,7 +55695,10 @@
       "prepMinutes": 15,
       "cookMinutes": 50,
       "totalMinutes": 65,
-      "tags": ["potato", "bake"],
+      "tags": [
+        "potato",
+        "bake"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -55026,7 +55869,9 @@
       "prepMinutes": 15,
       "cookMinutes": 40,
       "totalMinutes": 55,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 83,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -55197,7 +56042,9 @@
       "prepMinutes": 15,
       "cookMinutes": 35,
       "totalMinutes": 50,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 82,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -55368,7 +56215,10 @@
       "prepMinutes": 15,
       "cookMinutes": 35,
       "totalMinutes": 50,
-      "tags": ["potato", "curry"],
+      "tags": [
+        "potato",
+        "curry"
+      ],
       "trDogfoodScore": 82,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -55551,7 +56401,9 @@
       "prepMinutes": 20,
       "cookMinutes": 45,
       "totalMinutes": 65,
-      "tags": ["bake"],
+      "tags": [
+        "bake"
+      ],
       "trDogfoodScore": 83,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -55722,7 +56574,10 @@
       "prepMinutes": 10,
       "cookMinutes": 15,
       "totalMinutes": 25,
-      "tags": ["quick", "fry"],
+      "tags": [
+        "quick",
+        "fry"
+      ],
       "trDogfoodScore": 80,
       "hardIngredientPenalty": 1,
       "nutritionPerServing": {
@@ -55881,7 +56736,9 @@
       "prepMinutes": 20,
       "cookMinutes": 50,
       "totalMinutes": 70,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 82,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -56040,7 +56897,9 @@
       "prepMinutes": 15,
       "cookMinutes": 30,
       "totalMinutes": 45,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 83,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -56213,7 +57072,9 @@
       "prepMinutes": 20,
       "cookMinutes": 30,
       "totalMinutes": 50,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 80,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -56391,7 +57252,9 @@
       "prepMinutes": 20,
       "cookMinutes": 35,
       "totalMinutes": 55,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 81,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -56581,7 +57444,9 @@
       "prepMinutes": 10,
       "cookMinutes": 25,
       "totalMinutes": 35,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 79,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -56741,7 +57606,11 @@
       "prepMinutes": 25,
       "cookMinutes": 40,
       "totalMinutes": 65,
-      "tags": ["rice", "stew", "stuffed"],
+      "tags": [
+        "rice",
+        "stew",
+        "stuffed"
+      ],
       "trDogfoodScore": 82,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -56949,7 +57818,11 @@
       "prepMinutes": 25,
       "cookMinutes": 35,
       "totalMinutes": 60,
-      "tags": ["rice", "stew", "stuffed"],
+      "tags": [
+        "rice",
+        "stew",
+        "stuffed"
+      ],
       "trDogfoodScore": 81,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -57145,7 +58018,11 @@
       "prepMinutes": 25,
       "cookMinutes": 40,
       "totalMinutes": 65,
-      "tags": ["rice", "stew", "stuffed"],
+      "tags": [
+        "rice",
+        "stew",
+        "stuffed"
+      ],
       "trDogfoodScore": 82,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -57342,7 +58219,9 @@
       "prepMinutes": 10,
       "cookMinutes": 25,
       "totalMinutes": 35,
-      "tags": ["stew"],
+      "tags": [
+        "stew"
+      ],
       "trDogfoodScore": 78,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -57490,7 +58369,10 @@
       "prepMinutes": 10,
       "cookMinutes": 15,
       "totalMinutes": 25,
-      "tags": ["quick", "one-pan"],
+      "tags": [
+        "quick",
+        "one-pan"
+      ],
       "trDogfoodScore": 80,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -57638,7 +58520,10 @@
       "prepMinutes": 10,
       "cookMinutes": 15,
       "totalMinutes": 25,
-      "tags": ["quick", "cold"],
+      "tags": [
+        "quick",
+        "cold"
+      ],
       "trDogfoodScore": 78,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -57787,7 +58672,10 @@
       "prepMinutes": 10,
       "cookMinutes": 20,
       "totalMinutes": 30,
-      "tags": ["quick", "grill"],
+      "tags": [
+        "quick",
+        "grill"
+      ],
       "trDogfoodScore": 80,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -57948,7 +58836,10 @@
       "prepMinutes": 15,
       "cookMinutes": 0,
       "totalMinutes": 15,
-      "tags": ["quick", "cold"],
+      "tags": [
+        "quick",
+        "cold"
+      ],
       "trDogfoodScore": 80,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -58126,7 +59017,11 @@
       "prepMinutes": 20,
       "cookMinutes": 0,
       "totalMinutes": 20,
-      "tags": ["quick", "spicy", "cold"],
+      "tags": [
+        "quick",
+        "spicy",
+        "cold"
+      ],
       "trDogfoodScore": 81,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -58298,7 +59193,10 @@
       "prepMinutes": 10,
       "cookMinutes": 0,
       "totalMinutes": 10,
-      "tags": ["quick", "cold"],
+      "tags": [
+        "quick",
+        "cold"
+      ],
       "trDogfoodScore": 80,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -58463,7 +59361,10 @@
       "prepMinutes": 10,
       "cookMinutes": 0,
       "totalMinutes": 10,
-      "tags": ["quick", "cold"],
+      "tags": [
+        "quick",
+        "cold"
+      ],
       "trDogfoodScore": 78,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -58616,7 +59517,12 @@
       "prepMinutes": 20,
       "cookMinutes": 0,
       "totalMinutes": 20,
-      "tags": ["quick", "spicy", "cold", "bread"],
+      "tags": [
+        "quick",
+        "spicy",
+        "cold",
+        "bread"
+      ],
       "trDogfoodScore": 80,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -58817,7 +59723,11 @@
       "prepMinutes": 10,
       "cookMinutes": 5,
       "totalMinutes": 15,
-      "tags": ["quick", "spicy", "cold"],
+      "tags": [
+        "quick",
+        "spicy",
+        "cold"
+      ],
       "trDogfoodScore": 78,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -58954,7 +59864,10 @@
       "prepMinutes": 15,
       "cookMinutes": 20,
       "totalMinutes": 35,
-      "tags": ["cold", "potato"],
+      "tags": [
+        "cold",
+        "potato"
+      ],
       "trDogfoodScore": 79,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -59120,7 +60033,10 @@
       "prepMinutes": 15,
       "cookMinutes": 0,
       "totalMinutes": 15,
-      "tags": ["quick", "cold"],
+      "tags": [
+        "quick",
+        "cold"
+      ],
       "trDogfoodScore": 78,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -59279,7 +60195,10 @@
       "prepMinutes": 25,
       "cookMinutes": 35,
       "totalMinutes": 60,
-      "tags": ["bake", "pie"],
+      "tags": [
+        "bake",
+        "pie"
+      ],
       "trDogfoodScore": 82,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -59443,7 +60362,11 @@
       "prepMinutes": 30,
       "cookMinutes": 35,
       "totalMinutes": 65,
-      "tags": ["potato", "bake", "pie"],
+      "tags": [
+        "potato",
+        "bake",
+        "pie"
+      ],
       "trDogfoodScore": 81,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -59612,7 +60535,10 @@
       "prepMinutes": 40,
       "cookMinutes": 20,
       "totalMinutes": 60,
-      "tags": ["bread", "fry"],
+      "tags": [
+        "bread",
+        "fry"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -59769,7 +60695,10 @@
       "prepMinutes": 30,
       "cookMinutes": 35,
       "totalMinutes": 65,
-      "tags": ["bake", "pie"],
+      "tags": [
+        "bake",
+        "pie"
+      ],
       "trDogfoodScore": 83,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -59940,7 +60869,10 @@
       "prepMinutes": 30,
       "cookMinutes": 30,
       "totalMinutes": 60,
-      "tags": ["bake", "pie"],
+      "tags": [
+        "bake",
+        "pie"
+      ],
       "trDogfoodScore": 81,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -60087,7 +61019,10 @@
       "prepMinutes": 30,
       "cookMinutes": 20,
       "totalMinutes": 50,
-      "tags": ["bread", "one-pan"],
+      "tags": [
+        "bread",
+        "one-pan"
+      ],
       "trDogfoodScore": 82,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -60246,7 +61181,10 @@
       "prepMinutes": 25,
       "cookMinutes": 15,
       "totalMinutes": 40,
-      "tags": ["bread", "one-pan"],
+      "tags": [
+        "bread",
+        "one-pan"
+      ],
       "trDogfoodScore": 81,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -60381,7 +61319,10 @@
       "prepMinutes": 25,
       "cookMinutes": 15,
       "totalMinutes": 40,
-      "tags": ["bread", "one-pan"],
+      "tags": [
+        "bread",
+        "one-pan"
+      ],
       "trDogfoodScore": 80,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -60555,7 +61496,10 @@
       "prepMinutes": 30,
       "cookMinutes": 20,
       "totalMinutes": 50,
-      "tags": ["bread", "bake"],
+      "tags": [
+        "bread",
+        "bake"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -60755,7 +61699,10 @@
       "prepMinutes": 30,
       "cookMinutes": 20,
       "totalMinutes": 50,
-      "tags": ["bread", "bake"],
+      "tags": [
+        "bread",
+        "bake"
+      ],
       "trDogfoodScore": 83,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -60926,7 +61873,10 @@
       "prepMinutes": 25,
       "cookMinutes": 20,
       "totalMinutes": 45,
-      "tags": ["bread", "bake"],
+      "tags": [
+        "bread",
+        "bake"
+      ],
       "trDogfoodScore": 82,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -61088,7 +62038,10 @@
       "prepMinutes": 30,
       "cookMinutes": 20,
       "totalMinutes": 50,
-      "tags": ["bread", "bake"],
+      "tags": [
+        "bread",
+        "bake"
+      ],
       "trDogfoodScore": 84,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -61272,7 +62225,10 @@
       "prepMinutes": 15,
       "cookMinutes": 15,
       "totalMinutes": 30,
-      "tags": ["quick", "grill"],
+      "tags": [
+        "quick",
+        "grill"
+      ],
       "trDogfoodScore": 83,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -61431,7 +62387,11 @@
       "prepMinutes": 40,
       "cookMinutes": 30,
       "totalMinutes": 70,
-      "tags": ["rice", "bake", "stuffed"],
+      "tags": [
+        "rice",
+        "bake",
+        "stuffed"
+      ],
       "trDogfoodScore": 82,
       "hardIngredientPenalty": 1,
       "nutritionPerServing": {
@@ -61615,7 +62575,10 @@
       "prepMinutes": 10,
       "cookMinutes": 15,
       "totalMinutes": 25,
-      "tags": ["quick", "grill"],
+      "tags": [
+        "quick",
+        "grill"
+      ],
       "trDogfoodScore": 83,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -61762,7 +62725,10 @@
       "prepMinutes": 15,
       "cookMinutes": 10,
       "totalMinutes": 25,
-      "tags": ["quick", "fry"],
+      "tags": [
+        "quick",
+        "fry"
+      ],
       "trDogfoodScore": 82,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -61914,7 +62880,10 @@
       "prepMinutes": 20,
       "cookMinutes": 15,
       "totalMinutes": 35,
-      "tags": ["potato", "fry"],
+      "tags": [
+        "potato",
+        "fry"
+      ],
       "trDogfoodScore": 81,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -62098,7 +63067,10 @@
       "prepMinutes": 25,
       "cookMinutes": 40,
       "totalMinutes": 65,
-      "tags": ["bread", "bake"],
+      "tags": [
+        "bread",
+        "bake"
+      ],
       "trDogfoodScore": 82,
       "hardIngredientPenalty": 1,
       "nutritionPerServing": {
@@ -62257,7 +63229,9 @@
       "prepMinutes": 25,
       "cookMinutes": 10,
       "totalMinutes": 35,
-      "tags": ["fry"],
+      "tags": [
+        "fry"
+      ],
       "trDogfoodScore": 80,
       "hardIngredientPenalty": 1,
       "nutritionPerServing": {
@@ -62410,7 +63384,10 @@
       "prepMinutes": 10,
       "cookMinutes": 15,
       "totalMinutes": 25,
-      "tags": ["quick", "grill"],
+      "tags": [
+        "quick",
+        "grill"
+      ],
       "trDogfoodScore": 82,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -62558,7 +63535,10 @@
       "prepMinutes": 5,
       "cookMinutes": 20,
       "totalMinutes": 25,
-      "tags": ["quick", "rice"],
+      "tags": [
+        "quick",
+        "rice"
+      ],
       "trDogfoodScore": 80,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -62681,7 +63661,10 @@
       "prepMinutes": 5,
       "cookMinutes": 20,
       "totalMinutes": 25,
-      "tags": ["quick", "rice"],
+      "tags": [
+        "quick",
+        "rice"
+      ],
       "trDogfoodScore": 81,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -62816,7 +63799,10 @@
       "prepMinutes": 5,
       "cookMinutes": 20,
       "totalMinutes": 25,
-      "tags": ["quick", "bulgur"],
+      "tags": [
+        "quick",
+        "bulgur"
+      ],
       "trDogfoodScore": 80,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -62964,7 +63950,9 @@
       "prepMinutes": 10,
       "cookMinutes": 30,
       "totalMinutes": 40,
-      "tags": ["bulgur"],
+      "tags": [
+        "bulgur"
+      ],
       "trDogfoodScore": 82,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -63141,7 +64129,10 @@
       "prepMinutes": 10,
       "cookMinutes": 20,
       "totalMinutes": 30,
-      "tags": ["quick", "rice"],
+      "tags": [
+        "quick",
+        "rice"
+      ],
       "trDogfoodScore": 81,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -63288,7 +64279,11 @@
       "prepMinutes": 25,
       "cookMinutes": 70,
       "totalMinutes": 95,
-      "tags": ["slow", "rice", "stew"],
+      "tags": [
+        "slow",
+        "rice",
+        "stew"
+      ],
       "trDogfoodScore": 86,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -63469,7 +64464,11 @@
       "prepMinutes": 40,
       "cookMinutes": 50,
       "totalMinutes": 90,
-      "tags": ["slow", "rice", "bake"],
+      "tags": [
+        "slow",
+        "rice",
+        "bake"
+      ],
       "trDogfoodScore": 85,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -63681,7 +64680,10 @@
       "prepMinutes": 35,
       "cookMinutes": 20,
       "totalMinutes": 55,
-      "tags": ["dumpling", "potato"],
+      "tags": [
+        "dumpling",
+        "potato"
+      ],
       "trDogfoodScore": 82,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -63864,7 +64866,10 @@
       "prepMinutes": 35,
       "cookMinutes": 15,
       "totalMinutes": 50,
-      "tags": ["dumpling", "potato"],
+      "tags": [
+        "dumpling",
+        "potato"
+      ],
       "trDogfoodScore": 81,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {
@@ -64036,7 +65041,9 @@
       "prepMinutes": 10,
       "cookMinutes": 10,
       "totalMinutes": 20,
-      "tags": ["quick"],
+      "tags": [
+        "quick"
+      ],
       "trDogfoodScore": 83,
       "hardIngredientPenalty": 0,
       "nutritionPerServing": {

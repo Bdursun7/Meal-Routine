@@ -16,7 +16,7 @@ struct RecipePhotoView: View {
     private enum Phase: Equatable {
         case loading
         case shown
-        /// Catalog has no HTTPS photo URL.
+        /// Catalog has no bundled, remote, or local photo.
         case missing
         /// A URL exists, but the file is not cached and could not be fetched or decoded.
         case failed
@@ -66,9 +66,8 @@ struct RecipePhotoView: View {
         self.loadsPhoto = loadsPhoto
         self.localImagePath = localImagePath
         _isPhotoShown = isPhotoShown
-        let hasRemotePhoto = RecipePhoto.remoteURL(from: urlString) != nil
-        let hasLocalPhoto = !localImagePath.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        _phase = State(initialValue: (hasRemotePhoto || hasLocalPhoto) ? .loading : .missing)
+        let hasPhoto = RecipePhoto.hasCardPhoto(urlString: urlString, localImagePath: localImagePath)
+        _phase = State(initialValue: hasPhoto ? .loading : .missing)
     }
 
     var body: some View {
@@ -162,9 +161,8 @@ struct RecipePhotoView: View {
         imageToken = 0
         decodedForMaxPixel = 0
         if isPhotoShown { isPhotoShown = false }
-        let hasRemotePhoto = RecipePhoto.remoteURL(from: urlString) != nil
-        let hasLocalPhoto = !localImagePath.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        let next: Phase = (hasRemotePhoto || hasLocalPhoto) ? .loading : .missing
+        let hasPhoto = RecipePhoto.hasCardPhoto(urlString: urlString, localImagePath: localImagePath)
+        let next: Phase = hasPhoto ? .loading : .missing
         if phase != next { phase = next }
     }
 
@@ -412,6 +410,11 @@ struct RecipePhotoView: View {
 
     private func load() async {
         let pixelBudget = fetchMaxPixel
+        if let bundleURL = RecipePhoto.bundledPhotoURL(from: urlString) {
+            let data = try? Data(contentsOf: bundleURL)
+            await adoptDecoded(data, pixelBudget: pixelBudget, remoteURL: nil)
+            return
+        }
         if RecipePhoto.remoteURL(from: urlString) == nil, let local = localBitmap() {
             adopt(local, pixelBudget: pixelBudget)
             return
@@ -440,6 +443,22 @@ struct RecipePhotoView: View {
                 remoteURL: RecipePhoto.renditionURL(for: remoteURL, role: displayRole),
                 directory: RecipePhotoDiskCache.defaultDirectory()
             )
+            phase = .failed
+            return
+        }
+        adopt(decoded, pixelBudget: pixelBudget)
+    }
+
+    private func adoptDecoded(_ data: Data?, pixelBudget: Int, remoteURL: URL?) async {
+        guard !Task.isCancelled else { return }
+        guard let data else {
+            phase = .failed
+            return
+        }
+        let decoded = await RecipePhotoDecodeGate.shared.image(from: data, maxPixel: CGFloat(pixelBudget))
+        guard !Task.isCancelled else { return }
+        guard pixelBudget == fetchMaxPixel else { return }
+        guard let decoded, decoded.size.width > 0, decoded.size.height > 0 else {
             phase = .failed
             return
         }
@@ -485,21 +504,23 @@ struct RecipePhotoView: View {
     }
 }
 
-/// Photo credit from the catalog fields only. Hidden when both author and license are empty.
+/// Photo credit from the catalog fields only. Hidden when there is nothing to show.
+/// Bundled MealRoutine plates use the fixed `Görsel: MealRoutine` line.
 struct RecipePhotoCreditText: View {
     enum Style {
-        /// Full author and license, wrapping. Used under the detail hero.
+        /// Full credit, wrapping. Used under the detail hero.
         case full
-        /// One line for the author and one for the license. Used next to a thumbnail.
+        /// Compact lines next to a thumbnail.
         case compact
     }
 
+    var urlString: String = ""
     var author: String
     var license: String
     var style: Style
 
     var body: some View {
-        if let credit = RecipePhoto.creditLine(author: author, license: license) {
+        if let credit = RecipePhoto.visibleCredit(urlString: urlString, author: author, license: license) {
             creditBody(credit)
         }
     }
@@ -508,35 +529,19 @@ struct RecipePhotoCreditText: View {
     private func creditBody(_ credit: String) -> some View {
         switch style {
         case .full:
-            Text("Fotoğraf: \(credit)")
+            Text(credit)
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .textSelection(.enabled)
                 .fixedSize(horizontal: false, vertical: true)
-                .accessibilityLabel("Fotoğraf: \(credit)")
+                .accessibilityLabel(credit)
         case .compact:
-            VStack(alignment: .leading, spacing: 0) {
-                if !trimmed(author).isEmpty {
-                    Text("Fotoğraf: \(trimmed(author))")
-                        .lineLimit(1)
-                    if !trimmed(license).isEmpty {
-                        Text(trimmed(license))
-                            .lineLimit(1)
-                    }
-                } else {
-                    Text("Fotoğraf: \(trimmed(license))")
-                        .lineLimit(1)
-                }
-            }
-            .font(.caption)
-            .foregroundStyle(.secondary)
-            .accessibilityElement(children: .combine)
-            .accessibilityLabel("Fotoğraf: \(credit)")
+            Text(credit)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .lineLimit(2)
+                .accessibilityLabel(credit)
         }
-    }
-
-    private func trimmed(_ value: String) -> String {
-        value.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 }
 

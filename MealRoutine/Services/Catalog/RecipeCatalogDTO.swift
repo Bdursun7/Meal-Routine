@@ -101,6 +101,8 @@ struct StepDTO: Decodable, Sendable {
 
 struct PhotoDTO: Decodable, Sendable {
     var url: String?
+    /// Filename in `MealRoutine/Recipes/Photos`, e.g. `menemen.jpg`. Wins over `url`.
+    var bundle: String?
     var author: String?
     var license: String?
 }

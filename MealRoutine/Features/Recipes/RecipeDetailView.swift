@@ -883,8 +883,8 @@ struct RecipeDetailView: View {
 
     private func heroCredit(_ recipe: Recipe) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            if isHeroPhotoShown, let credit = RecipePhoto.creditLine(author: recipe.photoAuthor, license: recipe.photoLicense) {
-                Text("Fotoğraf: \(credit)")
+            if isHeroPhotoShown, let credit = RecipePhoto.visibleCredit(urlString: recipe.photoURL, author: recipe.photoAuthor, license: recipe.photoLicense) {
+                Text(credit)
             }
             Text(Attribution.recipeLine(provider: recipe.sourceProvider, attribution: recipe.sourceAttribution))
         }

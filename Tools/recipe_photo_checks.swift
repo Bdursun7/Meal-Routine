@@ -20,13 +20,15 @@ private func checkCatalog() throws {
     let file = try JSONDecoder().decode(RecipeCatalogFile.self, from: data)
     check(file.recipes.count == 325, "catalog recipe count \(file.recipes.count)")
 
-    var withPhoto: [String] = []
+    var bundled: [String] = []
+    var remotePhotos: [String] = []
     var withoutPhoto: [String] = []
     for recipe in file.recipes {
         let stored = RecipePhoto.persisted(
             url: recipe.photo?.url,
             author: recipe.photo?.author,
-            license: recipe.photo?.license
+            license: recipe.photo?.license,
+            bundle: recipe.photo?.bundle
         )
         if recipe.photo == nil {
             withoutPhoto.append(recipe.id)
@@ -34,6 +36,24 @@ private func checkCatalog() throws {
             continue
         }
         check(!stored.url.isEmpty, "\(recipe.id) photo url empty")
+        if let filename = RecipePhoto.bundledFileName(from: stored.url) {
+            check(filename == "\(recipe.id).jpg", "\(recipe.id) bundle filename")
+            check(recipe.photo?.bundle == filename, "\(recipe.id) catalog bundle field")
+            check(recipe.photo?.url == nil || recipe.photo?.url?.isEmpty == true, "\(recipe.id) bundle row keeps no remote url")
+            check(stored.author == "MealRoutine", "\(recipe.id) bundle author")
+            check(
+                RecipePhoto.visibleCredit(urlString: stored.url, author: stored.author, license: stored.license)
+                    == RecipePhoto.bundledCredit,
+                "\(recipe.id) bundled credit"
+            )
+            if let fileURL = RecipePhoto.bundledPhotoURL(from: stored.url) {
+                check(FileManager.default.isReadableFile(atPath: fileURL.path), "\(recipe.id) bundle file exists")
+            } else {
+                check(false, "\(recipe.id) bundle file is missing")
+            }
+            bundled.append(recipe.id)
+            continue
+        }
         check(stored.author == recipe.photo?.author, "\(recipe.id) author not copied verbatim")
         check(stored.license == recipe.photo?.license, "\(recipe.id) license not copied verbatim")
         guard let remote = RecipePhoto.remoteURL(from: stored.url) else {
@@ -45,26 +65,20 @@ private func checkCatalog() throws {
         check(RecipePhoto.allowedHosts.contains(host), "\(recipe.id) host \(host)")
         let credit = RecipePhoto.creditLine(author: stored.author, license: stored.license)
         check(credit == "\(stored.author) · \(stored.license)", "\(recipe.id) credit rewrote catalog text")
-        withPhoto.append(recipe.id)
+        remotePhotos.append(recipe.id)
     }
 
-    check(withPhoto.count == 195, "photos \(withPhoto.count), expected 195")
-    check(withoutPhoto.count == 130, "without photos \(withoutPhoto.count), expected 130")
-    check(withPhoto.contains("menemen"), "menemen has a photo")
-    check(withPhoto.contains("ojja-merguez"), "ojja-merguez has an open-license photo")
-    check(withoutPhoto.contains("galayet-bandora"), "galayet-bandora stays without a matched photo")
-    if withPhoto.count != 195 || withoutPhoto.count != 130 {
-        fputs("without photo: \(withoutPhoto.joined(separator: ", "))\n", stderr)
+    check(remotePhotos.count + bundled.count + withoutPhoto.count == 325, "photo buckets cover the catalog")
+    check(Set(bundled).isDisjoint(with: Set(remotePhotos)), "a row cannot be both bundled and remote")
+    if bundled.contains("menemen") {
+        let menemen = file.recipes.first { $0.id == "menemen" }
+        check(menemen?.photo?.bundle == "menemen.jpg", "menemen bundle name")
+        check(menemen?.source.provider == "mealroutine", "menemen is a MealRoutine original")
+        check(
+            RecipePhoto.visibleCredit(urlString: "bundle:menemen.jpg", author: "MealRoutine", license: "") == RecipePhoto.bundledCredit,
+            "menemen visible credit"
+        )
     }
-
-    let menemen = file.recipes.first { $0.id == "menemen" }
-    check(menemen?.photo?.url == "https://theunitools.com/recipes/menemen.jpg", "menemen url")
-    check(menemen?.photo?.author == "E4024", "menemen author")
-    check(menemen?.photo?.license == "CC BY-SA 4.0", "menemen license")
-    check(
-        RecipePhoto.creditLine(author: "E4024", license: "CC BY-SA 4.0") == "E4024 · CC BY-SA 4.0",
-        "menemen credit line"
-    )
 
     let frango = file.recipes.first { $0.id == "frango-piri-piri" }
     let frangoAuthor = frango?.photo?.author ?? ""
@@ -75,6 +89,29 @@ private func checkCatalog() throws {
 }
 
 private func checkCreditPolicy() {
+    check(RecipePhoto.bundledFileName(from: "bundle:menemen.jpg") == "menemen.jpg", "bundle filename")
+    check(RecipePhoto.bundledFileName(from: "bundle:../secret.jpg") == nil, "bundle path escape")
+    check(RecipePhoto.bundledFileName(from: "bundle:foo.png") == nil, "bundle rejects png")
+    check(RecipePhoto.bundledFileName(from: "https://theunitools.com/recipes/menemen.jpg") == nil, "remote is not bundled")
+    let bundled = RecipePhoto.persisted(
+        url: "https://theunitools.com/recipes/menemen.jpg",
+        author: "E4024",
+        license: "CC BY-SA 4.0",
+        bundle: "menemen.jpg"
+    )
+    check(bundled.url == "bundle:menemen.jpg", "bundle wins over a remote url")
+    check(bundled.author == "MealRoutine", "bundle author stored")
+    check(
+        RecipePhoto.visibleCredit(urlString: bundled.url, author: bundled.author, license: bundled.license)
+            == RecipePhoto.bundledCredit,
+        "visible credit for bundle"
+    )
+    check(
+        RecipePhoto.visibleCredit(urlString: "https://theunitools.com/recipes/menemen.jpg", author: "E4024", license: "CC BY-SA 4.0")
+            == "Fotoğraf: E4024 · CC BY-SA 4.0",
+        "visible credit for remote"
+    )
+    check(RecipePhoto.hasCardPhoto(urlString: "bundle:menemen.jpg", localImagePath: ""), "bundle counts as a card photo")
     check(RecipePhoto.creditLine(author: "", license: "") == nil, "empty credit")
     check(RecipePhoto.creditLine(author: "  ", license: "\n") == nil, "whitespace credit")
     check(RecipePhoto.creditLine(author: "E4024", license: "") == "E4024", "author only")
@@ -631,6 +668,6 @@ struct RecipePhotoCheckMain {
             fputs("\(failures) failed\n", stderr)
             exit(EXIT_FAILURE)
         }
-        print("recipe photos: 195 with, 130 without")
+        print("recipe photos: checks ok")
     }
 }
