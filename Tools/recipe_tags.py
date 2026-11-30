@@ -271,6 +271,8 @@ ADD = {
     "patlican-oturtma": frozenset({"fry"}),
     # Thin floured liver cooked fast in hot oil; name and summary avoid "fried".
     "edirne-cigeri": frozenset({"fry"}),
+    # Chicken livers cooked quickly with onion and pepper; summary avoids "fried".
+    "tavuk-ciger-sote": frozenset({"fry"}),
 }
 
 

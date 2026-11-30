@@ -59808,7 +59808,7 @@
           "id": "chicken",
           "name": {
             "en": "Chicken thighs",
-            "tr": "Tavuk baget"
+            "tr": "Tavuk but"
           },
           "quantity": 700,
           "unit": "g",
@@ -59837,7 +59837,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -59885,7 +59888,10 @@
           "quantity": 400,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -59904,37 +59910,48 @@
       "steps": [
         {
           "text": {
-            "en": "Brown the chicken in olive oil. Add onion and both pastes.",
-            "tr": "Tavuğu zeytinyağında renklendirin. Soğan ve iki salçayı ekleyin."
+            "en": "Pat the chicken thighs dry and salt them lightly. Finely chop the onion. Drain the cooked chickpeas.",
+            "tr": "Tavuk butlarını kurulayıp hafifçe tuzlayın. Soğanı ince doğrayın. Haşlanmış nohutu süzün."
           },
-          "minutes": 12
+          "minutes": 6
         },
         {
           "text": {
-            "en": "Add chickpeas and water.",
-            "tr": "Nohut ve suyu ekleyin."
+            "en": "Warm the olive oil in a pot over medium-high heat and brown the chicken 4–5 minutes a side, until the skin has colour. Lift it out.",
+            "tr": "Zeytinyağını bir tencerede orta-yüksek ateşte ısıtıp tavuğu her yüzünü 4–5 dakika, derisi renk alana kadar mühürleyin. Çıkarın."
           },
-          "minutes": 3
+          "minutes": 10
         },
         {
           "text": {
-            "en": "Braise until the chicken is tender and the sauce thickens.",
-            "tr": "Tavuk yumuşayana ve sos koyulaşana kadar pişirin."
+            "en": "Soften the onion in the same pot 4 minutes. Stir in the tomato paste and pepper paste and cook 1 minute, until they smell toasted. Add the 400 ml of hot water and a pinch of salt, and scrape up the browned bits.",
+            "tr": "Aynı tencerede soğanı 4 dakika yumuşatın. Domates ve biber salçasını katıp 1 dakika, kavrulmuş kokana kadar pişirin. 400 ml sıcak su ve bir tutam tuzu ekleyip dibindeki renkli parçaları kazıyın."
           },
-          "minutes": 35
+          "minutes": 6
         },
         {
           "text": {
-            "en": "Salt and serve.",
-            "tr": "Tuzlayıp servis edin."
+            "en": "Return the chicken, add the chickpeas, cover, and braise on medium-low 25–30 minutes, until the chicken is cooked through at the bone, the juices run clear, and the sauce has thickened around the chickpeas. Taste for salt.",
+            "tr": "Tavuğu geri koyup nohutu ekleyin, kapağı kapatıp orta-kısık ateşte 25–30 dakika pişirin; tavuk kemikte pişsin, sular berrak aksın, sos nohutun etrafında koyulaşsın. Tuzunu tadın."
           },
-          "minutes": 2
+          "minutes": 30
+        },
+        {
+          "text": {
+            "en": "Serve warm. Tip: the chickpeas are already cooked, so they only need to take on the sauce; if you add uncooked ones they stay hard while the chicken is done.",
+            "tr": "Ilık servis edin. İpucu: nohut hazır haşlanmıştır, yalnızca sosu çekmesi yeter; çiğ eklenirse tavuk biterken sert kalır."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "tavuklu-nohut.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -59981,7 +59998,7 @@
           "id": "chicken",
           "name": {
             "en": "Chicken thighs",
-            "tr": "Tavuk baget"
+            "tr": "Tavuk but"
           },
           "quantity": 700,
           "unit": "g",
@@ -59998,7 +60015,10 @@
           "quantity": 300,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "fresh or frozen",
+            "tr": "taze veya dondurulmuş"
+          },
           "trAliasCurated": true
         },
         {
@@ -60010,7 +60030,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into chunks",
+            "tr": "iri parça"
+          },
           "trAliasCurated": true
         },
         {
@@ -60022,7 +60045,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -60058,7 +60084,10 @@
           "quantity": 350,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -60077,37 +60106,48 @@
       "steps": [
         {
           "text": {
-            "en": "Brown the chicken with onion in olive oil. Stir in tomato paste.",
-            "tr": "Tavuğu soğanla zeytinyağında renklendirin. Salçayı kavurun."
+            "en": "Pat the chicken dry and salt it lightly. Cut the carrots into chunks and finely chop the onion. If the peas are frozen, keep them frozen until they go in.",
+            "tr": "Tavuğu kurulayıp hafifçe tuzlayın. Havuçları iri, soğanı ince doğrayın. Bezelye dondurulmuşsa tencereye girene kadar çözündürmeyin."
           },
-          "minutes": 12
+          "minutes": 6
         },
         {
           "text": {
-            "en": "Add carrot and water and braise until the chicken is nearly done.",
-            "tr": "Havuç ve suyu ekleyip tavuk neredeyse pişene kadar pişirin."
+            "en": "Warm the olive oil in a pot over medium-high heat and brown the chicken 4–5 minutes a side. Lift it out. Soften the onion 4 minutes, stir in the tomato paste for 1 minute, then add the carrot and the 350 ml of hot water with a pinch of salt.",
+            "tr": "Zeytinyağını bir tencerede orta-yüksek ateşte ısıtıp tavuğu her yüzünü 4–5 dakika mühürleyin. Çıkarın. Soğanı 4 dakika yumuşatın, salçayı 1 dakika çevirin, sonra havuç, 350 ml sıcak su ve bir tutam tuzu ekleyin."
           },
-          "minutes": 25
+          "minutes": 14
         },
         {
           "text": {
-            "en": "Add the peas and cook until they are bright and tender.",
-            "tr": "Bezelyeyi ekleyip rengi canlı ve yumuşak olana kadar pişirin."
+            "en": "Return the chicken, cover, and braise on medium-low 15 minutes, until the chicken is almost cooked through and the carrot is starting to yield.",
+            "tr": "Tavuğu geri koyup kapağı kapatın, orta-kısık ateşte 15 dakika pişirin; tavuk neredeyse pişsin, havuç yumuşamaya başlasın."
+          },
+          "minutes": 15
+        },
+        {
+          "text": {
+            "en": "Add the peas, cover again, and cook 8–10 minutes more, until the peas are tender and still bright, the chicken juices run clear, and the sauce is light, not heavy. Taste for salt.",
+            "tr": "Bezelyeyi ekleyip kapağı yine kapatın, 8–10 dakika daha pişirin; bezelye yumuşak ve hâlâ canlı yeşil, tavuk suları berrak, sos hafif olsun, ağır değil. Tuzunu tadın."
           },
           "minutes": 10
         },
         {
           "text": {
-            "en": "Salt and serve.",
-            "tr": "Tuzlayıp servis edin."
+            "en": "Serve warm. Tip: the peas go in late so they stay green; a long simmer turns them dull and the sauce heavy.",
+            "tr": "Ilık servis edin. İpucu: bezelye geç girer ki yeşil kalsın; uzun kaynama rengini bozar, sosu ağırlaştırır."
           },
-          "minutes": 2
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "tavuklu-bezelye.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -60124,7 +60164,7 @@
       },
       "nativeName": "Köri soslu tavuk",
       "summary": {
-        "en": "A Turkish weeknight curry of chicken, potato and yoghurt. Mild, not a restaurant paste.",
+        "en": "A Turkish weeknight curry of chicken, potato and yogurt. Mild, not a restaurant paste.",
         "tr": "Tavuk, patates ve yoğurtlu ev köri. Lokanta salçası değil, hafif bir sos."
       },
       "country": "TR",
@@ -60155,12 +60195,15 @@
           "id": "chicken",
           "name": {
             "en": "Chicken thighs",
-            "tr": "Tavuk baget"
+            "tr": "Tavuk but"
           },
           "quantity": 700,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into large pieces",
+            "tr": "iri parça"
+          },
           "trAliasCurated": true
         },
         {
@@ -60172,7 +60215,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "peeled and cut into chunks",
+            "tr": "soyulmuş, iri parça"
+          },
           "trAliasCurated": true
         },
         {
@@ -60184,14 +60230,17 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
           "id": "currypowder",
           "name": {
             "en": "Curry powder",
-            "tr": "Köri"
+            "tr": "Köri tozu"
           },
           "quantity": 2,
           "unit": "tsp",
@@ -60200,9 +60249,9 @@
           "trAliasCurated": true
         },
         {
-          "id": "yoghurt",
+          "id": "yogurt",
           "name": {
-            "en": "Yoghurt",
+            "en": "Yogurt",
             "tr": "Yoğurt"
           },
           "quantity": 150,
@@ -60220,7 +60269,10 @@
           "quantity": 2,
           "unit": "clove",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -60244,7 +60296,10 @@
           "quantity": 200,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -60263,37 +60318,48 @@
       "steps": [
         {
           "text": {
-            "en": "Brown the chicken in olive oil with onion and garlic.",
-            "tr": "Tavuğu soğan ve sarımsakla zeytinyağında renklendirin."
+            "en": "Cut the chicken into large pieces and salt it lightly. Peel the potatoes and cut them into chunks. Finely chop the onion and crush the garlic.",
+            "tr": "Tavuğu iri parçalar doğrayıp hafifçe tuzlayın. Patatesleri soyup iri parçalar kesin. Soğanı ince doğrayın, sarımsağı ezin."
+          },
+          "minutes": 8
+        },
+        {
+          "text": {
+            "en": "Warm the olive oil in a pot over medium-high heat and brown the chicken 5–6 minutes, until the surfaces have colour. Add the onion and garlic and cook 3 minutes, until the onion softens.",
+            "tr": "Zeytinyağını bir tencerede orta-yüksek ateşte ısıtıp tavuğu 5–6 dakika, yüzeyleri renk alana kadar mühürleyin. Soğan ve sarımsağı ekleyip 3 dakika, soğan yumuşayana kadar pişirin."
           },
           "minutes": 10
         },
         {
           "text": {
-            "en": "Stir in curry powder, add potato and water, and simmer until the potato softens.",
-            "tr": "Köriyi kavurun, patates ve suyu ekleyip patates yumuşayana kadar pişirin."
+            "en": "Stir in the curry powder and cook 30–40 seconds, until it smells fragrant, not scorched. Add the potato, the 200 ml of hot water, and a pinch of salt. Bring to a simmer, cover, and cook on medium-low 18–20 minutes, until the chicken is cooked through and a knife slips into a potato.",
+            "tr": "Köri tozunu katıp 30–40 saniye, kokusu açılana kadar, yanmadan pişirin. Patates, 200 ml sıcak su ve bir tutam tuzu ekleyin. Kaynama noktasına getirip kapağı kapatın, orta-kısık ateşte 18–20 dakika pişirin; tavuk içten pişsin, bıçak patatese girsin."
           },
-          "minutes": 25
+          "minutes": 20
         },
         {
           "text": {
-            "en": "Take the pan off the boil and stir in the yoghurt.",
-            "tr": "Tencereyi kaynamadan alın, yoğurdu karıştırın."
+            "en": "Take the pot off the heat and let it stand 2 minutes. Stir in the yogurt until the sauce is pale and smooth — do not let it boil after the yogurt goes in, or it splits. Taste for salt.",
+            "tr": "Tencereyi ateşten alıp 2 dakika bekletin. Yoğurdu, sos açık ve pürüzsüz olana kadar karıştırın — yoğurt girdikten sonra kaynatmayın, ayrılır. Tuzunu tadın."
           },
           "minutes": 3
         },
         {
           "text": {
-            "en": "Warm through on low heat and salt.",
-            "tr": "Kısık ateşte ısıtıp tuzlayın."
+            "en": "Serve warm. Tip: this is a mild home curry, not a restaurant paste; the yogurt goes in off the heat, and the potato should already be tender before it meets the yogurt.",
+            "tr": "Ilık servis edin. İpucu: bu hafif bir ev körisidir, lokanta salçası değil; yoğurt ateşten sonra girer, patates yoğurtla buluşmadan yumuşak olmalıdır."
           },
-          "minutes": 4
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "kori-soslu-tavuk.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -60310,7 +60376,7 @@
       },
       "nativeName": "Sebzeli fırın tavuk",
       "summary": {
-        "en": "Chicken pieces baked in the oven with aubergine, pepper and tomato.",
+        "en": "Chicken pieces baked with aubergine, pepper and tomato.",
         "tr": "Tavuk parçaları patlıcan, biber ve domatesle fırında pişer."
       },
       "country": "TR",
@@ -60340,7 +60406,7 @@
           "id": "chicken",
           "name": {
             "en": "Chicken pieces",
-            "tr": "Tavuk parçaları"
+            "tr": "Tavuk parçası"
           },
           "quantity": 900,
           "unit": "g",
@@ -60357,19 +60423,25 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into large chunks",
+            "tr": "iri parça"
+          },
           "trAliasCurated": true
         },
         {
           "id": "peppers",
           "name": {
             "en": "Green peppers",
-            "tr": "Çarliston biber"
+            "tr": "Yeşil biber"
           },
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into wide strips",
+            "tr": "geniş şerit"
+          },
           "trAliasCurated": true
         },
         {
@@ -60381,7 +60453,10 @@
           "quantity": 3,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into wedges",
+            "tr": "dilim"
+          },
           "trAliasCurated": true
         },
         {
@@ -60393,7 +60468,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into wedges",
+            "tr": "dilim"
+          },
           "trAliasCurated": true
         },
         {
@@ -60436,37 +60514,48 @@
       "steps": [
         {
           "text": {
-            "en": "Cut the vegetables into large pieces. Toss everything with olive oil, paprika and salt.",
-            "tr": "Sebzeleri iri doğrayın. Hepsini zeytinyağı, toz biber ve tuzla harmanlayın."
+            "en": "Heat the oven to 200°C. Pat the chicken dry and salt it. Cut the aubergine into large chunks, the peppers into wide strips, and the onion and tomatoes into wedges.",
+            "tr": "Fırını 200 dereceye ısıtın. Tavuğu kurulayıp tuzlayın. Patlıcanı iri parça, biberleri geniş şerit, soğan ve domatesi dilim doğrayın."
           },
-          "minutes": 15
+          "minutes": 12
         },
         {
           "text": {
-            "en": "Spread on a tray in one layer.",
-            "tr": "Tepsiye tek kat yayın."
+            "en": "Toss the vegetables with most of the olive oil, the paprika, and a pinch of salt in a baking tray, and spread them out. Rub the remaining oil over the chicken and set the pieces on top, skin side up, so they are not buried.",
+            "tr": "Sebzeleri zeytinyağının çoğu, toz biber ve bir tutam tuzla bir fırın tepsisinde harmanlayıp yayın. Kalan yağı tavuğa sürüp parçaları, derisi üste, gömülmeden üzerine yerleştirin."
           },
-          "minutes": 3
+          "minutes": 6
         },
         {
           "text": {
-            "en": "Bake in the oven at 200 °C, turning once, until the chicken is cooked and the vegetables soften.",
-            "tr": "Tavuk pişip sebzeler yumuşayana kadar 200 °C fırında bir kez çevirerek pişirin."
+            "en": "Bake 40–45 minutes, until the chicken skin is browned, the juices run clear when you pierce a thick piece, and the aubergine is soft. Turn the vegetables once halfway if they colour too fast.",
+            "tr": "40–45 dakika pişirin; tavuk derisi kızarsın, kalın bir parçayı batırınca sular berrak aksın, patlıcan yumuşak olsun. Sebzeler erken renk alırsa yarı yolda bir kez çevirin."
           },
           "minutes": 45
         },
         {
           "text": {
-            "en": "Rest a few minutes and serve from the tray.",
-            "tr": "Birkaç dakika dinlendirip tepsiden servis edin."
+            "en": "Rest 5 minutes in the tray, then serve the chicken with the vegetables, spooning the tray juices over.",
+            "tr": "Tepsisinde 5 dakika dinlendirip tavuğu sebzelerle, tepsi sularını gezdirerek servis edin."
           },
-          "minutes": 4
+          "minutes": 5
+        },
+        {
+          "text": {
+            "en": "Tip: the chicken should sit on top of the vegetables, or the skin stays pale; large aubergine chunks finish in the same time, small ones collapse.",
+            "tr": "İpucu: tavuk sebzelerin üstünde durmalı, yoksa deri soluk kalır; iri patlıcan aynı sürede biter, küçükleri çöker."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "firin-sebze-tavuk.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -60483,8 +60572,8 @@
       },
       "nativeName": "Tavuk ciğeri sote",
       "summary": {
-        "en": "Chicken livers fried quickly with onion and pepper. Serve as soon as they leave the pan.",
-        "tr": "Tavuk ciğeri soğan ve biberle çabuk kızarır. Tavayı terk eder etmez servis edilir."
+        "en": "Chicken livers cooked quickly with onion and pepper. Serve as soon as they leave the pan.",
+        "tr": "Tavuk ciğeri soğan ve biberle çabuk pişer. Tavayı terk eder etmez servis edilir."
       },
       "country": "TR",
       "category": "dinner",
@@ -60519,7 +60608,10 @@
           "quantity": 500,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "trimmed, left in large pieces",
+            "tr": "ayıklanmış, iri parça"
+          },
           "trAliasCurated": true
         },
         {
@@ -60531,7 +60623,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "sliced",
+            "tr": "dilimlenmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -60543,7 +60638,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "sliced into strips",
+            "tr": "şerit"
+          },
           "trAliasCurated": true
         },
         {
@@ -60571,7 +60669,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -60598,37 +60696,48 @@
       "steps": [
         {
           "text": {
-            "en": "Trim the livers and pat them dry. Salt and pepper them.",
-            "tr": "Ciğerleri temizleyip kurulayın. Tuz ve karabiberleyin."
-          },
-          "minutes": 8
-        },
-        {
-          "text": {
-            "en": "Fry onion and pepper in olive oil until soft.",
-            "tr": "Soğan ve biberi zeytinyağında yumuşayana kadar kızartın."
+            "en": "Trim any sinew or green bits from the livers, pat them dry, and salt them lightly. Slice the onion and cut the pepper into strips.",
+            "tr": "Ciğerlerin sinir ve yeşil kısımlarını ayıklayıp kurulayın, hafifçe tuzlayın. Soğanı dilimleyin, biberi şerit doğrayın."
           },
           "minutes": 6
         },
         {
           "text": {
-            "en": "Add the livers and fry until browned outside and still slightly pink inside.",
-            "tr": "Ciğerleri ekleyip dışı kızarıp içi hafif pembe kalana kadar kızartın."
+            "en": "Warm the olive oil in a wide pan over medium-high heat and soften the onion and pepper 4–5 minutes, until the onion is translucent and the pepper has some colour. Push them to the side.",
+            "tr": "Zeytinyağını geniş bir tavada orta-yüksek ateşte ısıtıp soğan ve biberi 4–5 dakika, soğan camlaşana ve biber biraz renk alana kadar yumuşatın. Kenara itin."
           },
-          "minutes": 8
+          "minutes": 5
         },
         {
           "text": {
-            "en": "Dust with paprika and serve at once.",
-            "tr": "Toz biber serpip hemen servis edin."
+            "en": "Turn the heat to high, add the livers in a single layer, and cook 2 minutes a side, until the surfaces have browned and the centres are just cooked, still slightly pink. Stir the onion and pepper back through, and add the paprika and black pepper for the last 20 seconds. Do not keep cooking until the livers are grey all the way through.",
+            "tr": "Ateşi yükseltip ciğerleri tek kat ekleyin, her yüzünü 2 dakika, yüzeyleri renk alsın, ortası yeni pişmiş, biraz pembe kalsın diye pişirin. Soğan ve biberi aralarına karıştırın, son 20 saniyede toz biber ve karabiberi katın. Ciğerler baştan sona gri olana kadar pişirmeyin."
           },
-          "minutes": 2
+          "minutes": 6
+        },
+        {
+          "text": {
+            "en": "Taste for salt and take the pan off the heat at once.",
+            "tr": "Tuzunu tadıp tavayı hemen ateşten alın."
+          },
+          "minutes": 1
+        },
+        {
+          "text": {
+            "en": "Serve as soon as they leave the pan. Tip: a long cook makes chicken liver tight and dry; a crowded pan steams them instead of colouring them, and this is not the thin floured slices of Edirne ciğer.",
+            "tr": "Tavayı terk eder etmez servis edin. İpucu: uzun pişirmek tavuk ciğerini sıkı ve kuru yapar; kalabalık tava renk vermek yerine buharlar, bu Edirne ciğerinin ince unlu dilimleri değildir."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "tavuk-ciger-sote.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -60680,7 +60789,10 @@
           "quantity": 1400,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "jointed into serving pieces",
+            "tr": "servislik parçalara ayrılmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -60692,7 +60804,10 @@
           "quantity": 200,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "leaves left whole",
+            "tr": "yapraklar bütün"
+          },
           "trAliasCurated": true
         },
         {
@@ -60704,7 +60819,10 @@
           "quantity": 6,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "trimmed, left long",
+            "tr": "ayıklanmış, uzun bırakılmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -60716,7 +60834,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "sliced",
+            "tr": "dilimlenmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -60732,7 +60853,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -60759,37 +60880,48 @@
       "steps": [
         {
           "text": {
-            "en": "Salt the chicken. Line the pot with onion, spring onion and lettuce.",
-            "tr": "Tavuğu tuzlayın. Tencereyi soğan, taze soğan ve marulla döşeyin."
+            "en": "Joint the whole chicken into serving pieces and salt it. Slice the onion. Trim the spring onions and wash the lettuce leaves, leaving them whole. Drain them well.",
+            "tr": "Bütün tavuğu servislik parçalara ayırıp tuzlayın. Soğanı dilimleyin. Taze soğanları ayıklayın, marul yapraklarını bütün yıkayıp iyice süzün."
           },
           "minutes": 12
         },
         {
           "text": {
-            "en": "Set the chicken on top, dot with butter and pepper, and cover tightly.",
-            "tr": "Tavuğu üzerine alın, tereyağı ve karabiber serpip sıkıca kapatın."
+            "en": "Melt the butter in a heavy pot over medium-high heat and brown the chicken 5–6 minutes, until the skin has colour. Add the sliced onion and black pepper and cook 3 minutes, until the onion softens.",
+            "tr": "Tereyağını ağır bir tencerede orta-yüksek ateşte eritip tavuğu 5–6 dakika, derisi renk alana kadar mühürleyin. Dilim soğan ve karabiberi ekleyip 3 dakika, soğan yumuşayana kadar pişirin."
           },
-          "minutes": 5
+          "minutes": 10
         },
         {
           "text": {
-            "en": "Braise on low heat until the thigh is cooked through and the greens have melted.",
-            "tr": "But içi pişene ve yeşillik eriyene kadar kısık ateşte pişirin."
+            "en": "Lay the lettuce leaves and spring onions over the chicken so they form a lid. Do not add water — the vegetables and the chicken will give enough juice. Cover the pot very tightly.",
+            "tr": "Marul yaprakları ve taze soğanları tavuğun üzerine, bir kapak gibi yayın. Su eklemeyin — sebze ve tavuk yeterince su bırakır. Tencereyi çok sıkı kapatın."
+          },
+          "minutes": 3
+        },
+        {
+          "text": {
+            "en": "Braise on the lowest heat 45–50 minutes, without lifting the lid, until the chicken is cooked through at the bone, the juices run clear, and the lettuce has collapsed into the juices. Taste for salt.",
+            "tr": "En kısık ateşte, kapağı açmadan, 45–50 dakika pişirin; tavuk kemikte pişsin, sular berrak aksın, marul sulara çöksün. Tuzunu tadın."
           },
           "minutes": 50
         },
         {
           "text": {
-            "en": "Joint the chicken and serve on the greens.",
-            "tr": "Tavuğu parçalayıp yeşillikle servis edin."
+            "en": "Serve from the pot, with the wilted greens and the juices. Tip: the seal is the whole method, the same as kuzu kapama — if you add water or keep lifting the lid, the chicken boils instead of cooking in its own juice.",
+            "tr": "Tencereden, solmuş yeşillikler ve sularıyla servis edin. İpucu: yöntem, kuzu kapaması gibi, sıkı kapaktır — su eklerseniz veya kapağı sık açarsanız tavuk kendi suyunda değil haşlanarak pişer."
           },
-          "minutes": 6
+          "minutes": 2
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "tavuk-kapama.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -60801,12 +60933,12 @@
         "attribution": "Tarif: MealRoutine (özgün metin)"
       },
       "name": {
-        "en": "Chicken in yoghurt sauce",
+        "en": "Chicken in yogurt sauce",
         "tr": "Yoğurtlu tavuk"
       },
       "nativeName": "Yoğurtlu tavuk",
       "summary": {
-        "en": "Chicken braised, then folded into garlic yoghurt with a pepper butter.",
+        "en": "Chicken braised, then folded into garlic yogurt with a pepper butter.",
         "tr": "Tavuk sotelenir, sarımsaklı yoğurda katılır, biber yağı gezdirilir."
       },
       "country": "TR",
@@ -60836,18 +60968,21 @@
           "id": "chicken",
           "name": {
             "en": "Chicken thighs",
-            "tr": "Tavuk baget"
+            "tr": "Tavuk but"
           },
           "quantity": 800,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "cut into large pieces",
+            "tr": "iri parça"
+          },
           "trAliasCurated": true
         },
         {
-          "id": "yoghurt",
+          "id": "yogurt",
           "name": {
-            "en": "Yoghurt",
+            "en": "Yogurt",
             "tr": "Yoğurt"
           },
           "quantity": 300,
@@ -60865,7 +61000,10 @@
           "quantity": 2,
           "unit": "clove",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "crushed",
+            "tr": "ezilmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -60905,7 +61043,7 @@
           "trAliasCurated": true
         },
         {
-          "id": "pepper",
+          "id": "blackpepper",
           "name": {
             "en": "Black pepper",
             "tr": "Karabiber"
@@ -60932,37 +61070,48 @@
       "steps": [
         {
           "text": {
-            "en": "Season the chicken and brown it in olive oil until cooked through.",
-            "tr": "Tavuğu tuzlayıp zeytinyağında içi pişene kadar renklendirin."
-          },
-          "minutes": 25
-        },
-        {
-          "text": {
-            "en": "Rest it a minute and pull the meat into bite-sized pieces.",
-            "tr": "Bir dakika dinlendirip lokma lokma didin."
+            "en": "Cut the chicken into large pieces, pat it dry, and salt and pepper it. Crush the garlic.",
+            "tr": "Tavuğu iri parçalar doğrayıp kurulayın, tuzlayıp karabiberleyin. Sarımsağı ezin."
           },
           "minutes": 6
         },
         {
           "text": {
-            "en": "Stir garlic and a pinch of salt into the yoghurt and fold in the chicken.",
-            "tr": "Sarımsak ve bir tutam tuzu yoğurda karıştırıp tavuğu katın."
+            "en": "Warm the olive oil in a wide pan over medium-high heat and brown the chicken 5–6 minutes, until the surfaces have colour. Add a splash of water, cover, and braise on medium-low 15–18 minutes, until the chicken is cooked through and still juicy. Taste for salt.",
+            "tr": "Zeytinyağını geniş bir tavada orta-yüksek ateşte ısıtıp tavuğu 5–6 dakika, yüzeyleri renk alana kadar mühürleyin. Bir yudum su ekleyip kapağı kapatın, orta-kısık ateşte 15–18 dakika, içten pişip sulu kalana kadar pişirin. Tuzunu tadın."
           },
-          "minutes": 4
+          "minutes": 22
         },
         {
           "text": {
-            "en": "Warm paprika in butter and spoon it over.",
-            "tr": "Toz biberi tereyağında ısıtıp üzerine gezdirin."
+            "en": "Crush the garlic into the yogurt with a pinch of salt and stir until smooth. Spread this on a warm platter.",
+            "tr": "Sarımsağı bir tutam tuzla yoğurda ezip pürüzsüz karıştırın. Ilık bir tabağa yayın."
           },
           "minutes": 3
+        },
+        {
+          "text": {
+            "en": "Set the hot chicken on the yogurt. Melt the butter in a small pan over medium heat, stir in the paprika, and cook 15–20 seconds, until the butter is red and smells toasted. Spoon it over the chicken.",
+            "tr": "Sıcak tavuğu yoğurdun üzerine alın. Tereyağını küçük bir tavada orta ateşte eritip toz biberi katın, 15–20 saniye, yağ kırmızı ve kavrulmuş kokana kadar pişirin. Tavuğun üzerine gezin."
+          },
+          "minutes": 3
+        },
+        {
+          "text": {
+            "en": "Serve at once, while the yogurt is still cool against the hot chicken and the butter. Tip: the yogurt stays off the heat — if you warm it in the pan it splits; the chicken should be fully cooked before it goes on the plate.",
+            "tr": "Yoğurt hâlâ serin, tavuk ve yağ sıcakken hemen servis edin. İpucu: yoğurt ateşe girmez — tavada ısıtılırsa ayrılır; tavuk tabağa gitmeden içten pişmiş olmalıdır."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "yogurtlu-tavuk.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -61016,7 +61165,10 @@
           "quantity": 700,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "shelled; peel the skins if they are tough",
+            "tr": "içinden çıkarılmış; kabuk sertse soyulmuş"
+          },
           "trAliasCurated": true
         },
         {
@@ -61028,7 +61180,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -61040,7 +61195,10 @@
           "quantity": 20,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped, some reserved to finish",
+            "tr": "doğranmış, bir kısmı sona"
+          },
           "trAliasCurated": true
         },
         {
@@ -61063,7 +61221,7 @@
           },
           "quantity": 1,
           "unit": "tsp",
-          "scaling": "damped",
+          "scaling": "linear",
           "note": null,
           "trAliasCurated": true
         },
@@ -61088,7 +61246,10 @@
           "quantity": 250,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -61107,42 +61268,48 @@
       "steps": [
         {
           "text": {
-            "en": "Soften the onion in olive oil.",
-            "tr": "Soğanı zeytinyağında yumuşatın."
+            "en": "Shell the broad beans; if the inner skins are tough, peel them. Finely chop the onion and chop the dill.",
+            "tr": "Baklaları için çıkarın; iç kabuk sertse soyun. Soğanı ince, dereotunu doğrayın."
           },
-          "minutes": 6
+          "minutes": 12
         },
         {
           "text": {
-            "en": "Add the beans, sugar, salt and water. Cover and braise until tender.",
-            "tr": "Bakla, şeker, tuz ve suyu ekleyip kapatın, yumuşayana kadar pişirin."
+            "en": "Warm the olive oil in a pot over medium heat and soften the onion 5 minutes, until translucent, without colouring it.",
+            "tr": "Zeytinyağını bir tencerede orta ateşte ısıtıp soğanı 5 dakika, renk almadan camlaşana kadar yumuşatın."
           },
-          "minutes": 30
+          "minutes": 5
         },
         {
           "text": {
-            "en": "Stir in dill and lemon juice.",
-            "tr": "Dereotu ve limon suyunu karıştırın."
+            "en": "Add the beans, the sugar, most of the dill, a pinch of salt, and the 250 ml of hot water. Bring to a gentle simmer, cover, and braise on medium-low 20–25 minutes, until the beans are tender but still hold their shape and stay a vivid green.",
+            "tr": "Bakla, şeker, dereotunun çoğu, bir tutam tuz ve 250 ml sıcak suyu ekleyin. Hafif kaynamaya getirip kapağı kapatın, orta-kısık ateşte 20–25 dakika pişirin; baklalar yumuşak ama şeklini korusun, canlı yeşil kalsın."
           },
-          "minutes": 3
+          "minutes": 25
         },
         {
           "text": {
-            "en": "Cool in the pot before serving.",
-            "tr": "Servisten önce tencerede ılın."
+            "en": "Squeeze in enough lemon to brighten the pot, starting with half. Stir in the remaining dill and taste for salt. Take the pot off the heat and leave it, covered, 10 minutes.",
+            "tr": "Tencereyi canlandıracak kadar limon sıkın, yarısıyla başlayın. Kalan dereotunu karıştırıp tuzunu tadın. Ateşten alıp kapağı kapalı 10 dakika bekletin."
           },
           "minutes": 10
+        },
+        {
+          "text": {
+            "en": "Serve warm or at room temperature, with a little of the oil. Tip: the pinch of sugar is traditional and keeps the beans from tasting flat; a hard boil turns them grey. This is an olive-oil plate, not the meat pot of etli bakla.",
+            "tr": "Ilık veya oda sıcaklığında, yağıyla servis edin. İpucu: bir tutam şeker gelenektendir ve baklanın yavan düşmesini tutar; sert kaynama rengini bozar. Bu zeytinyağlı bir tabaktır, etli bakla tenceresi değil."
+          },
+          "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Bakla_%28broad_beans%29_Turkish_style.jpg",
-        "author": "E4024",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "zeytinyagli-taze-bakla.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -61196,7 +61363,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "peeled and diced",
+            "tr": "soyulmuş, küp"
+          },
           "trAliasCurated": true
         },
         {
@@ -61208,7 +61378,10 @@
           "quantity": 2,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "diced",
+            "tr": "küp"
+          },
           "trAliasCurated": true
         },
         {
@@ -61220,7 +61393,10 @@
           "quantity": 100,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "fresh or frozen",
+            "tr": "taze veya dondurulmuş"
+          },
           "trAliasCurated": true
         },
         {
@@ -61232,7 +61408,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "finely chopped",
+            "tr": "ince doğranmış"
+          },
           "trAliasCurated": true
         },
         {
@@ -61267,7 +61446,7 @@
           },
           "quantity": 1,
           "unit": "tsp",
-          "scaling": "damped",
+          "scaling": "linear",
           "note": null,
           "trAliasCurated": true
         },
@@ -61280,7 +61459,10 @@
           "quantity": 300,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -61299,42 +61481,48 @@
       "steps": [
         {
           "text": {
-            "en": "Peel and chunk the celeriac. Rub with a little lemon so it stays pale.",
-            "tr": "Kerevizi soyup iri doğrayın. Rengi açılmasın diye az limon sürün."
+            "en": "Peel the celeriac thickly and dice the white flesh; dice the carrots and finely chop the onion. If you need to pause, keep the celeriac in water with a squeeze of lemon so it stays pale.",
+            "tr": "Kerevizi kalın soyup beyaz etini küp doğrayın; havuçları küp, soğanı ince doğrayın. Duraksarsanız kerevizi bir sıkım limonlu suda tutun, rengi açık kalsın."
           },
           "minutes": 12
         },
         {
           "text": {
-            "en": "Soften onion and carrot in olive oil. Add celeriac, sugar, salt and water.",
-            "tr": "Soğan ve havucu zeytinyağında yumuşatın. Kereviz, şeker, tuz ve suyu ekleyin."
+            "en": "Warm the olive oil in a pot over medium heat and soften the onion 5 minutes, without colouring it. Add the celeriac, carrot, sugar, a pinch of salt, and the 300 ml of hot water.",
+            "tr": "Zeytinyağını bir tencerede orta ateşte ısıtıp soğanı 5 dakika, renk almadan yumuşatın. Kereviz, havuç, şeker, bir tutam tuz ve 300 ml sıcak suyu ekleyin."
           },
-          "minutes": 8
+          "minutes": 6
         },
         {
           "text": {
-            "en": "Braise until the celeriac is tender. Add the peas for the last minutes.",
-            "tr": "Kereviz yumuşayana kadar pişirin. Son dakikalarda bezelyeyi ekleyin."
+            "en": "Bring to a gentle simmer, cover, and braise 20–25 minutes, until a knife slips into the celeriac and the cubes still hold. Add the peas for the last 6–8 minutes, until they are tender and still green.",
+            "tr": "Hafif kaynamaya getirip kapağı kapatın, 20–25 dakika pişirin; bıçak kerevize girsin, küpler şeklini korusun. Son 6–8 dakikada bezelyeyi ekleyin, yumuşak ve hâlâ yeşil kalsın."
           },
-          "minutes": 30
+          "minutes": 28
         },
         {
           "text": {
-            "en": "Finish with the rest of the lemon and cool before serving.",
-            "tr": "Kalan limonla bitirip servisten önce ılın."
+            "en": "Squeeze in enough lemon to brighten the pot, starting with half. Taste for salt and sourness. Leave off the heat, covered, 10 minutes.",
+            "tr": "Tencereyi canlandıracak kadar limon sıkın, yarısıyla başlayın. Tuzunu ve ekşisini tadın. Ateşten alıp kapağı kapalı 10 dakika bekletin."
           },
-          "minutes": 5
+          "minutes": 10
+        },
+        {
+          "text": {
+            "en": "Serve warm or at room temperature, with the oil. Tip: the lemon and the peas go in late so the flavour stays sharp and the peas stay green; this is an olive-oil plate, not etli kereviz.",
+            "tr": "Ilık veya oda sıcaklığında, yağıyla servis edin. İpucu: limon ve bezelye geç girer ki tat keskin, bezelye yeşil kalsın; bu zeytinyağlı bir tabaktır, etli kereviz değil."
+          },
+          "minutes": 1
         }
       ],
-      "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Kereviz_%28cooking%29.jpg",
-        "author": "E4024",
-        "license": "CC BY-SA 4.0"
-      },
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "zeytinyagli-kereviz.jpg",
+        "author": "MealRoutine"
       }
     },
     {
@@ -61388,7 +61576,10 @@
           "quantity": 4,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "sliced into 1 cm rounds or half-moons",
+            "tr": "1 cm halka veya yarım ay"
+          },
           "trAliasCurated": true
         },
         {
@@ -61400,7 +61591,10 @@
           "quantity": 1,
           "unit": "piece",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "sliced",
+            "tr": "dilimlenmiş"
+          },
           "trAliasCurated": true
         },
         {
@@ -61412,7 +61606,10 @@
           "quantity": 15,
           "unit": "g",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "chopped, some reserved to finish",
+            "tr": "doğranmış, bir kısmı sona"
+          },
           "trAliasCurated": true
         },
         {
@@ -61435,7 +61632,7 @@
           },
           "quantity": 1,
           "unit": "tsp",
-          "scaling": "damped",
+          "scaling": "linear",
           "note": null,
           "trAliasCurated": true
         },
@@ -61448,7 +61645,10 @@
           "quantity": 100,
           "unit": "ml",
           "scaling": "linear",
-          "note": null,
+          "note": {
+            "en": "hot",
+            "tr": "sıcak"
+          },
           "trAliasCurated": true
         },
         {
@@ -61467,37 +61667,48 @@
       "steps": [
         {
           "text": {
-            "en": "Slice the courgette into half-moons. Soften the onion in olive oil.",
-            "tr": "Kabağı yarım ay dilimleyin. Soğanı zeytinyağında yumuşatın."
+            "en": "Slice the courgettes into 1 cm rounds or half-moons. Slice the onion and chop the dill.",
+            "tr": "Kabakları 1 cm halka veya yarım ay doğrayın. Soğanı dilimleyin, dereotunu doğrayın."
           },
-          "minutes": 8
+          "minutes": 6
         },
         {
           "text": {
-            "en": "Add courgette, sugar, salt and a splash of water.",
-            "tr": "Kabak, şeker, tuz ve bir miktar su ekleyin."
+            "en": "Warm the olive oil in a wide pot over medium heat and soften the onion 4–5 minutes, until translucent, without colouring it.",
+            "tr": "Zeytinyağını geniş bir tencerede orta ateşte ısıtıp soğanı 4–5 dakika, renk almadan camlaşana kadar yumuşatın."
           },
-          "minutes": 3
+          "minutes": 5
         },
         {
           "text": {
-            "en": "Braise until the courgette is tender but not mush.",
-            "tr": "Kabak yumuşayana ama lapa olana kadar değil, pişirin."
+            "en": "Add the courgette, the sugar, most of the dill, a pinch of salt, and the 100 ml of hot water. The liquid should be shallow — the courgette will give more juice. Cover and braise on medium-low 15–18 minutes, until the slices are tender but still hold their shape, and the juice has slightly thickened with the oil.",
+            "tr": "Kabak, şeker, dereotunun çoğu, bir tutam tuz ve 100 ml sıcak suyu ekleyin. Su sığ olmalı — kabak daha çok su bırakır. Kapağı kapatıp orta-kısık ateşte 15–18 dakika pişirin; dilimler yumuşak ama şeklini korusun, su yağla biraz koyulaşsın."
           },
           "minutes": 18
         },
         {
           "text": {
-            "en": "Stir in dill and serve warm.",
-            "tr": "Dereotunu karıştırıp ılık servis edin."
+            "en": "Stir in the remaining dill and taste for salt. Leave off the heat, covered, 5 minutes.",
+            "tr": "Kalan dereotunu karıştırıp tuzunu tadın. Ateşten alıp kapağı kapalı 5 dakika bekletin."
           },
-          "minutes": 2
+          "minutes": 5
+        },
+        {
+          "text": {
+            "en": "Serve warm or at room temperature. Tip: a deep pot of water turns this into a soup; the courgette should braise in a shallow layer so it stays a light summer plate, not a mash.",
+            "tr": "Ilık veya oda sıcaklığında servis edin. İpucu: derin bir su bunu çorbaya çevirir; kabak sığ bir katmanda pişmeli ki hafif bir yaz tabağı kalsın, ezme olmasın."
+          },
+          "minutes": 1
         }
       ],
       "feedbackDefaults": {
         "loved": 0,
         "okay": 0,
         "never": 0
+      },
+      "photo": {
+        "bundle": "zeytinyagli-kabak.jpg",
+        "author": "MealRoutine"
       }
     },
     {
