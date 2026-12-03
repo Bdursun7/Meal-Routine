@@ -9,6 +9,9 @@ struct ProfileView: View {
     @Query private var recipes: [Recipe]
     @Query private var feedback: [RecipeFeedback]
     @State private var viewModel = ProfileViewModel()
+    @State private var household = HouseholdSession.shared
+    @State private var auth = AuthSession.shared
+    @State private var notificationSync = NotificationSync.shared
     @State private var showsProfile = false
     @State private var testMode = HouseholdTestMode.shared
     @State private var migration = LocalMigrationCenter.shared
@@ -79,284 +82,454 @@ struct ProfileView: View {
     }
 
     private var profileForm: some View {
-        @Bindable var viewModel = self.viewModel
-            return Form {
-                Section("Hesap") {
-                    NavigationLink {
+        ScrollView {
+            VStack(alignment: .leading, spacing: Theme.gutterXL) {
+                identityCard
+                profileCard {
+                    profileDestination(
+                        title: "Hesap & Senkronizasyon",
+                        subtitle: accountSubtitle,
+                        systemImage: "cloud",
+                        identifier: "account.open",
+                        hint: "Bağlı girişler, çıkış ve oturum"
+                    ) {
                         AccountView()
-                    } label: {
-                        Text("Hesap")
                     }
-                    .accessibilityIdentifier("account.open")
-                    .accessibilityHint("Bağlı girişler, çıkış ve oturum")
-                    NavigationLink {
+                    profileDestination(
+                        title: "Yemek Hafızam",
+                        subtitle: "Puanlar ve sevdiğin lezzetler",
+                        systemImage: "sparkles",
+                        hint: "Favorileri, alışkanlıkları ve kaçınılanları açar"
+                    ) {
+                        memoryPage
+                    }
+                    profileDestination(
+                        title: "Bildirimler & SKT",
+                        subtitle: notificationSync.preferences.masterEnabled ? "Açık" : "Kapalı",
+                        systemImage: "bell",
+                        identifier: "notifications.open"
+                    ) {
                         NotificationsView()
-                    } label: {
-                        Text("Bildirimler")
                     }
-                    .accessibilityIdentifier("notifications.open")
-                }
-
-                Section("Ev halkı") {
-                    NavigationLink {
+                    profileDestination(
+                        title: "Ev Halkı",
+                        subtitle: migrationHoldsHousehold
+                            ? "Kişisel veriler aktarılınca açılır"
+                            : "Davet ve ortak hafta",
+                        systemImage: "person.2",
+                        identifier: "household.open",
+                        hint: "Ev halkı, davet ve ortak hafta"
+                    ) {
                         if migrationHoldsHousehold {
                             LocalMigrationView()
                         } else {
                             HouseholdSettingsView()
                         }
-                    } label: {
-                        HStack {
-                            Text("Birlikte planla")
-                            Spacer()
-                            if HouseholdTestLaunch.showsTestModeControls, testMode.isEnabled {
-                                HouseholdTestBadge()
-                            }
-                        }
                     }
-                    .accessibilityIdentifier("household.open")
-                    .accessibilityHint("Ev halkı, davet ve ortak hafta")
-                    Text(migrationHoldsHousehold
-                         ? "Ev halkı, kişisel veriler hesaba aktarıldıktan sonra açılır."
-                         : "Apple ile girişten sonra en fazla iki kişi aynı haftayı seçer. Kişisel yemek hafızan ev halkına taşınmaz.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
-
-                Section("Ev") {
-                    Stepper(value: $viewModel.householdSize, in: HouseholdSizeLimits.range) {
-                        HStack {
-                            Text("Kişi sayısı")
-                            Spacer()
-                            Text("\(viewModel.householdSize)")
-                                .foregroundStyle(Theme.secondaryText)
-                        }
+                    profileDestination(
+                        title: "Tercihlerim",
+                        subtitle: "Sevmediğin malzemeler ve plan",
+                        systemImage: "slider.horizontal.3"
+                    ) {
+                        preferencesPage
                     }
-                    .accessibilityLabel("Kişi sayısı, \(viewModel.householdSize)")
-                    Picker("Akşam sayısı", selection: $viewModel.evenings) {
-                        ForEach(EveningCountOptions.values, id: \.self) { count in
-                            Text(EveningCountOptions.label(count)).tag(count)
-                        }
+                    profileDestination(
+                        title: "Uygulama Ayarları",
+                        subtitle: appearance.title,
+                        systemImage: "gearshape",
+                        identifier: "profile.settings"
+                    ) {
+                        appSettingsPage
                     }
-                    Picker("En fazla pişirme", selection: $viewModel.maxCookMinutes) {
-                        ForEach(CookTimeOptions.minutes, id: \.self) { minutes in
-                            Text(CookTimeOptions.label(minutes)).tag(minutes)
-                        }
-                    }
-                    Button("Porsiyonu kaydet") {
-                        viewModel.savePortions(in: modelContext)
-                    }
-                    Text("Kişi sayısını kaydetmek bu haftanın her akşamını aynı porsiyona çeker. Tarif detayı ve market aynı sayıyı kullanır. Miktarı değişen satırın işareti kalkar; aynı miktar işaretli kalır.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                    Button("Bu haftayı yeniden kur", role: .destructive) {
-                        confirmsWeekRebuild = true
-                    }
-                    Text("Yeniden kurmak bu haftanın yemeklerini ve market listesini baştan yazar. Az önce planlanan tarifler bir sonraki kurulumda geride kalır.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
-
-                Section(PantryCopy.screenTitle) {
-                    NavigationLink {
-                        PantryView()
-                    } label: {
-                        Label(PantryCopy.screenTitle, systemImage: "shippingbox")
-                    }
-                    .accessibilityIdentifier("pantry.open")
-                    Text("Evde bulunan malzemeleri, miktarlarını ve son kullanma tarihlerini takip et.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
-
-                Section("Sevmediğin malzemeler") {
-                    IngredientChipPicker(
-                        selectedIds: dislikedBinding,
-                        searchPrompt: "Malzeme ara",
-                        searchIdentifier: "profile.disliked.search",
-                        titleForID: { id in
-                            DislikeChipMerge.group(containing: id)?.name
-                                ?? HouseholdPreferenceChoices.ingredientTitle(id)
-                        }
-                    )
-                    Text("Sevmediğin malzemeler sonraki hafta planlarına ve yemek değişimlerine girmez. Bu kesin bir filtredir. Kurulum yeniden açılmaz.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
-
-                Section("Yemek hafızan") {
-                    NavigationLink {
-                        MealMemoryView()
-                    } label: {
-                        Text("Yemek hafızan")
-                    }
-                    .accessibilityHint("Favorileri, alışkanlıkları ve kaçınılanları açar")
-                    Text("Pişirdiklerin ve puanların bir sonraki planı etkiler. Açık hafta kendiliğinden silinmez.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
-
-                Section("Sonraki plan") {
-                    Picker("Keşif", selection: $viewModel.discovery) {
-                        ForEach(DiscoveryLevel.allCases) { level in
-                            Text(level.title).tag(level)
-                        }
-                    }
-                    Text(viewModel.discovery.detail)
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                    Picker("Tekrar", selection: $viewModel.repetition) {
-                        ForEach(RepeatPreference.allCases) { level in
-                            Text(level.title).tag(level)
-                        }
-                    }
-                    Text(viewModel.repetition.detail)
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                    Picker("Zorluk", selection: $viewModel.difficultyPreference) {
-                        ForEach(DifficultyPreference.allCases) { level in
-                            Text(level.title).tag(level)
-                        }
-                    }
-                    Text(viewModel.difficultyPreference.detail)
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                    Picker("Hafta içi", selection: $viewModel.weekdayStyle) {
-                        ForEach(WeekdayStyle.allCases) { level in
-                            Text(level.title).tag(level)
-                        }
-                    }
-                    Text(viewModel.weekdayStyle.detail)
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                    Text("Bu ayarlar bir sonraki plan kurulumunda kullanılır. Bu haftanın yemekleri kendiliğinden silinmez.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
-                .onChange(of: viewModel.discovery) { _, _ in
-                    viewModel.savePlanning(in: modelContext)
-                }
-                .onChange(of: viewModel.repetition) { _, _ in
-                    viewModel.savePlanning(in: modelContext)
-                }
-                .onChange(of: viewModel.difficultyPreference) { _, _ in
-                    viewModel.savePlanning(in: modelContext)
-                }
-                .onChange(of: viewModel.weekdayStyle) { _, _ in
-                    viewModel.savePlanning(in: modelContext)
-                }
-
-                Section("Pişirme ve puanlar") {
-                    NavigationLink {
-                        CookingHistoryView()
-                    } label: {
-                        profileLink("Pişirme geçmişi", detail: "\(cookedCount)")
-                    }
-                    NavigationLink {
-                        RatedRecipesView(kind: .loved)
-                    } label: {
-                        profileLink("Sevdiklerim", detail: "\(lovedCount)")
-                    }
-                    NavigationLink {
-                        RatedRecipesView(kind: .neverAgain)
-                    } label: {
-                        profileLink("Bir daha asla", detail: "\(neverCount)")
-                    }
-                }
-
-                Section("Katalog") {
-                    Text("\(recipes.count) akşam tarifi yerelde yüklü.")
-                    Text("Öneri motoru süreye, sevmediğin malzemeye, yemek hafızana ve haftanın çeşitliliğine bakar. Ev halkı isteğe bağlıdır. Giriş Apple veya Google ile yapılır.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
-
-                Section("Uygulama") {
-                    Picker("Görünüm", selection: $appearance) {
-                        ForEach(AppAppearance.allCases) { item in
-                            Text(item.title).tag(item)
-                        }
-                    }
-                    .pickerStyle(.menu)
-                    .accessibilityHint("Açık, koyu veya sistem görünümünü seçer")
-                    Text("Sistem, telefonun açık veya koyu ayarını kullanır.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                    Button("Yerel veriyi sıfırla", role: .destructive) {
-                        viewModel.isConfirmingReset = true
-                    }
-                    Text("Tercihler, haftalık plan, market listesi, yemek hafızası ve puanlar silinir. Tarif kataloğu kalır.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
-
-                Section("İstatistik") {
-                    Toggle("Ürün istatistikleri", isOn: analyticsEnabled)
-                        .accessibilityIdentifier("analytics.optOut")
-                    Text("Açıkken kurulum, plan, pişirme, hızlı kayıt, ev ve aktarım sayıları kendi sunucumuza gider. Tarif adı ve kişisel bilgi gitmez. Kapatınca bekleyen kayıtlar silinir.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                    Toggle("Çökme raporları", isOn: crashReportsEnabled)
-                        .accessibilityIdentifier("diagnostics.optIn")
-                    Text("Kapalıyken çökme raporu gönderilmez. Açıkken yalnızca sayı ve hata türü gider. Yığın izi ve tarif metni gitmez.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
-
-                Section("Hakkında ve Gizlilik") {
-                    NavigationLink {
-                        PrivacyView()
-                    } label: {
-                        Text("Hakkında ve Gizlilik")
-                    }
-                    .accessibilityHint("Tarif kaynaklarını, fotoğraf kredilerini ve gizliliği açıklar")
-                    Text("Sürüm \(appVersion)")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                        .onTapGesture(perform: registerVersionTap)
-                        .accessibilityIdentifier("profile.version")
-                        #if DEBUG
-                        .accessibilityHint("Sunucu adresini açmak için yedi kez dokun")
-                        #endif
                 }
             }
-            .navigationTitle("Profil")
-            .mealCanvas()
-            .mealDismissKeyboardOnScroll()
-            .sensoryFeedback(.success, trigger: weekRebuildPulse)
-            .alert("Bu haftayı yeniden kur?", isPresented: $confirmsWeekRebuild) {
-                Button("Yeniden kur", role: .destructive) {
-                    weekRebuildPulse += 1
-                    viewModel.rebuildWeek(in: modelContext)
+            .padding(Theme.pageMargin)
+        }
+        .navigationTitle("Profil")
+        .mealCanvas()
+        .mealDismissKeyboardOnScroll()
+        .profileAlerts(
+            viewModel: viewModel,
+            confirmsWeekRebuild: $confirmsWeekRebuild,
+            weekRebuildPulse: $weekRebuildPulse,
+            showsServerAddress: $showsServerAddress
+        )
+    }
+
+    private var identityCard: some View {
+        MRCard {
+            VStack(alignment: .leading, spacing: Theme.gutterMD) {
+                HStack(spacing: 14) {
+                    Text(profileInitials)
+                        .themeText(.headlineMd)
+                        .foregroundStyle(Theme.onPrimary)
+                        .frame(width: 48, height: 48)
+                        .background(Theme.primary, in: Circle())
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(profileName)
+                            .themeText(.headlineMd)
+                            .foregroundStyle(Theme.onSurface)
+                            .lineLimit(1)
+                        Text(profileSubtitle)
+                            .themeText(.bodySm)
+                            .foregroundStyle(Theme.onSurfaceVariant)
+                            .lineLimit(2)
+                    }
+                    if HouseholdTestLaunch.showsTestModeControls, testMode.isEnabled {
+                        HouseholdTestBadge()
+                    }
                 }
-                Button("Vazgeç", role: .cancel) {}
-            } message: {
-                Text("Bu haftanın yemekleri ve market listesi baştan yazılır. Az önce planlanan tarifler bir sonraki kurulumda geride kalır.")
-            }
-            .alert("Güncellendi", isPresented: statusIsPresented) {
-                Button("Tamam", role: .cancel) {}
-            } message: {
-                Text(viewModel.statusMessage ?? "")
-            }
-            .alert("Kaydedilemedi", isPresented: errorIsPresented) {
-                Button("Tamam", role: .cancel) {}
-            } message: {
-                Text(viewModel.errorMessage ?? "")
-            }
-            // Centered system alert. confirmationDialog anchors under the nav bar on this tab.
-            .alert(
-                "Yerel veriyi sıfırla?",
-                isPresented: $viewModel.isConfirmingReset
-            ) {
-                Button("Sıfırla", role: .destructive) {
-                    viewModel.resetLocalData(in: modelContext)
+                HStack(spacing: 10) {
+                    statTile(value: "\(cookedThisMonth) tarif", caption: "Bu ay pişirildi", emphasize: true)
+                    statTile(value: "\(lovedCount) favori", caption: "Yemek hafızanda", emphasize: false)
                 }
-                Button("Vazgeç", role: .cancel) {}
-            } message: {
-                Text("Bu işlem geri alınamaz. Kurulum yeniden açılır.")
             }
-            .sheet(isPresented: $showsServerAddress) {
-                ServerAddressSheet()
+        }
+    }
+
+    private func statTile(value: String, caption: String, emphasize: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(value)
+                .themeText(.titleMd)
+                .foregroundStyle(emphasize ? Theme.primary : Theme.onSurface)
+            Text(caption)
+                .themeText(.bodySm)
+                .foregroundStyle(Theme.onSurfaceVariant)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(10)
+        .background(Theme.surfaceContainerLow, in: RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous))
+    }
+
+    private func profileCard<Content: View>(@ViewBuilder content: () -> Content) -> some View {
+        VStack(spacing: 0) {
+            content()
+        }
+        .background(Theme.surfaceContainerLowest)
+        .clipShape(RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous)
+                .strokeBorder(Theme.outlineVariant.opacity(0.8), lineWidth: 1)
+        }
+    }
+
+    private func profileDestination<Destination: View>(
+        title: String,
+        subtitle: String,
+        systemImage: String,
+        identifier: String? = nil,
+        hint: String? = nil,
+        @ViewBuilder destination: () -> Destination
+    ) -> some View {
+        NavigationLink {
+            destination()
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: systemImage)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(Theme.primary)
+                    .frame(width: 36, height: 36)
+                    .background(Theme.primaryContainer, in: RoundedRectangle(cornerRadius: Theme.radiusSm, style: .continuous))
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title)
+                        .themeText(.titleMd)
+                        .foregroundStyle(Theme.onSurface)
+                    Text(subtitle)
+                        .themeText(.bodySm)
+                        .foregroundStyle(Theme.onSurfaceVariant)
+                        .lineLimit(2)
+                }
+                Spacer(minLength: 8)
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Theme.onSurfaceVariant)
+                    .accessibilityHidden(true)
             }
+            .padding(.horizontal, Theme.pageMargin)
+            .padding(.vertical, 14)
+            .overlay(alignment: .bottom) {
+                Rectangle()
+                    .fill(Theme.outlineVariant.opacity(0.55))
+                    .frame(height: 1)
+                    .padding(.leading, 64)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier(identifier ?? title)
+        .accessibilityHint(hint ?? subtitle)
+    }
+
+    private var memoryPage: some View {
+        List {
+            Section {
+                NavigationLink {
+                    MealMemoryView()
+                } label: {
+                    Text("Yemek hafızan")
+                }
+                .accessibilityHint("Favorileri, alışkanlıkları ve kaçınılanları açar")
+                Text("Pişirdiklerin ve puanların bir sonraki planı etkiler. Açık hafta kendiliğinden silinmez.")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.onSurfaceVariant)
+            }
+            Section("Pişirme ve puanlar") {
+                NavigationLink {
+                    CookingHistoryView()
+                } label: {
+                    profileLink("Pişirme geçmişi", detail: "\(cookedCount)")
+                }
+                NavigationLink {
+                    RatedRecipesView(kind: .loved)
+                } label: {
+                    profileLink("Sevdiklerim", detail: "\(lovedCount)")
+                }
+                NavigationLink {
+                    RatedRecipesView(kind: .neverAgain)
+                } label: {
+                    profileLink("Bir daha asla", detail: "\(neverCount)")
+                }
+            }
+        }
+        .navigationTitle("Yemek Hafızam")
+        .navigationBarTitleDisplayMode(.inline)
+        .mealCanvas()
+    }
+
+    private var preferencesPage: some View {
+        @Bindable var viewModel = self.viewModel
+        return Form {
+            Section("Sevmediğin malzemeler") {
+                IngredientChipPicker(
+                    selectedIds: dislikedBinding,
+                    searchPrompt: "Malzeme ara",
+                    searchIdentifier: "profile.disliked.search",
+                    titleForID: { id in
+                        DislikeChipMerge.group(containing: id)?.name
+                            ?? HouseholdPreferenceChoices.ingredientTitle(id)
+                    }
+                )
+                Text("Sevmediğin malzemeler sonraki hafta planlarına ve yemek değişimlerine girmez. Bu kesin bir filtredir. Kurulum yeniden açılmaz.")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.onSurfaceVariant)
+            }
+            Section("Ev") {
+                Stepper(value: $viewModel.householdSize, in: HouseholdSizeLimits.range) {
+                    HStack {
+                        Text("Kişi sayısı")
+                        Spacer()
+                        Text("\(viewModel.householdSize)")
+                            .foregroundStyle(Theme.secondaryText)
+                    }
+                }
+                .accessibilityLabel("Kişi sayısı, \(viewModel.householdSize)")
+                Picker("Akşam sayısı", selection: $viewModel.evenings) {
+                    ForEach(EveningCountOptions.values, id: \.self) { count in
+                        Text(EveningCountOptions.label(count)).tag(count)
+                    }
+                }
+                Picker("En fazla pişirme", selection: $viewModel.maxCookMinutes) {
+                    ForEach(CookTimeOptions.minutes, id: \.self) { minutes in
+                        Text(CookTimeOptions.label(minutes)).tag(minutes)
+                    }
+                }
+                Button("Porsiyonu kaydet") {
+                    viewModel.savePortions(in: modelContext)
+                }
+                Text("Kişi sayısını kaydetmek bu haftanın her akşamını aynı porsiyona çeker. Tarif detayı ve market aynı sayıyı kullanır. Miktarı değişen satırın işareti kalkar; aynı miktar işaretli kalır.")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.onSurfaceVariant)
+                Button("Bu haftayı yeniden kur", role: .destructive) {
+                    confirmsWeekRebuild = true
+                }
+                Text("Yeniden kurmak bu haftanın yemeklerini ve market listesini baştan yazar. Az önce planlanan tarifler bir sonraki kurulumda geride kalır.")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.onSurfaceVariant)
+            }
+            Section("Sonraki plan") {
+                Picker("Keşif", selection: $viewModel.discovery) {
+                    ForEach(DiscoveryLevel.allCases) { level in
+                        Text(level.title).tag(level)
+                    }
+                }
+                Text(viewModel.discovery.detail)
+                    .font(.footnote)
+                    .foregroundStyle(Theme.onSurfaceVariant)
+                Picker("Tekrar", selection: $viewModel.repetition) {
+                    ForEach(RepeatPreference.allCases) { level in
+                        Text(level.title).tag(level)
+                    }
+                }
+                Text(viewModel.repetition.detail)
+                    .font(.footnote)
+                    .foregroundStyle(Theme.onSurfaceVariant)
+                Picker("Zorluk", selection: $viewModel.difficultyPreference) {
+                    ForEach(DifficultyPreference.allCases) { level in
+                        Text(level.title).tag(level)
+                    }
+                }
+                Text(viewModel.difficultyPreference.detail)
+                    .font(.footnote)
+                    .foregroundStyle(Theme.onSurfaceVariant)
+                Picker("Hafta içi", selection: $viewModel.weekdayStyle) {
+                    ForEach(WeekdayStyle.allCases) { level in
+                        Text(level.title).tag(level)
+                    }
+                }
+                Text(viewModel.weekdayStyle.detail)
+                    .font(.footnote)
+                    .foregroundStyle(Theme.onSurfaceVariant)
+                Text("Bu ayarlar bir sonraki plan kurulumunda kullanılır. Bu haftanın yemekleri kendiliğinden silinmez.")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.onSurfaceVariant)
+            }
+            .onChange(of: viewModel.discovery) { _, _ in
+                viewModel.savePlanning(in: modelContext)
+            }
+            .onChange(of: viewModel.repetition) { _, _ in
+                viewModel.savePlanning(in: modelContext)
+            }
+            .onChange(of: viewModel.difficultyPreference) { _, _ in
+                viewModel.savePlanning(in: modelContext)
+            }
+            .onChange(of: viewModel.weekdayStyle) { _, _ in
+                viewModel.savePlanning(in: modelContext)
+            }
+        }
+        .navigationTitle("Tercihlerim")
+        .navigationBarTitleDisplayMode(.inline)
+        .mealCanvas()
+        .mealDismissKeyboardOnScroll()
+        .profileAlerts(
+            viewModel: viewModel,
+            confirmsWeekRebuild: $confirmsWeekRebuild,
+            weekRebuildPulse: $weekRebuildPulse,
+            showsServerAddress: $showsServerAddress
+        )
+    }
+
+    private var appSettingsPage: some View {
+        @Bindable var viewModel = self.viewModel
+        return Form {
+            Section("Görünüm") {
+                Picker("Görünüm", selection: $appearance) {
+                    ForEach(AppAppearance.allCases) { item in
+                        Text(item.title).tag(item)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .accessibilityHint("Açık, koyu veya sistem görünümünü seçer")
+                Text("Sistem, telefonun açık veya koyu ayarını kullanır.")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.onSurfaceVariant)
+            }
+            Section(PantryCopy.screenTitle) {
+                NavigationLink {
+                    PantryView()
+                } label: {
+                    Label(PantryCopy.screenTitle, systemImage: "shippingbox")
+                }
+                .accessibilityIdentifier("pantry.open")
+                Text("Evde bulunan malzemeleri, miktarlarını ve son kullanma tarihlerini takip et. SKT hatırlatması da burada.")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.onSurfaceVariant)
+            }
+            Section("Katalog") {
+                Text("\(recipes.count) akşam tarifi yerelde yüklü.")
+                Text("Öneri motoru süreye, sevmediğin malzemeye, yemek hafızana ve haftanın çeşitliliğine bakar. Ev halkı isteğe bağlıdır. Giriş Apple veya Google ile yapılır.")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.onSurfaceVariant)
+            }
+            Section("İstatistik") {
+                Toggle("Ürün istatistikleri", isOn: analyticsEnabled)
+                    .accessibilityIdentifier("analytics.optOut")
+                Text("Açıkken kurulum, plan, pişirme, hızlı kayıt, ev ve aktarım sayıları kendi sunucumuza gider. Tarif adı ve kişisel bilgi gitmez. Kapatınca bekleyen kayıtlar silinir.")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.onSurfaceVariant)
+                Toggle("Çökme raporları", isOn: crashReportsEnabled)
+                    .accessibilityIdentifier("diagnostics.optIn")
+                Text("Kapalıyken çökme raporu gönderilmez. Açıkken yalnızca sayı ve hata türü gider. Yığın izi ve tarif metni gitmez.")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.onSurfaceVariant)
+            }
+            Section {
+                Button("Yerel veriyi sıfırla", role: .destructive) {
+                    viewModel.isConfirmingReset = true
+                }
+                Text("Tercihler, haftalık plan, market listesi, yemek hafızası ve puanlar silinir. Tarif kataloğu kalır.")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.onSurfaceVariant)
+            }
+            Section("Hakkında ve Gizlilik") {
+                NavigationLink {
+                    PrivacyView()
+                } label: {
+                    Text("Hakkında ve Gizlilik")
+                }
+                .accessibilityHint("Tarif kaynaklarını, fotoğraf kredilerini ve gizliliği açıklar")
+                Text("Sürüm \(appVersion)")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.onSurfaceVariant)
+                    .onTapGesture(perform: registerVersionTap)
+                    .accessibilityIdentifier("profile.version")
+                    #if DEBUG
+                    .accessibilityHint("Sunucu adresini açmak için yedi kez dokun")
+                    #endif
+            }
+        }
+        .navigationTitle("Uygulama Ayarları")
+        .navigationBarTitleDisplayMode(.inline)
+        .mealCanvas()
+        .profileAlerts(
+            viewModel: viewModel,
+            confirmsWeekRebuild: $confirmsWeekRebuild,
+            weekRebuildPulse: $weekRebuildPulse,
+            showsServerAddress: $showsServerAddress
+        )
+    }
+
+    private var profileName: String {
+        if let account = auth.account {
+            let title = AccountDisplayName.title(displayName: account.displayName, identities: auth.identities)
+            if !title.isEmpty, title != "İsimsiz hesap" { return title }
+        }
+        let householdName = household.account?.displayName.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        if !householdName.isEmpty { return householdName }
+        return "Misafir"
+    }
+
+    private var profileInitials: String {
+        if profileName == "Misafir" { return "?" }
+        let parts = profileName.split(whereSeparator: \.isWhitespace)
+        let letters = parts.prefix(2).compactMap(\.first)
+        if letters.isEmpty { return "?" }
+        return String(letters).uppercased(with: Locale(identifier: "tr_TR"))
+    }
+
+    private var profileSubtitle: String {
+        guard let house = household.snapshot.household else { return "Kişisel kullanım" }
+        let role = household.snapshot.role(of: household.account?.id ?? "")
+        let roleTitle = role == .owner ? "Ev sahibi" : "Üye"
+        let name = house.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        if name.isEmpty { return roleTitle }
+        return "\(name) · \(roleTitle)"
+    }
+
+    private var accountSubtitle: String {
+        guard auth.account != nil else { return "Giriş yok" }
+        let names = auth.identities.map { AuthProviderLabel.title($0.provider) }
+        if names.isEmpty { return "Bağlı hesap" }
+        return names.joined(separator: ", ")
+    }
+
+    private var cookedThisMonth: Int {
+        let calendar = Calendar.current
+        let now = Date()
+        return feedback.filter { item in
+            item.cooked && calendar.isDate(item.createdAt, equalTo: now, toGranularity: .month)
+        }.count
     }
 
     private var cookedCount: Int {
@@ -405,6 +578,49 @@ struct ProfileView: View {
             set: { viewModel.saveDislikes(Array($0), in: modelContext) }
         )
     }
+}
+
+private struct ProfileAlertModifier: ViewModifier {
+    @Bindable var viewModel: ProfileViewModel
+    @Binding var confirmsWeekRebuild: Bool
+    @Binding var weekRebuildPulse: Int
+    @Binding var showsServerAddress: Bool
+    @Environment(\.modelContext) private var modelContext
+
+    func body(content: Content) -> some View {
+        content
+            .sensoryFeedback(.success, trigger: weekRebuildPulse)
+            .alert("Bu haftayı yeniden kur?", isPresented: $confirmsWeekRebuild) {
+                Button("Yeniden kur", role: .destructive) {
+                    weekRebuildPulse += 1
+                    viewModel.rebuildWeek(in: modelContext)
+                }
+                Button("Vazgeç", role: .cancel) {}
+            } message: {
+                Text("Bu haftanın yemekleri ve market listesi baştan yazılır. Az önce planlanan tarifler bir sonraki kurulumda geride kalır.")
+            }
+            .alert("Güncellendi", isPresented: statusIsPresented) {
+                Button("Tamam", role: .cancel) {}
+            } message: {
+                Text(viewModel.statusMessage ?? "")
+            }
+            .alert("Kaydedilemedi", isPresented: errorIsPresented) {
+                Button("Tamam", role: .cancel) {}
+            } message: {
+                Text(viewModel.errorMessage ?? "")
+            }
+            .alert("Yerel veriyi sıfırla?", isPresented: $viewModel.isConfirmingReset) {
+                Button("Sıfırla", role: .destructive) {
+                    viewModel.resetLocalData(in: modelContext)
+                }
+                Button("Vazgeç", role: .cancel) {}
+            } message: {
+                Text("Bu işlem geri alınamaz. Kurulum yeniden açılır.")
+            }
+            .sheet(isPresented: $showsServerAddress) {
+                ServerAddressSheet()
+            }
+    }
 
     private var statusIsPresented: Binding<Bool> {
         Binding(
@@ -421,6 +637,24 @@ struct ProfileView: View {
             set: { isPresented in
                 if !isPresented { viewModel.errorMessage = nil }
             }
+        )
+    }
+}
+
+private extension View {
+    func profileAlerts(
+        viewModel: ProfileViewModel,
+        confirmsWeekRebuild: Binding<Bool>,
+        weekRebuildPulse: Binding<Int>,
+        showsServerAddress: Binding<Bool>
+    ) -> some View {
+        modifier(
+            ProfileAlertModifier(
+                viewModel: viewModel,
+                confirmsWeekRebuild: confirmsWeekRebuild,
+                weekRebuildPulse: weekRebuildPulse,
+                showsServerAddress: showsServerAddress
+            )
         )
     }
 }

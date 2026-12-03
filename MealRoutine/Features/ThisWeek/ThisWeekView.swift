@@ -23,7 +23,7 @@ struct ThisWeekView: View {
     @State private var reactionPulse = 0
     @State private var skipPulse = 0
     @State private var planPulse = 0
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @State private var focusedMealID: UUID?
 
     private var pantryStock: [PantryPlanningStock] {
         let householdID = household.snapshot.household?.id
@@ -129,71 +129,36 @@ struct ThisWeekView: View {
                     )
                     }
                 } else {
+                    let focused = focusedMeal(in: meals, featured: featured)
                     ScrollView {
-                        VStack(alignment: .leading, spacing: Theme.sectionGap) {
+                        VStack(alignment: .leading, spacing: Theme.gutterXL) {
+                            weekStatus()
                             syncBanner
-                            VStack(alignment: .leading, spacing: Theme.cardGap) {
-                                if household.isHouseholdMode {
-                                    householdHeader
-                                }
-                                progressCard(summary)
-                                if !planExplanation.isEmpty {
-                                    explanationCard(planExplanation)
-                                }
-                                if let featured {
-                                    TonightDinnerCard(
-                                        meal: featured,
-                                        recipe: recipes.first { $0.slug == featured.slug },
-                                        title: viewModel.featuredEveningTitle(for: featured),
-                                        isWorking: viewModel.isWorking,
-                                        loadsPhoto: allowsPhotos,
-                                        onReplace: { replacingMeal = ReplacingMeal(id: featured.id) }
-                                    )
-                                }
-                                if let pattern = memoryPattern(storedPrefs) {
-                                    patternCard(pattern)
-                                } else if let insight = viewModel.preferenceInsight(recipes: recipes, feedback: feedback) {
-                                    insightCard(insight)
-                                }
+                            if let featured {
+                                TonightDinnerCard(
+                                    meal: featured,
+                                    recipe: recipes.first { $0.slug == featured.slug },
+                                    title: viewModel.featuredEveningTitle(for: featured),
+                                    pantryTitle: pantryMatch(for: featured.slug).title,
+                                    isWorking: viewModel.isWorking,
+                                    loadsPhoto: allowsPhotos,
+                                    onReplace: { replacingMeal = ReplacingMeal(id: featured.id) }
+                                )
                             }
-                            VStack(alignment: .leading, spacing: Theme.cardGap) {
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text("Haftanın akşamları")
-                                        .font(.title3.weight(.semibold))
-                                        .foregroundStyle(Theme.textCharcoal)
-                                    Text("Her akşam kendi kartında")
-                                        .font(.footnote)
-                                        .foregroundStyle(Theme.secondaryText)
-                                }
-                                .accessibilityElement(children: .combine)
-                                ForEach(meals) { meal in
-                                    WeekMealCard(
-                                        meal: meal,
-                                        isWorking: viewModel.isWorking,
-                                        onReplace: { replacingMeal = ReplacingMeal(id: meal.id) },
-                                        onSkip: {
-                                            skipPulse += 1
-                                            viewModel.skip(uuid: meal.id, in: modelContext)
-                                        },
-                                        onReact: { kind in
-                                            reactionPulse += 1
-                                            household.setReaction(kind, mealID: meal.id, in: modelContext)
-                                        }
-                                    )
-                                    .overlay {
-                                        if notifications.highlightedMealID?.lowercased() == meal.id.uuidString.lowercased() {
-                                            RoundedRectangle(cornerRadius: 16)
-                                                .stroke(Theme.accent, lineWidth: 2)
-                                                .accessibilityIdentifier("notification.meal")
-                                        }
-                                    }
-                                    if household.showsPartnerControls {
-                                        HouseholdPartnerMealControls(mealID: meal.id, session: household)
-                                    }
-                                }
+                            if let pattern = memoryPattern(storedPrefs) {
+                                patternCard(pattern)
+                            } else if !planExplanation.isEmpty {
+                                explanationCard(planExplanation)
+                            } else if let insight = viewModel.preferenceInsight(recipes: recipes, feedback: feedback) {
+                                insightCard(insight)
                             }
+                            weekPlan(
+                                meals: meals,
+                                focused: focused,
+                                summary: summary
+                            )
                         }
-                        .padding(Theme.screenPadding)
+                        .padding(Theme.pageMargin)
                     }
                     .mealDismissKeyboardOnScroll()
                     .background(Theme.canvas)
@@ -225,47 +190,270 @@ struct ThisWeekView: View {
         }
     }
 
-    private var householdHeader: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(HouseholdWeekCopy.headline(members: household.snapshot.members, selfUserId: household.account?.id ?? ""))
-                .font(.title3.weight(.semibold))
-                .foregroundStyle(Theme.textCharcoal)
-            HStack {
-                Text("Bu hafta")
-                    .font(.subheadline)
-                    .foregroundStyle(Theme.secondaryText)
-                if HouseholdTestLaunch.showsTestModeControls, testMode.isEnabled {
-                    HouseholdTestBadge()
-                }
-                if let status = household.snapshot.plan?.status {
-                    Text(status.title)
-                        .font(.caption.weight(.semibold))
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 4)
-                        .background(Theme.accent.opacity(0.15), in: Capsule())
-                        .accessibilityIdentifier("household.planStatus")
+    @ViewBuilder
+    private func weekStatus() -> some View {
+        VStack(alignment: .leading, spacing: Theme.gutterSM) {
+        if household.isHouseholdMode {
+            let names = HouseholdWeekCopy.headline(
+                members: household.snapshot.members,
+                selfUserId: household.account?.id ?? ""
+            )
+            let status = household.snapshot.plan?.status.title
+            let label = [names, status].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
+            if !label.isEmpty {
+                HStack(spacing: Theme.gutterSM) {
+                    MRBadge(
+                        title: label,
+                        tone: .status,
+                        showsStatusDot: household.syncState == .idle && household.pendingOutboxCount == 0
+                    )
+                    .accessibilityIdentifier("household.planStatus")
+                    if HouseholdTestLaunch.showsTestModeControls, testMode.isEnabled {
+                        HouseholdTestBadge()
+                    }
                 }
             }
             if household.snapshot.plan?.status == .ready, household.snapshot.plan?.isFinalized != true {
                 Button("Planı netleştir") {
                     household.finalize(in: modelContext)
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(Theme.accent)
+                .buttonStyle(.mr(.primary, expands: true))
                 .accessibilityHint("Veto kalmadığında haftayı hazır sayar ve partneri bilgilendirir")
             }
             NavigationLink {
                 HouseholdSettingsView()
             } label: {
                 Text("Ev halkı ayarları")
-                    .font(.subheadline.weight(.semibold))
+                    .themeText(.labelLg)
+                    .foregroundStyle(Theme.primary)
             }
             .accessibilityIdentifier("household.settings")
             .accessibilityHint("Ev halkı, davet ve ortak hafta ayarlarını açar")
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(16)
-        .mealCardSurface()
+        Button {
+            onOpenGrocery()
+        } label: {
+            Label("Market listesi", systemImage: "cart")
+        }
+        .buttonStyle(.mr(.tertiary, shape: .pill))
+        .accessibilityHint("Market sekmesini açar")
+        }
+    }
+
+    private func focusedMeal(
+        in meals: [WeekMealPresentation],
+        featured: WeekMealPresentation?
+    ) -> WeekMealPresentation? {
+        if let focusedMealID, let match = meals.first(where: { $0.id == focusedMealID }) {
+            return match
+        }
+        return featured ?? meals.first
+    }
+
+    private func pantryMatch(for slug: String) -> PantryCatalogMatch {
+        guard let recipe = recipes.first(where: { $0.slug == slug }) else { return .hidden }
+        return PantryCatalogMatch.make(needed: recipe.ingredientIDs, stock: pantryStock)
+    }
+
+    private func approvalLabel(meals: [WeekMealPresentation], summary: WeekSummaryPresentation) -> String {
+        if household.isHouseholdMode {
+            let agreed = meals.filter { meal in
+                meal.household?.label == .greatMatch || meal.household?.label == .goodMatch
+            }.count
+            return "\(agreed)/\(meals.count) onaylı"
+        }
+        return "\(summary.cooked)/\(summary.planned) pişirildi"
+    }
+
+    private func dayAbbrev(_ title: String) -> String {
+        switch title {
+        case "Pazartesi": "Pzt"
+        case "Salı": "Sal"
+        case "Çarşamba": "Çar"
+        case "Perşembe": "Per"
+        case "Cuma": "Cum"
+        case "Cumartesi": "Cmt"
+        case "Pazar": "Paz"
+        default: String(title.prefix(3))
+        }
+    }
+
+    @ViewBuilder
+    private func weekPlan(
+        meals: [WeekMealPresentation],
+        focused: WeekMealPresentation?,
+        summary: WeekSummaryPresentation
+    ) -> some View {
+        VStack(alignment: .leading, spacing: Theme.gutterMD) {
+            HStack(alignment: .firstTextBaseline) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Haftanın akşamları")
+                        .themeText(.headlineMd)
+                        .foregroundStyle(Theme.onSurface)
+                    Text("Gün seçip ev halkıyla hızlıca oyla")
+                        .themeText(.bodySm)
+                        .foregroundStyle(Theme.onSurfaceVariant)
+                }
+                Spacer(minLength: Theme.gutterSM)
+                Text(approvalLabel(meals: meals, summary: summary))
+                    .themeText(.monoSm)
+                    .foregroundStyle(Theme.onSurfaceVariant)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 4)
+                    .background(Theme.surfaceContainer, in: Capsule())
+            }
+            .accessibilityElement(children: .combine)
+
+            HStack(spacing: 6) {
+                ForEach(meals) { meal in
+                    dayPill(meal, isSelected: meal.id == focused?.id)
+                }
+            }
+
+            if let focused {
+                VStack(alignment: .leading, spacing: Theme.gutterSM) {
+                    mealCard(focused, highlighted: true)
+                    if household.showsPartnerControls {
+                        HouseholdPartnerMealControls(mealID: focused.id, session: household)
+                    }
+                }
+            }
+
+            let others = meals.filter { $0.id != focused?.id }
+            if !others.isEmpty {
+                VStack(spacing: 0) {
+                    ForEach(others) { meal in
+                        compactMealRow(meal)
+                        if household.showsPartnerControls {
+                            HouseholdPartnerMealControls(mealID: meal.id, session: household)
+                        }
+                    }
+                }
+                .background(Theme.surfaceContainerLowest)
+                .clipShape(RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous))
+                .overlay {
+                    RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous)
+                        .strokeBorder(Theme.outlineVariant.opacity(0.8), lineWidth: 1)
+                }
+            }
+        }
+    }
+
+    private func dayPill(_ meal: WeekMealPresentation, isSelected: Bool) -> some View {
+        Button {
+            focusedMealID = meal.id
+        } label: {
+            VStack(spacing: 2) {
+                Text(dayAbbrev(meal.dayTitle))
+                    .themeText(.labelSm)
+                Text(meal.dayNumber > 0 ? "\(meal.dayNumber)" : "·")
+                    .themeText(.monoSm)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, Theme.gutterSM)
+            .foregroundStyle(isSelected ? Theme.onPrimary : Theme.onSurfaceVariant)
+            .background(isSelected ? Theme.primary : Theme.surfaceContainerLowest)
+            .clipShape(RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous))
+            .overlay {
+                if !isSelected {
+                    RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous)
+                        .strokeBorder(Theme.outlineVariant, lineWidth: 1)
+                }
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("\(meal.dayTitle), \(meal.recipeName)")
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
+    private func mealCard(_ meal: WeekMealPresentation, highlighted: Bool) -> some View {
+        WeekMealCard(
+            meal: meal,
+            recipe: recipes.first { $0.slug == meal.slug },
+            pantryTitle: pantryMatch(for: meal.slug).title,
+            isWorking: viewModel.isWorking,
+            loadsPhoto: allowsPhotos,
+            onReplace: { replacingMeal = ReplacingMeal(id: meal.id) },
+            onSkip: {
+                skipPulse += 1
+                viewModel.skip(uuid: meal.id, in: modelContext)
+            },
+            onReact: { kind in
+                reactionPulse += 1
+                household.setReaction(kind, mealID: meal.id, in: modelContext)
+            }
+        )
+        .overlay {
+            if highlighted, notifications.highlightedMealID?.lowercased() == meal.id.uuidString.lowercased() {
+                RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous)
+                    .stroke(Theme.primary, lineWidth: 2)
+                    .accessibilityIdentifier("notification.meal")
+            }
+        }
+    }
+
+    private func compactMealRow(_ meal: WeekMealPresentation) -> some View {
+        Button {
+            focusedMealID = meal.id
+        } label: {
+            HStack(spacing: Theme.gutterMD) {
+                RecipePhotoView(
+                    urlString: recipes.first { $0.slug == meal.slug }?.photoURL ?? "",
+                    author: "",
+                    license: "",
+                    layout: .thumbnail,
+                    loadsPhoto: allowsPhotos,
+                    localImagePath: recipes.first { $0.slug == meal.slug }?.sourceImagePath ?? "",
+                    isPhotoShown: .constant(false)
+                )
+                .frame(width: 40, height: 40)
+                .clipShape(RoundedRectangle(cornerRadius: Theme.radiusSm, style: .continuous))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(meal.recipeName)
+                        .themeText(.labelLg)
+                        .foregroundStyle(Theme.onSurface)
+                        .lineLimit(1)
+                    Text("\(meal.dayTitle) · \(meal.minutes) dk")
+                        .themeText(.bodySm)
+                        .foregroundStyle(Theme.onSurfaceVariant)
+                }
+                Spacer(minLength: Theme.gutterSM)
+                if let badge = compactStatus(meal) {
+                    MRBadge(title: badge.title, tone: badge.tone)
+                }
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 10)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("\(meal.dayTitle), \(meal.recipeName)")
+        .overlay {
+            if notifications.highlightedMealID?.lowercased() == meal.id.uuidString.lowercased() {
+                RoundedRectangle(cornerRadius: Theme.radiusSm, style: .continuous)
+                    .stroke(Theme.primary, lineWidth: 2)
+                    .accessibilityIdentifier("notification.meal")
+            }
+        }
+    }
+
+    private func compactStatus(_ meal: WeekMealPresentation) -> (title: String, tone: MRBadgeTone)? {
+        if meal.isCooked { return ("Pişti", .pantryMatch) }
+        if meal.showsSkippedChrome { return ("Atlandı", .warning) }
+        if let label = meal.household?.label {
+            switch label {
+            case .greatMatch, .goodMatch:
+                return ("Onaylı", .pantryMatch)
+            case .unsure:
+                return ("Oy bekliyor", .fresh)
+            case .needsDecision:
+                return (label.title, .warning)
+            }
+        }
+        if let badge = meal.badgeTitle {
+            return (badge, badge == FamiliarityBadge.new.title ? .fresh : .familiar)
+        }
+        return nil
     }
 
     private func householdMeals(from personal: [WeekMealPresentation]) -> [WeekMealPresentation] {
@@ -291,58 +479,6 @@ struct ThisWeekView: View {
         )
     }
 
-    private func progressCard(_ summary: WeekSummaryPresentation) -> some View {
-        Group {
-            if dynamicTypeSize.isAccessibilitySize {
-                VStack(alignment: .leading, spacing: 12) {
-                    WeekProgressRing(cooked: summary.cooked, planned: summary.planned)
-                    progressCopy(summary)
-                }
-            } else {
-                HStack(alignment: .center, spacing: 16) {
-                    WeekProgressRing(cooked: summary.cooked, planned: summary.planned)
-                    progressCopy(summary)
-                }
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(16)
-        .mealCardSurface(fill: Theme.cardSurface)
-        .accessibilityElement(children: .contain)
-    }
-
-    private func progressCopy(_ summary: WeekSummaryPresentation) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("Haftalık ilerleme")
-                .font(.headline)
-                .foregroundStyle(Theme.textCharcoal)
-            Text("\(summary.cooked)/\(summary.planned) yemek pişirildi")
-                .font(.title3.weight(.semibold))
-                .foregroundStyle(Theme.textCharcoal)
-                .fixedSize(horizontal: false, vertical: true)
-            Text("Pişen akşamlar burada birikir.")
-                .font(.footnote)
-                .foregroundStyle(Theme.secondaryText)
-                .fixedSize(horizontal: false, vertical: true)
-            ThinSageProgress(value: Double(summary.cooked), total: Double(max(summary.planned, 1)), height: 8)
-            if summary.loved > 0 {
-                Text("\(summary.loved) sevildi")
-                    .font(.footnote)
-                    .foregroundStyle(Theme.secondaryText)
-            }
-            Button {
-                onOpenGrocery()
-            } label: {
-                Label("Market listesi", systemImage: "cart")
-                    .font(.subheadline.weight(.semibold))
-                    .frame(maxWidth: .infinity, minHeight: 44)
-            }
-            .buttonStyle(.bordered)
-            .tint(Theme.accent)
-            .accessibilityHint("Market sekmesini açar")
-        }
-    }
-
     private func memoryPattern(_ prefs: UserPrefs?) -> MealPattern? {
         let ratings = FeedbackIndex.latestRatings(in: feedback)
         let index = CatalogIndexCache.warm(recipes: recipes, ratings: ratings)
@@ -352,62 +488,50 @@ struct ThisWeekView: View {
     }
 
     private func explanationCard(_ text: String) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Label("Bu haftanın notu", systemImage: "text.quote")
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Theme.accent)
-            Text(text)
-                .font(.body)
-                .foregroundStyle(Theme.textCharcoal)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(16)
-        .mealCardSurface()
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("Bu haftanın notu. \(text)")
+        insightPill(text, label: "Bu haftanın notu")
     }
 
     private func patternCard(_ pattern: MealPattern) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Label("Yemek hafızan", systemImage: "sparkles")
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Theme.accent)
-            Text(pattern.message)
-                .font(.body)
-                .foregroundStyle(Theme.textCharcoal)
-                .fixedSize(horizontal: false, vertical: true)
+        VStack(alignment: .leading, spacing: Theme.gutterSM) {
+            insightPill(pattern.message, label: "Yemek hafızan")
             Button("Bunu gizle") {
                 viewModel.dismissPattern(pattern.id, in: modelContext)
             }
-            .font(.footnote.weight(.semibold))
-            .foregroundStyle(Theme.secondaryText)
+            .themeText(.labelSm)
+            .foregroundStyle(Theme.onSurfaceVariant)
             .accessibilityHint("Bu çıkarımı bir sonraki plana kadar gizler")
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(16)
-        .mealCardSurface()
-        .accessibilityElement(children: .combine)
         .onAppear {
             Analytics.trackOnce(.mealPatternViewed)
         }
     }
 
     private func insightCard(_ insight: PreferenceInsight) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Label(insight.title, systemImage: "sparkles")
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Theme.accent)
-            Text(insight.message)
-                .font(.body)
-                .foregroundStyle(Theme.textCharcoal)
+        insightPill(insight.message, label: insight.title)
+    }
+
+    private func insightPill(_ text: String, label: String) -> some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: "sparkles")
+                .font(.body.weight(.semibold))
+                .foregroundStyle(Theme.primary)
+                .accessibilityHidden(true)
+            Text(text)
+                .themeText(.bodySm)
+                .foregroundStyle(Theme.onPrimaryContainer)
                 .fixedSize(horizontal: false, vertical: true)
         }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(16)
-        .mealCardSurface()
+        .background(Theme.primaryContainer.opacity(0.6))
+        .clipShape(RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous)
+                .strokeBorder(Theme.primary.opacity(0.15), lineWidth: 1)
+        }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(insight.title). \(insight.message)")
+        .accessibilityLabel("\(label). \(text)")
     }
 
 }
@@ -438,121 +562,115 @@ private struct AdaptiveActions<First: View, Second: View>: View {
 
 private struct WeekMealCard: View {
     var meal: WeekMealPresentation
+    var recipe: Recipe?
+    var pantryTitle: String?
     var isWorking: Bool
+    var loadsPhoto: Bool
     var onReplace: () -> Void
     var onSkip: () -> Void
     var onReact: (MealReactionKind) -> Void
+    @State private var isPhotoShown = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            NavigationLink(value: RecipeRoute(slug: meal.slug, plannedMealUUID: meal.id)) {
-                VStack(alignment: .leading, spacing: 8) {
-                    HStack(alignment: .center, spacing: 10) {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(meal.dayTitle)
-                                .font(.subheadline.weight(.semibold))
-                                .foregroundStyle(Theme.accentText)
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 4)
-                                .background(Theme.accent.opacity(0.15), in: Capsule())
-                            Text(meal.dateTitle)
-                                .font(.footnote)
-                                .foregroundStyle(Theme.secondaryText)
-                        }
-                        Spacer(minLength: 8)
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(alignment: .center, spacing: Theme.gutterMD) {
+                RecipePhotoView(
+                    urlString: recipe?.photoURL ?? "",
+                    author: recipe?.photoAuthor ?? "",
+                    license: recipe?.photoLicense ?? "",
+                    layout: .thumbnail,
+                    loadsPhoto: loadsPhoto,
+                    localImagePath: recipe?.sourceImagePath ?? "",
+                    isPhotoShown: $isPhotoShown
+                )
+                .frame(width: 96, height: 96)
+                .clipShape(RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous))
+
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack(alignment: .firstTextBaseline) {
+                        Text("\(meal.dayTitle) · \(meal.dateTitle)")
+                            .themeText(.labelSm)
+                            .foregroundStyle(Theme.primary)
+                            .lineLimit(1)
+                        Spacer(minLength: 6)
                         if let badge = meal.badgeTitle {
                             FamiliarityBadgeLabel(title: badge)
                         }
-                        if meal.isCooked {
-                            Image(systemName: "checkmark.circle.fill")
-                                .font(.title)
-                                .foregroundStyle(Theme.sage)
-                                .accessibilityLabel("Pişti")
-                        }
-                        Image(systemName: "chevron.right")
-                            .font(.footnote.weight(.semibold))
-                            .foregroundStyle(Theme.secondaryText)
-                            .accessibilityHidden(true)
                     }
-
-                    VStack(alignment: .leading, spacing: 4) {
+                    NavigationLink(value: RecipeRoute(slug: meal.slug, plannedMealUUID: meal.id)) {
                         Text(meal.recipeName)
-                            .font(.body.weight(.semibold))
-                            .foregroundStyle(Theme.textCharcoal)
-                        Text("\(meal.minutes) dk · \(meal.servings) kişilik")
-                            .font(.footnote)
-                            .foregroundStyle(Theme.secondaryText)
-                        if let rating = meal.rating {
-                            Label(rating.title, systemImage: rating.systemImage)
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
-                        if !meal.reason.isEmpty {
-                            Text(meal.reason)
-                                .font(.footnote)
-                                .foregroundStyle(Theme.accentText)
-                                .lineLimit(2)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                        if meal.showsSkippedChrome {
-                            Text(SkipControl.title(isSkipped: true))
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(Theme.onAccent)
-                                .padding(.horizontal, 8)
-                                .padding(.vertical, 4)
-                                .background(Theme.accent, in: Capsule())
-                        }
+                            .themeText(.headlineMd)
+                            .foregroundStyle(Theme.onSurface)
+                            .multilineTextAlignment(.leading)
+                            .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .buttonStyle(.plain)
+                    .accessibilityHint("Tarif detayını açar")
+                    Text("\(meal.minutes) dk · \(meal.servings) kişilik")
+                        .themeText(.monoSm)
+                        .foregroundStyle(Theme.onSurfaceVariant)
+                    if !meal.reason.isEmpty {
+                        Text(meal.reason)
+                            .themeText(.bodySm)
+                            .foregroundStyle(Theme.onSurfaceVariant)
+                            .lineLimit(2)
+                    }
+                    if let pantryTitle {
+                        MRBadge(title: pantryTitle, tone: .pantryMatch)
+                    }
+                    if meal.isCooked {
+                        MRBadge(title: "Pişti", tone: .pantryMatch, systemImage: "checkmark")
+                    }
+                    if meal.showsSkippedChrome {
+                        MRBadge(title: SkipControl.title(isSkipped: true), tone: .warning)
+                    }
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
-            .accessibilityHint("Tarif detayını açar")
+            .padding(14)
 
             if let chrome = meal.household {
                 HouseholdReactionBar(chrome: chrome, isWorking: isWorking, onReact: onReact)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 10)
+                    .background(Theme.surfaceContainerLow)
             }
 
-            if meal.showsSkip {
-                AdaptiveActions {
-                    replaceButton
-                } second: {
+            HStack(spacing: Theme.gutterSM) {
+                replaceButton
+                if meal.showsSkip {
                     skipButton
                 }
-            } else {
-                replaceButton
+                if !meal.isCooked {
+                    NavigationLink(value: RecipeRoute(slug: meal.slug, plannedMealUUID: meal.id)) {
+                        Text("Pişirdim")
+                            .themeText(.labelSm)
+                            .foregroundStyle(Theme.onPrimaryContainer)
+                            .frame(minHeight: Theme.touchCompact)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Pişirdim")
+                    .accessibilityHint("Pişirme onayını açar")
+                }
             }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 10)
         }
-        .padding(12)
-        .mealCardSurface()
+        .background(Theme.surfaceContainerLowest)
+        .clipShape(RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous))
         .overlay {
-            if meal.showsSkippedChrome {
-                RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous)
-                    .strokeBorder(Theme.accent, lineWidth: 2)
-            }
+            RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous)
+                .strokeBorder(meal.showsSkippedChrome ? Theme.primary : Theme.outlineVariant.opacity(0.8), lineWidth: meal.showsSkippedChrome ? 2 : 1)
         }
     }
 
-    private var replaceTitle: String {
-        meal.household?.needsDecision == true ? "Başka yemek seç" : "Değiştir"
-    }
+    private var replaceTitle: String { "Başka yemek seç" }
 
     private var replaceButton: some View {
-        Button(replaceTitle) {
-            onReplace()
-        }
-        .font(.subheadline.weight(.semibold))
-        .lineLimit(1)
-        .minimumScaleFactor(0.75)
-        .buttonStyle(.bordered)
-        .buttonBorderShape(.roundedRectangle(radius: Theme.chipRadius))
-        .tint(Theme.accentText)
-        .frame(maxWidth: .infinity, minHeight: 44)
-        .disabled(isWorking)
-        .accessibilityLabel(replaceTitle)
-        .accessibilityHint("Bu akşam için alternatif tarifleri açar")
+        Button(replaceTitle, action: onReplace)
+            .buttonStyle(.mr(.tertiary, shape: .pill))
+            .disabled(isWorking)
+            .accessibilityLabel(replaceTitle)
+            .accessibilityHint("Bu akşam için alternatif tarifleri açar")
     }
 
     private var skipButton: some View {
@@ -561,18 +679,11 @@ private struct WeekMealCard: View {
             isCooked: meal.isCooked,
             isWorking: isWorking
         )
-        let filled = SkipControl.usesFilledAccent(skip)
         return Button(action: onSkip) {
             Text(SkipControl.title(isSkipped: meal.isSkipped))
-                .font(.subheadline.weight(filled ? .semibold : .regular))
-                .lineLimit(1)
-                .minimumScaleFactor(0.75)
-                .foregroundStyle(filled ? Theme.accentText : Theme.secondaryText)
-                .frame(maxWidth: .infinity, minHeight: 44)
-                .background(
-                    filled ? Theme.accent.opacity(0.12) : Color.clear,
-                    in: RoundedRectangle(cornerRadius: Theme.chipRadius, style: .continuous)
-                )
+                .themeText(.labelSm)
+                .foregroundStyle(skip == .selected ? Theme.onPrimaryContainer : Theme.onSurfaceVariant)
+                .frame(minHeight: Theme.touchCompact)
         }
         .buttonStyle(.plain)
         .disabled(skip == .unavailable)
@@ -587,45 +698,14 @@ private struct WeekMealCard: View {
     }
 }
 
-private struct WeekProgressRing: View {
-    var cooked: Int
-    var planned: Int
-    @ScaledMetric(relativeTo: .headline) private var side: CGFloat = 76
-
-    private var fraction: Double {
-        guard planned > 0 else { return 0 }
-        return min(1, Double(cooked) / Double(planned))
-    }
-
-    var body: some View {
-        ZStack {
-            Circle()
-                .stroke(Theme.sage.opacity(0.22), lineWidth: 10)
-            Circle()
-                .trim(from: 0, to: fraction)
-                .stroke(Theme.sage, style: StrokeStyle(lineWidth: 10, lineCap: .round))
-                .rotationEffect(.degrees(-90))
-            Text("\(cooked)/\(planned)")
-                .font(.headline)
-                .foregroundStyle(Theme.ink)
-                .minimumScaleFactor(0.6)
-                .lineLimit(1)
-                .padding(.horizontal, 6)
-        }
-        .frame(width: min(side, 112), height: min(side, 112))
-        .accessibilityHidden(true)
-    }
-}
-
 private struct TonightDinnerCard: View {
     var meal: WeekMealPresentation
     var recipe: Recipe?
     var title: String
+    var pantryTitle: String?
     var isWorking: Bool
     var loadsPhoto: Bool
     var onReplace: () -> Void
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @ScaledMetric(relativeTo: .largeTitle) private var forkPoint: CGFloat = 32
     @State private var isPhotoShown = false
 
     private var hasPhoto: Bool {
@@ -635,73 +715,65 @@ private struct TonightDinnerCard: View {
         )
     }
 
+    /// White copy sits on the photo scrim. A peach fill uses onPrimary, including in dark mode.
+    private var captionColor: Color { hasPhoto ? Color.white : Theme.onPrimary }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-                if dynamicTypeSize.isAccessibilitySize || !hasPhoto {
-                    HStack(alignment: .center, spacing: 14) {
-                        if !hasPhoto { symbolStack }
-                        tonightCopy
-                    }
-                } else {
+        VStack(alignment: .leading, spacing: Theme.gutterMD) {
+            if !hasPhoto {
+                HStack(alignment: .center, spacing: 14) {
+                    symbolStack
                     tonightCopy
                 }
-                AdaptiveActions {
-                    NavigationLink(value: RecipeRoute(slug: meal.slug, plannedMealUUID: meal.id)) {
-                        Text("Tarifi aç")
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(Theme.accent)
-                            .frame(maxWidth: .infinity, minHeight: 44)
-                            .background(Color.white)
-                            .clipShape(RoundedRectangle(cornerRadius: Theme.buttonRadius, style: .continuous))
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("week.open.\(meal.slug)")
-                    .accessibilityLabel("Tarifi aç")
-                    .accessibilityHint("\(meal.recipeName) tarifini açar")
-                } second: {
-                    Button("Değiştir", action: onReplace)
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Color.white)
-                        .padding(.horizontal, 16)
-                        .frame(minHeight: 44)
-                        .background(Color.clear)
-                        .buttonStyle(.plain)
+            } else {
+                tonightCopy
+            }
+            AdaptiveActions {
+                NavigationLink(value: RecipeRoute(slug: meal.slug, plannedMealUUID: meal.id)) {
+                    Label("Tarifi aç", systemImage: "book.closed")
+                        .themeText(.labelLg)
+                        .foregroundStyle(Theme.primary)
+                        .frame(maxWidth: .infinity, minHeight: Theme.touchComfortable)
+                        .background(Theme.surfaceContainerLowest)
+                        .clipShape(RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous))
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("week.open.\(meal.slug)")
+                .accessibilityLabel("Tarifi aç")
+                .accessibilityHint("\(meal.recipeName) tarifini açar")
+            } second: {
+                Button(action: onReplace) {
+                    Label("Başka yemek seç", systemImage: "arrow.left.arrow.right")
+                        .themeText(.labelLg)
+                        .foregroundStyle(captionColor)
+                        .padding(.horizontal, 12)
+                        .frame(minHeight: Theme.touchComfortable)
                         .overlay {
-                            RoundedRectangle(cornerRadius: Theme.chipRadius, style: .continuous)
-                                .strokeBorder(Color.white.opacity(0.9), lineWidth: 1.5)
+                            RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous)
+                                .strokeBorder(captionColor.opacity(0.85), lineWidth: 1.5)
                         }
-                        .disabled(isWorking)
-                        .accessibilityLabel("Değiştir")
-                        .accessibilityHint("Bu akşam için alternatif tarifleri açar")
                 }
+                .buttonStyle(.plain)
+                .disabled(isWorking)
+                .accessibilityLabel("Başka yemek seç")
+                .accessibilityHint("Bu akşam için alternatif tarifleri açar")
             }
-            .padding(Theme.screenPadding)
-            .padding(.top, hasPhoto ? 28 : 0)
-        .frame(maxWidth: .infinity, minHeight: 180, alignment: .bottomLeading)
-        .background {
-            ZStack {
-                if hasPhoto {
-                    RecipePhotoView(
-                        urlString: recipe?.photoURL ?? "",
-                        author: recipe?.photoAuthor ?? "",
-                        license: recipe?.photoLicense ?? "",
-                        layout: .backdrop,
-                        loadsPhoto: loadsPhoto,
-                        localImagePath: recipe?.sourceImagePath ?? "",
-                        isPhotoShown: $isPhotoShown
-                    )
-                    Theme.scrimTop
-                    Theme.scrimBottom
-                } else {
-                    LinearGradient(
-                        colors: [Theme.accent, Theme.accent.opacity(0.82)],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
+            if !meal.isCooked {
+                NavigationLink(value: RecipeRoute(slug: meal.slug, plannedMealUUID: meal.id)) {
+                    Text("Pişirdim")
+                        .themeText(.labelLg)
+                        .foregroundStyle(captionColor)
+                        .frame(maxWidth: .infinity, minHeight: Theme.touchRegular)
                 }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Pişirdim")
+                .accessibilityHint("Pişirme onayını açar")
             }
-            .allowsHitTesting(false)
         }
+        .padding(Theme.pageMargin)
+        .padding(.top, 44)
+        .frame(maxWidth: .infinity, minHeight: 180, alignment: .bottomLeading)
+        .background { heroBackground }
         .overlay(alignment: .topLeading) {
             if isPhotoShown, let credit = RecipePhoto.visibleCredit(
                 urlString: recipe?.photoURL ?? "",
@@ -716,70 +788,86 @@ private struct TonightDinnerCard: View {
                     .padding(.trailing, 24)
             }
         }
-        .clipShape(RoundedRectangle(cornerRadius: Theme.heroCorner, style: .continuous))
+        .overlay(alignment: .top) {
+            HStack {
+                MRBadge(title: title, tone: .status, systemImage: "fork.knife")
+                Spacer(minLength: 8)
+                if let badge = meal.badgeTitle {
+                    FamiliarityBadgeLabel(title: badge)
+                } else if let pantryTitle {
+                    MRBadge(title: pantryTitle, tone: .pantryMatch)
+                }
+            }
+            .padding(12)
+        }
+        .clipShape(RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous))
         .shadow(color: Theme.elevatedShadow, radius: 12, y: 6)
         .accessibilityElement(children: .contain)
     }
 
-    private var symbolStack: some View {
+    private var heroBackground: some View {
         ZStack {
-            Circle()
-                .fill(Color.white.opacity(0.18))
-                .frame(width: 88, height: 88)
-            Circle()
-                .fill(Theme.sage.opacity(0.55))
-                .frame(width: 36, height: 36)
-                .offset(x: 28, y: -22)
-            Image(systemName: "fork.knife")
-                .font(.system(size: forkPoint, weight: .semibold))
-                .foregroundStyle(Color.white)
-            Image(systemName: "leaf.fill")
-                .font(.body.weight(.bold))
-                .foregroundStyle(Color.white.opacity(0.95))
-                .offset(x: 28, y: -22)
+            if hasPhoto {
+                RecipePhotoView(
+                    urlString: recipe?.photoURL ?? "",
+                    author: recipe?.photoAuthor ?? "",
+                    license: recipe?.photoLicense ?? "",
+                    layout: .backdrop,
+                    loadsPhoto: loadsPhoto,
+                    localImagePath: recipe?.sourceImagePath ?? "",
+                    isPhotoShown: $isPhotoShown
+                )
+                Theme.scrimTop
+                Theme.scrimBottom
+            } else {
+                Theme.primary
+            }
         }
-        .accessibilityHidden(true)
+        .allowsHitTesting(false)
+    }
+
+    private var symbolStack: some View {
+        Image(systemName: "fork.knife")
+            .font(.system(size: 28, weight: .semibold))
+            .foregroundStyle(Theme.onPrimary)
+            .frame(width: 64, height: 64)
+            .background(Theme.onPrimary.opacity(0.12), in: Circle())
+            .accessibilityHidden(true)
     }
 
     private var tonightCopy: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title)
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Color.white.opacity(0.9))
             Text(meal.recipeName)
-                .font(.title2.bold())
-                .foregroundStyle(Color.white)
+                .themeText(.displayLgMobile)
+                .foregroundStyle(captionColor)
                 .fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 8) {
                 Label("\(meal.minutes) dk", systemImage: "clock")
                 Text("\(meal.servings) kişilik")
+                if meal.isCooked {
+                    Text("Pişti")
+                }
             }
-            .font(.footnote.weight(.semibold))
-            .foregroundStyle(Color.white)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 5)
-            .background(Color.white.opacity(0.16), in: Capsule())
-            if let badge = meal.badgeTitle {
-                FamiliarityBadgeLabel(title: badge, onDarkBackground: true)
-            }
+            .themeText(.monoSm)
+            .foregroundStyle(captionColor)
             if !meal.reason.isEmpty {
                 Text(meal.reason)
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(Color.white.opacity(0.92))
+                    .themeText(.bodySm)
+                    .foregroundStyle(captionColor.opacity(0.92))
                     .fixedSize(horizontal: false, vertical: true)
             }
-            if meal.isCooked {
-                Label("Pişti", systemImage: "checkmark.circle.fill")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Color.white)
+            if let pantryTitle, meal.badgeTitle != nil {
+                Text(pantryTitle)
+                    .themeText(.labelSm)
+                    .foregroundStyle(captionColor)
             }
             if meal.showsSkippedChrome {
                 Text(SkipControl.title(isSkipped: true))
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Theme.accent)
+                    .themeText(.labelSm)
+                    .foregroundStyle(hasPhoto ? Theme.primary : Theme.onPrimary)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 5)
-                    .background(Color.white, in: Capsule())
+                    .background(hasPhoto ? Theme.surfaceContainerLowest : Theme.onPrimary.opacity(0.16), in: Capsule())
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

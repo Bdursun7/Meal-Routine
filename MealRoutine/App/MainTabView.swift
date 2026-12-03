@@ -6,6 +6,7 @@ enum AppTab: Hashable {
     case week
     case recipes
     case grocery
+    case household
     case profile
 }
 
@@ -30,8 +31,8 @@ struct MainTabView: View {
         appearance.backgroundEffect = nil
         appearance.backgroundColor = UIColor { traits in
             traits.userInterfaceStyle == .dark
-                ? UIColor(red: 28.0 / 255.0, green: 25.0 / 255.0, blue: 22.0 / 255.0, alpha: 1)
-                : UIColor(red: 248.0 / 255.0, green: 244.0 / 255.0, blue: 237.0 / 255.0, alpha: 1)
+                ? UIColor(red: 24.0 / 255.0, green: 20.0 / 255.0, blue: 17.0 / 255.0, alpha: 1)
+                : UIColor(red: 250.0 / 255.0, green: 246.0 / 255.0, blue: 240.0 / 255.0, alpha: 1)
         }
         UITabBar.appearance().standardAppearance = appearance
         UITabBar.appearance().scrollEdgeAppearance = appearance
@@ -44,7 +45,7 @@ struct MainTabView: View {
     var body: some View {
         @Bindable var router = router
         TabView(selection: $selectedTab) {
-            tabRoot(.week, title: "Bu Hafta", symbol: "calendar", selectedSymbol: "calendar.circle.fill") {
+            tabRoot(.week, title: "Bu Hafta", symbol: "calendar", selectedSymbol: "calendar") {
                 ThisWeekView(
                     isTabSelected: selectedTab == .week,
                     onOpenGrocery: { selectedTab = .grocery }
@@ -56,7 +57,12 @@ struct MainTabView: View {
             tabRoot(.grocery, title: "Market", symbol: "cart", selectedSymbol: "cart.fill") {
                 GroceryView(isTabSelected: selectedTab == .grocery)
             }
-            tabRoot(.profile, title: "Profil", symbol: "person.crop.circle", selectedSymbol: "person.crop.circle.fill") {
+            tabRoot(.household, title: "Ev Halkı", symbol: "person.2", selectedSymbol: "person.2.fill") {
+                NavigationStack {
+                    HouseholdSettingsView()
+                }
+            }
+            tabRoot(.profile, title: "Profil", symbol: "person", selectedSymbol: "person.fill") {
                 ProfileView(isTabSelected: selectedTab == .profile)
             }
         }

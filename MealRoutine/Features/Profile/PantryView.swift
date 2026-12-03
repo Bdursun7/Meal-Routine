@@ -207,21 +207,14 @@ struct PantryView: View {
                     ForEach(PantryLocationFilter.allCases) { tab in
                         let count = counts[tab] ?? 0
                         let selected = locationTab == tab
-                        Button {
+                        MRChip(
+                            title: count > 0 ? "\(tab.title) (\(count))" : tab.title,
+                            isSelected: selected,
+                            hint: "Depo yerini süzer"
+                        ) {
                             locationTab = tab
                             PantryLocationTabSession.selected = tab
-                        } label: {
-                            Text("\(tab.title) \(count)")
-                                .font(.subheadline.weight(selected ? .semibold : .regular))
-                                .lineLimit(1)
-                                .fixedSize(horizontal: true, vertical: false)
-                                .padding(.horizontal, 12)
-                                .padding(.vertical, 8)
-                                .foregroundStyle(Theme.textCharcoal)
-                                .background(selected ? Theme.accent.opacity(0.18) : Color.clear, in: Capsule())
-                                .overlay { Capsule().strokeBorder(Theme.secondaryText.opacity(0.35), lineWidth: 1) }
                         }
-                        .buttonStyle(.plain)
                         .accessibilityLabel(PantryLocationTabs.accessibilityLabel(tab: tab, count: count, selected: selected))
                         .accessibilityAddTraits(selected ? .isSelected : [])
                         .accessibilityIdentifier("pantry.location.\(tab.rawValue)")

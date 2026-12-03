@@ -9,7 +9,6 @@ struct OnboardingView: View {
     @Query private var recipes: [Recipe]
     @State private var viewModel = OnboardingViewModel()
     @ScaledMetric(relativeTo: .largeTitle) private var heroIconSize: CGFloat = 40
-    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         NavigationStack {
@@ -49,13 +48,14 @@ struct OnboardingView: View {
             .safeAreaInset(edge: .top, spacing: 0) {
                 if viewModel.step.showsProgress {
                     progressHeader
-                        .padding(.horizontal, 24)
+                        .padding(.horizontal, Theme.pageMargin)
                         .padding(.top, 4)
                         .padding(.bottom, 10)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(.bar)
+                        .background(Theme.background)
                 }
             }
+            .background(Theme.background)
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 bottomBar
             }
@@ -82,14 +82,9 @@ struct OnboardingView: View {
         }
     }
 
-    /// Light cream. Dark uses the system background, not a lifted cream card.
-    private var sloganBackground: Color {
-        colorScheme == .dark ? Color(.systemBackground) : Theme.bgCream
-    }
+    private var sloganBackground: Color { Theme.background }
 
-    private var sloganBodyColor: Color {
-        colorScheme == .dark ? .primary : Theme.textCharcoal
-    }
+    private var sloganBodyColor: Color { Theme.onSurface }
 
     /// Shown once, after welcome and before Ev. Copy is locked.
     private var slogan: some View {
@@ -121,13 +116,13 @@ struct OnboardingView: View {
     private var sloganLine: some View {
         (
             Text("Diğer uygulamalar neler pişirebileceğini gösterir. ")
-                .font(.title2)
+                .font(Theme.headlineMd)
                 .foregroundStyle(sloganBodyColor)
             + Text("MealRoutine")
-                .font(.title2.weight(.semibold))
-                .foregroundStyle(Theme.accent)
+                .font(Theme.headlineMd)
+                .foregroundStyle(Theme.primary)
             + Text(" ise gerçekten ne pişirmek istediğini öğrenir.")
-                .font(.title2)
+                .font(Theme.headlineMd)
                 .foregroundStyle(sloganBodyColor)
         )
         .multilineTextAlignment(.center)
@@ -146,11 +141,12 @@ struct OnboardingView: View {
                         .foregroundStyle(Theme.accent)
                         .accessibilityHidden(true)
                     Text("Haftan, önceden planlı.")
-                        .font(.largeTitle.bold())
+                        .themeText(.displayLgMobile)
+                        .foregroundStyle(Theme.onSurface)
                         .fixedSize(horizontal: false, vertical: true)
                     Text("Akşam ne yiyeceğinize birlikte karar verelim. Tarifler telefonunda kalır.")
-                        .font(.body)
-                        .foregroundStyle(.secondary)
+                        .themeText(.bodyMd)
+                        .foregroundStyle(Theme.onSurfaceVariant)
                         .fixedSize(horizontal: false, vertical: true)
                     Text("Hesap açmadan, yaklaşık bir dakikada başlarsın.")
                         .font(.subheadline.weight(.semibold))
@@ -330,28 +326,27 @@ struct OnboardingView: View {
                 Button("Kuruluma başla") {
                     viewModel.continueForward()
                 }
-                .buttonStyle(PrimaryButtonStyle())
+                .buttonStyle(.mr(.primary, expands: true))
             case .slogan:
                 Button("Devam") {
                     viewModel.continueForward()
                 }
-                .buttonStyle(PrimaryButtonStyle())
+                .buttonStyle(.mr(.primary, expands: true))
                 .accessibilityLabel("Devam")
             case .household, .dislikes:
                 Button("Devam") {
                     viewModel.continueForward()
                 }
-                .buttonStyle(PrimaryButtonStyle())
+                .buttonStyle(.mr(.primary, expands: true))
             case .taste:
                 Button("Devam") {
                     viewModel.continueForward()
                 }
-                .buttonStyle(PrimaryButtonStyle())
+                .buttonStyle(.mr(.primary, expands: true))
                 Button("Atla") {
                     viewModel.skipTaste()
                 }
-                .font(.headline)
-                .frame(maxWidth: .infinity, minHeight: 44)
+                .buttonStyle(.mr(.tertiary, expands: true))
             case .summary:
                 Button {
                     viewModel.finish(in: modelContext)
@@ -363,18 +358,14 @@ struct OnboardingView: View {
                         Text("Haftamı oluştur")
                     }
                 }
-                .buttonStyle(PrimaryButtonStyle())
+                .buttonStyle(.mr(.primary, expands: true))
                 .disabled(viewModel.isSaving)
             }
         }
         .padding(.horizontal, viewModel.step == .slogan ? 24 : 16)
         .padding(.vertical, 16)
         .background {
-            if viewModel.step == .slogan {
-                sloganBackground.ignoresSafeArea(edges: .bottom)
-            } else {
-                Rectangle().fill(.bar)
-            }
+            Theme.background.ignoresSafeArea(edges: .bottom)
         }
     }
 
@@ -411,8 +402,11 @@ struct OnboardingView: View {
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 16)
                 .frame(minHeight: 44)
-                .background(isSelected ? Theme.accent : Color(.secondarySystemFill))
-                .foregroundStyle(isSelected ? Color.white : Color.primary)
+            .background(isSelected ? Theme.primary : Theme.surfaceContainerLowest)
+            .foregroundStyle(isSelected ? Theme.onPrimary : Theme.onSurface)
+            .overlay {
+                Capsule().strokeBorder(isSelected ? Color.clear : Theme.outlineVariant, lineWidth: 1)
+            }
                 .clipShape(Capsule())
         }
         .buttonStyle(.plain)
@@ -431,8 +425,12 @@ struct OnboardingView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
-        .background(Color(.secondarySystemBackground))
-        .clipShape(RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous))
+        .background(Theme.surfaceContainerLowest)
+        .clipShape(RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous)
+                .strokeBorder(Theme.outlineVariant.opacity(0.8), lineWidth: 1)
+        }
     }
 
     private func ratingButtons(for slug: String) -> some View {
@@ -476,8 +474,12 @@ struct OnboardingView: View {
                 .accessibilityLabel("\(title), düzenle")
         }
         .padding(16)
-        .background(Color(.secondarySystemBackground))
-        .clipShape(RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous))
+        .background(Theme.surfaceContainerLowest)
+        .clipShape(RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous)
+                .strokeBorder(Theme.outlineVariant.opacity(0.8), lineWidth: 1)
+        }
     }
 }
 
