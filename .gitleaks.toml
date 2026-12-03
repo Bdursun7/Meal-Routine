@@ -12,3 +12,15 @@ description = "UserDefaults key mealroutine.recentMealExposures.v1 is not a secr
 regexes = [
     '''mealroutine\.recentMealExposures\.v1''',
 ]
+
+# Historical unit test pinned SHA-256 digests of frozen 0001-0011 SQL files
+# (commit f370aa97, later removed). generic-api-key treats 64-char hex as a key.
+# Path and digest pattern are both required so a real secret in this file is still flagged.
+[[allowlists]]
+description = "SHA-256 digests of migration SQL files in server/test/migrations.test.ts are not credentials"
+paths = [
+    '''server/test/migrations\.test\.ts''',
+]
+regexes = [
+    '''(?i)[0-9a-f]{64}''',
+]

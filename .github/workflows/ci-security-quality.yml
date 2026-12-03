@@ -64,8 +64,13 @@ jobs:
       run:
         working-directory: server
     steps:
+      # pantry.foundation.integration.test.ts runs
+      # `git show 3cd0695:server/db/migrations/0012_pantry.sql` to replay the
+      # early foundation schema. Default fetch-depth: 1 cannot see that commit.
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Node.js 22
         uses: actions/setup-node@v4
