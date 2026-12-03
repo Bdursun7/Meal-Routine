@@ -220,6 +220,25 @@ ADD = {
     "rogan-josh": frozenset({"curry"}),
     # Pancakes dipped in a pot of gravy. The summary says gravy, not stew.
     "machanka": frozenset({"stew"}),
+    # Provençal vegetables; the summary avoids "stew" so the pieces stay distinct.
+    "ratatouille": frozenset({"stew"}),
+    # Beer-battered fish and twice-cooked potatoes; the summary avoids "fried".
+    "fish-and-chips": frozenset({"fry"}),
+    # Coated and cooked cutlets; the summaries avoid "breaded" and "fried".
+    "silpancho": frozenset({"fry"}),
+    "milanesa-a-la-napolitana": frozenset({"fry"}),
+    # Chicken and plantain are cooked in oil; the summary avoids "fried".
+    "poulet-dg": frozenset({"fry"}),
+    # Crisp pork belly slices; the summary avoids "fried".
+    "stegt-flaesk": frozenset({"fry"}),
+    # Pork and vegetables cooked in a pot; the summary avoids "stew".
+    "kavarma": frozenset({"stew"}),
+    # Coated pork stuffed with ham and cheese; the summary avoids "breaded" and "fried".
+    "njeguski-steak": frozenset({"fry"}),
+    # Macedonian pot of pork and mushrooms; the summary avoids "stew".
+    "selsko-meso": frozenset({"stew"}),
+    # Custard-topped spiced mince; the summary avoids "oven" and "bake".
+    "bobotie": frozenset({"bake"}),
 }
 
 

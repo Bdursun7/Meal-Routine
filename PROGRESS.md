@@ -1,48 +1,38 @@
-# V5.2 Original Recipes — progress (batch 1 complete)
+# V5.2 Original Recipes — progress (batch 2 complete)
 
-Updated: 2026-11-30, 10:54 Europe/Istanbul (UTC+3).
+Updated: 2026-11-30, 11:37 Europe/Istanbul (UTC+3).
 
-Branch: `V5.2-Original-Recipes` (from `origin/V5.1-TestFlight` @ `b921872`).
-Base: `V5.1-TestFlight`. Never touch `V5.0`. Do not merge.
+Branch: `V5.2-Original-Recipes-b2`, stacked on `V5.2-Original-Recipes` @ `7af9dde` (batch 1, left as its own PR).
+Base of batch 1: `origin/V5.1-TestFlight` @ `b921872`. Never touch `V5.0`. Do not merge. Do not push this turn unless asked.
 
-## Push / PR status
+## Scope
 
-Push is out of scope this turn (parent is solving the publish path separately). No PR yet: `V5.2-Original-Recipes` is still local only.
+Batch 2 is the next 60 catalog rows after `spas` (all remaining UniTools in this window): `adobo` through `frango-piri-piri`. **Batch 2 is 60/60, texts and photos.** Five UniTools remain after this batch (not started here): `ghapama`, `liboke-de-poisson`, `ndizi-nyama`, `rogan-josh`, `tave-kosi`.
 
-A git bundle of the branch is at `/workspace/mealroutine-recipes-audit/V5.2-Original-Recipes.bundle`, created with `git bundle create ... origin/V5.1-TestFlight..V5.2-Original-Recipes` after the final batch-1 commit. Do not commit the bundle file.
-
-Needed to finish the push/PR: a path that can publish the local commits (including JPEGs) to `Bdursun7/Meal-Routine`. After a successful push, open a PR into `V5.1-TestFlight` (do not merge).
+Split at this tip: 5 UniTools + 320 MealRoutine originals.
 
 ## Texts rewritten (60 / 60)
 
-menemen, mercimek-corbasi, iskender-kebab, lahmacun, souvlaki, chapli-kebab, dal-tadka, palak-paneer, manti-turkish, ojja-merguez, beef-stroganoff, galayet-bandora, draniki, kottu-roti, risotto-alla-milanese, cevapi, moules-marinieres, nasi-goreng, ohridska-pastrmka, tarator, kibbeh-nayyeh, kurutob, bryndzove-halusky, gazpacho, lok-lak, ceviche, ema-datshi, frikadeller, gong-bao-chicken, qingzheng-yu, horiatiki-salata, joojeh-kabab, sardinhas-assadas, chivito, fattoush, mapo-tofu, spanakopita, tabbouleh, tortilla-espanola, char-kway-teow, halloumi-grilled, lomo-saltado, bacalhau-a-bras, byrek-me-spinaq, chakhokhbili, fergese, gibanica, pad-krapow-moo, fondue-moitie-moitie, omani-mishkak, wiener-schnitzel, bucatini-all-amatriciana, gemista, jasha-maroo, kaesespaetzle, pizza-margherita, shopska-salata, yangzhou-fried-rice, caldo-verde, spas.
+adobo, attieke-poisson, barramundi-on-the-barbie, fattet-hummus, fish-and-chips, garudhiya, koshari, murgh-makhani, plokkfiskur, ratatouille, seekh-kebab, silpancho, milanesa-a-la-napolitana, pad-thai, crni-rizot, miso-soup, spaghetti-carbonara, koettbullar, misir-wat, molokhia, stamppot, chilli-crab, kacamak, kibbeh-bil-sanieh, mchuzi-wa-samaki, schwaebischer-kartoffelsalat, shepherds-pie, shorshe-ilish, tacos-al-pastor, zuercher-geschnetzeltes, khinkali, machanka, poulet-dg, aji-de-gallina, musakhan, paella-valenciana, pierogi-ruskie, sabich, sri-lankan-fish-curry, stegt-flaesk, chorba-frik, encebollado, french-onion-soup, gundruk-soup, kavarma, kitfo, kulajda, lohikeitto, njeguski-steak, saltibarsciai, sate-ayam, selsko-meso, tempura, bhuna-khichuri, bibimbap, bobotie, casado, clam-chowder, dal-bhat, frango-piri-piri.
 
-Split: 65 UniTools + 260 MealRoutine originals.
+Next text slug: **`ghapama`** (first of the five remaining UniTools; not part of batch 2).
 
-This finishing chunk rewrote the last 29 texts (joojeh-kabab through spas), all independently authored, bilingual, `assign_tags`, `photo.bundle={slug}.jpg`, credit path already `Görsel: MealRoutine`.
-
-Ingredient notes in this chunk: sardinhas and gemista `pepper` (piece) → `peppers` via ID_FIX; lomo fresh herb is `cilantro` not `coriander`; several Mediterranean/salad oils upgraded to `oliveoil` (bacalhau cooking oil, pizza, shopska); fryoil kept for bacalhau potatoes; halloumi EN name is “Halloumi with watermelon” (slug still yields a grill tag); yangzhou EN name is “Yangzhou rice” (slug already in STIR_FRY_SLUGS); joojeh and omani-mishkak keep `hardIngredientPenalty` 1; pad-krapow 1; yangzhou 2; bucatini 4; existing `trDogfoodScore` values kept.
-
-Also tightened souvlaki’s English (and matching Turkish) summary to drop “skewers”, which had been tagging the row `grill`. Tags are now `['bread']`. Steps may still mention skewers.
+Tag-tool ADD overrides also cover poulet-dg, stegt-flaesk, and njeguski-steak (`fry`); kavarma and selsko-meso (`stew`); and bobotie (`bake`), because the summaries avoid those trigger words. Tempura is tagged fry from its name. Bhuna-khichuri keeps the existing REMOVE fry / one-pan rule. Clam chowder and dal bhat English summaries avoid "steam/steamed" so they are not tagged steam. Kitfo is a raw-beef dish (food-safety language matches kibbeh-nayyeh). Existing `trDogfoodScore` / `hardIngredientPenalty` kept (including sate-ayam 1, tempura 4, bibimbap 2, paella-valenciana 1).
 
 ## Photos (60 / 60)
 
-All 1280×720 JPEG q78 under `MealRoutine/Recipes/Photos/`. 60 files, 10,011,141 bytes (~9.55 MB). Every batch-1 row has a matching `{id}.jpg` bundle, no remote photo URL, author `MealRoutine`.
+All 1280×720 JPEG q78 under `MealRoutine/Recipes/Photos/`.
 
-This finishing chunk adds the last 14 photos: gibanica, pad-krapow-moo, fondue-moitie-moitie, omani-mishkak, wiener-schnitzel, bucatini-all-amatriciana, gemista, jasha-maroo, kaesespaetzle, pizza-margherita, shopska-salata, yangzhou-fried-rice, caldo-verde, spas.
+## Remaining after batch 2 (5 UniTools)
 
-## Next
+ghapama, liboke-de-poisson, ndizi-nyama, rogan-josh, tave-kosi.
 
-Batch 1 is complete. Batch 2 may start after this report (next catalog slugs after `spas`, still UniTools). Helper for later runs: `/tmp/batch1/lib.py` and `/tmp/batch1-meta.json` (not in git).
+Helper: `/tmp/batch2/lib.py` and `/tmp/batch2-meta.json` (not in git). After the final commit, create `/workspace/mealroutine-recipes-audit/V5.2-Original-Recipes-b2.bundle` from `V5.2-Original-Recipes..V5.2-Original-Recipes-b2`. Do not commit the bundle. Do not push. Do not merge.
 
 ## Checks
 
-`python3 Tools/catalog_integrity_check.py` — ok (325 rows; 65 UniTools + 260 MealRoutine; bilingual summaries/steps/notes; tags match `assign_tags`).
-
-App `MealRoutine/Recipes/ingredients.v1.json` is byte-identical to `server/db/ingredients.v1.json` (312 canonical ids). All 60 batch-1 ingredient ids are canonical (no raw aliases left in those rows).
-
-Swift photo checks / XCTest / Xcode cannot run here (`swiftc` missing). Server vitest not run (`server/node_modules` missing).
+`python3 Tools/catalog_integrity_check.py` — ok after this chunk. Swift photo checks / XCTest / Xcode cannot run here (`swiftc` missing). Server vitest not run (`server/node_modules` missing).
 
 ## Do not commit
 
-`NOTES.md`, `sample-menemen.*`, `Tools/__pycache__/`, `/tmp/batch1/` helpers, `V5.2-Original-Recipes.bundle`.
+`NOTES.md`, `sample-menemen.*`, `Tools/__pycache__/`, `/tmp/batch2/` helpers, `V5.2-Original-Recipes.bundle`, `V5.2-Original-Recipes-b2.bundle`.
