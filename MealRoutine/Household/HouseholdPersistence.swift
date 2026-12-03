@@ -120,6 +120,8 @@ struct HouseholdReactionRow: Equatable, Sendable, Identifiable {
     var id: String
     var name: String
     var symbol: String
+    /// Spoken vote. "Bekliyor" when this person has not answered.
+    var spoken: String
 }
 
 enum HouseholdWeekPresenter {
@@ -137,7 +139,8 @@ enum HouseholdWeekPresenter {
             return HouseholdReactionRow(
                 id: member.userId,
                 name: member.displayName,
-                symbol: reaction?.symbol ?? "·"
+                symbol: reaction?.symbol ?? "",
+                spoken: reaction?.title ?? "Bekliyor"
             )
         }
         return HouseholdMealChrome(

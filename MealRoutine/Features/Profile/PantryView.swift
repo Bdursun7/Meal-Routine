@@ -32,6 +32,7 @@ struct PantryFormResult: Equatable, Identifiable {
 }
 
 struct PantryView: View {
+    var embedded = false
     @Environment(\.modelContext) private var modelContext
     @Query private var items: [PantryItem]
     @Query private var operations: [PendingOperation]
@@ -47,6 +48,7 @@ struct PantryView: View {
     @State private var session = HouseholdSession.shared
     @State private var notificationPreferences = PantryNotificationPreferenceStore.load()
     @State private var locationTab = PantryLocationTabSession.selected
+    @State private var deletePulse = 0
 
     private var householdID: UUID? { session.snapshot.household?.id }
     private var syncsHousehold: Bool { householdID != nil && PantryOutbox.syncsHousehold }
@@ -101,8 +103,9 @@ struct PantryView: View {
             content
         }
         .accessibilityIdentifier("pantry.list")
-        .navigationTitle(PantryCopy.screenTitle)
-        .navigationBarTitleDisplayMode(.inline)
+        .modifier(PantryNavigationTitle(embedded: embedded))
+        .mealDismissKeyboardOnScroll()
+        .sensoryFeedback(.warning, trigger: deletePulse)
         .searchable(text: $search, prompt: "Malzeme ara")
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
@@ -390,6 +393,7 @@ struct PantryView: View {
         .swipeActions {
             Button(role: .destructive) { delete(item) } label: { Label("Sil", systemImage: "trash") }
         }
+        .accessibilityAction(named: "Sil") { delete(item) }
     }
 
     // MARK: Writes
@@ -404,7 +408,11 @@ struct PantryView: View {
         Task { @MainActor in
             if await PantryOutbox.flush(in: modelContext) { errorMessage = PantryCopy.conflict }
             guard let householdID, syncsHousehold else { return }
-            try? await PantryCache.refresh(householdID: householdID, in: modelContext)
+            do {
+                try await PantryCache.refresh(householdID: householdID, in: modelContext)
+            } catch {
+                if errorMessage == nil { errorMessage = PantryCopy.refreshFailed }
+            }
         }
     }
 
@@ -438,7 +446,7 @@ struct PantryView: View {
         item.quantity = quantity
         item.revision += 1
         item.updatedAt = .now
-        try? modelContext.save()
+        saveContext()
         write(.update, item, baseVersion: base)
         PantryStockSideEffects.afterQuantityChange(item: item, previousQuantity: previous, in: modelContext)
     }
@@ -489,7 +497,7 @@ struct PantryView: View {
             if let merged { match.setDate(merged.type, merged.day) }
             match.revision += 1
             match.updatedAt = .now
-            try? modelContext.save()
+            saveContext()
             write(.update, match, baseVersion: base)
             PantrySiblingSync.mirror(anchor: match, minimum: minimum, autoAdd: autoAdd, unit: storedUnit, mode: .replace, in: modelContext)
             PantryStockSideEffects.afterQuantityChange(item: match, previousQuantity: previous, in: modelContext)
@@ -512,7 +520,7 @@ struct PantryView: View {
                 dateValue: result.dateEdit.storedDay
             )
             modelContext.insert(item)
-            try? modelContext.save()
+            saveContext()
             if result.isNewCustom {
                 PantryIngredientStore.remember(IngredientEntry(id: result.ingredientId, name: result.name), householdID: householdID)
             }
@@ -566,7 +574,7 @@ struct PantryView: View {
         }
         item.revision += 1
         item.updatedAt = .now
-        try? modelContext.save()
+        saveContext()
         if result.isNewCustom {
             PantryIngredientStore.remember(IngredientEntry(id: result.ingredientId, name: result.name), householdID: householdID)
         }
@@ -575,7 +583,7 @@ struct PantryView: View {
         } else {
             // A row the server never accepted (it had no dictionary id) is created now that it has one.
             item.revision = 1
-            try? modelContext.save()
+            saveContext()
             write(.create, item, baseVersion: nil, confirmSeparate: true)
         }
         PantrySiblingSync.mirror(anchor: item, minimum: item.minimumQuantity, autoAdd: item.autoAddToGrocery, unit: item.unit, mode: .replace, in: modelContext)
@@ -612,7 +620,7 @@ struct PantryView: View {
         }
         source.revision += 1
         source.updatedAt = .now
-        try? modelContext.save()
+        saveContext()
         if result.isNewCustom {
             PantryIngredientStore.remember(IngredientEntry(id: result.ingredientId, name: result.name), householdID: householdID)
         }
@@ -639,7 +647,7 @@ struct PantryView: View {
             let occupantBase = occupant.revision
             occupant.revision += 1
             occupant.updatedAt = .now
-            try? modelContext.save()
+            saveContext()
             write(.update, occupant, baseVersion: occupantBase)
         }
         PantrySiblingSync.mirror(
@@ -653,7 +661,7 @@ struct PantryView: View {
         let removedId = source.uuid
         let removedName = source.displayName
         modelContext.delete(source)
-        try? modelContext.save()
+        saveContext()
         let remaining = groupRows(matching: occupant.ingredientID, unit: occupant.unit)
             .filter { $0.id != removedId.uuidString.lowercased() }
         PantryStockSideEffects.deleted(
@@ -678,7 +686,16 @@ struct PantryView: View {
         commitQuantity(item, max(0, item.quantity + amount))
     }
 
+    private func saveContext() {
+        do {
+            try modelContext.save()
+        } catch {
+            errorMessage = PantryCopy.saveFailed
+        }
+    }
+
     private func delete(_ item: PantryItem) {
+        deletePulse += 1
         let id = item.uuid
         let ingredientId = item.ingredientID
         let unit = item.unit
@@ -688,7 +705,7 @@ struct PantryView: View {
         let remaining = before.filter { $0.id != id.uuidString.lowercased() }
         if item.ingredientResolved { write(.delete, item, baseVersion: item.revision) }
         modelContext.delete(item)
-        try? modelContext.save()
+        saveContext()
         PantryStockSideEffects.deleted(
             id,
             ingredientId: ingredientId,
@@ -1013,6 +1030,21 @@ struct PantryTransferSheet: View {
     }
 }
 
+private struct PantryNavigationTitle: ViewModifier {
+    var embedded: Bool
+
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        if embedded {
+            content
+        } else {
+            content
+                .navigationTitle(PantryCopy.screenTitle)
+                .navigationBarTitleDisplayMode(.inline)
+        }
+    }
+}
+
 private struct PantryForm: View {
     @Environment(\.dismiss) private var dismiss
     @Query private var items: [PantryItem]
@@ -1127,6 +1159,8 @@ private struct PantryForm: View {
             }
             .navigationTitle(item == nil ? "Malzeme ekle" : "Malzemeyi düzenle")
             .navigationBarTitleDisplayMode(.inline)
+            .mealDismissKeyboardOnScroll()
+            .mealKeyboardDoneButton()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("İptal") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {

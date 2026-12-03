@@ -148,20 +148,20 @@ struct OnboardingView: View {
                     Text("Haftan, önceden planlı.")
                         .font(.largeTitle.bold())
                         .fixedSize(horizontal: false, vertical: true)
-                    Text("Akşam yemeği kararını kısaltırız. Tarifler telefonunda durur.")
+                    Text("Akşam ne yiyeceğinize birlikte karar verelim. Tarifler telefonunda kalır.")
                         .font(.body)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
-                    Text("Hesap yok, ~1 dk.")
+                    Text("Hesap açmadan, yaklaşık bir dakikada başlarsın.")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.secondary)
                 }
 
                 VStack(alignment: .leading, spacing: 16) {
-                    bullet("Haftada en fazla 7 akşam", systemImage: "calendar")
-                    bullet("Tek yemek Değiştir (tüm haftayı silmez)", systemImage: "arrow.triangle.2.circlepath")
+                    bullet("Haftanın akşamlarını senin süren ve evine göre kurarız.", systemImage: "calendar")
+                    bullet("Bir akşamı değiştirirsin; haftanın geri kalanı durur.", systemImage: "arrow.triangle.2.circlepath")
                     bullet(
-                        "Pişirdim + Sevdim/İdare/Asla → sonraki haftalar; market plandan birleşir",
+                        "Pişirdikçe neyi sevdiğini öğreniriz. Market listesi de o haftadan gelir.",
                         systemImage: "cart"
                     )
                 }
@@ -181,11 +181,14 @@ struct OnboardingView: View {
                     .fixedSize(horizontal: false, vertical: true)
 
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Ev halkı")
+                    Text("Kişi sayısı")
                         .font(.headline)
                     Stepper(value: $viewModel.householdSize, in: HouseholdSizeLimits.range) {
-                        Text("Ev halkı: \(viewModel.householdSize)")
+                        Text("\(viewModel.householdSize)")
+                            .accessibilityHidden(true)
                     }
+                    .accessibilityValue("\(viewModel.householdSize)")
+                    .accessibilityLabel("Kişi sayısı")
                     .frame(minHeight: 44)
                 }
 
@@ -260,6 +263,7 @@ struct OnboardingView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(24)
         }
+        .mealDismissKeyboardOnScroll()
     }
 
     private var taste: some View {
@@ -268,7 +272,7 @@ struct OnboardingView: View {
                 Text("Birkaç tarife ne dersin?")
                     .font(.title2.bold())
                     .fixedSize(horizontal: false, vertical: true)
-                Text("En fazla 8 tarif. Sevdim, idare veya asla — bir kısmını işaretlemen yeter.")
+                Text("En fazla sekiz tarif. Sevdiklerini ve bir daha istemediklerini işaretlemen yeter.")
                     .font(.body)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)

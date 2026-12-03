@@ -5,10 +5,28 @@ import UIKit
 /// Light values follow the moodboard. Dark values are a lifted cream, not pure black.
 /// Accent stays the existing terracotta in both modes.
 enum Theme {
-    /// Existing terracotta, #C4622D. CTA, tab tint, Tonight fill, selected chip.
+    /// Existing terracotta, #C4622D. Filled CTA, tab tint, Tonight fill, selected chip.
     static let accent = Color(red: 0.769, green: 0.384, blue: 0.176)
     static let primary = accent
     static let onAccent = Color.white
+
+    /// Text links and text buttons. #A94E1F in light so it clears WCAG AA on cream.
+    static let accentText = adaptive(
+        light: ui(0xA94E1F),
+        dark: ui(0xF0B08A)
+    )
+
+    /// Waiting and unsure states. Dark enough to read on cream.
+    static let caution = adaptive(
+        light: ui(0x8C4E12),
+        dark: ui(0xE6C07A)
+    )
+
+    /// Success copy. Sage stays for tracks and icons; this is the readable text green.
+    static let positiveText = adaptive(
+        light: ui(0x2E6B3D),
+        dark: ui(0x9DCA9A)
+    )
 
     /// Screen background. #F8F4ED in light.
     static let bgCream = adaptive(
@@ -32,9 +50,9 @@ enum Theme {
     )
     static let ink = textCharcoal
 
-    /// Charcoal at about 55% in light. System secondary in dark so it stays readable.
+    /// Charcoal at 70% in light so secondary copy clears WCAG AA on cream. System secondary in dark.
     static let secondaryText = adaptive(
-        light: ui(0x2C2A26, alpha: 0.55),
+        light: ui(0x2C2A26, alpha: 0.70),
         dark: .secondaryLabel
     )
 
@@ -127,6 +145,22 @@ private struct MealAppearanceModifier: ViewModifier {
 }
 
 extension View {
+    func mealDismissKeyboardOnScroll() -> some View {
+        scrollDismissesKeyboard(.interactively)
+    }
+
+    func mealKeyboardDoneButton() -> some View {
+        toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("Bitti") {
+                    UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+                }
+                .accessibilityLabel("Bitti")
+            }
+        }
+    }
+
     func mealCardSurface(fill: Color = Theme.cardSurface) -> some View {
         background(fill)
             .clipShape(RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous))
@@ -178,6 +212,79 @@ struct FilterChip: View {
     }
 }
 
+/// Selected ingredient. The × is the remove affordance.
+struct RemovableChip: View {
+    var title: String
+    var hint: String
+    var action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 6) {
+                Text(title)
+                Image(systemName: "xmark")
+                    .font(.caption.weight(.bold))
+                    .accessibilityHidden(true)
+            }
+            .font(.subheadline.weight(.semibold))
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .frame(minHeight: 44)
+            .background(Theme.accent)
+            .foregroundStyle(Theme.onAccent)
+            .clipShape(RoundedRectangle(cornerRadius: Theme.chipRadius, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("\(title), kaldır")
+        .accessibilityHint(hint)
+    }
+}
+
+/// Bordered field so a value reads as something you can edit.
+struct LabeledTextField: View {
+    var title: String
+    var prompt: String
+    @Binding var text: String
+    var identifier: String?
+    var capitalization: TextInputAutocapitalization = .words
+    var autocorrection: Bool = true
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(title)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Theme.textCharcoal)
+            TextField(prompt, text: $text)
+                .textInputAutocapitalization(capitalization)
+                .autocorrectionDisabled(!autocorrection)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 12)
+                .background(Theme.bgCream, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .overlay {
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .strokeBorder(Theme.textCharcoal.opacity(0.22), lineWidth: 1)
+                }
+                .accessibilityLabel(title)
+                .accessibilityIdentifier(identifier ?? title)
+        }
+    }
+}
+
+/// Filled when the draft differs from what is saved. Muted while the draft is unchanged.
+struct ProminentSaveButton: View {
+    var title: String
+    var isDirty: Bool
+    var identifier: String?
+    var action: () -> Void
+
+    var body: some View {
+        Button(title, action: action)
+            .buttonStyle(PrimaryButtonStyle())
+            .disabled(!isDirty)
+            .accessibilityIdentifier(identifier ?? title)
+    }
+}
+
 /// Single-row chip scroller. Replaces wrapping `FlowLayout` for compact filter bars.
 struct HorizontalChipRow<Content: View>: View {
     var spacing: CGFloat = 8
@@ -211,7 +318,7 @@ struct InlineSaveFeedback: View {
             case .success(let message):
                 Text(message)
                     .font(.footnote)
-                    .foregroundStyle(Theme.sage)
+                    .foregroundStyle(Theme.positiveText)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityLabel(message)
             case .failure(let message):
@@ -239,18 +346,36 @@ struct IngredientChipPicker: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            TextField(searchPrompt, text: $query)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .accessibilityIdentifier(searchIdentifier ?? "ingredient.search")
+            HStack(spacing: 8) {
+                Image(systemName: "magnifyingglass")
+                    .foregroundStyle(Theme.secondaryText)
+                    .accessibilityHidden(true)
+                TextField(searchPrompt, text: $query)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    .accessibilityIdentifier(searchIdentifier ?? "ingredient.search")
+                if !query.isEmpty {
+                    Button {
+                        query = ""
+                    } label: {
+                        Image(systemName: "xmark.circle.fill")
+                            .foregroundStyle(Theme.secondaryText)
+                    }
+                    .buttonStyle(.borderless)
+                    .accessibilityLabel("Aramayı temizle")
+                }
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 10)
+            .background(Theme.bgCream, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .overlay {
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .strokeBorder(Theme.textCharcoal.opacity(0.16), lineWidth: 1)
+            }
             if !selectedItems.isEmpty {
                 HorizontalChipRow {
                     ForEach(selectedItems) { item in
-                        FilterChip(
-                            title: item.title,
-                            isSelected: true,
-                            hint: removeHint
-                        ) {
+                        RemovableChip(title: item.title, hint: removeHint) {
                             toggle(item)
                         }
                     }
@@ -425,6 +550,8 @@ struct WarmEmptyState: View {
     var actionTitle: String?
     var action: (() -> Void)?
     var isCompact = false
+    @ScaledMetric(relativeTo: .title) private var symbolPoint: CGFloat = 36
+    @ScaledMetric(relativeTo: .body) private var accentPoint: CGFloat = 18
 
     var body: some View {
         VStack(spacing: isCompact ? 10 : 16) {
@@ -437,11 +564,11 @@ struct WarmEmptyState: View {
                     .frame(width: isCompact ? 40 : 76, height: isCompact ? 40 : 76)
                     .offset(x: isCompact ? 18 : 30, y: isCompact ? 12 : 20)
                 Image(systemName: symbolName)
-                    .font(.system(size: isCompact ? 26 : 36, weight: .semibold))
+                    .font(.system(size: isCompact ? symbolPoint * 0.72 : symbolPoint, weight: .semibold))
                     .foregroundStyle(Theme.accent)
                 if let accentSymbolName {
                     Image(systemName: accentSymbolName)
-                        .font(.system(size: isCompact ? 14 : 18, weight: .semibold))
+                        .font(.system(size: isCompact ? accentPoint * 0.78 : accentPoint, weight: .semibold))
                         .foregroundStyle(Theme.sage)
                         .offset(x: isCompact ? -22 : -34, y: isCompact ? -16 : -26)
                 }

@@ -23,13 +23,13 @@ final class SmokeUITests: XCTestCase {
         super.record(issue)
     }
 
-    func testLaunchShowsTheFiveTabs() {
+    func testLaunchShowsTheFourTabs() {
         let app = launch()
         XCTAssertTrue(app.navigationBars["Bu Hafta"].waitForExistence(timeout: 20))
+        XCTAssertFalse(app.tabBars.buttons["Hafıza"].exists)
         let tabs = [
             ("Tarifler", "Tarifler"),
             ("Market", "Market"),
-            ("Hafıza", "Yemek hafızan"),
             ("Profil", "Profil"),
             ("Bu Hafta", "Bu Hafta"),
         ]

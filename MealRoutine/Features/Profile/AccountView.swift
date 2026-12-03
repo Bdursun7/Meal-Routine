@@ -39,12 +39,17 @@ struct AccountView: View {
                 }
             } else {
                 Section {
-                    Text(displayName)
-                        .font(.headline)
-                    TextField("Adın", text: $nameDraft)
-                        .textInputAutocapitalization(.words)
-                        .accessibilityIdentifier("account.name")
-                    Button("Adı kaydet") {
+                    LabeledTextField(
+                        title: "Profil adı",
+                        prompt: "Görünen adın",
+                        text: $nameDraft,
+                        identifier: "account.name"
+                    )
+                    ProminentSaveButton(
+                        title: "Görünen adı kaydet",
+                        isDirty: nameIsDirty,
+                        identifier: "account.name.save"
+                    ) {
                         let draft = nameDraft.trimmingCharacters(in: .whitespacesAndNewlines)
                         Task {
                             await auth.saveDisplayName(draft)
@@ -53,34 +58,54 @@ struct AccountView: View {
                             await HouseholdSession.shared.refresh(in: modelContext)
                         }
                     }
-                    .disabled(nameDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                    .accessibilityIdentifier("account.name.save")
+                } header: {
+                    Text("Profil adı")
+                } footer: {
+                    Text("Bu ad hesapta ve ev halkında görünür.")
+                }
+                Section {
                     if auth.identities.isEmpty {
                         Text("Bağlı giriş yok.")
                             .foregroundStyle(Theme.secondaryText)
                     }
                     ForEach(auth.identities) { identity in
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(AuthProviderLabel.title(identity.provider))
-                            if identity.isPrivateRelay {
-                                Text("Gizli e-posta")
-                                    .font(.footnote)
-                                    .foregroundStyle(Theme.secondaryText)
-                            } else if let email = identity.email, !email.isEmpty {
-                                Text(email)
-                                    .font(.footnote)
-                                    .foregroundStyle(Theme.secondaryText)
+                        VStack(alignment: .leading, spacing: 8) {
+                            HStack(alignment: .center, spacing: 8) {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(providerTitle(identity.provider))
+                                        .font(.body.weight(.semibold))
+                                    if identity.isPrivateRelay {
+                                        Text("Gizli e-posta")
+                                            .font(.footnote)
+                                            .foregroundStyle(Theme.secondaryText)
+                                    } else if let email = identity.email, !email.isEmpty {
+                                        Text(email)
+                                            .font(.footnote)
+                                            .foregroundStyle(Theme.secondaryText)
+                                    }
+                                }
+                                Spacer(minLength: 8)
+                                Text(providerBadge(identity.provider))
+                                    .font(.caption.weight(.semibold))
+                                    .padding(.horizontal, 8)
+                                    .padding(.vertical, 4)
+                                    .background(Theme.accent.opacity(0.15), in: Capsule())
+                                    .foregroundStyle(Theme.accentText)
                             }
-                        }
-                        .accessibilityElement(children: .combine)
-                        if auth.identities.count > 1 {
-                            Button("\(AuthProviderLabel.title(identity.provider)) bağlantısını kaldır", role: .destructive) {
-                                providerPendingUnlink = identity.provider
+                            .accessibilityElement(children: .combine)
+                            .accessibilityLabel(providerAccessibility(identity))
+                            if auth.identities.count > 1 {
+                                Button("\(providerTitle(identity.provider)) bağlantısını kaldır", role: .destructive) {
+                                    providerPendingUnlink = identity.provider
+                                }
+                                .buttonStyle(.borderless)
                             }
                         }
                     }
                 } header: {
-                    Text("Bağlı girişler")
+                    Text("Bağlı giriş yöntemleri")
+                } footer: {
+                    Text("Her satır bir giriş yöntemi. Rozet o yöntemin bu hesapta açık olduğunu gösterir.")
                 }
                 linkSection
                 Section {
@@ -96,6 +121,7 @@ struct AccountView: View {
                 migrationSection
             }
         }
+        .mealDismissKeyboardOnScroll()
         .navigationTitle("Hesap")
         .navigationBarTitleDisplayMode(.inline)
         // Centered system alert. confirmationDialog anchors under the nav bar on iOS 18+.
@@ -197,11 +223,36 @@ struct AccountView: View {
         }
     }
 
-    private var displayName: String {
-        AccountDisplayName.title(
-            displayName: auth.account?.displayName ?? "",
-            identities: auth.identities
-        )
+    private var savedDisplayName: String {
+        auth.account?.displayName.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+    }
+
+    private var nameIsDirty: Bool {
+        let draft = nameDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+        return !draft.isEmpty && draft != savedDisplayName
+    }
+
+    private func providerTitle(_ provider: String) -> String {
+        switch provider {
+        case "apple": "Apple ile giriş"
+        case "google": "Google ile giriş"
+        case "dev": "Yerel test oturumu"
+        default: AuthProviderLabel.title(provider)
+        }
+    }
+
+    private func providerBadge(_ provider: String) -> String {
+        provider == "dev" ? "Aktif" : "Bağlı"
+    }
+
+    private func providerAccessibility(_ identity: AuthIdentityDTO) -> String {
+        var parts = [providerTitle(identity.provider), providerBadge(identity.provider)]
+        if identity.isPrivateRelay {
+            parts.append("Gizli e-posta")
+        } else if let email = identity.email, !email.isEmpty {
+            parts.append(email)
+        }
+        return parts.joined(separator: ", ")
     }
 
     @ViewBuilder

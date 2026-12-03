@@ -771,6 +771,44 @@ enum HouseholdCompatibilityLabel: String, Codable, Sendable {
     }
 }
 
+/// How a decision-history row reads. Replacement keeps the old name and the new name.
+enum HouseholdActivityCopy {
+    /// Same person tapping the same meal again inside this window updates one row.
+    static let reactionRepeatWindow: TimeInterval = 45
+
+    static func summary(kind: HouseholdActivityKind, mealTitle: String, detail: String) -> String {
+        if kind == .replacement, isReplacementSentence(detail) {
+            return detail.trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        let title = mealTitle.trimmingCharacters(in: .whitespacesAndNewlines)
+        let extra = detail.trimmingCharacters(in: .whitespacesAndNewlines)
+        if extra.isEmpty { return title }
+        if title.isEmpty { return extra }
+        return "\(title) · \(extra)"
+    }
+
+    static func replacementDetail(previousTitle: String, newTitle: String) -> String {
+        let previous = previousTitle.trimmingCharacters(in: .whitespacesAndNewlines)
+        let next = newTitle.trimmingCharacters(in: .whitespacesAndNewlines)
+        let from = previous.isEmpty ? "Önceki yemek" : previous
+        let to = next.isEmpty ? "Yeni yemek" : next
+        return "\(from) yerine \(to) geldi"
+    }
+
+    static func isReaction(_ kind: HouseholdActivityKind) -> Bool {
+        switch kind {
+        case .want, .okay, .veto: true
+        default: false
+        }
+    }
+
+    private static func isReplacementSentence(_ detail: String) -> Bool {
+        let trimmed = detail.trimmingCharacters(in: .whitespacesAndNewlines)
+        let pattern = #"^.+\s+yerine\s+.+\s+geldi$"#
+        return trimmed.range(of: pattern, options: [.regularExpression, .caseInsensitive]) != nil
+    }
+}
+
 enum HouseholdPlanRules {
     static func mealStatus(
         cookedAt: Date?,
@@ -1276,12 +1314,7 @@ enum HouseholdReducer {
             signal.revision += 1
             upsertMemory(signal, in: &snapshot)
         }
-        let kind: HouseholdActivityKind = switch reaction {
-        case .want: .want
-        case .okay: .okay
-        case .veto: .veto
-        }
-        append(&snapshot, kind: kind, actor: user, title: meal.title, detail: reaction.title, now: now)
+        recordReaction(snapshot: &snapshot, user: user, mealTitle: meal.title, reaction: reaction, now: now)
         refreshPlan(&snapshot)
         touch(&snapshot, now: now)
         return stored
@@ -1301,6 +1334,7 @@ enum HouseholdReducer {
             throw HouseholdError.mealNotFound
         }
         let previous = plan.meals[index].recipeSlug
+        let previousTitle = plan.meals[index].title
         var signal = snapshot.memory.first { $0.recipeSlug == previous } ?? .empty(slug: previous)
         signal.replacedCount += 1
         signal.revision += 1
@@ -1322,7 +1356,14 @@ enum HouseholdReducer {
         selected.selectedCount += 1
         selected.revision += 1
         upsertMemory(selected, in: &snapshot)
-        append(&snapshot, kind: .replacement, actor: actor, title: title, detail: "Yerine \(title) geldi", now: now)
+        append(
+            &snapshot,
+            kind: .replacement,
+            actor: actor,
+            title: title,
+            detail: HouseholdActivityCopy.replacementDetail(previousTitle: previousTitle, newTitle: title),
+            now: now
+        )
         refreshPlan(&snapshot)
         touch(&snapshot, now: now)
     }
@@ -1520,6 +1561,33 @@ enum HouseholdReducer {
         } else {
             snapshot.memory.append(signal)
         }
+    }
+
+    private static func recordReaction(
+        snapshot: inout HouseholdSnapshot,
+        user: HouseholdUser,
+        mealTitle: String,
+        reaction: MealReactionKind,
+        now: Date
+    ) {
+        let kind: HouseholdActivityKind = switch reaction {
+        case .want: .want
+        case .okay: .okay
+        case .veto: .veto
+        }
+        if let index = snapshot.activities.firstIndex(where: { activity in
+            activity.actorId == user.id
+                && activity.mealTitle == mealTitle
+                && HouseholdActivityCopy.isReaction(activity.kind)
+                && now.timeIntervalSince(activity.createdAt) >= 0
+                && now.timeIntervalSince(activity.createdAt) <= HouseholdActivityCopy.reactionRepeatWindow
+        }) {
+            snapshot.activities[index].kind = kind
+            snapshot.activities[index].detail = reaction.title
+            snapshot.activities[index].createdAt = now
+            return
+        }
+        append(&snapshot, kind: kind, actor: user, title: mealTitle, detail: reaction.title, now: now)
     }
 
     private static func append(

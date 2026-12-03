@@ -9,29 +9,50 @@ struct GroceryView: View {
     @State private var household = HouseholdSession.shared
     @State private var testMode = HouseholdTestMode.shared
     @State private var showsMarket = false
+    @State private var showsPantry = false
+    @State private var deletePulse = 0
 
     var body: some View {
         @Bindable var viewModel = self.viewModel
         NavigationStack {
             Group {
-                if isTabSelected && showsMarket {
+                if showsPantry && isTabSelected && showsMarket {
+                    PantryView(embedded: true)
+                } else if isTabSelected && showsMarket {
                     selectedMarket
                 } else {
                     Theme.canvas
                 }
             }
-            .navigationTitle("Market")
+            .navigationTitle(showsPantry ? "Kiler" : "Market")
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        viewModel.isPresentingAdd = true
-                    } label: {
-                        Image(systemName: "plus")
+                if !showsPantry {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button {
+                            viewModel.isPresentingAdd = true
+                        } label: {
+                            Image(systemName: "plus")
+                        }
+                        .accessibilityLabel("Elle malzeme ekle")
+                        .disabled(!isTabSelected)
                     }
-                    .accessibilityLabel("Elle malzeme ekle")
-                    .disabled(!isTabSelected)
                 }
             }
+            .safeAreaInset(edge: .top, spacing: 0) {
+                if isTabSelected && showsMarket {
+                    Picker("Bölüm", selection: $showsPantry) {
+                        Text("Market").tag(false)
+                        Text("Kiler").tag(true)
+                    }
+                    .pickerStyle(.segmented)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 8)
+                    .background(Theme.bgCream)
+                    .accessibilityIdentifier("market.pantry.switch")
+                }
+            }
+            .sensoryFeedback(.warning, trigger: deletePulse)
+            .mealKeyboardDoneButton()
             .sheet(isPresented: $viewModel.isPresentingAdd) {
                 addSheet
             }
@@ -85,7 +106,11 @@ struct GroceryView: View {
             guard !Task.isCancelled else { return }
             viewModel.rebuild(in: modelContext)
             if household.isHouseholdMode {
-                try? HouseholdPlanBridge.applyGrocery(household.snapshot, in: modelContext)
+                do {
+                    try HouseholdPlanBridge.applyGrocery(household.snapshot, in: modelContext)
+                } catch {
+                    viewModel.errorMessage = "Market listesi güncellenemedi."
+                }
             }
             Analytics.track(.groceryOpened)
         }
@@ -144,6 +169,7 @@ struct GroceryView: View {
                 viewModel.rebuild(in: modelContext)
             }
             .mealCanvas()
+            .mealDismissKeyboardOnScroll()
             .searchable(
                 text: $viewModel.searchText,
                 placement: .navigationBarDrawer(displayMode: .always),
@@ -324,7 +350,7 @@ struct GroceryView: View {
                 if let remaining = row.remainingDetail, !row.isChecked {
                     Text(remaining)
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Theme.accent)
+                        .foregroundStyle(Theme.accentText)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 if row.hasUnitConflict {
@@ -361,12 +387,17 @@ struct GroceryView: View {
             }
             if row.isManual {
                 Button(role: .destructive) {
+                    deletePulse += 1
                     viewModel.deleteCard(row, in: modelContext)
                 } label: {
                     Label("Sil", systemImage: "trash")
                 }
             }
         }
+        .modifier(GroceryDeleteAction(enabled: row.isManual) {
+            deletePulse += 1
+            viewModel.deleteCard(row, in: modelContext)
+        })
         .contextMenu {
             if let partID = row.primaryPartID {
                 Button(PantryCopy.consume) { viewModel.consumeFromPantry(partID, in: modelContext) }
@@ -390,6 +421,8 @@ struct GroceryView: View {
             }
             .navigationTitle("Malzeme ekle")
             .navigationBarTitleDisplayMode(.inline)
+            .mealKeyboardDoneButton()
+            .mealDismissKeyboardOnScroll()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Vazgeç") { viewModel.isPresentingAdd = false }
@@ -469,5 +502,19 @@ private struct GroceryQuantityControl: View {
             .textFieldStyle(.roundedBorder)
             .frame(maxWidth: 140)
             .accessibilityLabel("Yeni miktar")
+    }
+}
+
+private struct GroceryDeleteAction: ViewModifier {
+    var enabled: Bool
+    var action: () -> Void
+
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        if enabled {
+            content.accessibilityAction(named: "Sil", action)
+        } else {
+            content
+        }
     }
 }

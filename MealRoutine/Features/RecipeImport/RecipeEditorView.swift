@@ -1,6 +1,7 @@
 import PhotosUI
 import SwiftData
 import SwiftUI
+import UIKit
 import UniformTypeIdentifiers
 
 /// One editor for Yeni tarif, Tarifi tamamla, and Düzenle. The cook types the recipe.
@@ -52,6 +53,7 @@ struct RecipeEditorView: View {
                     detailSection
                     sourceSection
                 }
+                .mealDismissKeyboardOnScroll()
                 .onChange(of: focusToken) { _, _ in
                     guard let field = RecipeValidationService.invalidFields(in: form).first else { return }
                     focusedField = field
@@ -68,6 +70,14 @@ struct RecipeEditorView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Kaydet") { save() }
+                }
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button("Bitti") {
+                        focusedField = nil
+                        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+                    }
+                    .accessibilityLabel("Bitti")
                 }
             }
             .onAppear(perform: load)
