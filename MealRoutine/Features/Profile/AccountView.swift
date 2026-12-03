@@ -98,13 +98,13 @@ struct AccountView: View {
         }
         .navigationTitle("Hesap")
         .navigationBarTitleDisplayMode(.inline)
-        .confirmationDialog(
+        // Centered system alert. confirmationDialog anchors under the nav bar on iOS 18+.
+        .alert(
             "Bu girişi kaldırmak istiyor musun?",
             isPresented: Binding(
                 get: { providerPendingUnlink != nil },
                 set: { if !$0 { providerPendingUnlink = nil } }
-            ),
-            titleVisibility: .visible
+            )
         ) {
             Button("Kaldır", role: .destructive) {
                 let provider = providerPendingUnlink
@@ -116,10 +116,9 @@ struct AccountView: View {
                 providerPendingUnlink = nil
             }
         }
-        .confirmationDialog(
+        .alert(
             AccountPrivacyCopy.confirmTitle,
-            isPresented: $confirmsDeletion,
-            titleVisibility: .visible
+            isPresented: $confirmsDeletion
         ) {
             Button(AccountPrivacyCopy.deleteButton, role: .destructive) {
                 Task {

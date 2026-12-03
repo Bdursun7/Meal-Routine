@@ -130,15 +130,16 @@ struct PantryView: View {
                 session.resolvePantryTransfer()
             }
         }
-        .confirmationDialog(
+        // Centered system alert. confirmationDialog anchors under the nav bar on iOS 18+.
+        .alert(
             PantryCopy.finishedTitle,
             isPresented: Binding(get: { finished != nil }, set: { if !$0 { finished = nil } }),
-            titleVisibility: .visible,
             presenting: finished
         ) { item in
             Button(PantryCopy.addToMarket) { finish(item, choice: .addToMarket) }
             Button(PantryCopy.missingMinimum) { finish(item, choice: .missingAgainstMinimum) }
             Button(PantryCopy.deleteItem, role: .destructive) { finish(item, choice: .deleteItem) }
+            Button("Vazgeç", role: .cancel) { finished = nil }
         } message: { _ in
             Text(PantryCopy.finishedMessage)
         }

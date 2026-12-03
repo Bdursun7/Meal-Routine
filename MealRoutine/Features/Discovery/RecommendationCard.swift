@@ -44,7 +44,8 @@ struct RecommendationCard: View {
                         urlString: photoURL,
                         author: photoAuthor,
                         license: photoLicense,
-                        style: .compact
+                        style: .compact,
+                        omitBundledCredit: true
                     )
                 }
             }

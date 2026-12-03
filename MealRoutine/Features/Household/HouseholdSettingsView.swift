@@ -17,6 +17,10 @@ struct HouseholdSettingsView: View {
     @State private var renameName = ""
     @State private var pendingAction: HouseholdDestructiveAction?
     @State private var migration = LocalMigrationCenter.shared
+    @State private var nameSaveNotice: InlineSaveNotice?
+    @State private var preferenceSaveNotice: InlineSaveNotice?
+    @State private var showsPreferenceSaveError = false
+    @State private var showsAllActivities = false
 
     var body: some View {
         Form {
@@ -33,6 +37,7 @@ struct HouseholdSettingsView: View {
                     createSection
                     joinSection
                 } else {
+                    householdInfoSection
                     membersSection
                     inviteSection
                     planSection
@@ -70,13 +75,13 @@ struct HouseholdSettingsView: View {
         .onChange(of: session.snapshot.preference?.revision) { _, _ in
             loadPreference()
         }
-        .confirmationDialog(
+        // Centered system alert. confirmationDialog anchors under the nav bar on iOS 18+.
+        .alert(
             pendingAction?.title ?? "",
             isPresented: Binding(
                 get: { pendingAction != nil },
                 set: { if !$0 { pendingAction = nil } }
-            ),
-            titleVisibility: .visible
+            )
         ) {
             Button(pendingAction?.confirmTitle ?? "Onayla", role: .destructive) {
                 let action = pendingAction
@@ -89,6 +94,13 @@ struct HouseholdSettingsView: View {
             }
         } message: {
             Text(pendingAction?.message ?? "")
+        }
+        .alert("Kaydedilemedi", isPresented: $showsPreferenceSaveError) {
+            Button("Tamam", role: .cancel) {}
+        } message: {
+            if case .failure(let message) = preferenceSaveNotice {
+                Text(message)
+            }
         }
     }
 
@@ -136,7 +148,18 @@ struct HouseholdSettingsView: View {
 
     @ViewBuilder
     private var statusSection: some View {
-        if session.syncState == .offline {
+        if session.hasHousehold {
+            Section {
+                HouseholdSyncStatusLine(
+                    state: session.syncState,
+                    lastSyncedAt: session.lastSyncedAt,
+                    pendingCount: session.pendingOutboxCount,
+                    onRetry: {
+                        Task { await session.refresh(in: modelContext) }
+                    }
+                )
+            }
+        } else if session.syncState == .offline {
             Section {
                 Label("Çevrimdışı. Değişiklik bu telefonda duruyor ve bağlantı gelince gider.", systemImage: "icloud.slash")
                     .font(.footnote)
@@ -219,50 +242,66 @@ struct HouseholdSettingsView: View {
         }
     }
 
+    private var householdInfoSection: some View {
+        let selfId = session.account?.id ?? ""
+        return Section {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Ev adı")
+                    .font(.subheadline)
+                if session.snapshot.role(of: selfId) == .owner {
+                    TextField("Ev halkının yeni adı", text: $renameName)
+                        .textInputAutocapitalization(.words)
+                        .accessibilityLabel("Ev adı")
+                    Button("Adı kaydet") {
+                        Task { await saveHouseholdName() }
+                    }
+                    .disabled(renameName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    .accessibilityIdentifier("household.rename")
+                    InlineSaveFeedback(notice: nameSaveNotice)
+                } else if let name = session.snapshot.household?.name.trimmingCharacters(in: .whitespacesAndNewlines), !name.isEmpty {
+                    Text(name)
+                        .font(.body)
+                }
+            }
+        } header: {
+            Text("Ev bilgisi")
+        }
+    }
+
     private var membersSection: some View {
         let selfId = session.account?.id ?? ""
-        let names = HouseholdWeekCopy.headline(members: session.snapshot.members, selfUserId: selfId)
         return Section {
-            if let name = session.snapshot.household?.name.trimmingCharacters(in: .whitespacesAndNewlines), !name.isEmpty {
-                Text(name)
-                    .font(.headline)
-            }
-            if !names.isEmpty {
-                Text(names)
-                    .font(.subheadline)
-                    .foregroundStyle(Theme.secondaryText)
-            }
-            if session.snapshot.role(of: selfId) == .owner {
-                TextField("Ev halkının yeni adı", text: $renameName)
-                    .textInputAutocapitalization(.words)
-                    .accessibilityLabel("Ev halkının yeni adı")
-                Button("Adı kaydet") {
-                    session.renameHousehold(name: renameName, in: modelContext)
-                }
-                .disabled(renameName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                .accessibilityIdentifier("household.rename")
-            }
             ForEach(session.snapshot.members) { member in
                 let title = memberTitle(member)
-                HStack {
-                    Text(title)
-                    Spacer()
-                    Text(member.role == .owner ? "Ev sahibi" : "Üye")
-                        .font(.footnote)
-                        .foregroundStyle(Theme.secondaryText)
-                }
-                .accessibilityElement(children: .combine)
-                if session.snapshot.role(of: selfId) == .owner, member.role == .member {
-                    Button("Çıkar", role: .destructive) {
-                        pendingAction = .remove(member.userId, title)
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack {
+                        Text(title)
+                            .font(.body.weight(.semibold))
+                        Spacer()
+                        Text(member.role == .owner ? "Ev sahibi" : "Üye")
+                            .font(.caption.weight(.semibold))
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 4)
+                            .background(Theme.accent.opacity(0.15), in: Capsule())
+                            .foregroundStyle(Theme.secondaryText)
                     }
-                    .accessibilityIdentifier("household.remove")
-                    .accessibilityHint("\(title) ev halkından çıkar")
-                    Button("Ev sahipliğini devret") {
-                        pendingAction = .transfer(member.userId, title)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel("\(title), \(member.role == .owner ? "Ev sahibi" : "Üye")")
+                    if session.snapshot.role(of: selfId) == .owner, member.role == .member {
+                        HStack {
+                            Button("Çıkar", role: .destructive) {
+                                pendingAction = .remove(member.userId, title)
+                            }
+                            .accessibilityIdentifier("household.remove")
+                            .accessibilityHint("\(title) ev halkından çıkar")
+                            Button("Ev sahipliğini devret") {
+                                pendingAction = .transfer(member.userId, title)
+                            }
+                            .accessibilityIdentifier("household.transfer")
+                        }
                     }
-                    .accessibilityIdentifier("household.transfer")
                 }
+                .padding(.vertical, 2)
             }
         } header: {
             Text("Üyeler")
@@ -402,15 +441,9 @@ struct HouseholdSettingsView: View {
             proteinPicker
             avoidedPicker
             Button("Ev tercihlerini kaydet") {
-                session.updatePreference(
-                    cookingDays: cookingDays.sorted(),
-                    maxWeekdayMinutes: maxMinutes,
-                    preferredCategories: selectedCategories.sorted(),
-                    preferredProteins: selectedProteins.sorted(),
-                    avoidedIngredients: avoidedIds.sorted(),
-                    in: modelContext
-                )
+                saveHouseholdPreferences()
             }
+            InlineSaveFeedback(notice: preferenceSaveNotice)
         } header: {
             Text("Ev tercihleri")
         } footer: {
@@ -422,7 +455,7 @@ struct HouseholdSettingsView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Pişirme günleri")
                 .font(.subheadline)
-            FlowLayout(spacing: 8) {
+            HorizontalChipRow {
                 ForEach(0..<7, id: \.self) { offset in
                     FilterChip(
                         title: WeekCalendar.dayTitle(offset: offset),
@@ -445,7 +478,7 @@ struct HouseholdSettingsView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Tercih edilen türler")
                 .font(.subheadline)
-            FlowLayout(spacing: 8) {
+            HorizontalChipRow {
                 ForEach(HouseholdPreferenceChoices.categories) { category in
                     FilterChip(
                         title: category.title,
@@ -464,7 +497,7 @@ struct HouseholdSettingsView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Tercih edilen protein")
                 .font(.subheadline)
-            FlowLayout(spacing: 8) {
+            HorizontalChipRow {
                 ForEach(HouseholdPreferenceChoices.proteinKeys, id: \.self) { key in
                     FilterChip(
                         title: HouseholdPreferenceChoices.proteinTitle(key),
@@ -483,60 +516,12 @@ struct HouseholdSettingsView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Evde kaçınılan malzeme")
                 .font(.subheadline)
-            TextField("Malzeme ara", text: $avoidedQuery)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .accessibilityIdentifier("household.avoided.search")
-            if !avoidedIds.isEmpty {
-                FlowLayout(spacing: 8) {
-                    ForEach(avoidedIds.sorted(), id: \.self) { id in
-                        FilterChip(
-                            title: HouseholdPreferenceChoices.ingredientTitle(id),
-                            isSelected: true,
-                            hint: "Listeden çıkarır"
-                        ) {
-                            avoidedIds.remove(id)
-                        }
-                    }
-                }
-            }
-            let query = avoidedQuery.trimmingCharacters(in: .whitespacesAndNewlines)
-            if !query.isEmpty {
-                let matches = IngredientDictionary.shared.search(query, limit: 8)
-                if matches.isEmpty {
-                    Text("Eşleşen malzeme yok.")
-                        .font(.footnote)
-                        .foregroundStyle(Theme.secondaryText)
-                } else {
-                    ForEach(matches) { entry in
-                        Button {
-                            if avoidedIds.contains(entry.id) {
-                                avoidedIds.remove(entry.id)
-                            } else {
-                                avoidedIds.insert(entry.id)
-                            }
-                        } label: {
-                            HStack {
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(entry.name)
-                                    if !entry.synonyms.isEmpty {
-                                        Text(entry.synonyms.prefix(3).joined(separator: ", "))
-                                            .font(.caption)
-                                            .foregroundStyle(Theme.secondaryText)
-                                            .lineLimit(1)
-                                    }
-                                }
-                                Spacer()
-                                if avoidedIds.contains(entry.id) {
-                                    Image(systemName: "checkmark")
-                                        .foregroundStyle(Theme.accent)
-                                }
-                            }
-                        }
-                        .accessibilityIdentifier("household.avoided.\(entry.id)")
-                    }
-                }
-            }
+            IngredientChipPicker(
+                selectedIds: $avoidedIds,
+                searchPrompt: "Malzeme ara",
+                searchIdentifier: "household.avoided.search",
+                titleForID: { HouseholdPreferenceChoices.ingredientTitle($0) }
+            )
         }
         .accessibilityElement(children: .contain)
     }
@@ -555,7 +540,10 @@ struct HouseholdSettingsView: View {
                 Text("Henüz ortak bir karar yok.")
                     .foregroundStyle(Theme.secondaryText)
             } else {
-                ForEach(session.snapshot.activities) { activity in
+                let visible = showsAllActivities
+                    ? session.snapshot.activities
+                    : Array(session.snapshot.activities.prefix(5))
+                ForEach(visible) { activity in
                     VStack(alignment: .leading, spacing: 2) {
                         Text(activity.actorName)
                             .font(.subheadline.weight(.semibold))
@@ -565,6 +553,14 @@ struct HouseholdSettingsView: View {
                     }
                     .accessibilityElement(children: .combine)
                     .accessibilityLabel("\(activity.actorName), \(activity.mealTitle), \(activity.detail)")
+                }
+                if session.snapshot.activities.count > 5 {
+                    Button(showsAllActivities
+                           ? "Daha az göster"
+                           : "Fazlasını göster (\(session.snapshot.activities.count - 5))") {
+                        showsAllActivities.toggle()
+                    }
+                    .accessibilityIdentifier("household.activities.toggle")
                 }
             }
         } header: {
@@ -603,6 +599,36 @@ struct HouseholdSettingsView: View {
 
     private var pendingInvite: HouseholdInvite? {
         session.snapshot.invites.last { $0.status == .pending && $0.expiresAt > .now }
+    }
+
+    private func saveHouseholdName() async {
+        await session.saveHouseholdName(renameName, in: modelContext)
+        if session.statusMessage == "Ev halkının adı güncellendi." {
+            nameSaveNotice = .success("Ev halkının adı güncellendi.")
+        } else if let message = session.statusMessage, !message.isEmpty {
+            nameSaveNotice = .failure(message)
+        }
+    }
+
+    private func saveHouseholdPreferences() {
+        let succeeded = session.updatePreference(
+            cookingDays: cookingDays.sorted(),
+            maxWeekdayMinutes: maxMinutes,
+            preferredCategories: selectedCategories.sorted(),
+            preferredProteins: selectedProteins.sorted(),
+            avoidedIngredients: avoidedIds.sorted(),
+            in: modelContext
+        )
+        if succeeded {
+            preferenceSaveNotice = .success("Ev tercihleri kaydedildi.")
+            showsPreferenceSaveError = false
+        } else {
+            let message = session.statusMessage?.isEmpty == false
+                ? (session.statusMessage ?? "Kaydedilemedi.")
+                : "Kaydedilemedi."
+            preferenceSaveNotice = .failure(message)
+            showsPreferenceSaveError = true
+        }
     }
 
     private func loadPreference() {
@@ -716,36 +742,55 @@ struct HouseholdReactionBar: View {
     }
 }
 
-struct HouseholdSyncBanner: View {
+struct HouseholdSyncStatusLine: View {
     var state: HouseholdSyncState
+    var lastSyncedAt: Date?
+    var pendingCount: Int
+    var onRetry: () -> Void
 
     var body: some View {
-        switch state {
-        case .offline:
-            Label("Çevrimdışı taslak", systemImage: "icloud.slash")
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(Theme.textCharcoal)
-                .padding(12)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .mealCardSurface()
-                .accessibilityLabel("Çevrimdışı. Ortak plan bu telefonda duruyor.")
-        case .syncing:
-            HStack {
+        HStack(alignment: .center, spacing: 8) {
+            if state == .syncing {
                 ProgressView()
-                Text("Ev halkı eşitleniyor…")
-                    .font(.footnote)
             }
-            .padding(12)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .mealCardSurface()
-        case .failed:
-            Label("Eşitleme tamamlanamadı. Son sunucu hali açılınca gelir.", systemImage: "exclamationmark.arrow.triangle.2.circlepath")
+            Text(statusText)
                 .font(.footnote)
-                .padding(12)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .mealCardSurface()
-        case .idle:
-            EmptyView()
+                .foregroundStyle(Theme.secondaryText)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 8)
+            if state == .failed {
+                Button("Yeniden dene", action: onRetry)
+                    .font(.footnote.weight(.semibold))
+                    .accessibilityIdentifier("household.sync.retry")
+            }
         }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(statusText)
+    }
+
+    private var statusText: String {
+        switch state {
+        case .syncing:
+            return "Eşitleniyor…"
+        case .offline:
+            if pendingCount > 0 {
+                return "Çevrimdışı · \(pendingCount) değişiklik bekliyor"
+            }
+            return "Çevrimdışı"
+        case .failed:
+            return "Eşitlenemedi"
+        case .idle:
+            if let lastSyncedAt {
+                return "Eşitlendi · \(Self.timeText(lastSyncedAt))"
+            }
+            return "Eşitlendi"
+        }
+    }
+
+    private static func timeText(_ date: Date) -> String {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "tr_TR")
+        formatter.dateFormat = "HH:mm"
+        return formatter.string(from: date)
     }
 }

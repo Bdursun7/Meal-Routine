@@ -178,6 +178,173 @@ struct FilterChip: View {
     }
 }
 
+/// Single-row chip scroller. Replaces wrapping `FlowLayout` for compact filter bars.
+struct HorizontalChipRow<Content: View>: View {
+    var spacing: CGFloat = 8
+    @ViewBuilder var content: () -> Content
+
+    var body: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: spacing) {
+                content()
+            }
+        }
+    }
+}
+
+enum InlineSaveNotice: Equatable {
+    case success(String)
+    case failure(String)
+
+    var isFailure: Bool {
+        if case .failure = self { return true }
+        return false
+    }
+}
+
+struct InlineSaveFeedback: View {
+    var notice: InlineSaveNotice?
+
+    var body: some View {
+        if let notice {
+            switch notice {
+            case .success(let message):
+                Text(message)
+                    .font(.footnote)
+                    .foregroundStyle(Theme.sage)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityLabel(message)
+            case .failure(let message):
+                Text(message)
+                    .font(.footnote)
+                    .foregroundStyle(.red)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityLabel(message)
+            }
+        }
+    }
+}
+
+/// Search plus a single horizontal row of selected (and optional suggested) ingredient chips.
+struct IngredientChipPicker: View {
+    @Binding var selectedIds: Set<String>
+    var searchPrompt: String = "Malzeme ara"
+    var searchIdentifier: String?
+    var removeHint: String = "Listeden çıkarır"
+    var addHint: String = "Listeye ekler"
+    var titleForID: (String) -> String
+    var suggested: [IngredientChipSuggestion] = []
+
+    @State private var query = ""
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            TextField(searchPrompt, text: $query)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .accessibilityIdentifier(searchIdentifier ?? "ingredient.search")
+            if !selectedItems.isEmpty {
+                HorizontalChipRow {
+                    ForEach(selectedItems) { item in
+                        FilterChip(
+                            title: item.title,
+                            isSelected: true,
+                            hint: removeHint
+                        ) {
+                            toggle(item)
+                        }
+                    }
+                }
+                .accessibilityIdentifier("ingredient.selected")
+            }
+            let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+            if trimmed.isEmpty {
+                if !suggested.isEmpty {
+                    HorizontalChipRow {
+                        ForEach(suggested) { item in
+                            FilterChip(
+                                title: item.title,
+                                isSelected: isSelected(item),
+                                hint: isSelected(item) ? removeHint : addHint
+                            ) {
+                                toggle(item)
+                            }
+                        }
+                    }
+                }
+            } else {
+                let matches = IngredientDictionary.shared.search(trimmed, limit: 8)
+                if matches.isEmpty {
+                    Text("Eşleşen malzeme yok.")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.secondaryText)
+                } else {
+                    ForEach(matches) { entry in
+                        let item = IngredientChipSuggestion(id: entry.id, title: entry.name, memberIds: [entry.id])
+                        Button {
+                            toggle(item)
+                        } label: {
+                            HStack {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(entry.name)
+                                    if !entry.synonyms.isEmpty {
+                                        Text(entry.synonyms.prefix(3).joined(separator: ", "))
+                                            .font(.caption)
+                                            .foregroundStyle(Theme.secondaryText)
+                                    }
+                                }
+                                Spacer()
+                                if isSelected(item) {
+                                    Image(systemName: "checkmark")
+                                        .foregroundStyle(Theme.accent)
+                                }
+                            }
+                        }
+                        .accessibilityIdentifier("ingredient.match.\(entry.id)")
+                    }
+                }
+            }
+        }
+        .accessibilityElement(children: .contain)
+    }
+
+    private var selectedItems: [IngredientChipSuggestion] {
+        var items: [IngredientChipSuggestion] = []
+        var seen = Set<String>()
+        for suggestion in suggested where isSelected(suggestion) {
+            if seen.insert(suggestion.id).inserted {
+                items.append(suggestion)
+            }
+        }
+        let covered = Set(items.flatMap(\.memberIds))
+        for id in selectedIds.sorted() where !covered.contains(id) {
+            if seen.insert(id).inserted {
+                items.append(IngredientChipSuggestion(id: id, title: titleForID(id), memberIds: [id]))
+            }
+        }
+        return items
+    }
+
+    private func isSelected(_ item: IngredientChipSuggestion) -> Bool {
+        Set(item.memberIds).isSubset(of: selectedIds)
+    }
+
+    private func toggle(_ item: IngredientChipSuggestion) {
+        let ids = Set(item.memberIds)
+        if ids.isSubset(of: selectedIds) {
+            selectedIds.subtract(ids)
+        } else {
+            selectedIds.formUnion(ids)
+        }
+    }
+}
+
+struct IngredientChipSuggestion: Identifiable, Equatable {
+    var id: String
+    var title: String
+    var memberIds: [String]
+}
+
 /// Four-point sage track for cooked and grocery progress. Not a primary control.
 struct ThinSageProgress: View {
     var value: Double

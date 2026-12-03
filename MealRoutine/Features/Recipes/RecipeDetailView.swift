@@ -468,10 +468,13 @@ struct RecipeDetailView: View {
                         .foregroundStyle(Theme.accent)
                         .recipeDetailRow()
                 }
-                Text(Attribution.recipeLine(provider: recipe.sourceProvider, attribution: recipe.sourceAttribution))
-                    .font(.footnote)
-                    .foregroundStyle(Theme.secondaryText)
-                    .recipeDetailRow()
+                let recipeLine = Attribution.recipeLine(provider: recipe.sourceProvider, attribution: recipe.sourceAttribution)
+                if recipeLine != Attribution.mealRoutine {
+                    Text(recipeLine)
+                        .font(.footnote)
+                        .foregroundStyle(Theme.secondaryText)
+                        .recipeDetailRow()
+                }
                 if let url = RecipeSourceService.publicURL(recipe.sourceURL) {
                     Link("Orijinali aç", destination: url)
                         .simultaneousGesture(TapGesture().onEnded { trackOriginal(recipe) })
@@ -882,11 +885,21 @@ struct RecipeDetailView: View {
     }
 
     private func heroCredit(_ recipe: Recipe) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            if isHeroPhotoShown, let credit = RecipePhoto.visibleCredit(urlString: recipe.photoURL, author: recipe.photoAuthor, license: recipe.photoLicense) {
-                Text(credit)
+        let photoCredit: String? = {
+            guard isHeroPhotoShown,
+                  let credit = RecipePhoto.visibleCredit(urlString: recipe.photoURL, author: recipe.photoAuthor, license: recipe.photoLicense),
+                  credit != RecipePhoto.bundledCredit else { return nil }
+            return credit
+        }()
+        let recipeLine = Attribution.recipeLine(provider: recipe.sourceProvider, attribution: recipe.sourceAttribution)
+        let showsRecipeLine = recipeLine != Attribution.mealRoutine
+        return VStack(alignment: .leading, spacing: 2) {
+            if let photoCredit {
+                Text(photoCredit)
             }
-            Text(Attribution.recipeLine(provider: recipe.sourceProvider, attribution: recipe.sourceAttribution))
+            if showsRecipeLine {
+                Text(recipeLine)
+            }
         }
         .font(.caption)
         .foregroundStyle(Theme.secondaryText)

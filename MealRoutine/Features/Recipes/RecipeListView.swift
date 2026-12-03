@@ -282,7 +282,7 @@ private struct RecipeFilterBar: View {
             Text("Kategori")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.secondary)
-            FlowLayout(spacing: 8) {
+            HorizontalChipRow {
                 ForEach(RecipeBrowseCategory.allCases) { item in
                     FilterChip(
                         title: item.title,
@@ -297,7 +297,7 @@ private struct RecipeFilterBar: View {
             Text("Koleksiyon")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.secondary)
-            FlowLayout(spacing: 8) {
+            HorizontalChipRow {
                 ForEach(RecipeLibraryScope.allCases) { item in
                     FilterChip(title: item.title, isSelected: library == item, hint: "Koleksiyona göre süzer") {
                         library = item
@@ -308,7 +308,7 @@ private struct RecipeFilterBar: View {
             Text("Süre ve favoriler")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.secondary)
-            FlowLayout(spacing: 8) {
+            HorizontalChipRow {
                 ForEach(RecipeCookTimeFilter.allCases) { item in
                     FilterChip(
                         title: item.title,
@@ -380,7 +380,8 @@ private struct RecipeListRow: View {
                                 urlString: recipe.photoURL,
                                 author: recipe.photoAuthor,
                                 license: recipe.photoLicense,
-                                style: .compact
+                                style: .compact,
+                                omitBundledCredit: true
                             )
                         }
                     }

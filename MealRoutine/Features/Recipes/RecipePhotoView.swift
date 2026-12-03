@@ -518,9 +518,12 @@ struct RecipePhotoCreditText: View {
     var author: String
     var license: String
     var style: Style
+    /// When true, bundled MealRoutine plates hide the repeating `Görsel: MealRoutine` line.
+    var omitBundledCredit: Bool = false
 
     var body: some View {
-        if let credit = RecipePhoto.visibleCredit(urlString: urlString, author: author, license: license) {
+        if let credit = RecipePhoto.visibleCredit(urlString: urlString, author: author, license: license),
+           !(omitBundledCredit && credit == RecipePhoto.bundledCredit) {
             creditBody(credit)
         }
     }

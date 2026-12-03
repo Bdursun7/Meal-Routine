@@ -231,7 +231,8 @@ struct OnboardingView: View {
     }
 
     private var dislikes: some View {
-        ScrollView {
+        @Bindable var viewModel = self.viewModel
+        return ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 Text("İşaretlediklerin bu haftanın seçimine girmez. Seçmeden de devam edebilirsin.")
                     .font(.body)
@@ -241,16 +242,19 @@ struct OnboardingView: View {
                     Text("Malzeme listesi henüz yok.")
                         .foregroundStyle(.secondary)
                 } else {
-                    FlowLayout {
-                        ForEach(viewModel.chips) { chip in
-                            selectionChip(
-                                title: chip.name,
-                                isSelected: viewModel.isDisliked(chip)
-                            ) {
-                                viewModel.toggleDislike(chip)
-                            }
+                    IngredientChipPicker(
+                        selectedIds: $viewModel.disliked,
+                        searchPrompt: "Malzeme ara",
+                        searchIdentifier: "onboarding.disliked.search",
+                        titleForID: { id in
+                            viewModel.chips.first { $0.ingredientIds.contains(id) }?.name
+                                ?? DislikeChipMerge.group(containing: id)?.name
+                                ?? HouseholdPreferenceChoices.ingredientTitle(id)
+                        },
+                        suggested: viewModel.chips.map {
+                            IngredientChipSuggestion(id: $0.id, title: $0.name, memberIds: $0.ingredientIds)
                         }
-                    }
+                    )
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)

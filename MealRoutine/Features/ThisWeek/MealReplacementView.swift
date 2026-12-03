@@ -273,7 +273,8 @@ private struct ReplacementChoiceRow: View {
                         urlString: choice.photoURL,
                         author: choice.photoAuthor,
                         license: choice.photoLicense,
-                        style: .compact
+                        style: .compact,
+                        omitBundledCredit: true
                     )
                 }
             }

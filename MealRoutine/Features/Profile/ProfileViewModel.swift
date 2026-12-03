@@ -187,6 +187,20 @@ final class ProfileViewModel {
         }
     }
 
+    /// Writes disliked ingredients without reopening onboarding.
+    func saveDislikes(_ ids: [String], in context: ModelContext) {
+        do {
+            guard let prefs = try UserPrefsStore.existing(in: context) else { return }
+            let unique = Array(Set(ids)).sorted()
+            prefs.dislikedIngredientIds = unique
+            try context.save()
+            dislikedIDs = unique
+            loadedDislikes = unique
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
     func reopenOnboarding(in context: ModelContext) {
         do {
             guard let prefs = try UserPrefsStore.existing(in: context) else { return }

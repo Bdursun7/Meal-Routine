@@ -161,16 +161,18 @@ struct ProfileView: View {
                 }
 
                 Section("Sevmediğin malzemeler") {
-                    let names = viewModel.dislikedNames(in: recipes)
-                    if names.isEmpty {
-                        Text("Yok")
-                            .foregroundStyle(.secondary)
-                    } else {
-                        Text(names.joined(separator: ", "))
-                    }
-                    Button("Kurulumu tekrar aç") {
-                        viewModel.reopenOnboarding(in: modelContext)
-                    }
+                    IngredientChipPicker(
+                        selectedIds: dislikedBinding,
+                        searchPrompt: "Malzeme ara",
+                        searchIdentifier: "profile.disliked.search",
+                        titleForID: { id in
+                            DislikeChipMerge.group(containing: id)?.name
+                                ?? HouseholdPreferenceChoices.ingredientTitle(id)
+                        }
+                    )
+                    Text("Seçtiklerin sonraki planlara girmez. Kurulum yeniden açılmaz.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
                 }
 
                 Section("Yemek hafızan") {
@@ -266,17 +268,11 @@ struct ProfileView: View {
                             Text(item.title).tag(item)
                         }
                     }
-                    .pickerStyle(.inline)
+                    .pickerStyle(.menu)
                     .accessibilityHint("Açık, koyu veya sistem görünümünü seçer")
                     Text("Sistem, telefonun açık veya koyu ayarını kullanır.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
-                    NavigationLink {
-                        PrivacyView()
-                    } label: {
-                        Text("Gizlilik")
-                    }
-                    .accessibilityHint("Verinin cihazda kaldığını açıklar")
                     Button("Yerel veriyi sıfırla", role: .destructive) {
                         viewModel.isConfirmingReset = true
                     }
@@ -298,16 +294,13 @@ struct ProfileView: View {
                         .foregroundStyle(.secondary)
                 }
 
-                Section("Hakkında") {
-                    Text(Attribution.mealRoutine)
-                        .font(.footnote.weight(.semibold))
-                        .textSelection(.enabled)
-                    Text("Paket içindeki 325 akşam yemeği MealRoutine özgün metnidir ve CC BY-SA taşımaz. Yeniden yazılan satırların fotoğraf kredisi Görsel: MealRoutine olur. Henüz yeniden yazılmamış bazı satırlar hâlâ ayrı bir Commons fotoğraf kredisi taşıyabilir; yazar ve lisans tarif metninin lisansı değildir.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                    Text("Tarif fotoğrafları katalogdaki yazar ve lisansla gösterilir. Açılmış bir fotoğraf cihazda kalır. Fotoğraf yoksa veya henüz indirilmediyse çatal-bıçak görseli durur. Hafta, market ve pişirme fotoğrafsız da çalışır.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
+                Section("Hakkında ve Gizlilik") {
+                    NavigationLink {
+                        PrivacyView()
+                    } label: {
+                        Text("Hakkında ve Gizlilik")
+                    }
+                    .accessibilityHint("Tarif kaynaklarını, fotoğraf kredilerini ve gizliliği açıklar")
                     Text("Sürüm \(appVersion)")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
@@ -383,6 +376,13 @@ struct ProfileView: View {
             versionTaps = 0
             showsServerAddress = true
         }
+    }
+
+    private var dislikedBinding: Binding<Set<String>> {
+        Binding(
+            get: { Set(viewModel.dislikedIDs) },
+            set: { viewModel.saveDislikes(Array($0), in: modelContext) }
+        )
     }
 
     private var statusIsPresented: Binding<Bool> {

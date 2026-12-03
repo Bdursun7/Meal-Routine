@@ -197,8 +197,15 @@ struct ThisWeekView: View {
 
     @ViewBuilder
     private var syncBanner: some View {
-        if household.syncState != .idle {
-            HouseholdSyncBanner(state: household.syncState)
+        if household.isHouseholdMode {
+            HouseholdSyncStatusLine(
+                state: household.syncState,
+                lastSyncedAt: household.lastSyncedAt,
+                pendingCount: household.pendingOutboxCount,
+                onRetry: {
+                    Task { await household.refresh(in: modelContext) }
+                }
+            )
         }
         if let message = household.statusMessage, message == SharedConflictNotice.mealUpdated {
             Text(message)
@@ -237,11 +244,18 @@ struct ThisWeekView: View {
                 .tint(Theme.accent)
                 .accessibilityHint("Veto kalmadığında haftayı hazır sayar ve partneri bilgilendirir")
             }
+            NavigationLink {
+                HouseholdSettingsView()
+            } label: {
+                Text("Ev halkı ayarları")
+                    .font(.subheadline.weight(.semibold))
+            }
+            .accessibilityIdentifier("household.settings")
+            .accessibilityHint("Ev halkı, davet ve ortak hafta ayarlarını açar")
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
         .mealCardSurface()
-        .accessibilityElement(children: .combine)
     }
 
     private func householdMeals(from personal: [WeekMealPresentation]) -> [WeekMealPresentation] {
@@ -495,7 +509,8 @@ private struct WeekMealCard: View {
                                     urlString: recipe?.photoURL ?? "",
                                     author: recipe?.photoAuthor ?? "",
                                     license: recipe?.photoLicense ?? "",
-                                    style: .compact
+                                    style: .compact,
+                                    omitBundledCredit: true
                                 )
                             }
                         }
@@ -701,7 +716,7 @@ private struct TonightDinnerCard: View {
                 urlString: recipe?.photoURL ?? "",
                 author: recipe?.photoAuthor ?? "",
                 license: recipe?.photoLicense ?? ""
-            ) {
+            ), credit != RecipePhoto.bundledCredit {
                 Text(credit)
                     .font(.caption2)
                     .foregroundStyle(Color.white.opacity(0.85))
