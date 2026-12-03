@@ -75,21 +75,20 @@ def _blank(value: object) -> bool:
 def require_turkish(catalog: dict) -> tuple[int, int, int]:
     """Fail when a summary, step, or displayed ingredient note has no Turkish text.
 
-    UniTools rows keep their English source for CC BY-SA. MealRoutine originals
-    are bilingual too, and they must not claim that license.
+    Bundled catalog dinners are MealRoutine originals. They must not claim a
+    UniTools or CC BY-SA license.
     """
     recipes = catalog.get("recipes")
     expect(isinstance(recipes, list) and len(recipes) == 325, "catalog has 325 recipes")
+    envelope = catalog.get("source") or {}
+    expect("UniTools" not in (envelope.get("provider") or "") and "UniTools" not in (envelope.get("attributionText") or ""), "envelope source must not claim UniTools")
+    expect("CC BY-SA" not in (envelope.get("license") or ""), "envelope source must not claim CC BY-SA")
     unitools = [recipe for recipe in recipes if (recipe.get("source") or {}).get("provider") == "unitools"]
     original = [recipe for recipe in recipes if (recipe.get("source") or {}).get("provider") == "mealroutine"]
-    expect(len(unitools) + len(original) == 325, f"providers must cover the catalog, unitools={len(unitools)} original={len(original)}")
-    other = [recipe.get("id") for recipe in recipes if (recipe.get("source") or {}).get("provider") not in ("unitools", "mealroutine")]
+    expect(len(unitools) == 0, f"no UniTools rows remain, found {len(unitools)}")
+    expect(len(original) == 325, f"all catalog rows are MealRoutine originals, original={len(original)}")
+    other = [recipe.get("id") for recipe in recipes if (recipe.get("source") or {}).get("provider") not in ("mealroutine",)]
     expect(not other, f"unexpected providers: {other[:8]}")
-    for recipe in unitools:
-        source = recipe.get("source") or {}
-        recipe_id = recipe.get("id", "?")
-        expect(source.get("license") == "CC BY-SA 4.0", f"{recipe_id} UniTools license")
-        expect("UniTools" in (source.get("attribution") or ""), f"{recipe_id} UniTools attribution")
     for recipe in original:
         source = recipe.get("source") or {}
         recipe_id = recipe.get("id", "?")

@@ -299,16 +299,10 @@ struct ProfileView: View {
                 }
 
                 Section("Hakkında") {
-                    Text(Attribution.uniTools)
+                    Text(Attribution.mealRoutine)
                         .font(.footnote.weight(.semibold))
                         .textSelection(.enabled)
-                    Text("Veri seti türevleri CC BY-SA 4.0 kapsamındadır. Uygulama kodu ayrı lisanslanabilir.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                    Link("theunitools.com/en/data", destination: Attribution.landingURL)
-                    Link("CC BY-SA 4.0", destination: Attribution.licenseURL)
-                    Text("Özet ve adımlar, UniTools metninin Türkçe yerelleştirmesidir. İngilizce kaynak metin katalogda durur.")
-                    Text("Özgün MealRoutine tarifleri ayrıca yazılmıştır. Bu satırlar UniTools lisansı taşımaz. Varsa fotoğrafları ayrı bir Commons kredisidir; yazar ve lisans tarif metninin lisansı değildir.")
+                    Text("Paket içindeki 325 akşam yemeği MealRoutine özgün metnidir ve CC BY-SA taşımaz. Yeniden yazılan satırların fotoğraf kredisi Görsel: MealRoutine olur. Henüz yeniden yazılmamış bazı satırlar hâlâ ayrı bir Commons fotoğraf kredisi taşıyabilir; yazar ve lisans tarif metninin lisansı değildir.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                     Text("Tarif fotoğrafları katalogdaki yazar ve lisansla gösterilir. Açılmış bir fotoğraf cihazda kalır. Fotoğraf yoksa veya henüz indirilmediyse çatal-bıçak görseli durur. Hafta, market ve pişirme fotoğrafsız da çalışır.")

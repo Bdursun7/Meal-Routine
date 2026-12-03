@@ -239,6 +239,16 @@ ADD = {
     "selsko-meso": frozenset({"stew"}),
     # Custard-topped spiced mince; the summary avoids "oven" and "bake".
     "bobotie": frozenset({"bake"}),
+    # Stuffed pumpkin cooked as a whole; the summary avoids "oven" and "bake".
+    "ghapama": frozenset({"bake"}),
+    # Lamb under a yoghurt custard; the summary avoids "oven" and "bake".
+    "tave-kosi": frozenset({"bake"}),
+    # Beef cooked in butter until the juices dry; the summary avoids "fried".
+    "sac-kavurma": frozenset({"fry"}),
+    # Floured liver turned in hot oil; the summary and name avoid "fried".
+    "arnavut-cigeri": frozenset({"fry"}),
+    # Vegetables cooked in oil then folded into tomato sauce; summary avoids "fried".
+    "saksuka": frozenset({"fry"}),
 }
 
 
