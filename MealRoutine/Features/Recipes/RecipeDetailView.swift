@@ -6,7 +6,14 @@ import UIKit
 private struct SimilarRecipeLink: Identifiable {
     var slug: String
     var name: String
+    var minutes: Int
+    var timeIsUnknown: Bool
     var id: String { slug }
+}
+
+private enum RecipeDetailPanel: Hashable {
+    case ingredients
+    case steps
 }
 
 /// Who the portion stepper on recipe detail writes to.
@@ -55,6 +62,10 @@ struct RecipeDetailView: View {
     /// Filled after the push animation. Computing these in `body` scans the catalog on the transition.
     @State private var memoryFit: String?
     @State private var similarLinks: [SimilarRecipeLink] = []
+    @State private var detailPanel: RecipeDetailPanel = .ingredients
+    @State private var showsCookingMode = false
+    /// Set by cooking mode's last step. Applied after the cover dismisses so the rating prompt is visible.
+    @State private var cookAfterMode = false
 
     private var recipe: Recipe? {
         recipes.first { $0.slug == route.slug }
@@ -84,7 +95,7 @@ struct RecipeDetailView: View {
 
     private func navigationChrome<Content: View>(_ root: Content) -> some View {
         root
-            .navigationTitle("")
+            .navigationTitle(recipe?.displayName ?? "")
             .navigationBarTitleDisplayMode(.inline)
             .toolbarRole(.editor)
             .toolbarBackground(Theme.bgCream, for: .navigationBar)
@@ -115,6 +126,7 @@ struct RecipeDetailView: View {
                 .accessibilityLabel("Tarif işlemleri")
             }
             if recipe != nil {
+                dislikeControl(isDisliked: currentRating == .never)
                 favoriteHeart(isLoved: currentRating == .loved)
             }
         }
@@ -210,6 +222,28 @@ struct RecipeDetailView: View {
                 if let recipe {
                     RecipeEditorView(launch: .recipe(recipe.slug))
                 }
+            }
+            .fullScreenCover(isPresented: $showsCookingMode, onDismiss: completeCookingMode) {
+                if let recipe {
+                    CookingModeView(
+                        title: recipe.displayName,
+                        steps: cookingSteps(recipe),
+                        ingredients: cookingIngredients(recipe),
+                        onFinished: { cookAfterMode = true }
+                    )
+                    .mealAppearance()
+                }
+            }
+            .onChange(of: viewModel.groceryNotice) { _, notice in
+                if let notice {
+                    AccessibilityNotification.Announcement(notice).post()
+                }
+            }
+            .task(id: viewModel.groceryNotice) {
+                guard viewModel.groceryNotice != nil else { return }
+                try? await Task.sleep(for: .seconds(3.2))
+                guard !Task.isCancelled else { return }
+                viewModel.dismissGroceryNotice()
             }
             .sheet(isPresented: cookSheetIsPresented) {
                 if let recipe {
@@ -378,114 +412,90 @@ struct RecipeDetailView: View {
             savedToTryContent(recipe)
         } else {
             VStack(spacing: 0) {
-                recipeList(recipe)
-                    .layoutPriority(1)
-                if showsCookAction {
-                    cookBar
+                ScrollView {
+                    detailStack(recipe)
+                        .padding(.bottom, Theme.gutterXL)
                 }
+                .scrollDismissesKeyboard(.interactively)
+                actionBar(recipe)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-            .background(Theme.bgCream)
+            .background(Theme.background)
         }
     }
 
     private func savedToTryContent(_ recipe: Recipe) -> some View {
-        List {
-            Section {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
                 recipeHero(recipe)
-                    .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0))
-                    .listRowSeparator(.hidden)
-                    .listRowBackground(Theme.bgCream)
-            }
-            Section("Kaynak") {
-                Text(RecipeSourceService.displayName(
-                    platform: recipe.sourcePlatform ?? .unknown,
-                    sourceTitle: recipe.sourceTitle,
-                    url: recipe.sourceURL
-                ))
-                if let savedAt = recipe.savedAt {
-                    Text(savedAt.formatted(date: .abbreviated, time: .omitted))
-                        .foregroundStyle(.secondary)
+                MRCard {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Kaynak")
+                            .themeText(.titleMd)
+                            .foregroundStyle(Theme.onSurface)
+                        Text(RecipeSourceService.displayName(
+                            platform: recipe.sourcePlatform ?? .unknown,
+                            sourceTitle: recipe.sourceTitle,
+                            url: recipe.sourceURL
+                        ))
+                        .themeText(.bodyMd)
+                        .foregroundStyle(Theme.onSurface)
+                        if let savedAt = recipe.savedAt {
+                            Text(savedAt.formatted(date: .abbreviated, time: .omitted))
+                                .themeText(.bodySm)
+                                .foregroundStyle(Theme.onSurfaceVariant)
+                        }
+                        Text(recipe.collectionState.title)
+                            .themeText(.labelLg)
+                            .foregroundStyle(Theme.primary)
+                        if let url = RecipeSourceService.publicURL(recipe.sourceURL) {
+                            Link("Orijinali aç", destination: url)
+                                .simultaneousGesture(TapGesture().onEnded { trackOriginal(recipe) })
+                        }
+                    }
                 }
-                Text(recipe.collectionState.title)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Theme.accent)
-                if let url = RecipeSourceService.publicURL(recipe.sourceURL) {
-                    Link("Orijinali aç", destination: url)
-                        .simultaneousGesture(TapGesture().onEnded { trackOriginal(recipe) })
-                }
-            }
-            Section {
                 Button("Tarifi tamamla") { showsImportEditor = true }
-                    .frame(minHeight: 44)
+                    .buttonStyle(.mr(.primary, expands: true))
                 Button("Sil", role: .destructive) { deletePersonalRecipe() }
-                    .frame(minHeight: 44)
+                    .buttonStyle(.mr(.destructive, expands: true))
             }
+            .padding(Theme.pageMargin)
+            .padding(.bottom, Theme.gutterXL)
         }
-        .listStyle(.plain)
-        .mealCanvas()
-        .background(Theme.bgCream)
+        .background(Theme.background)
     }
 
-    private func recipeList(_ recipe: Recipe) -> some View {
-        List {
-            heroSection(recipe)
-            summarySection(recipe)
-            importSection(recipe)
-            memorySection(recipe)
-            dietSection(recipe)
-            portionSection(recipe)
-            ingredientSection(recipe)
-            stepsSection(recipe)
-        }
-        .listStyle(.plain)
-        .listSectionSeparator(.hidden)
-        .mealCanvas()
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-    }
-
-    private func heroSection(_ recipe: Recipe) -> some View {
-        Section {
+    private func detailStack(_ recipe: Recipe) -> some View {
+        let pantry = pantrySummary(recipe)
+        let steps = recipe.steps.sorted { $0.sortIndex < $1.sortIndex }
+        return VStack(alignment: .leading, spacing: 20) {
             recipeHero(recipe)
-                .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0))
-                .listRowSeparator(.hidden)
-                .listRowBackground(Theme.bgCream)
-            if let currentRating {
-                currentRatingRow(currentRating)
-                    .recipeDetailRow()
+            summaryCard(recipe, pantry: pantry.match)
+            if !recipe.userNotes.isEmpty {
+                notesCard(recipe.userNotes)
             }
-        }
-    }
-
-    @ViewBuilder
-    private func importSection(_ recipe: Recipe) -> some View {
-        if !recipe.isBundledCatalog {
-            Section("Kaynak") {
-                let badges = RecipeCollectionLabels.badges(for: recipe)
-                if !badges.isEmpty {
-                    Text(badges.joined(separator: " · "))
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Theme.accent)
-                        .recipeDetailRow()
+            sourceCard(recipe)
+            memoryCard(recipe)
+            portionCard(recipe)
+            MRSegmentedControl(
+                items: [RecipeDetailPanel.ingredients, .steps],
+                selection: $detailPanel,
+                accessibilityLabel: "Tarif bölümü"
+            ) { panel in
+                switch panel {
+                case .ingredients: "Malzemeler (\(recipe.ingredients.count))"
+                case .steps: "Adımlar (\(steps.count))"
                 }
-                let recipeLine = Attribution.recipeLine(provider: recipe.sourceProvider, attribution: recipe.sourceAttribution)
-                if recipeLine != Attribution.mealRoutine {
-                    Text(recipeLine)
-                        .font(.footnote)
-                        .foregroundStyle(Theme.secondaryText)
-                        .recipeDetailRow()
-                }
-                if let url = RecipeSourceService.publicURL(recipe.sourceURL) {
-                    Link("Orijinali aç", destination: url)
-                        .simultaneousGesture(TapGesture().onEnded { trackOriginal(recipe) })
-                        .recipeDetailRow()
-                }
-                if !recipe.userNotes.isEmpty {
-                    Text(recipe.userNotes)
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                        .recipeDetailRow()
-                }
+            }
+            .padding(.horizontal, Theme.pageMargin)
+            switch detailPanel {
+            case .ingredients:
+                ingredientPanel(recipe, pantry: pantry)
+            case .steps:
+                stepsPanel(steps)
+            }
+            if !similarLinks.isEmpty {
+                similarSection
             }
         }
     }
@@ -540,65 +550,6 @@ struct RecipeDetailView: View {
         )
     }
 
-    @ViewBuilder
-    private func summarySection(_ recipe: Recipe) -> some View {
-        if !recipe.displaySummary.isEmpty {
-            Section("Özet") {
-                Text(recipe.displaySummary)
-                    .recipeDetailRow()
-            }
-        }
-    }
-
-    @ViewBuilder
-    private func memorySection(_ recipe: Recipe) -> some View {
-        let snapshot = memories.first { $0.recipeSlug == recipe.slug }?.snapshot
-        let cooked = snapshot?.timesCooked ?? 0
-        let reason = memoryFit
-        let hasSignal = cooked > 0 || snapshot?.lastCookedAt != nil || reason != nil
-        let similar = hasSignal ? similarLinks : []
-        if !hasSignal {
-            EmptyView()
-        } else {
-            Section("Yemek hafızan") {
-                if cooked > 0 {
-                    Text(cooked == 1 ? "1 kez pişirdin" : "\(cooked) kez pişirdin")
-                        .recipeDetailRow()
-                }
-                if let last = snapshot?.lastCookedAt {
-                    Text("Son pişirme: \(memoryDate(last))")
-                        .font(.subheadline)
-                        .foregroundStyle(Theme.secondaryText)
-                        .recipeDetailRow()
-                }
-                if let reason {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("Neden uyuyor")
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(Theme.secondaryText)
-                        Text(reason)
-                            .foregroundStyle(Theme.textCharcoal)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    .recipeDetailRow()
-                }
-                if !similar.isEmpty {
-                    Text("Benzer tarifler")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(Theme.secondaryText)
-                        .recipeDetailRow()
-                    ForEach(similar) { item in
-                        NavigationLink(value: RecipeRoute(slug: item.slug)) {
-                            Text(item.name)
-                                .foregroundStyle(Theme.textCharcoal)
-                        }
-                        .recipeDetailRow()
-                    }
-                }
-            }
-        }
-    }
-
     private func fitReason(_ recipe: Recipe) -> String? {
         guard let index = CatalogIndexCache.cachedIndex() else { return nil }
         guard let candidate = index.bySlug[recipe.slug] else { return nil }
@@ -629,7 +580,12 @@ struct RecipeDetailView: View {
         .sorted { $0.slug < $1.slug }
         .prefix(4)
         .map { item in
-            SimilarRecipeLink(slug: item.slug, name: index.displayNames[item.slug] ?? item.slug)
+            SimilarRecipeLink(
+                slug: item.slug,
+                name: index.displayNames[item.slug] ?? item.slug,
+                minutes: item.totalMinutes,
+                timeIsUnknown: item.timeIsUnknown
+            )
         }
     }
 
@@ -647,29 +603,6 @@ struct RecipeDetailView: View {
         formatter.dateStyle = .medium
         formatter.timeStyle = .none
         return formatter.string(from: date)
-    }
-
-    @ViewBuilder
-    private func dietSection(_ recipe: Recipe) -> some View {
-        if !recipe.diets.isEmpty {
-            Section("Beslenme") {
-                Text(recipe.diets.map(DietLabel.turkish).joined(separator: " · "))
-                    .recipeDetailRow()
-            }
-        }
-    }
-
-    private func portionSection(_ recipe: Recipe) -> some View {
-        Section {
-            portionStepper
-            Text(portionFootnote(baseServings: recipe.baseServings))
-                .font(.footnote)
-                .foregroundStyle(Theme.secondaryText)
-                .recipeDetailRow()
-            savePortionButton
-        } header: {
-            Text("Porsiyon")
-        }
     }
 
     private var portionStepper: some View {
@@ -707,73 +640,6 @@ struct RecipeDetailView: View {
         portionDraft = saved
     }
 
-    private func ingredientSection(_ recipe: Recipe) -> some View {
-        Section("Malzemeler") {
-            ForEach(recipe.ingredients.sorted { $0.sortIndex < $1.sortIndex }) { line in
-                ingredientRow(line, baseServings: recipe.baseServings)
-                    .recipeDetailRow()
-            }
-        }
-    }
-
-    private func stepsSection(_ recipe: Recipe) -> some View {
-        let steps = recipe.steps.sorted { $0.sortIndex < $1.sortIndex }
-        return Section("Adımlar") {
-            ForEach(steps) { step in
-                stepRow(step)
-            }
-        }
-    }
-
-    private func stepRow(_ step: RecipeStep) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text("\(step.sortIndex + 1). \(step.displayText)")
-            if let minutes = step.minutes {
-                Text("\(minutes) dk")
-                    .font(.caption)
-                    .foregroundStyle(Theme.secondaryText)
-            }
-        }
-        .recipeDetailRow()
-    }
-
-    /// Docked under the list, above the tab bar. The list scrolls in the space above it.
-    private var cookBar: some View {
-        VStack(spacing: 8) {
-            if let notice = viewModel.savedNotice {
-                SavedRatingToast(notice: notice, onDismiss: viewModel.dismissSavedNotice)
-                    .frame(maxWidth: .infinity, alignment: .center)
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
-            }
-            if let notice = viewModel.cookNotice {
-                CookResultToast(message: notice, onDismiss: viewModel.dismissCookNotice)
-                    .frame(maxWidth: .infinity, alignment: .center)
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
-            }
-            let cooked = isCurrentMealCooked
-            Button(cooked ? "Pişirildi" : "Bunu pişirdim") {
-                viewModel.markCooked(plannedMealUUID: currentWeekCookMeal?.uuid)
-            }
-            .buttonStyle(PrimaryButtonStyle())
-            .disabled(cooked || viewModel.isShowingRatingPrompt)
-            .accessibilityIdentifier("cook.mark")
-            .accessibilityHint(cooked ? "Bu akşam zaten pişirildi" : "Pişirme puanını sorar")
-        }
-        .padding(.horizontal, Theme.screenPadding)
-        .padding(.top, 10)
-        .padding(.bottom, 10)
-        .frame(maxWidth: .infinity)
-        .background(Theme.bgCream)
-        .overlay(alignment: .top) {
-            Rectangle()
-                .fill(Theme.textCharcoal.opacity(0.12))
-                .frame(height: 1)
-                .accessibilityHidden(true)
-        }
-        .animation(.easeInOut(duration: 0.2), value: viewModel.savedNotice?.id)
-        .animation(.easeInOut(duration: 0.2), value: viewModel.cookNotice)
-    }
-
     /// Evening this screen cooks and shops for. A route without a meal still
     /// finds the current week's copy of the recipe, so checks reach Market.
     private var cookTarget: PlannedMeal? {
@@ -801,7 +667,12 @@ struct RecipeDetailView: View {
         }
     }
 
-    private func ingredientRow(_ line: IngredientLine, baseServings: Int) -> some View {
+    private func ingredientRow(
+        _ line: IngredientLine,
+        baseServings: Int,
+        onHand: Set<String> = [],
+        showsPantry: Bool = false
+    ) -> some View {
         let quantity = PortionScaler.scale(
             quantity: line.quantity,
             scaling: line.scaling,
@@ -817,6 +688,8 @@ struct RecipeDetailView: View {
             unit: line.unit
         )
         let amount = QuantityFormat.quantityAndUnit(quantity: quantity, unit: line.unit)
+        let inPantry = showsPantry && PantryCatalogMatch.holds(line.ingredientId, onHand: onHand)
+        let missing = showsPantry && !inPantry && IngredientDictionary.shared.canonicalId(line.ingredientId) != nil
         return Button {
             viewModel.setIngredientChecked(
                 isChecked: !isChecked,
@@ -829,24 +702,39 @@ struct RecipeDetailView: View {
                 in: modelContext
             )
         } label: {
-            HStack(alignment: .top, spacing: 12) {
+            HStack(alignment: .center, spacing: 12) {
                 MealCheckBox(isChecked: isChecked)
                     .frame(minWidth: 44, minHeight: 44)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(line.displayName)
+                        .themeText(.bodyMd)
                         .strikethrough(isChecked)
-                        .foregroundStyle(isChecked ? Theme.secondaryText : Theme.textCharcoal)
-                    Text(amount)
-                        .font(.subheadline)
-                        .foregroundStyle(Theme.secondaryText)
+                        .foregroundStyle(isChecked ? Theme.onSurfaceVariant : Theme.onSurface)
                     if !line.displayNote.isEmpty {
                         Text(line.displayNote)
-                            .font(.footnote)
-                            .foregroundStyle(Theme.secondaryText)
+                            .themeText(.bodySm)
+                            .foregroundStyle(Theme.onSurfaceVariant)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
+                Text(amount)
+                    .themeText(.monoMd)
+                    .foregroundStyle(missing ? Theme.primary : Theme.onSurfaceVariant)
+                if inPantry {
+                    Circle()
+                        .fill(Theme.success)
+                        .frame(width: 8, height: 8)
+                        .accessibilityLabel("Kilerde var")
+                } else if missing {
+                    Text("Eksik")
+                        .themeText(.labelSm)
+                        .foregroundStyle(Theme.onPrimaryContainer)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 2)
+                        .background(Theme.primaryContainer, in: Capsule())
+                }
             }
+            .padding(.horizontal, Theme.gutterSM)
             .contentShape(Rectangle())
         }
         .buttonStyle(.borderless)
@@ -865,23 +753,29 @@ struct RecipeDetailView: View {
         return "\(amounts) \(scope)"
     }
 
-    /// Photo, then the credit, then the title card. Nothing overlaps.
+    /// Full-bleed photo, then the credit, then the title card. The credit stays under the photo.
     private func recipeHero(_ recipe: Recipe) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            RecipePhotoView(
-                urlString: recipe.photoURL,
-                author: recipe.photoAuthor,
-                license: recipe.photoLicense,
-                layout: .hero,
-                localImagePath: recipe.sourceImagePath,
-                isPhotoShown: $isHeroPhotoShown
-            )
+            ZStack(alignment: .bottomLeading) {
+                RecipePhotoView(
+                    urlString: recipe.photoURL,
+                    author: recipe.photoAuthor,
+                    license: recipe.photoLicense,
+                    layout: .hero,
+                    localImagePath: recipe.sourceImagePath,
+                    isPhotoShown: $isHeroPhotoShown
+                )
+                Text("\(CategoryLabel.turkish(recipe.unitoolsCategory)) · \(RegionLabel.turkish(recipe.country))")
+                    .themeText(.labelSm)
+                    .foregroundStyle(Theme.onSurface)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .background(Theme.surfaceContainerLowest.opacity(0.95), in: Capsule())
+                    .padding(Theme.pageMargin)
+            }
             heroCredit(recipe)
-                .padding(.horizontal, Theme.screenPadding)
-            recipeSummaryCard(recipe)
-                .padding(.horizontal, Theme.screenPadding)
+                .padding(.horizontal, Theme.pageMargin)
         }
-        .padding(.bottom, 8)
     }
 
     private func heroCredit(_ recipe: Recipe) -> some View {
@@ -901,8 +795,8 @@ struct RecipeDetailView: View {
                 Text(recipeLine)
             }
         }
-        .font(.caption)
-        .foregroundStyle(Theme.secondaryText)
+        .themeText(.bodySm)
+        .foregroundStyle(Theme.onSurfaceVariant)
         .multilineTextAlignment(.leading)
         .fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -910,28 +804,471 @@ struct RecipeDetailView: View {
         .accessibilityElement(children: .combine)
     }
 
-    private func recipeSummaryCard(_ recipe: Recipe) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text(recipe.displayName)
-                .font(.title2.bold())
-                .foregroundStyle(Theme.textCharcoal)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityAddTraits(.isHeader)
-            RecipeMetaChips(
-                minutes: recipe.timeIsUnknown ? -1 : recipe.totalMinutes,
-                servings: activeServings,
-                servingsUnspecified: recipe.servingsUnspecified,
-                difficulty: DifficultyLabel.turkish(recipe.difficulty)
-            )
-            Text("\(CategoryLabel.turkish(recipe.unitoolsCategory)) · \(RegionLabel.turkish(recipe.country))")
-                .font(.footnote)
-                .foregroundStyle(Theme.secondaryText)
-                .fixedSize(horizontal: false, vertical: true)
+    private func summaryCard(_ recipe: Recipe, pantry: PantryCatalogMatch) -> some View {
+        MRCard {
+            VStack(alignment: .leading, spacing: Theme.gutterMD) {
+                HStack(alignment: .top, spacing: Theme.gutterMD) {
+                    Text(recipe.displayName)
+                        .themeText(.displayLgMobile)
+                        .foregroundStyle(Theme.onSurface)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .accessibilityAddTraits(.isHeader)
+                    if let currentRating {
+                        ratingBadge(currentRating)
+                    }
+                }
+                metaPills(recipe)
+                if let pantryTitle = pantry.title {
+                    MRBadge(title: pantryTitle, tone: .pantryMatch)
+                        .accessibilityIdentifier("recipe.pantry.match")
+                }
+                if !recipe.displaySummary.isEmpty {
+                    Text(recipe.displaySummary)
+                        .themeText(.bodyMd)
+                        .foregroundStyle(Theme.onSurfaceVariant)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                if !recipe.diets.isEmpty {
+                    Text(recipe.diets.map(DietLabel.turkish).joined(separator: " · "))
+                        .themeText(.bodySm)
+                        .foregroundStyle(Theme.onSurfaceVariant)
+                }
+                if currentRating != nil {
+                    Button("Puanı değiştir", action: viewModel.presentRatingChange)
+                        .themeText(.labelSm)
+                        .foregroundStyle(Theme.primary)
+                        .accessibilityHint("Puan penceresini açar")
+                }
+            }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(16)
-        .background(Theme.cardSurface)
-        .clipShape(RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous))
+        .padding(.horizontal, Theme.pageMargin)
+    }
+
+    private func ratingBadge(_ rating: MealRating) -> some View {
+        let background: Color
+        let foreground: Color
+        switch rating {
+        case .loved:
+            background = Theme.secondaryContainer
+            foreground = Theme.onSecondaryContainer
+        case .okay:
+            background = Theme.primaryContainer
+            foreground = Theme.onPrimaryContainer
+        case .never:
+            background = Theme.errorContainer
+            foreground = Theme.onErrorContainer
+        }
+        return Label(rating.title, systemImage: rating.systemImage)
+            .themeText(.labelSm)
+            .foregroundStyle(foreground)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 6)
+            .background(background, in: Capsule())
+            .accessibilityLabel("Mevcut puan: \(rating.title)")
+    }
+
+    private func metaPills(_ recipe: Recipe) -> some View {
+        FlowLayout(spacing: 8) {
+            if recipe.timeIsUnknown {
+                metaPill(symbol: "clock", text: "Süre yok", mono: true)
+            } else if recipe.prepMinutes <= 0 && recipe.cookMinutes <= 0 {
+                metaPill(
+                    symbol: "clock",
+                    text: recipe.totalMinutes > 0 ? "\(recipe.totalMinutes) dk" : "Süre yok",
+                    mono: true
+                )
+            } else {
+                if recipe.prepMinutes > 0 {
+                    metaPill(symbol: "clock", text: "Hazırlık \(recipe.prepMinutes) dk", mono: true)
+                }
+                if recipe.cookMinutes > 0 {
+                    metaPill(symbol: "flame", text: "Pişirme \(recipe.cookMinutes) dk", mono: true)
+                }
+            }
+            metaPill(
+                symbol: "person.2",
+                text: recipe.servingsUnspecified ? "Porsiyon yok" : "\(activeServings) kişilik",
+                mono: true
+            )
+            if !recipe.difficulty.isEmpty {
+                metaPill(symbol: "chart.bar", text: DifficultyLabel.turkish(recipe.difficulty), mono: false)
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private func metaPill(symbol: String, text: String, mono: Bool) -> some View {
+        HStack(spacing: 6) {
+            Image(systemName: symbol)
+                .font(.system(size: 14, weight: .semibold))
+                .accessibilityHidden(true)
+            Text(text)
+                .themeText(mono ? .monoSm : .labelSm)
+                .lineLimit(1)
+        }
+        .foregroundStyle(Theme.onPrimaryContainer)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 6)
+        .background(Theme.primaryContainer, in: Capsule())
+    }
+
+    private func notesCard(_ notes: String) -> some View {
+        MRCard {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Notun")
+                    .themeText(.labelSm)
+                    .foregroundStyle(Theme.onSurfaceVariant)
+                Text(notes)
+                    .themeText(.bodyMd)
+                    .foregroundStyle(Theme.onSurface)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(.horizontal, Theme.pageMargin)
+    }
+
+    @ViewBuilder
+    private func sourceCard(_ recipe: Recipe) -> some View {
+        if !recipe.isBundledCatalog {
+            let badges = RecipeCollectionLabels.badges(for: recipe)
+            let recipeLine = Attribution.recipeLine(provider: recipe.sourceProvider, attribution: recipe.sourceAttribution)
+            let showsRecipeLine = recipeLine != Attribution.mealRoutine
+            if !badges.isEmpty || showsRecipeLine || RecipeSourceService.publicURL(recipe.sourceURL) != nil {
+                MRCard {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Kaynak")
+                            .themeText(.titleMd)
+                            .foregroundStyle(Theme.onSurface)
+                        if !badges.isEmpty {
+                            Text(badges.joined(separator: " · "))
+                                .themeText(.labelLg)
+                                .foregroundStyle(Theme.primary)
+                        }
+                        if showsRecipeLine {
+                            Text(recipeLine)
+                                .themeText(.bodySm)
+                                .foregroundStyle(Theme.onSurfaceVariant)
+                        }
+                        if let url = RecipeSourceService.publicURL(recipe.sourceURL) {
+                            Link("Orijinali aç", destination: url)
+                                .simultaneousGesture(TapGesture().onEnded { trackOriginal(recipe) })
+                        }
+                    }
+                }
+                .padding(.horizontal, Theme.pageMargin)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func memoryCard(_ recipe: Recipe) -> some View {
+        let snapshot = memories.first { $0.recipeSlug == recipe.slug }?.snapshot
+        let cooked = snapshot?.timesCooked ?? 0
+        let reason = memoryFit
+        if cooked > 0 || snapshot?.lastCookedAt != nil || reason != nil {
+            MRCard {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Yemek hafızan")
+                        .themeText(.titleMd)
+                        .foregroundStyle(Theme.onSurface)
+                    if cooked > 0 {
+                        Text(cooked == 1 ? "1 kez pişirdin" : "\(cooked) kez pişirdin")
+                            .themeText(.bodyMd)
+                            .foregroundStyle(Theme.onSurface)
+                    }
+                    if let last = snapshot?.lastCookedAt {
+                        Text("Son pişirme: \(memoryDate(last))")
+                            .themeText(.bodySm)
+                            .foregroundStyle(Theme.onSurfaceVariant)
+                    }
+                    if let reason {
+                        Text(reason)
+                            .themeText(.bodyMd)
+                            .foregroundStyle(Theme.onSurface)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+            }
+            .padding(.horizontal, Theme.pageMargin)
+        }
+    }
+
+    private func portionCard(_ recipe: Recipe) -> some View {
+        MRCard {
+            VStack(alignment: .leading, spacing: Theme.gutterMD) {
+                Text("Porsiyon")
+                    .themeText(.titleMd)
+                    .foregroundStyle(Theme.onSurface)
+                portionStepper
+                Text(portionFootnote(baseServings: recipe.baseServings))
+                    .themeText(.bodySm)
+                    .foregroundStyle(Theme.onSurfaceVariant)
+                    .fixedSize(horizontal: false, vertical: true)
+                savePortionButton
+            }
+        }
+        .padding(.horizontal, Theme.pageMargin)
+    }
+
+    private func ingredientPanel(_ recipe: Recipe, pantry: (match: PantryCatalogMatch, onHand: Set<String>, have: Int, missing: Int)) -> some View {
+        let lines = recipe.ingredients.sorted { $0.sortIndex < $1.sortIndex }
+        return VStack(alignment: .leading, spacing: 0) {
+            if pantry.match != .hidden {
+                HStack(alignment: .center, spacing: 8) {
+                    Text(pantryHeader(pantry))
+                        .themeText(.labelSm)
+                        .foregroundStyle(Theme.onSurfaceVariant)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    if pantry.missing > 0 {
+                        Button {
+                            addMissingIngredients(recipe, onHand: pantry.onHand)
+                        } label: {
+                            Label("Eksikleri ekle", systemImage: "cart.badge.plus")
+                                .themeText(.labelSm)
+                                .foregroundStyle(Theme.primary)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityHint("Eksik malzemeleri market listesine yazar")
+                    }
+                }
+                .padding(.horizontal, Theme.gutterLG)
+                .padding(.vertical, Theme.gutterMD)
+                .background(Theme.surfaceContainerLow)
+            }
+            ForEach(lines) { line in
+                ingredientRow(line, baseServings: recipe.baseServings, onHand: pantry.onHand, showsPantry: pantry.match != .hidden)
+                if line.id != lines.last?.id {
+                    Rectangle()
+                        .fill(Theme.outlineVariant.opacity(0.5))
+                        .frame(height: 1)
+                        .padding(.leading, Theme.gutterLG)
+                }
+            }
+        }
+        .background(Theme.surfaceContainerLowest)
+        .clipShape(RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous)
+                .strokeBorder(Theme.outlineVariant.opacity(0.8), lineWidth: 1)
+        }
+        .padding(.horizontal, Theme.pageMargin)
+    }
+
+    private func pantryHeader(_ pantry: (match: PantryCatalogMatch, onHand: Set<String>, have: Int, missing: Int)) -> String {
+        switch pantry.match {
+        case .ready:
+            return "Kilerde hazır"
+        case .missing:
+            return "\(pantry.have) kilerde var · \(pantry.missing) eksik"
+        case .hidden:
+            return ""
+        }
+    }
+
+    private func stepsPanel(_ steps: [RecipeStep]) -> some View {
+        VStack(alignment: .leading, spacing: Theme.gutterMD) {
+            if steps.isEmpty {
+                Text("Bu tarifte adım yok.")
+                    .themeText(.bodyMd)
+                    .foregroundStyle(Theme.onSurfaceVariant)
+            }
+            ForEach(steps) { step in
+                MRCard {
+                    HStack(alignment: .top, spacing: Theme.gutterMD) {
+                        Text("\(step.sortIndex + 1)")
+                            .themeText(.monoSm)
+                            .foregroundStyle(Theme.onPrimaryContainer)
+                            .frame(width: 28, height: 28)
+                            .background(Theme.primaryContainer, in: Circle())
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(step.displayText)
+                                .themeText(.bodyMd)
+                                .foregroundStyle(Theme.onSurface)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .fixedSize(horizontal: false, vertical: true)
+                            if let minutes = step.minutes {
+                                Text("\(minutes) dk")
+                                    .themeText(.monoSm)
+                                    .foregroundStyle(Theme.onSurfaceVariant)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .padding(.horizontal, Theme.pageMargin)
+    }
+
+    private var similarSection: some View {
+        VStack(alignment: .leading, spacing: Theme.gutterMD) {
+            Text("Benzer tarifler")
+                .themeText(.headlineMd)
+                .foregroundStyle(Theme.onSurface)
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
+                ForEach(similarLinks) { item in
+                    NavigationLink(value: RecipeRoute(slug: item.slug)) {
+                        MRCard(padding: 12) {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(item.name)
+                                    .themeText(.titleMd)
+                                    .foregroundStyle(Theme.onSurface)
+                                    .lineLimit(2)
+                                if !item.timeIsUnknown && item.minutes > 0 {
+                                    Text("\(item.minutes) dk")
+                                        .themeText(.monoSm)
+                                        .foregroundStyle(Theme.onSurfaceVariant)
+                                }
+                            }
+                        }
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+        .padding(.horizontal, Theme.pageMargin)
+    }
+
+    private func actionBar(_ recipe: Recipe) -> some View {
+        let steps = recipe.steps
+        let cooked = isCurrentMealCooked
+        return VStack(spacing: 8) {
+            if let notice = viewModel.savedNotice {
+                SavedRatingToast(notice: notice, onDismiss: viewModel.dismissSavedNotice)
+                    .frame(maxWidth: .infinity, alignment: .center)
+            }
+            if let notice = viewModel.cookNotice {
+                CookResultToast(message: notice, onDismiss: viewModel.dismissCookNotice)
+                    .frame(maxWidth: .infinity, alignment: .center)
+            }
+            if let notice = viewModel.groceryNotice {
+                CookResultToast(message: notice, onDismiss: viewModel.dismissGroceryNotice)
+                    .frame(maxWidth: .infinity, alignment: .center)
+            }
+            HStack(spacing: 10) {
+                if showsCookAction {
+                    Button {
+                        viewModel.markCooked(plannedMealUUID: currentWeekCookMeal?.uuid)
+                    } label: {
+                        Label(cooked ? "Pişirildi" : "Bunu pişirdim", systemImage: "checkmark.circle")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.mr(.primary, expands: true))
+                    .disabled(cooked || viewModel.isShowingRatingPrompt)
+                    .accessibilityIdentifier("cook.mark")
+                    .accessibilityHint(cooked ? "Bu akşam zaten pişirildi" : "Pişirme puanını sorar")
+                }
+                Button {
+                    showsCookingMode = true
+                } label: {
+                    Label("Adım adım", systemImage: "play.circle")
+                        .frame(maxWidth: showsCookAction ? nil : .infinity)
+                }
+                .buttonStyle(.mr(showsCookAction ? .outline : .primary, expands: !showsCookAction))
+                .disabled(steps.isEmpty)
+                .accessibilityIdentifier("cooking.mode")
+                .accessibilityHint(steps.isEmpty ? "Bu tarifte adım yok" : "Pişirme modunu açar")
+            }
+        }
+        .padding(.horizontal, Theme.pageMargin)
+        .padding(.top, 12)
+        .padding(.bottom, 12)
+        .frame(maxWidth: .infinity)
+        .background(Theme.background.opacity(0.95))
+        .overlay(alignment: .top) {
+            Rectangle()
+                .fill(Theme.outlineVariant.opacity(0.7))
+                .frame(height: 1)
+        }
+        .animation(Theme.stateChange, value: viewModel.savedNotice?.id)
+        .animation(Theme.stateChange, value: viewModel.cookNotice)
+        .animation(Theme.stateChange, value: viewModel.groceryNotice)
+    }
+
+    private func pantrySummary(_ recipe: Recipe) -> (match: PantryCatalogMatch, onHand: Set<String>, have: Int, missing: Int) {
+        let stock = pantryStock
+        let match = PantryCatalogMatch.make(needed: recipe.ingredientIDs, stock: stock)
+        let onHand = PantryCatalogMatch.onHandKeys(stock: stock)
+        let required = Set(recipe.ingredients.compactMap { IngredientDictionary.shared.canonicalId($0.ingredientId) })
+        let have = required.intersection(onHand).count
+        let missing = required.subtracting(onHand).count
+        return (match, onHand, have, missing)
+    }
+
+    private var pantryStock: [PantryPlanningStock] {
+        let householdID = HouseholdSession.shared.snapshot.household?.id
+        return pantryItems.filter { $0.householdID == householdID && $0.quantity > 0 }.map(\.planningStock)
+    }
+
+    private func addMissingIngredients(_ recipe: Recipe, onHand: Set<String>) {
+        let dictionary = IngredientDictionary.shared
+        var seen: Set<String> = []
+        var needs: [PantryCookNeed] = []
+        for line in recipe.ingredients.sorted(by: { $0.sortIndex < $1.sortIndex }) {
+            guard let key = dictionary.canonicalId(line.ingredientId), !onHand.contains(key) else { continue }
+            guard seen.insert(key).inserted else { continue }
+            let scaled = PortionScaler.scale(
+                quantity: line.quantity,
+                scaling: line.scaling,
+                baseServings: recipe.baseServings,
+                householdSize: activeServings
+            )
+            let quantity = (scaled ?? 0) > 0 ? (scaled ?? 1) : 1
+            needs.append(PantryCookNeed(
+                ingredientId: line.ingredientId,
+                displayName: line.displayName,
+                quantity: quantity,
+                unit: line.unit
+            ))
+        }
+        viewModel.addMissingIngredients(needs, in: modelContext)
+    }
+
+    private func cookingSteps(_ recipe: Recipe) -> [CookingModeStep] {
+        recipe.steps.sorted { $0.sortIndex < $1.sortIndex }.enumerated().map { offset, step in
+            CookingModeStep(id: offset, text: step.displayText, minutes: step.minutes)
+        }
+    }
+
+    private func cookingIngredients(_ recipe: Recipe) -> [CookingModeIngredient] {
+        recipe.ingredients.sorted { $0.sortIndex < $1.sortIndex }.map { line in
+            let quantity = PortionScaler.scale(
+                quantity: line.quantity,
+                scaling: line.scaling,
+                baseServings: recipe.baseServings,
+                householdSize: activeServings
+            )
+            return CookingModeIngredient(
+                id: "\(line.ingredientId)#\(line.sortIndex)",
+                name: line.displayName,
+                amount: QuantityFormat.quantityAndUnit(quantity: quantity, unit: line.unit)
+            )
+        }
+    }
+
+    private func completeCookingMode() {
+        guard cookAfterMode else { return }
+        cookAfterMode = false
+        if showsCookAction, !isCurrentMealCooked {
+            viewModel.markCooked(plannedMealUUID: currentWeekCookMeal?.uuid)
+        } else {
+            viewModel.presentRatingChange()
+        }
+    }
+
+    private func dislikeControl(isDisliked: Bool) -> some View {
+        Button {
+            viewModel.toggleDislike(isDisliked: isDisliked, slug: route.slug, in: modelContext)
+        } label: {
+            Image(systemName: isDisliked ? "hand.thumbsdown.fill" : "hand.thumbsdown")
+                .font(.body.weight(.semibold))
+                .foregroundStyle(isDisliked ? Theme.tertiary : Theme.onSurface)
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(isDisliked ? "Bir daha asla" : "Beğenmedim")
+        .accessibilityAddTraits(isDisliked ? .isSelected : [])
+        .accessibilityHint(isDisliked ? "Bu işareti kaldırır" : "Bir daha asla diye işaretler")
     }
 
     private func favoriteHeart(isLoved: Bool) -> some View {
@@ -950,87 +1287,6 @@ struct RecipeDetailView: View {
         .accessibilityHint(isLoved ? "Sevdiklerim listesinden çıkarır" : "Pişirmeden Sevdiklerime ekler")
     }
 
-    private func currentRatingRow(_ rating: MealRating) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("Mevcut puan")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(Theme.secondaryText)
-            HStack(spacing: 12) {
-                Label(rating.title, systemImage: rating.systemImage)
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(Theme.accent)
-                    .accessibilityLabel("Mevcut puan: \(rating.title)")
-                Spacer(minLength: 8)
-                Button("Puanı değiştir", action: viewModel.presentRatingChange)
-                    .font(.subheadline.weight(.semibold))
-                    .buttonStyle(.bordered)
-                    .tint(Theme.accent)
-            }
-        }
-        .padding(.vertical, 4)
-    }
-}
-
-/// Icon and label on one line. Fixed size so a list row cannot stretch these into empty towers.
-private struct RecipeMetaChips: View {
-    var minutes: Int
-    var servings: Int
-    var servingsUnspecified = false
-    var difficulty: String
-
-    var body: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(alignment: .center, spacing: 8) {
-                timeChip
-                servingsChip
-                difficultyChip
-            }
-            .fixedSize(horizontal: true, vertical: true)
-            VStack(alignment: .leading, spacing: 8) {
-                HStack(alignment: .center, spacing: 8) {
-                    timeChip
-                    servingsChip
-                }
-                difficultyChip
-            }
-            VStack(alignment: .leading, spacing: 8) {
-                timeChip
-                servingsChip
-                difficultyChip
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .accessibilityElement(children: .combine)
-    }
-
-    private var timeChip: some View {
-        chip(symbol: "clock", text: minutes < 0 ? "Süre yok" : "\(minutes) dk")
-    }
-
-    private var servingsChip: some View {
-        chip(symbol: "person.2", text: servingsUnspecified ? "Porsiyon yok" : "\(servings) kişilik")
-    }
-
-    private var difficultyChip: some View {
-        chip(symbol: "chart.bar", text: difficulty)
-    }
-
-    private func chip(symbol: String, text: String) -> some View {
-        HStack(alignment: .center, spacing: 6) {
-            Image(systemName: symbol)
-                .imageScale(.small)
-                .accessibilityHidden(true)
-            Text(text)
-                .lineLimit(1)
-                .fixedSize(horizontal: true, vertical: true)
-        }
-        .font(.footnote.weight(.semibold))
-        .foregroundStyle(Theme.textCharcoal)
-        .padding(.horizontal, 10)
-        .padding(.vertical, 6)
-        .background(Theme.accent.opacity(0.12), in: Capsule())
-        .fixedSize(horizontal: true, vertical: true)
-    }
 }
 
 /// Fires once per detail appearance. A row gesture would shrink the list hit target.

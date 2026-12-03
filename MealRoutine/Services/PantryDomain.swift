@@ -1778,12 +1778,31 @@ enum PantryCatalogMatch: Equatable, Sendable {
     ) -> PantryCatalogMatch {
         let usable = stock.filter { $0.quantity > 0 }
         guard !usable.isEmpty else { return .hidden }
-        let onHand = Set(usable.compactMap { dictionary.canonicalId($0.ingredientId) })
+        let onHand = onHandKeys(stock: usable, dictionary: dictionary)
         let required = Set(needed.compactMap { dictionary.canonicalId($0) })
         guard !required.isEmpty else { return .hidden }
         let missing = required.subtracting(onHand).count
         if missing == 0 { return .ready }
         return .missing(missing)
+    }
+
+    /// Canonical ids that currently have a usable quantity. Same key `make` counts.
+    static func onHandKeys(
+        stock: [PantryPlanningStock],
+        dictionary: IngredientDictionary = .shared
+    ) -> Set<String> {
+        Set(stock.filter { $0.quantity > 0 }.compactMap { dictionary.canonicalId($0.ingredientId) })
+    }
+
+    /// True when this ingredient's canonical id is in `onHand`.
+    /// An id the dictionary cannot resolve is not treated as stock.
+    static func holds(
+        _ ingredientId: String,
+        onHand: Set<String>,
+        dictionary: IngredientDictionary = .shared
+    ) -> Bool {
+        guard let key = dictionary.canonicalId(ingredientId) else { return false }
+        return onHand.contains(key)
     }
 }
 

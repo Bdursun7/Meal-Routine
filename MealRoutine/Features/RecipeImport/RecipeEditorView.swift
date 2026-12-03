@@ -36,50 +36,38 @@ struct RecipeEditorView: View {
 
     var body: some View {
         NavigationStack {
-            ScrollViewReader { proxy in
-                Form {
-                    if !issues.isEmpty {
-                        Section("Kaydetmeden önce") {
-                            ForEach(issues) { issue in
-                                Text(issue.message)
-                                    .foregroundStyle(.red)
+            VStack(spacing: 0) {
+                editorHeader
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 20) {
+                            if !issues.isEmpty {
+                                issueCard
                             }
+                            photoCard
+                            infoCard
+                            ingredientEditor
+                            stepEditor
+                            timeCard
+                            detailCard
+                            sourceCard
+                        }
+                        .padding(Theme.pageMargin)
+                        .padding(.bottom, Theme.sectionSpacing)
+                    }
+                    .scrollDismissesKeyboard(.interactively)
+                    .onChange(of: focusToken) { _, _ in
+                        guard let field = RecipeValidationService.invalidFields(in: form).first else { return }
+                        focusedField = field
+                        withAnimation(Theme.surfaceEnter) {
+                            proxy.scrollTo(field, anchor: .center)
                         }
                     }
-                    identitySection
-                    ingredientSection
-                    stepSection
-                    timeSection
-                    detailSection
-                    sourceSection
-                }
-                .mealDismissKeyboardOnScroll()
-                .onChange(of: focusToken) { _, _ in
-                    guard let field = RecipeValidationService.invalidFields(in: form).first else { return }
-                    focusedField = field
-                    withAnimation {
-                        proxy.scrollTo(field, anchor: .center)
-                    }
                 }
             }
-            .navigationTitle(title)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Vazgeç") { requestDismiss() }
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Kaydet") { save() }
-                }
-                ToolbarItemGroup(placement: .keyboard) {
-                    Spacer()
-                    Button("Bitti") {
-                        focusedField = nil
-                        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
-                    }
-                    .accessibilityLabel("Bitti")
-                }
-            }
+            .background(Theme.background)
+            .toolbar(.hidden, for: .navigationBar)
+            .mealKeyboardDoneButton()
             .onAppear(perform: load)
             .onChange(of: photoItem) { _, item in
                 guard let item else { return }
@@ -107,147 +95,471 @@ struct RecipeEditorView: View {
                 Text(errorMessage ?? "")
             }
         }
+        .mealAppearance()
     }
 
-    private var identitySection: some View {
-        Section("Tarif") {
-            validatedField(.name) {
-                TextField("Ad", text: limitedText(\.name, maxCharacters: RecipeFieldLimits.name))
-            }
-            validatedField(.servings) {
-                TextField("Porsiyon", text: servingsText)
-                    .keyboardType(.numberPad)
-            }
-            if let image = localImage {
-                Image(uiImage: image)
-                    .resizable()
-                    .scaledToFill()
-                    .frame(maxWidth: .infinity, minHeight: 160, maxHeight: 160)
-                    .clipped()
-            }
-            PhotosPicker(selection: $photoItem, matching: .images) {
-                Label(form.sourceImagePath.isEmpty ? "Fotoğraf ekle" : "Fotoğrafı değiştir", systemImage: "photo")
-            }
+    private var editorHeader: some View {
+        HStack(spacing: Theme.gutterSM) {
+            Button("Vazgeç", action: requestDismiss)
+                .buttonStyle(.mr(.outline, shape: .pill))
+            Text(title)
+                .themeText(.titleMd)
+                .foregroundStyle(Theme.onSurface)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .frame(maxWidth: .infinity)
+            Button("Kaydet", action: save)
+                .buttonStyle(.mr(.primary, shape: .pill))
+                .accessibilityIdentifier("editor.save")
+        }
+        .padding(.horizontal, Theme.pageMargin)
+        .padding(.vertical, Theme.gutterMD)
+        .background(Theme.background.opacity(0.95))
+        .overlay(alignment: .bottom) {
+            Rectangle()
+                .fill(Theme.outlineVariant.opacity(0.6))
+                .frame(height: 1)
         }
     }
 
-    private var ingredientSection: some View {
-        Section("Malzemeler") {
-            ForEach(Array(form.ingredients.indices), id: \.self) { index in
-                VStack(alignment: .leading, spacing: 8) {
-                    validatedField(.ingredientName(index)) {
-                        TextField("Malzeme", text: ingredientName(index))
+    private var issueCard: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Kaydetmeden önce")
+                .themeText(.labelLg)
+                .foregroundStyle(Theme.onErrorContainer)
+            ForEach(issues) { issue in
+                Text(issue.message)
+                    .themeText(.bodySm)
+                    .foregroundStyle(Theme.onErrorContainer)
+            }
+        }
+        .padding(Theme.gutterLG)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.errorContainer, in: RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous))
+    }
+
+    private var photoCard: some View {
+        PhotosPicker(selection: $photoItem, matching: .images) {
+            ZStack {
+                if let image = localImage {
+                    Image(uiImage: image)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 144)
+                        .clipped()
+                    Text("Fotoğrafı değiştir")
+                        .themeText(.labelSm)
+                        .foregroundStyle(Theme.onPrimary)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 6)
+                        .background(Theme.primary, in: Capsule())
+                } else {
+                    VStack(spacing: 8) {
+                        Image(systemName: "camera.fill")
+                            .font(.body.weight(.semibold))
+                            .foregroundStyle(Theme.primary)
+                            .frame(width: 40, height: 40)
+                            .background(Theme.primaryContainer, in: Circle())
+                        Text(form.sourceImagePath.isEmpty ? "Fotoğraf ekle" : "Fotoğrafı değiştir")
+                            .themeText(.labelLg)
+                            .foregroundStyle(Theme.primary)
+                        Text("Galeriden seç veya çek")
+                            .themeText(.bodySm)
+                            .foregroundStyle(Theme.onSurfaceVariant)
                     }
-                    HStack(alignment: .top) {
-                        validatedField(.ingredientQuantity(index)) {
-                            TextField("Miktar", text: quantityText(index))
-                                .keyboardType(.decimalPad)
-                        }
-                        validatedField(.ingredientUnit(index)) {
-                            unitPicker(index)
-                        }
-                    }
-                    validatedField(.ingredientNote(index)) {
-                        TextField("Hazırlık notu", text: preparationNote(index))
-                    }
-                    Toggle("İsteğe bağlı", isOn: $form.ingredients[index].isOptional)
-                    HStack {
-                        Button("Yukarı") { moveIngredient(index, by: -1) }
-                        Button("Aşağı") { moveIngredient(index, by: 1) }
-                        Spacer()
-                        Button("Sil", role: .destructive) {
-                            form.ingredients.remove(at: index)
-                            if form.ingredients.isEmpty { form.ingredients = [RecipeFormIngredient()] }
-                        }
-                    }
-                    .buttonStyle(.borderless)
+                    .frame(maxWidth: .infinity, minHeight: 144)
+                    .background(Theme.surfaceContainerLow)
                 }
             }
-            Button("Malzeme ekle") {
-                form.ingredients.append(RecipeFormIngredient())
-            }
-        }
-    }
-
-    private var stepSection: some View {
-        Section("Yapılış") {
-            ForEach(Array(form.steps.indices), id: \.self) { index in
-                VStack(alignment: .leading, spacing: 8) {
-                    validatedField(.step(index)) {
-                        TextField("Adım", text: stepText(index), axis: .vertical)
-                    }
-                    HStack {
-                        Button("Yukarı") { moveStep(index, by: -1) }
-                        Button("Aşağı") { moveStep(index, by: 1) }
-                        Spacer()
-                        Button("Sil", role: .destructive) {
-                            form.steps.remove(at: index)
-                            if form.steps.isEmpty { form.steps = [""] }
-                        }
-                    }
-                    .buttonStyle(.borderless)
+            .frame(maxWidth: .infinity, minHeight: 144)
+            .clipShape(RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous))
+            .overlay {
+                if localImage == nil {
+                    RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous)
+                        .strokeBorder(Theme.outlineVariant, style: StrokeStyle(lineWidth: 2, dash: [7, 5]))
                 }
             }
-            Button("Adım ekle") { form.steps.append("") }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(form.sourceImagePath.isEmpty ? "Fotoğraf ekle" : "Fotoğrafı değiştir")
+        .accessibilityIdentifier("editor.photo")
+    }
+
+    private var infoCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Tarif bilgileri")
+                .themeText(.titleMd)
+                .foregroundStyle(Theme.onSurface)
+                .padding(.horizontal, 4)
+            MRCard {
+                VStack(alignment: .leading, spacing: 14) {
+                    validatedField(.name) {
+                        MRTextField(
+                            title: "Tarif adı",
+                            prompt: "Örn. Fırında Sebzeli Tavuk",
+                            text: limitedText(\.name, maxCharacters: RecipeFieldLimits.name),
+                            capitalization: .words,
+                            focus: $focusedField,
+                            tag: RecipeEditorField.name
+                        )
+                    }
+                    validatedField(.category) {
+                        MRTextField(
+                            title: "Kategori",
+                            prompt: "Ana yemek",
+                            text: limitedText(\.category, maxCharacters: RecipeFieldLimits.category),
+                            focus: $focusedField,
+                            tag: RecipeEditorField.category
+                        )
+                    }
+                    HStack(alignment: .top, spacing: 12) {
+                        validatedField(.prepMinutes) {
+                            MRTextField(
+                                title: "Hazırlık (dk)",
+                                prompt: "35",
+                                text: minutesText(\.prepMinutesText, \.prepMinutes),
+                                keyboard: .numberPad,
+                                monospaced: true,
+                                focus: $focusedField,
+                                tag: RecipeEditorField.prepMinutes
+                            )
+                        }
+                        VStack(alignment: .leading, spacing: Theme.gutterXS) {
+                            Text("Porsiyon")
+                                .themeText(.labelSm)
+                                .foregroundStyle(Theme.onSurfaceVariant)
+                            HStack {
+                                Button { changeServings(by: -1) } label: {
+                                    Image(systemName: "minus")
+                                        .frame(width: 36, height: 36)
+                                        .background(Theme.surfaceContainerLowest, in: Circle())
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel("Azalt")
+                                Text(form.servings.map { "\($0) kişi" } ?? "—")
+                                    .themeText(.monoMd)
+                                    .foregroundStyle(Theme.onSurface)
+                                    .frame(maxWidth: .infinity)
+                                Button { changeServings(by: 1) } label: {
+                                    Image(systemName: "plus")
+                                        .frame(width: 36, height: 36)
+                                        .background(Theme.surfaceContainerLowest, in: Circle())
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel("Artır")
+                            }
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 6)
+                            .background(Theme.surfaceContainerLow, in: RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous))
+                            .overlay {
+                                RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous)
+                                    .strokeBorder(Theme.outlineVariant, lineWidth: 1)
+                            }
+                        }
+                        .id(RecipeEditorField.servings)
+                    }
+                }
+            }
         }
     }
 
-    private var timeSection: some View {
-        Section("Süre") {
-            validatedField(.prepMinutes) {
-                TextField("Hazırlık (dk)", text: minutesText(\.prepMinutesText, \.prepMinutes))
-                    .keyboardType(.numberPad)
+    private var ingredientEditor: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text("Malzemeler")
+                    .themeText(.titleMd)
+                    .foregroundStyle(Theme.onSurface)
+                Spacer()
+                Button {
+                    form.ingredients.append(RecipeFormIngredient())
+                } label: {
+                    Label("Malzeme ekle", systemImage: "plus")
+                        .themeText(.labelSm)
+                        .foregroundStyle(Theme.primary)
+                }
+                .buttonStyle(.plain)
             }
-            validatedField(.cookMinutes) {
-                TextField("Pişirme (dk)", text: minutesText(\.cookMinutesText, \.cookMinutes))
-                    .keyboardType(.numberPad)
-            }
-            validatedField(.totalMinutes) {
-                TextField("Toplam (dk)", text: minutesText(\.totalMinutesText, \.totalMinutes))
-                    .keyboardType(.numberPad)
-            }
-            Text("Boş süre uydurulmaz. Bilinmeyen süre planda sayı olarak görünmez.")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-        }
-    }
-
-    private var detailSection: some View {
-        Section("Ayrıntı") {
-            validatedField(.category) {
-                TextField("Kategori", text: limitedText(\.category, maxCharacters: RecipeFieldLimits.category))
-            }
-            validatedField(.cuisine) {
-                TextField("Mutfak", text: limitedText(\.cuisine, maxCharacters: RecipeFieldLimits.cuisine))
-            }
-            Picker("Zorluk", selection: $form.difficulty) {
-                Text("Seçilmedi").tag("")
-                Text("Kolay").tag("easy")
-                Text("Orta").tag("medium")
-                Text("Zor").tag("hard")
-            }
-            validatedField(.notes) {
-                TextField("Not", text: limitedText(\.notes, maxCharacters: RecipeFieldLimits.notes), axis: .vertical)
+            .padding(.horizontal, 4)
+            MRCard {
+                VStack(alignment: .leading, spacing: 16) {
+                    ForEach(Array(form.ingredients.indices), id: \.self) { index in
+                        ingredientEditorRow(index)
+                    }
+                }
             }
         }
     }
 
-    private var sourceSection: some View {
-        Section("Kaynak") {
-            Text(form.sourcePlatform.title)
-                .foregroundStyle(.secondary)
-            validatedField(.sourceURL) {
-                TextField("Kaynak adresi", text: limitedText(\.sourceURL, maxCharacters: RecipeFieldLimits.sourceURL))
-                    .textInputAutocapitalization(.never)
-                    .keyboardType(.URL)
+    private func ingredientEditorRow(_ index: Int) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .center, spacing: 8) {
+                reorderHandle(label: "Malzeme sırası") { offset in
+                    moveIngredient(index, by: offset)
+                }
+                validatedField(.ingredientName(index)) {
+                    MRTextField(
+                        title: "",
+                        prompt: "Malzeme",
+                        text: ingredientName(index),
+                        focus: $focusedField,
+                        tag: RecipeEditorField.ingredientName(index)
+                    )
+                }
+                validatedField(.ingredientQuantity(index)) {
+                    MRTextField(
+                        title: "",
+                        prompt: "Miktar",
+                        text: quantityText(index),
+                        keyboard: .decimalPad,
+                        monospaced: true,
+                        focus: $focusedField,
+                        tag: RecipeEditorField.ingredientQuantity(index)
+                    )
+                }
+                .frame(width: 88)
+                deleteButton(label: "Sil") {
+                    form.ingredients.remove(at: index)
+                    if form.ingredients.isEmpty { form.ingredients = [RecipeFormIngredient()] }
+                }
             }
-            validatedField(.sourceTitle) {
-                TextField("Kaynak başlığı", text: limitedText(\.sourceTitle, maxCharacters: RecipeFieldLimits.sourceTitle))
+            HStack(alignment: .top, spacing: 8) {
+                validatedField(.ingredientUnit(index), bindsFocus: true) {
+                    unitPicker(index)
+                }
+                Toggle("İsteğe bağlı", isOn: $form.ingredients[index].isOptional)
+                    .themeText(.labelSm)
+                    .tint(Theme.primary)
             }
-            if let url = RecipeSourceService.publicURL(form.sourceURL) {
-                Link("Orijinali aç", destination: url)
+            validatedField(.ingredientNote(index)) {
+                MRTextField(
+                    title: "",
+                    prompt: "Hazırlık notu",
+                    text: preparationNote(index),
+                    focus: $focusedField,
+                    tag: RecipeEditorField.ingredientNote(index)
+                )
             }
         }
+        .accessibilityElement(children: .contain)
+    }
+
+    private var stepEditor: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text("Yapılış adımları")
+                    .themeText(.titleMd)
+                    .foregroundStyle(Theme.onSurface)
+                Spacer()
+                Button {
+                    form.steps.append("")
+                } label: {
+                    Label("Adım ekle", systemImage: "plus")
+                        .themeText(.labelSm)
+                        .foregroundStyle(Theme.primary)
+                }
+                .buttonStyle(.plain)
+            }
+            .padding(.horizontal, 4)
+            MRCard {
+                VStack(alignment: .leading, spacing: 16) {
+                    ForEach(Array(form.steps.indices), id: \.self) { index in
+                        stepEditorRow(index)
+                    }
+                }
+            }
+        }
+    }
+
+    private func stepEditorRow(_ index: Int) -> some View {
+        HStack(alignment: .top, spacing: 8) {
+            reorderHandle(label: "Adım sırası") { offset in
+                moveStep(index, by: offset)
+            }
+            .padding(.top, 8)
+            Text("\(index + 1)")
+                .themeText(.monoSm)
+                .foregroundStyle(Theme.onPrimaryContainer)
+                .frame(width: 24, height: 24)
+                .background(Theme.primaryContainer, in: Circle())
+                .padding(.top, 10)
+            validatedField(.step(index)) {
+                MRTextField(
+                    title: "",
+                    prompt: "Adımı yazın...",
+                    text: stepText(index),
+                    axis: .vertical,
+                    focus: $focusedField,
+                    tag: RecipeEditorField.step(index)
+                )
+            }
+            deleteButton(label: "Adımı sil") {
+                form.steps.remove(at: index)
+                if form.steps.isEmpty { form.steps = [""] }
+            }
+            .padding(.top, 6)
+        }
+    }
+
+    private var timeCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Süre")
+                .themeText(.titleMd)
+                .foregroundStyle(Theme.onSurface)
+                .padding(.horizontal, 4)
+            MRCard {
+                VStack(alignment: .leading, spacing: 12) {
+                    validatedField(.cookMinutes) {
+                        MRTextField(
+                            title: "Pişirme (dk)",
+                            prompt: "20",
+                            text: minutesText(\.cookMinutesText, \.cookMinutes),
+                            keyboard: .numberPad,
+                            monospaced: true,
+                            focus: $focusedField,
+                            tag: RecipeEditorField.cookMinutes
+                        )
+                    }
+                    validatedField(.totalMinutes) {
+                        MRTextField(
+                            title: "Toplam (dk)",
+                            prompt: "45",
+                            text: minutesText(\.totalMinutesText, \.totalMinutes),
+                            keyboard: .numberPad,
+                            monospaced: true,
+                            focus: $focusedField,
+                            tag: RecipeEditorField.totalMinutes
+                        )
+                    }
+                    Text("Boş süre uydurulmaz. Bilinmeyen süre planda sayı olarak görünmez.")
+                        .themeText(.bodySm)
+                        .foregroundStyle(Theme.onSurfaceVariant)
+                }
+            }
+        }
+    }
+
+    private var detailCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Ayrıntı")
+                .themeText(.titleMd)
+                .foregroundStyle(Theme.onSurface)
+                .padding(.horizontal, 4)
+            MRCard {
+                VStack(alignment: .leading, spacing: 12) {
+                    validatedField(.cuisine) {
+                        MRTextField(
+                            title: "Mutfak",
+                            prompt: "Türkiye",
+                            text: limitedText(\.cuisine, maxCharacters: RecipeFieldLimits.cuisine),
+                            focus: $focusedField,
+                            tag: RecipeEditorField.cuisine
+                        )
+                    }
+                    Text("Zorluk")
+                        .themeText(.labelSm)
+                        .foregroundStyle(Theme.onSurfaceVariant)
+                    FlowLayout(spacing: 8) {
+                        difficultyChip("Kolay", value: "easy")
+                        difficultyChip("Orta", value: "medium")
+                        difficultyChip("Zor", value: "hard")
+                    }
+                    validatedField(.notes) {
+                        MRTextField(
+                            title: "Not",
+                            prompt: "Kendi notun",
+                            text: limitedText(\.notes, maxCharacters: RecipeFieldLimits.notes),
+                            axis: .vertical,
+                            focus: $focusedField,
+                            tag: RecipeEditorField.notes
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    private func difficultyChip(_ title: String, value: String) -> some View {
+        MRChip(title: title, isSelected: form.difficulty == value, hint: "Zorluğu seçer") {
+            form.difficulty = form.difficulty == value ? "" : value
+        }
+    }
+
+    private var sourceCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Kaynak")
+                .themeText(.titleMd)
+                .foregroundStyle(Theme.onSurface)
+                .padding(.horizontal, 4)
+            MRCard {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text(form.sourcePlatform.title)
+                        .themeText(.bodySm)
+                        .foregroundStyle(Theme.onSurfaceVariant)
+                    validatedField(.sourceURL) {
+                        MRTextField(
+                            title: "Kaynak adresi",
+                            prompt: "https://",
+                            text: limitedText(\.sourceURL, maxCharacters: RecipeFieldLimits.sourceURL),
+                            capitalization: .never,
+                            autocorrection: false,
+                            keyboard: .URL,
+                            focus: $focusedField,
+                            tag: RecipeEditorField.sourceURL
+                        )
+                    }
+                    validatedField(.sourceTitle) {
+                        MRTextField(
+                            title: "Kaynak başlığı",
+                            prompt: "Başlık",
+                            text: limitedText(\.sourceTitle, maxCharacters: RecipeFieldLimits.sourceTitle),
+                            focus: $focusedField,
+                            tag: RecipeEditorField.sourceTitle
+                        )
+                    }
+                    if let url = RecipeSourceService.publicURL(form.sourceURL) {
+                        Link("Orijinali aç", destination: url)
+                    }
+                }
+            }
+        }
+    }
+
+    private func reorderHandle(label: String, move: @escaping (Int) -> Void) -> some View {
+        Image(systemName: "line.3.horizontal")
+            .font(.body.weight(.semibold))
+            .foregroundStyle(Theme.outline)
+            .frame(width: 32, height: 44)
+            .contentShape(Rectangle())
+            .accessibilityLabel(label)
+            .accessibilityHint("Yukarı veya aşağı sürükle")
+            .accessibilityAction(named: "Yukarı") { move(-1) }
+            .accessibilityAction(named: "Aşağı") { move(1) }
+            .highPriorityGesture(
+                DragGesture(minimumDistance: 16)
+                    .onEnded { value in
+                        if value.translation.height <= -24 { move(-1) }
+                        else if value.translation.height >= 24 { move(1) }
+                    }
+            )
+    }
+
+    private func deleteButton(label: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: "trash")
+                .font(.body.weight(.semibold))
+                .foregroundStyle(Theme.onSurfaceVariant)
+                .frame(width: 32, height: 44)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(label)
+    }
+
+    private func changeServings(by delta: Int) {
+        let current = form.servings ?? 0
+        let next = min(99, max(1, current + delta))
+        form.servings = next
+        form.servingsText = String(next)
     }
 
     private var localImage: UIImage? {
@@ -556,24 +868,29 @@ struct RecipeEditorView: View {
     @ViewBuilder
     private func validatedField<Content: View>(
         _ field: RecipeEditorField,
+        bindsFocus: Bool = false,
         @ViewBuilder content: () -> Content
     ) -> some View {
         let invalid = showsFieldErrors && RecipeValidationService.invalidFields(in: form).contains(field)
         VStack(alignment: .leading, spacing: 4) {
-            content()
-                .focused($focusedField, equals: field)
+            if bindsFocus {
+                content()
+                    .focused($focusedField, equals: field)
+            } else {
+                content()
+            }
             if invalid {
                 Text(RecipeValidationService.message(for: field, in: form))
                     .font(.caption)
-                    .foregroundStyle(.red)
+                    .foregroundStyle(Theme.error)
             }
         }
         .id(field)
         .padding(invalid ? 6 : 0)
-        .background(invalid ? Color.red.opacity(0.12) : Color.clear, in: RoundedRectangle(cornerRadius: 8))
+        .background(invalid ? Theme.errorContainer : Color.clear, in: RoundedRectangle(cornerRadius: Theme.radiusSm, style: .continuous))
         .overlay {
-            RoundedRectangle(cornerRadius: 8)
-                .strokeBorder(invalid ? Color.red : Color.clear, lineWidth: 1)
+            RoundedRectangle(cornerRadius: Theme.radiusSm, style: .continuous)
+                .strokeBorder(invalid ? Theme.error : Color.clear, lineWidth: 1)
         }
     }
 
