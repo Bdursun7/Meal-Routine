@@ -5,126 +5,70 @@ import SwiftUI
 struct AccountView: View {
     @Environment(\.modelContext) private var modelContext
     @State private var auth = AuthSession.shared
+    @State private var household = HouseholdSession.shared
     @State private var migration = LocalMigrationCenter.shared
     @State private var providerPendingUnlink: String?
     @State private var confirmsDeletion = false
+    @State private var confirmsSignOut = false
     @State private var nameDraft = ""
+    @FocusState private var focusedField: AccountFocus?
+
+    private enum AccountFocus: Hashable {
+        case name
+    }
 
     var body: some View {
-        Form {
-            if auth.isWorking {
-                Section {
-                    HStack {
+        ScrollView {
+            VStack(alignment: .leading, spacing: Theme.gutterXL) {
+                if auth.isWorking {
+                    HStack(spacing: Theme.gutterSM) {
                         ProgressView()
-                        Text("Hesap eşitleniyor…")
+                        Text("Hesap eşitleniyor")
+                            .themeText(.bodySm)
+                            .foregroundStyle(Theme.onSurfaceVariant)
                     }
                     .accessibilityLabel("Hesap eşitleniyor")
                 }
-            }
-            if let message = auth.statusMessage, !message.isEmpty {
-                Section {
+                if let message = auth.statusMessage, !message.isEmpty {
                     Text(message)
-                        .font(.footnote)
-                        .foregroundStyle(Theme.secondaryText)
+                        .themeText(.bodySm)
+                        .foregroundStyle(Theme.onSurfaceVariant)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                if auth.account == nil {
+                    signInCard
+                } else {
+                    syncCard
+                    nameCard
+                    identityCard
+                    linkCard
+                    actionCard
+                    privacyCard
+                    migrationCard
+                }
+                if auth.account == nil, HouseholdTestMode.shared.isEnabled {
+                    migrationCard
                 }
             }
-            if auth.account == nil {
-                Section {
-                    Text("Giriş yapınca kişisel tariflerin ve yemek hafızan bu hesaba bağlanabilir. Ev halkı ayrı kalır.")
-                        .font(.footnote)
-                        .foregroundStyle(Theme.secondaryText)
-                    AccountSignInButtons()
-                } header: {
-                    Text("Giriş")
-                }
-            } else {
-                Section {
-                    LabeledTextField(
-                        title: "Profil adı",
-                        prompt: "Görünen adın",
-                        text: $nameDraft,
-                        identifier: "account.name"
-                    )
-                    ProminentSaveButton(
-                        title: "Görünen adı kaydet",
-                        isDirty: nameIsDirty,
-                        identifier: "account.name.save"
-                    ) {
-                        let draft = nameDraft.trimmingCharacters(in: .whitespacesAndNewlines)
-                        Task {
-                            await auth.saveDisplayName(draft)
-                            guard auth.account?.displayName.trimmingCharacters(in: .whitespacesAndNewlines) == draft else { return }
-                            HouseholdSession.shared.applyOwnDisplayName(draft, in: modelContext)
-                            await HouseholdSession.shared.refresh(in: modelContext)
-                        }
-                    }
-                } header: {
-                    Text("Profil adı")
-                } footer: {
-                    Text("Bu ad hesapta ve ev halkında görünür.")
-                }
-                Section {
-                    if auth.identities.isEmpty {
-                        Text("Bağlı giriş yok.")
-                            .foregroundStyle(Theme.secondaryText)
-                    }
-                    ForEach(auth.identities) { identity in
-                        VStack(alignment: .leading, spacing: 8) {
-                            HStack(alignment: .center, spacing: 8) {
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(providerTitle(identity.provider))
-                                        .font(.body.weight(.semibold))
-                                    if identity.isPrivateRelay {
-                                        Text("Gizli e-posta")
-                                            .font(.footnote)
-                                            .foregroundStyle(Theme.secondaryText)
-                                    } else if let email = identity.email, !email.isEmpty {
-                                        Text(email)
-                                            .font(.footnote)
-                                            .foregroundStyle(Theme.secondaryText)
-                                    }
-                                }
-                                Spacer(minLength: 8)
-                                Text(providerBadge(identity.provider))
-                                    .font(.caption.weight(.semibold))
-                                    .padding(.horizontal, 8)
-                                    .padding(.vertical, 4)
-                                    .background(Theme.accent.opacity(0.15), in: Capsule())
-                                    .foregroundStyle(Theme.accentText)
-                            }
-                            .accessibilityElement(children: .combine)
-                            .accessibilityLabel(providerAccessibility(identity))
-                            if auth.identities.count > 1 {
-                                Button("\(providerTitle(identity.provider)) bağlantısını kaldır", role: .destructive) {
-                                    providerPendingUnlink = identity.provider
-                                }
-                                .buttonStyle(.borderless)
-                            }
-                        }
-                    }
-                } header: {
-                    Text("Bağlı giriş yöntemleri")
-                } footer: {
-                    Text("Her satır bir giriş yöntemi. Rozet o yöntemin bu hesapta açık olduğunu gösterir.")
-                }
-                linkSection
-                Section {
-                    Button("Oturumu kapat", role: .destructive) {
-                        Task { await auth.signOut() }
-                    }
-                    .accessibilityIdentifier("account.signOut")
-                }
-                privacySection
-                migrationSection
-            }
-            if auth.account == nil, HouseholdTestMode.shared.isEnabled {
-                migrationSection
+            .padding(Theme.pageMargin)
+            .padding(.bottom, Theme.sectionSpacing)
+        }
+        .background(Theme.background.ignoresSafeArea())
+        .mealDismissKeyboardOnScroll()
+        .mealKeyboardDoneButton()
+        .navigationTitle("Hesap & Senkronizasyon")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Theme.background, for: .navigationBar)
+        .toolbar {
+            ToolbarItem(placement: .principal) {
+                Text("Hesap & Senkronizasyon")
+                    .themeText(.headlineMd)
+                    .foregroundStyle(Theme.onSurface)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                    .accessibilityAddTraits(.isHeader)
             }
         }
-        .mealDismissKeyboardOnScroll()
-        .navigationTitle("Hesap")
-        .navigationBarTitleDisplayMode(.inline)
-        // Centered system alert. confirmationDialog anchors under the nav bar on iOS 18+.
         .alert(
             "Bu girişi kaldırmak istiyor musun?",
             isPresented: Binding(
@@ -141,6 +85,15 @@ struct AccountView: View {
             Button("Vazgeç", role: .cancel) {
                 providerPendingUnlink = nil
             }
+        }
+        .alert("Çıkış yapılsın mı?", isPresented: $confirmsSignOut) {
+            Button("Çıkış yap", role: .destructive) {
+                Task { await auth.signOut() }
+            }
+            .accessibilityIdentifier("account.signOutConfirm")
+            Button("Vazgeç", role: .cancel) {}
+        } message: {
+            Text("Bu telefonda oturum kapanır. Hesabındaki tarifler durur.")
         }
         .alert(
             AccountPrivacyCopy.confirmTitle,
@@ -174,53 +127,301 @@ struct AccountView: View {
         }
     }
 
-    @ViewBuilder
-    private var privacySection: some View {
-        Section {
-            Button(AccountPrivacyCopy.exportButton) {
-                Task { await auth.exportAccount() }
-            }
-            .accessibilityIdentifier("account.export")
-            if let url = auth.exportedFile {
-                ShareLink(item: url) {
-                    Text("Dışa aktarılan dosyayı paylaş")
+    private var syncCard: some View {
+        MRCard {
+            VStack(alignment: .leading, spacing: Theme.gutterMD) {
+                HStack(spacing: Theme.gutterMD) {
+                    Image(systemName: household.syncState == .failed ? "icloud.slash" : "checkmark.icloud.fill")
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(household.syncState == .failed ? Theme.error : Theme.onSuccessContainer)
+                        .frame(width: 44, height: 44)
+                        .background(
+                            household.syncState == .failed ? Theme.errorContainer : Theme.successContainer,
+                            in: RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous)
+                        )
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(syncTitle)
+                            .themeText(.titleMd)
+                            .foregroundStyle(Theme.onSurface)
+                        HouseholdSyncStatusLine(
+                            state: household.syncState,
+                            lastSyncedAt: household.lastSyncedAt,
+                            pendingCount: household.pendingOutboxCount,
+                            onRetry: { refreshSync() }
+                        )
+                    }
                 }
-                .accessibilityIdentifier("account.exportShare")
+                Button("Yenile") {
+                    refreshSync()
+                }
+                .buttonStyle(.mr(.outline, shape: .pill))
+                .accessibilityIdentifier("account.sync")
+                .accessibilityHint("Hesabı ve ev halkını yeniden eşitler")
             }
-            Button(AccountPrivacyCopy.deleteButton, role: .destructive) {
-                confirmsDeletion = true
+        }
+    }
+
+    private var syncTitle: String {
+        switch household.syncState {
+        case .syncing: "Eşitleniyor"
+        case .failed: "Eşitlenemedi"
+        case .offline: "Çevrimdışı"
+        case .idle: "Bulut senkronizasyonu"
+        }
+    }
+
+    private func refreshSync() {
+        Task {
+            await auth.restore()
+            await household.refresh(in: modelContext)
+        }
+    }
+
+    private var nameCard: some View {
+        VStack(alignment: .leading, spacing: Theme.gutterSM) {
+            sectionTitle("Profil adı", subtitle: "Bu ad hesapta ve ev halkında görünür.")
+            MRCard {
+                VStack(alignment: .leading, spacing: Theme.gutterMD) {
+                    MRTextField(
+                        title: "Profil adı",
+                        prompt: "Görünen adın",
+                        text: $nameDraft,
+                        identifier: "account.name",
+                        capitalization: .words,
+                        focus: $focusedField,
+                        tag: .name
+                    )
+                    Button("Kaydet") {
+                        let draft = nameDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+                        Task {
+                            await auth.saveDisplayName(draft)
+                            guard auth.account?.displayName.trimmingCharacters(in: .whitespacesAndNewlines) == draft else { return }
+                            household.applyOwnDisplayName(draft, in: modelContext)
+                            await household.refresh(in: modelContext)
+                        }
+                    }
+                    .buttonStyle(.mr(.primary, expands: true))
+                    .disabled(!nameIsDirty)
+                    .accessibilityIdentifier("account.name.save")
+                }
             }
-            .accessibilityIdentifier("account.delete")
-        } header: {
-            Text("Veriler ve hesap")
-        } footer: {
-            Text(AccountPrivacyCopy.confirmBody)
+        }
+    }
+
+    private var identityCard: some View {
+        VStack(alignment: .leading, spacing: Theme.gutterSM) {
+            sectionTitle("Bağlı giriş yöntemleri", subtitle: "Cihaz değiştirsen bile tariflerin ve kilerin bu hesaba bağlı kalır.")
+            MRCard(padding: 0) {
+                if auth.identities.isEmpty {
+                    Text("Bağlı giriş yok.")
+                        .themeText(.bodyMd)
+                        .foregroundStyle(Theme.onSurfaceVariant)
+                        .padding(Theme.gutterLG)
+                } else {
+                    VStack(spacing: 0) {
+                        ForEach(Array(auth.identities.enumerated()), id: \.element.id) { index, identity in
+                            if index > 0 {
+                                Divider().overlay(Theme.outlineVariant.opacity(0.5))
+                            }
+                            identityRow(identity)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private func identityRow(_ identity: AuthIdentityDTO) -> some View {
+        VStack(alignment: .leading, spacing: Theme.gutterSM) {
+            HStack(spacing: Theme.gutterMD) {
+                Image(systemName: identity.provider == "apple" ? "apple.logo" : "person.crop.circle")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(identity.provider == "apple" ? Theme.inverseOnSurface : Theme.onSurface)
+                    .frame(width: 36, height: 36)
+                    .background(
+                        identity.provider == "apple" ? Theme.inverseSurface : Theme.surfaceContainer,
+                        in: RoundedRectangle(cornerRadius: Theme.radiusSm, style: .continuous)
+                    )
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(providerTitle(identity.provider))
+                        .themeText(.titleMd)
+                        .foregroundStyle(Theme.onSurface)
+                    if identity.isPrivateRelay {
+                        Text("Gizli e-posta")
+                            .themeText(.bodySm)
+                            .foregroundStyle(Theme.onSurfaceVariant)
+                    } else if let email = identity.email, !email.isEmpty {
+                        Text(email)
+                            .themeText(.bodySm)
+                            .foregroundStyle(Theme.onSurfaceVariant)
+                            .lineLimit(1)
+                    }
+                }
+                Spacer(minLength: 8)
+                MRBadge(title: providerBadge(identity.provider), tone: .pantryMatch)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel(providerAccessibility(identity))
+            if auth.identities.count > 1 {
+                Button("\(providerTitle(identity.provider)) bağlantısını kaldır", role: .destructive) {
+                    providerPendingUnlink = identity.provider
+                }
+                .buttonStyle(.borderless)
+            }
+        }
+        .padding(Theme.gutterLG)
+    }
+
+    private var signInCard: some View {
+        VStack(alignment: .leading, spacing: Theme.gutterSM) {
+            sectionTitle("Giriş", subtitle: "Giriş yapınca kişisel tariflerin ve yemek hafızan bu hesaba bağlanabilir. Ev halkı ayrı kalır.")
+            MRCard {
+                AccountSignInButtons()
+            }
         }
     }
 
     @ViewBuilder
-    private var migrationSection: some View {
-        Section {
-            Text(migration.record.headline)
-                .accessibilityIdentifier("migration.progress")
-            Text("Tarif: \(migration.record.recipes)")
-            Text("Yemek hafızası: \(migration.record.memories)")
-            Text("Geçmiş: \(migration.record.history)")
-            if migration.record.phase == .failed {
-                Button("Yeniden dene") {
-                    Task { await migration.runIfNeeded(in: modelContext) }
+    private var linkCard: some View {
+        let linked = Set(auth.identities.map(\.provider))
+        let googleOffered = !linked.contains("google") && AccountSignInButtons.offersGoogle
+        if !linked.contains("apple") || googleOffered {
+            VStack(alignment: .leading, spacing: Theme.gutterSM) {
+                sectionTitle("Başka giriş bağla")
+                MRCard {
+                    VStack(alignment: .leading, spacing: Theme.gutterMD) {
+                        if !linked.contains("apple") {
+                            if HouseholdTestLaunch.allowsAppleServices {
+                                Text("Apple hesabını bağla")
+                                    .themeText(.bodySm)
+                                    .foregroundStyle(Theme.onSurfaceVariant)
+                                SignInWithAppleButton(.continue) { request in
+                                    request.requestedScopes = [.fullName, .email]
+                                } onCompletion: { result in
+                                    Task { await auth.completeApple(result, linking: true) }
+                                }
+                                .frame(height: 44)
+                                .accessibilityLabel("Apple hesabını bağla")
+                            } else {
+                                Text("Bu derleme Apple ile girişi imzalamaz. Bağlamak için Apple yetkisi olan derlemeyi kullan.")
+                                    .themeText(.bodySm)
+                                    .foregroundStyle(Theme.onSurfaceVariant)
+                            }
+                        }
+                        if !linked.contains("google"), AccountSignInButtons.offersGoogle {
+                            if MealRoutineConfig.googleClientID.isEmpty {
+                                Text(MealRoutineConfig.googleClientMissingMessage)
+                                    .themeText(.bodySm)
+                                    .foregroundStyle(Theme.onSurfaceVariant)
+                            } else {
+                                Button("Google bağla") {
+                                    Task { await auth.linkGoogle() }
+                                }
+                                .buttonStyle(.mr(.outline, expands: true))
+                                .accessibilityIdentifier("account.linkGoogle")
+                            }
+                        }
+                    }
                 }
-                .accessibilityIdentifier("migration.retry")
             }
-            if HouseholdTestLaunch.showsTestModeControls, HouseholdTestMode.shared.isEnabled {
-                Button("Test aktarımını dene") {
-                    Task { await migration.runFake(in: modelContext) }
-                }
-                .accessibilityIdentifier("migration.testRun")
-            }
-        } header: {
-            Text("Aktarım")
         }
+    }
+
+    private var actionCard: some View {
+        VStack(spacing: Theme.gutterSM) {
+            Button {
+                confirmsSignOut = true
+            } label: {
+                Label("Çıkış yap", systemImage: "rectangle.portrait.and.arrow.right")
+            }
+            .buttonStyle(.mr(.outline, expands: true))
+            .accessibilityIdentifier("account.signOut")
+            Button {
+                confirmsDeletion = true
+            } label: {
+                Label("Hesabı kalıcı olarak sil", systemImage: "trash")
+            }
+            .buttonStyle(.mr(.destructive, expands: true))
+            .accessibilityIdentifier("account.delete")
+        }
+    }
+
+    private var privacyCard: some View {
+        VStack(alignment: .leading, spacing: Theme.gutterSM) {
+            sectionTitle("Veriler ve hesap", subtitle: AccountPrivacyCopy.confirmBody)
+            MRCard {
+                VStack(alignment: .leading, spacing: Theme.gutterMD) {
+                    Button(AccountPrivacyCopy.exportButton) {
+                        Task { await auth.exportAccount() }
+                    }
+                    .buttonStyle(.mr(.outline, expands: true))
+                    .accessibilityIdentifier("account.export")
+                    if let url = auth.exportedFile {
+                        ShareLink(item: url) {
+                            Text("Dışa aktarılan dosyayı paylaş")
+                                .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.mr(.outline, expands: true))
+                        .accessibilityIdentifier("account.exportShare")
+                    }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var migrationCard: some View {
+        VStack(alignment: .leading, spacing: Theme.gutterSM) {
+            sectionTitle("Aktarım")
+            MRCard {
+                VStack(alignment: .leading, spacing: Theme.gutterSM) {
+                    Text(migration.record.headline)
+                        .themeText(.bodyMd)
+                        .foregroundStyle(Theme.onSurface)
+                        .accessibilityIdentifier("migration.progress")
+                    Text("Tarif: \(migration.record.recipes)")
+                        .themeText(.bodySm)
+                        .foregroundStyle(Theme.onSurfaceVariant)
+                    Text("Yemek hafızası: \(migration.record.memories)")
+                        .themeText(.bodySm)
+                        .foregroundStyle(Theme.onSurfaceVariant)
+                    Text("Geçmiş: \(migration.record.history)")
+                        .themeText(.bodySm)
+                        .foregroundStyle(Theme.onSurfaceVariant)
+                    if migration.record.phase == .failed {
+                        Button("Yeniden dene") {
+                            Task { await migration.runIfNeeded(in: modelContext) }
+                        }
+                        .buttonStyle(.mr(.outline, expands: true))
+                        .accessibilityIdentifier("migration.retry")
+                    }
+                    if HouseholdTestLaunch.showsTestModeControls, HouseholdTestMode.shared.isEnabled {
+                        Button("Test aktarımını dene") {
+                            Task { await migration.runFake(in: modelContext) }
+                        }
+                        .buttonStyle(.mr(.outline, expands: true))
+                        .accessibilityIdentifier("migration.testRun")
+                    }
+                }
+            }
+        }
+    }
+
+    private func sectionTitle(_ title: String, subtitle: String? = nil) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(title)
+                .themeText(.titleMd)
+                .foregroundStyle(Theme.onSurface)
+            if let subtitle {
+                Text(subtitle)
+                    .themeText(.bodySm)
+                    .foregroundStyle(Theme.onSurfaceVariant)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(.horizontal, 4)
     }
 
     private var savedDisplayName: String {
@@ -254,48 +455,6 @@ struct AccountView: View {
         }
         return parts.joined(separator: ", ")
     }
-
-    @ViewBuilder
-    private var linkSection: some View {
-        let linked = Set(auth.identities.map(\.provider))
-        let googleOffered = !linked.contains("google") && AccountSignInButtons.offersGoogle
-        if !linked.contains("apple") || googleOffered {
-            Section {
-                if !linked.contains("apple") {
-                    if HouseholdTestLaunch.allowsAppleServices {
-                        Text("Apple hesabını bağla")
-                            .font(.footnote)
-                            .foregroundStyle(Theme.secondaryText)
-                        SignInWithAppleButton(.continue) { request in
-                            request.requestedScopes = [.fullName, .email]
-                        } onCompletion: { result in
-                            Task { await auth.completeApple(result, linking: true) }
-                        }
-                        .frame(height: 44)
-                        .accessibilityLabel("Apple hesabını bağla")
-                    } else {
-                        Text("Bu derleme Apple ile girişi imzalamaz. Bağlamak için Apple yetkisi olan derlemeyi kullan.")
-                            .font(.footnote)
-                            .foregroundStyle(Theme.secondaryText)
-                    }
-                }
-                if !linked.contains("google"), AccountSignInButtons.offersGoogle {
-                    if MealRoutineConfig.googleClientID.isEmpty {
-                        Text(MealRoutineConfig.googleClientMissingMessage)
-                            .font(.footnote)
-                            .foregroundStyle(Theme.secondaryText)
-                    } else {
-                        Button("Google bağla") {
-                            Task { await auth.linkGoogle() }
-                        }
-                        .accessibilityIdentifier("account.linkGoogle")
-                    }
-                }
-            } header: {
-                Text("Başka giriş bağla")
-            }
-        }
-    }
 }
 
 struct AccountSignInButtons: View {
@@ -312,39 +471,43 @@ struct AccountSignInButtons: View {
     }
 
     var body: some View {
-        if HouseholdTestLaunch.allowsAppleServices {
-            SignInWithAppleButton(.signIn) { request in
-                request.requestedScopes = [.fullName, .email]
-            } onCompletion: { result in
-                Task { await auth.completeApple(result, linking: false) }
+        VStack(alignment: .leading, spacing: Theme.gutterMD) {
+            if HouseholdTestLaunch.allowsAppleServices {
+                SignInWithAppleButton(.signIn) { request in
+                    request.requestedScopes = [.fullName, .email]
+                } onCompletion: { result in
+                    Task { await auth.completeApple(result, linking: false) }
+                }
+                .frame(height: 44)
+                .accessibilityLabel("Apple ile giriş yap")
+            } else {
+                Text("Bu derleme Apple ile girişi imzalamaz. Ücretsiz deneme için Yerel test girişi sunucuya gider.")
+                    .themeText(.bodySm)
+                    .foregroundStyle(Theme.onSurfaceVariant)
             }
-            .frame(height: 44)
-            .accessibilityLabel("Apple ile giriş yap")
-        } else {
-            Text("Bu derleme Apple ile girişi imzalamaz. Ücretsiz deneme için Yerel test girişi sunucuya gider.")
-                .font(.footnote)
-                .foregroundStyle(Theme.secondaryText)
-        }
 
-        if MealRoutineConfig.googleClientID.isEmpty {
-            #if DEBUG
-            Text(MealRoutineConfig.googleClientMissingMessage)
-                .font(.footnote)
-                .foregroundStyle(Theme.secondaryText)
-                .accessibilityIdentifier("auth.googleMissing")
+            if MealRoutineConfig.googleClientID.isEmpty {
+                #if DEBUG
+                Text(MealRoutineConfig.googleClientMissingMessage)
+                    .themeText(.bodySm)
+                    .foregroundStyle(Theme.onSurfaceVariant)
+                    .accessibilityIdentifier("auth.googleMissing")
+                #endif
+            } else {
+                Button("Google ile giriş") {
+                    Task { await auth.signInWithGoogle() }
+                }
+                .buttonStyle(.mr(.outline, expands: true))
+                .accessibilityIdentifier("auth.google")
+            }
+
+            #if HOUSEHOLD_LOCAL
+            Button("Yerel test girişi") {
+                Task { await auth.signInLocalTest() }
+            }
+            .buttonStyle(.mr(.outline, expands: true))
+            .accessibilityIdentifier("auth.localTestSignIn")
             #endif
-        } else {
-            Button("Google ile giriş") {
-                Task { await auth.signInWithGoogle() }
-            }
-            .accessibilityIdentifier("auth.google")
         }
-
-        #if HOUSEHOLD_LOCAL
-        Button("Yerel test girişi") {
-            Task { await auth.signInLocalTest() }
-        }
-        .accessibilityIdentifier("auth.localTestSignIn")
-        #endif
     }
 }

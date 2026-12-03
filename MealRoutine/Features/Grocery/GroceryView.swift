@@ -57,22 +57,45 @@ struct GroceryView: View {
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 if isTabSelected && showsMarket && !showsPantry {
-                    Button {
-                        viewModel.isPresentingAdd = true
-                    } label: {
-                        Label("Ürün ekle", systemImage: "plus")
+                    let checked = viewModel.presentation(weeks: weeks).checked
+                    VStack(spacing: Theme.gutterSM) {
+                        if !checked.isEmpty {
+                            Button {
+                                viewModel.showsPantryTransfer = true
+                            } label: {
+                                Label("Kilere aktar (\(checked.count))", systemImage: "cabinet")
+                            }
+                            .buttonStyle(.mr(.primary, expands: true))
+                            .accessibilityIdentifier("grocery.transfer.open")
+                            .accessibilityHint("Alınan ürünleri kiler, buzdolabı veya dondurucuya taşır")
+                        }
+                        Button {
+                            viewModel.isPresentingAdd = true
+                        } label: {
+                            Label("Ürün ekle", systemImage: "plus")
+                        }
+                        .buttonStyle(.mr(checked.isEmpty ? .primary : .outline, shape: .pill, expands: true))
+                        .accessibilityHint("Markete malzeme ekler")
                     }
-                    .buttonStyle(.mr(.primary, shape: .pill, expands: true))
                     .padding(.horizontal, Theme.pageMargin)
                     .padding(.vertical, Theme.gutterSM)
                     .background(Theme.background)
-                    .accessibilityHint("Markete malzeme ekler")
                 }
             }
             .sensoryFeedback(.warning, trigger: deletePulse)
             .mealKeyboardDoneButton()
             .sheet(isPresented: $viewModel.isPresentingAdd) {
                 addSheet
+            }
+            .sheet(isPresented: $viewModel.showsPantryTransfer) {
+                GroceryToPantrySheet(rows: viewModel.presentation(weeks: weeks).checked) { drafts in
+                    viewModel.transferToPantry(drafts, in: modelContext)
+                }
+            }
+            .alert("Kilere aktarılamadı", isPresented: transferErrorIsPresented) {
+                Button("Tamam", role: .cancel) {}
+            } message: {
+                Text(viewModel.transferError ?? "")
             }
             .alert("Market listesi güncellenemedi", isPresented: alertIsPresented) {
                 Button("Tamam", role: .cancel) {}
@@ -86,7 +109,13 @@ struct GroceryView: View {
                         Task { @MainActor in
                             // A follow-up "separate row" alert cannot present while the sheet is still closing.
                             try? await Task.sleep(for: .milliseconds(400))
-                            viewModel.addToPantry(prompt.groceryID, ingredient: entry, in: modelContext)
+                            viewModel.addToPantry(
+                                prompt.groceryID,
+                                ingredient: entry,
+                                location: prompt.location,
+                                shelfDays: prompt.shelfDays,
+                                in: modelContext
+                            )
                         }
                     }
                     .toolbar {
@@ -103,7 +132,14 @@ struct GroceryView: View {
             ) { prompt in
                 Button(PantryCopy.separateUnit) {
                     viewModel.pantryPrompt = nil
-                    viewModel.addToPantry(prompt.groceryID, confirmSeparate: true, ingredient: prompt.ingredient, in: modelContext)
+                    viewModel.addToPantry(
+                        prompt.groceryID,
+                        confirmSeparate: true,
+                        ingredient: prompt.ingredient,
+                        location: prompt.location,
+                        shelfDays: prompt.shelfDays,
+                        in: modelContext
+                    )
                 }
                 Button("Vazgeç", role: .cancel) { viewModel.pantryPrompt = nil }
             } message: { prompt in
@@ -218,6 +254,13 @@ struct GroceryView: View {
                             .foregroundStyle(Theme.primary)
                     }
                     progressBar(done: progress.checkedCount, total: progress.totalCount)
+                    if let note = viewModel.transferNotice {
+                        Text(note)
+                            .themeText(.bodySm)
+                            .foregroundStyle(Theme.success)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier("grocery.transfer.notice")
+                    }
                     Text(progressDetail(progress))
                         .themeText(.bodySm)
                         .foregroundStyle(Theme.onSurfaceVariant)
@@ -365,6 +408,15 @@ struct GroceryView: View {
         let remaining = list.totalCount - list.checkedCount
         if remaining == 0 { return "Liste tamam" }
         return "\(remaining) ürün · \(list.openSections.count) grup kaldı"
+    }
+
+    private var transferErrorIsPresented: Binding<Bool> {
+        Binding(
+            get: { viewModel.transferError != nil },
+            set: { isPresented in
+                if !isPresented { viewModel.transferError = nil }
+            }
+        )
     }
 
     private var alertIsPresented: Binding<Bool> {
@@ -571,6 +623,224 @@ private struct GroceryQuantityControl: View {
             .textFieldStyle(.roundedBorder)
             .frame(maxWidth: 140)
             .accessibilityLabel("Yeni miktar")
+    }
+}
+
+/// Purchased market rows, with a place and an optional day count, before they enter the kiler.
+private struct GroceryToPantrySheet: View {
+    var rows: [GroceryRowPresentation]
+    var onTransfer: ([GroceryTransferDraft]) -> Void
+
+    @Environment(\.dismiss) private var dismiss
+    @State private var drafts: [GroceryTransferDraft] = []
+    @State private var localError: String?
+
+    private let places: [PantryLocation] = [.refrigerator, .pantry, .freezer]
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: Theme.gutterXL) {
+                    HStack(spacing: Theme.gutterMD) {
+                        Image(systemName: "cabinet.fill")
+                            .font(.body.weight(.semibold))
+                            .foregroundStyle(Theme.success)
+                            .frame(width: 40, height: 40)
+                            .background(Theme.surfaceContainerLowest, in: RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous))
+                            .accessibilityHidden(true)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(summaryTitle)
+                                .themeText(.titleMd)
+                                .foregroundStyle(Theme.onSuccessContainer)
+                            Text("Yerini ve günü değiştirebilirsin. Gün yazmazsan tarihsiz eklenir. Evde aynı birimle kayıt varsa miktar o satıra eklenir.")
+                                .themeText(.bodySm)
+                                .foregroundStyle(Theme.onSuccessContainer)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                    .padding(Theme.gutterLG)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Theme.successContainer.opacity(0.7))
+                    .clipShape(RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous))
+
+                    if drafts.isEmpty {
+                        WarmEmptyState(
+                            title: "Aktarılacak ürün yok",
+                            message: "Önce markette alınan ürünleri işaretle.",
+                            symbolName: "cart",
+                            accentSymbolName: "cabinet",
+                            isCompact: true
+                        )
+                    } else {
+                        ForEach(places, id: \.self) { place in
+                            placeSection(place)
+                        }
+                    }
+                    if let localError {
+                        Text(localError)
+                            .themeText(.bodySm)
+                            .foregroundStyle(Theme.error)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .padding(Theme.pageMargin)
+                .padding(.bottom, 88)
+            }
+            .background(Theme.background.ignoresSafeArea())
+            .navigationTitle("Alışverişi Kilere Aktar")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Text("Alışverişi Kilere Aktar")
+                        .themeText(.headlineMd)
+                        .foregroundStyle(Theme.onSurface)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                }
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Vazgeç") { dismiss() }
+                }
+            }
+            .safeAreaInset(edge: .bottom) {
+                Button {
+                    transfer()
+                } label: {
+                    Label(transferTitle, systemImage: "checkmark.circle")
+                }
+                .buttonStyle(.mr(.primary, expands: true))
+                .disabled(includedCount == 0)
+                .padding(Theme.pageMargin)
+                .background(Theme.background)
+                .accessibilityIdentifier("grocery.transfer.confirm")
+            }
+        }
+        .mealAppearance()
+        .onAppear(perform: loadDrafts)
+    }
+
+    private var includedCount: Int {
+        drafts.filter(\.included).count
+    }
+
+    private var summaryTitle: String {
+        let count = drafts.count
+        if count == 1 { return "1 alınan ürün" }
+        return "\(count) alınan ürün"
+    }
+
+    private var transferTitle: String {
+        if includedCount == 1 { return "Kilere aktar" }
+        return "\(includedCount) ürünü kilere aktar"
+    }
+
+    @ViewBuilder
+    private func placeSection(_ place: PantryLocation) -> some View {
+        let indexes = drafts.indices.filter { drafts[$0].location == place }
+        if !indexes.isEmpty {
+            VStack(alignment: .leading, spacing: Theme.gutterSM) {
+                HStack {
+                    Text(place.title)
+                        .themeText(.titleMd)
+                        .foregroundStyle(Theme.onSurface)
+                    Spacer()
+                    Text("\(indexes.count) ürün")
+                        .themeText(.monoSm)
+                        .foregroundStyle(Theme.onSurfaceVariant)
+                }
+                .padding(.horizontal, 4)
+                MRCard(padding: 0) {
+                    VStack(spacing: 0) {
+                        ForEach(Array(indexes.enumerated()), id: \.element) { offset, index in
+                            if offset > 0 {
+                                Divider().overlay(Theme.outlineVariant.opacity(0.5))
+                            }
+                            draftRow(index)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private func draftRow(_ index: Int) -> some View {
+        let draft = drafts[index]
+        return VStack(alignment: .leading, spacing: Theme.gutterSM) {
+            HStack(alignment: .center, spacing: Theme.gutterMD) {
+                Button {
+                    drafts[index].included.toggle()
+                } label: {
+                    MealCheckBox(isChecked: draft.included)
+                        .frame(minWidth: 44, minHeight: 44)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(draft.included ? "\(draft.name) aktarılacak" : "\(draft.name) aktarılmayacak")
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(draft.name)
+                        .themeText(.bodyMd)
+                        .foregroundStyle(Theme.onSurface)
+                        .strikethrough(!draft.included)
+                    Text(draft.detail)
+                        .themeText(.monoSm)
+                        .foregroundStyle(Theme.onSurfaceVariant)
+                }
+                Spacer(minLength: 8)
+                Text(draft.shelfDays > 0 ? "\(draft.shelfDays) gün" : "Tarih yok")
+                    .themeText(.monoSm)
+                    .foregroundStyle(draft.shelfDays > 0 ? Theme.onSuccessContainer : Theme.onSurfaceVariant)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 4)
+                    .background(draft.shelfDays > 0 ? Theme.successContainer : Theme.surfaceContainer, in: Capsule())
+                    .accessibilityLabel(draft.shelfDays > 0 ? "Tahmini \(draft.shelfDays) gün" : "Tarih yok")
+            }
+            HStack(spacing: Theme.gutterSM) {
+                Menu {
+                    ForEach(places, id: \.self) { place in
+                        Button(place.title) {
+                            drafts[index].location = place
+                        }
+                    }
+                } label: {
+                    Text(draft.location.title)
+                        .themeText(.labelSm)
+                        .frame(minHeight: Theme.touchCompact)
+                }
+                .accessibilityLabel("\(draft.name) yeri \(draft.location.title)")
+                Stepper(value: $drafts[index].shelfDays, in: 0...365) {
+                    Text("SKT günü")
+                        .themeText(.labelSm)
+                        .foregroundStyle(Theme.onSurfaceVariant)
+                }
+                .accessibilityIdentifier("grocery.transfer.days.\(draft.id.uuidString)")
+            }
+        }
+        .padding(.horizontal, Theme.gutterMD)
+        .padding(.vertical, Theme.gutterSM)
+    }
+
+    private func loadDrafts() {
+        guard drafts.isEmpty else { return }
+        drafts = rows.compactMap { row in
+            guard let id = row.primaryPartID else { return nil }
+            return GroceryTransferDraft(
+                id: id,
+                name: row.name,
+                detail: row.detail,
+                included: true,
+                location: GroceryPantryEstimate.location(for: row.category),
+                shelfDays: GroceryPantryEstimate.suggestedShelfDays(for: row.category) ?? 0
+            )
+        }
+    }
+
+    private func transfer() {
+        let chosen = drafts.filter(\.included)
+        guard !chosen.isEmpty else {
+            localError = "Aktarılacak ürün seç."
+            return
+        }
+        localError = nil
+        onTransfer(drafts)
+        dismiss()
     }
 }
 

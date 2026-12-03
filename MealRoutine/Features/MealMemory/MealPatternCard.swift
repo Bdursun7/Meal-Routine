@@ -7,13 +7,13 @@ struct MealPatternCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(pattern.message)
-                .font(.body)
-                .foregroundStyle(Theme.textCharcoal)
+                .themeText(.bodyMd)
+                .foregroundStyle(Theme.onSurface)
                 .fixedSize(horizontal: false, vertical: true)
             Button("Bunu gizle", action: onDismiss)
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(Theme.secondaryText)
-                .accessibilityHint("Bu çıkarımı gizler")
+                .themeText(.labelSm)
+                .foregroundStyle(Theme.primary)
+                .accessibilityHint("Bu alışkanlığı gizler")
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)

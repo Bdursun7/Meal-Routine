@@ -109,6 +109,11 @@ final class NotificationSync {
         }
     }
 
+    func refreshPermission() async {
+        let settings = await UNUserNotificationCenter.current().notificationSettings()
+        permissionDenied = settings.authorizationStatus == .denied
+    }
+
     func load() async {
         if let data = defaults.data(forKey: Self.storageKey),
            let stored = try? JSONDecoder().decode(NotificationPreferences.self, from: data) {

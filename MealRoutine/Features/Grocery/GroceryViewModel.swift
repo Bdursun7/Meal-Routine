@@ -53,8 +53,46 @@ struct PantryRestockPrompt: Identifiable, Equatable {
     var name: String
     var kind: Kind
     var ingredient: IngredientEntry?
+    var location: PantryLocation = .pantry
+    var shelfDays: Int?
 
     var id: UUID { groceryID }
+}
+
+/// One purchased grocery row staged for the kiler transfer sheet.
+struct GroceryTransferDraft: Identifiable, Equatable {
+    var id: UUID
+    var name: String
+    var detail: String
+    var included: Bool
+    var location: PantryLocation
+    /// Zero means the person left the date blank. PantryRules does not invent a day.
+    var shelfDays: Int
+}
+
+enum GroceryPantryEstimate {
+    /// Shopping aisle is only a starting place. The person can change it before transfer.
+    static func location(for category: GroceryCategory) -> PantryLocation {
+        switch category {
+        case .produce, .protein, .dairyAndEggs:
+            return .refrigerator
+        case .pantry, .spicesAndSauces, .other:
+            return .pantry
+        }
+    }
+
+    /// `PantryRules` stores no shelf-life table. A blank field stays undated.
+    static func suggestedShelfDays(for category: GroceryCategory) -> Int? {
+        _ = category
+        return nil
+    }
+
+    static func calendarDay(shelfDays: Int?, now: Date = .now, calendar: Calendar = .current) -> String? {
+        guard let shelfDays, shelfDays > 0 else { return nil }
+        let start = calendar.startOfDay(for: now)
+        guard let date = calendar.date(byAdding: .day, value: shelfDays, to: start) else { return nil }
+        return PantryDay.canonical(PantryDay.string(from: date, calendar: calendar))
+    }
 }
 
 @MainActor
@@ -71,6 +109,9 @@ final class GroceryViewModel {
     var usesPantryCoverage = UserDefaults.standard.bool(forKey: coverageKey)
     var pantryNote: String?
     var pantryPrompt: PantryRestockPrompt?
+    var showsPantryTransfer = false
+    var transferNotice: String?
+    var transferError: String?
     private static let coverageKey = "mealroutine.pantry.marketCoverage"
 
     static let manualUnits = ["piece", "g", "kg", "ml", "l", "tbsp", "tsp", "clove", "toTaste"]
@@ -193,20 +234,99 @@ final class GroceryViewModel {
         mutatePantry(id, in: context, adding: false)
     }
 
-    func addToPantry(_ id: UUID, confirmSeparate: Bool = false, ingredient: IngredientEntry? = nil, in context: ModelContext) {
-        mutatePantry(id, in: context, adding: true, confirmSeparate: confirmSeparate, chosen: ingredient)
+    func addToPantry(
+        _ id: UUID,
+        confirmSeparate: Bool = false,
+        ingredient: IngredientEntry? = nil,
+        location: PantryLocation = .pantry,
+        shelfDays: Int? = nil,
+        in context: ModelContext
+    ) {
+        mutatePantry(
+            id,
+            in: context,
+            adding: true,
+            confirmSeparate: confirmSeparate,
+            chosen: ingredient,
+            location: location,
+            shelfDays: shelfDays
+        )
+    }
+
+    func transferToPantry(_ drafts: [GroceryTransferDraft], in context: ModelContext) {
+        transferNotice = nil
+        transferError = nil
+        var moved = 0
+        var problems: [String] = []
+        for draft in drafts where draft.included {
+            errorMessage = nil
+            let days = draft.shelfDays > 0 ? draft.shelfDays : nil
+            addToPantry(draft.id, location: draft.location, shelfDays: days, in: context)
+            if let prompt = pantryPrompt {
+                pantryPrompt = nil
+                showsPantryTransfer = false
+                if moved > 0 {
+                    transferNotice = "\(moved) ürün kilere aktarıldı. Kalan satır bir seçim bekliyor."
+                }
+                Task { @MainActor in
+                    try? await Task.sleep(for: .milliseconds(450))
+                    pantryPrompt = prompt
+                }
+                return
+            }
+            if let errorMessage {
+                problems.append("\(draft.name): \(errorMessage)")
+                self.errorMessage = nil
+            } else {
+                moved += 1
+            }
+        }
+        showsPantryTransfer = false
+        if problems.isEmpty {
+            if moved == 0 {
+                transferError = "Aktarılacak miktarı olan ürün yok."
+            } else {
+                transferNotice = moved == 1 ? "1 ürün kilere aktarıldı." : "\(moved) ürün kilere aktarıldı."
+                transferError = nil
+            }
+        } else {
+            transferError = problems.joined(separator: "\n")
+            if moved > 0 {
+                transferNotice = "\(moved) ürün kilere aktarıldı."
+            }
+        }
     }
 
     /// Grocery → pantry runs only from these explicit actions. Rows meet on the dictionary id;
     /// a row without one asks the user which ingredient it is instead of guessing from its name.
-    private func mutatePantry(_ id: UUID, in context: ModelContext, adding: Bool, confirmSeparate: Bool = false, chosen: IngredientEntry? = nil) {
+    private func mutatePantry(
+        _ id: UUID,
+        in context: ModelContext,
+        adding: Bool,
+        confirmSeparate: Bool = false,
+        chosen: IngredientEntry? = nil,
+        location: PantryLocation = .pantry,
+        shelfDays: Int? = nil
+    ) {
         let groceries = (try? context.fetch(FetchDescriptor<GroceryItem>())) ?? []
-        guard let row = groceries.first(where: { $0.uuid == id }), let amount = row.quantity, amount > 0 else { return }
+        guard let row = groceries.first(where: { $0.uuid == id }), let amount = row.quantity, amount > 0 else {
+            if adding {
+                errorMessage = "Bu satırın miktarı yok. Kilere aktarılmadı."
+            }
+            return
+        }
         let dictionary = IngredientDictionary.shared
         let householdID = HouseholdSession.shared.snapshot.household?.id
         guard let key = chosen.flatMap({ dictionary.canonicalId($0.id) }) ?? dictionary.canonicalId(row.ingredientId) else {
             if adding {
-                pantryPrompt = PantryRestockPrompt(groceryID: row.uuid, name: row.displayName, kind: .pickIngredient, ingredient: nil)
+                pantryPrompt = PantryRestockPrompt(
+                    groceryID: row.uuid,
+                    name: row.displayName,
+                    kind: .pickIngredient,
+                    ingredient: nil,
+                    location: location,
+                    shelfDays: shelfDays
+                )
             } else {
                 errorMessage = PantryCopy.missingPantry
             }
@@ -252,17 +372,22 @@ final class GroceryViewModel {
                 groceryID: row.uuid,
                 name: row.displayName,
                 kind: .confirmSeparate(existing: QuantityFormat.quantityAndUnit(quantity: peer.quantity, unit: peer.unit)),
-                ingredient: chosen
+                ingredient: chosen,
+                location: location,
+                shelfDays: shelfDays
             )
             return
         }
+        let day = GroceryPantryEstimate.calendarDay(shelfDays: shelfDays)
         let created = PantryItem(
             householdID: householdID,
             ingredientID: key,
             displayName: chosen?.name ?? dictionary.entry(key)?.name ?? row.displayName,
             quantity: amount,
             unit: UnitNormalization.parse(row.unit).code,
-            location: .pantry
+            location: location,
+            dateType: day == nil ? nil : .bestBefore,
+            dateValue: day
         )
         context.insert(created)
         do {
