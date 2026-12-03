@@ -24,6 +24,7 @@ OUT="${TMPDIR:-/tmp}/household-checks"
   "$ROOT/MealRoutine/Services/PantryDomain.swift" \
   "$ROOT/MealRoutine/Services/UnitNormalization.swift" \
   "$ROOT/MealRoutine/Support/Formatters.swift" \
+  "$ROOT/MealRoutine/Support/StepDurationParser.swift" \
   "$ROOT/MealRoutine/Services/GroceryMerger.swift" \
   "$ROOT/MealRoutine/Services/GroceryQuantityEdit.swift" \
   "$ROOT/MealRoutine/Services/GroceryListReconciler.swift" \

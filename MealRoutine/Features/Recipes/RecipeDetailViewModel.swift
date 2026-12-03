@@ -23,6 +23,8 @@ final class RecipeDetailViewModel {
     var cookShortages: [PantryCookShortage] = []
     /// One line after the cook sheet closes. Nil while the sheet is up.
     var cookNotice: String?
+    /// One line after missing ingredients are written onto the market list.
+    var groceryNotice: String?
     private var pendingCooked = false
     private var pendingPlannedMealUUID: UUID?
     private var isSavingRating = false
@@ -144,6 +146,53 @@ final class RecipeDetailViewModel {
 
     func dismissCookNotice() {
         cookNotice = nil
+    }
+
+    func dismissGroceryNotice() {
+        groceryNotice = nil
+    }
+
+    /// Writes each missing ingredient onto the current week's market list.
+    /// A line without a scaled amount is added as 1 of its own unit.
+    func addMissingIngredients(_ lines: [PantryCookNeed], in context: ModelContext) {
+        guard !lines.isEmpty else { return }
+        var added = 0
+        for line in lines {
+            let quantity = line.quantity > 0 ? line.quantity : 1
+            let wrote = PantryStockSideEffects.addFinishedToMarket(
+                name: line.displayName,
+                ingredientId: line.ingredientId,
+                quantity: quantity,
+                unit: line.unit,
+                in: context
+            )
+            if wrote { added += 1 }
+        }
+        if added > 0 {
+            groceryNotice = added == 1
+                ? "1 eksik malzeme markete eklendi."
+                : "\(added) eksik malzeme markete eklendi."
+        } else {
+            errorMessage = "Eksikler markete eklenemedi. Önce bu haftanın planı gerekli."
+        }
+    }
+
+    /// "Bir daha asla" without a new cook mark. Tapping it again clears the rating to okay.
+    func toggleDislike(isDisliked: Bool, slug: String, in context: ModelContext) {
+        do {
+            try WeekPlanService.recordFeedback(
+                slug: slug,
+                rating: isDisliked ? .okay : .never,
+                cooked: false,
+                in: context
+            )
+            Analytics.track(.recipeRated)
+            if !isDisliked {
+                Analytics.track(.recipeDisliked)
+            }
+        } catch {
+            errorMessage = error.localizedDescription
+        }
     }
 
     func addCookShortage(_ shortage: PantryCookShortage, in context: ModelContext) {

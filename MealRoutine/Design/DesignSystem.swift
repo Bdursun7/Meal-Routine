@@ -9,6 +9,8 @@ struct MRButtonStyle: ButtonStyle {
         case secondary
         case tertiary
         case destructive
+        /// Lowest surface, hairline outline. Secondary actions such as "Adım adım".
+        case outline
     }
 
     enum Shape {
@@ -34,6 +36,12 @@ struct MRButtonStyle: ButtonStyle {
             .foregroundStyle(colors.foreground)
             .background(colors.background)
             .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+            .overlay {
+                if role == .outline {
+                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                        .strokeBorder(Theme.outlineVariant, lineWidth: 1)
+                }
+            }
             .scaleEffect(configuration.isPressed && isEnabled && !reduceMotion ? 0.98 : 1)
             .animation(Theme.stateChange, value: configuration.isPressed)
     }
@@ -43,6 +51,18 @@ struct MRButtonStyle: ButtonStyle {
     }
 
     private func palette(isPressed: Bool) -> (background: Color, foreground: Color) {
+        if role == .outline {
+            let background: Color
+            if !isEnabled {
+                background = Theme.surfaceContainerLow
+            } else if isPressed {
+                background = Theme.surfaceContainer
+            } else {
+                background = Theme.surfaceContainerLowest
+            }
+            let foreground = isEnabled ? Theme.onSurface : Theme.onSurfaceVariant
+            return (background, foreground)
+        }
         let pair: (Color, Color)
         switch role {
         case .primary:
@@ -53,6 +73,8 @@ struct MRButtonStyle: ButtonStyle {
             pair = (Theme.tertiaryContainer, Theme.onTertiaryContainer)
         case .destructive:
             pair = (Theme.error, Theme.onError)
+        case .outline:
+            pair = (Theme.surfaceContainerLowest, Theme.onSurface)
         }
         let amount: Double
         if !isEnabled {
@@ -174,35 +196,69 @@ struct MRBadge: View {
 }
 
 /// Bordered field on the low surface. Focus uses the primary outline.
-struct MRTextField: View {
+/// `focus` and `tag` move the caret when Kaydet finds an invalid field.
+struct MRTextField<Focus: Hashable>: View {
     var title: String
     var prompt: String
     @Binding var text: String
     var identifier: String?
-    var capitalization: TextInputAutocapitalization = .sentences
-    var autocorrection = true
-    var keyboard: UIKeyboardType = .default
+    var capitalization: TextInputAutocapitalization
+    var autocorrection: Bool
+    var keyboard: UIKeyboardType
+    var axis: Axis
+    var monospaced: Bool
+    var focus: FocusState<Focus?>.Binding
+    var tag: Focus
 
-    @FocusState private var isFocused: Bool
+    init(
+        title: String,
+        prompt: String,
+        text: Binding<String>,
+        identifier: String? = nil,
+        capitalization: TextInputAutocapitalization = .sentences,
+        autocorrection: Bool = true,
+        keyboard: UIKeyboardType = .default,
+        axis: Axis = .horizontal,
+        monospaced: Bool = false,
+        focus: FocusState<Focus?>.Binding,
+        tag: Focus
+    ) {
+        self.title = title
+        self.prompt = prompt
+        _text = text
+        self.identifier = identifier
+        self.capitalization = capitalization
+        self.autocorrection = autocorrection
+        self.keyboard = keyboard
+        self.axis = axis
+        self.monospaced = monospaced
+        self.focus = focus
+        self.tag = tag
+    }
+
+    private var isFocused: Bool { focus.wrappedValue == tag }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.gutterXS) {
-            Text(title)
-                .themeText(.labelSm)
-                .foregroundStyle(Theme.onSurfaceVariant)
-            TextField(prompt, text: $text)
-                .themeText(.bodyMd)
+            if !title.isEmpty {
+                Text(title)
+                    .themeText(.labelSm)
+                    .foregroundStyle(Theme.onSurfaceVariant)
+            }
+            TextField(prompt, text: $text, axis: axis)
+                .themeText(monospaced ? .monoMd : .bodyMd)
                 .foregroundStyle(Theme.onSurface)
+                .lineLimit(axis == .vertical ? 2...6 : 1...1)
                 .textInputAutocapitalization(capitalization)
                 .autocorrectionDisabled(!autocorrection)
                 .keyboardType(keyboard)
-                .focused($isFocused)
+                .focused(focus, equals: tag)
                 .padding(.horizontal, Theme.gutterMD)
                 .padding(.vertical, Theme.gutterMD)
                 .background(Theme.surfaceContainerLow, in: fieldShape)
                 .overlay { fieldBorder }
-                .accessibilityLabel(title)
-                .accessibilityIdentifier(identifier ?? title)
+                .accessibilityLabel(title.isEmpty ? prompt : title)
+                .accessibilityIdentifier(identifier ?? (title.isEmpty ? prompt : title))
         }
     }
 
