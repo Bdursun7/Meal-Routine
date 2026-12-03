@@ -10,6 +10,7 @@ import type {
 } from './boardTypes.js'
 import { defaultPreference } from './boardTypes.js'
 import { legacyGroceryInt } from './boardApply.js'
+import { isoTimestamp } from './householdTypes.js'
 
 export function createPgBoard(pool: Pool): BoardStore {
   return {
@@ -129,6 +130,14 @@ function pgBoardTx(client: PoolClient): BoardTx {
   }
 }
 
+async function mealSkipReady(client: PoolClient): Promise<boolean> {
+  const result = await client.query(
+    `SELECT 1 FROM information_schema.columns
+      WHERE table_schema = current_schema() AND table_name = 'shared_meals' AND column_name = 'skipped_at'`,
+  )
+  return (result.rowCount ?? 0) > 0
+}
+
 async function groceryDecimalReady(client: PoolClient): Promise<boolean> {
   const result = await client.query<{ ready: boolean }>(
     `SELECT EXISTS (
@@ -165,6 +174,7 @@ async function loadBoard(client: PoolClient, householdId: string): Promise<Board
        FROM shared_plans WHERE household_id = $1 ORDER BY week_start`,
     [householdId],
   )
+  const skipClock = await mealSkipReady(client)
   const meals = await client.query<{
     id: string
     plan_id: string
@@ -174,11 +184,21 @@ async function loadBoard(client: PoolClient, householdId: string): Promise<Board
     recipe_owner_account_id: string | null
     status: MealRow['status']
     revision: number
+    cooked_at: Date | null
+    replaced_at: Date | null
+    skipped_at: Date | null
   }>(
-    `SELECT m.id, m.plan_id, m.day_offset, m.recipe_slug, m.title, m.recipe_owner_account_id, m.status, m.revision
-       FROM shared_meals m
-       JOIN shared_plans p ON p.id = m.plan_id
-      WHERE p.household_id = $1`,
+    skipClock
+      ? `SELECT m.id, m.plan_id, m.day_offset, m.recipe_slug, m.title, m.recipe_owner_account_id, m.status, m.revision,
+                m.cooked_at, m.replaced_at, m.skipped_at
+           FROM shared_meals m
+           JOIN shared_plans p ON p.id = m.plan_id
+          WHERE p.household_id = $1`
+      : `SELECT m.id, m.plan_id, m.day_offset, m.recipe_slug, m.title, m.recipe_owner_account_id, m.status, m.revision,
+                m.cooked_at, m.replaced_at, NULL::timestamptz AS skipped_at
+           FROM shared_meals m
+           JOIN shared_plans p ON p.id = m.plan_id
+          WHERE p.household_id = $1`,
     [householdId],
   )
   const reactions = await client.query<{
@@ -260,6 +280,9 @@ async function loadBoard(client: PoolClient, householdId: string): Promise<Board
       status: row.status,
       revision: row.revision,
       reactions: reactionsByMeal.get(row.id) ?? [],
+      cookedAt: row.cooked_at ? isoTimestamp(new Date(row.cooked_at)) : null,
+      replacedAt: row.replaced_at ? isoTimestamp(new Date(row.replaced_at)) : null,
+      skippedAt: row.skipped_at ? isoTimestamp(new Date(row.skipped_at)) : null,
     })
     mealsByPlan.set(row.plan_id, list)
   }
@@ -348,6 +371,7 @@ async function saveBoard(client: PoolClient, householdId: string, document: Boar
     [householdId],
   )
   await client.query('DELETE FROM shared_plans WHERE household_id = $1', [householdId])
+  const skipClock = await mealSkipReady(client)
   for (const plan of document.plans) {
     await client.query(
       `INSERT INTO shared_plans (id, household_id, week_start, status, is_finalized, revision, updated_at)
@@ -355,21 +379,46 @@ async function saveBoard(client: PoolClient, householdId: string, document: Boar
       [plan.id, householdId, plan.weekStart, plan.status, plan.isFinalized, plan.revision],
     )
     for (const meal of plan.meals) {
-      await client.query(
-        `INSERT INTO shared_meals (
-           id, plan_id, day_offset, recipe_slug, title, recipe_owner_account_id, status, revision, updated_at
-         ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, now())`,
-        [
-          meal.id,
-          plan.id,
-          meal.dayOffset,
-          meal.recipeSlug,
-          meal.title,
-          meal.recipeOwnerAccountId,
-          meal.status,
-          meal.revision,
-        ],
-      )
+      if (skipClock) {
+        await client.query(
+          `INSERT INTO shared_meals (
+             id, plan_id, day_offset, recipe_slug, title, recipe_owner_account_id, status, revision,
+             cooked_at, replaced_at, skipped_at, updated_at
+           ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, now())`,
+          [
+            meal.id,
+            plan.id,
+            meal.dayOffset,
+            meal.recipeSlug,
+            meal.title,
+            meal.recipeOwnerAccountId,
+            meal.status,
+            meal.revision,
+            meal.cookedAt,
+            meal.replacedAt,
+            meal.skippedAt,
+          ],
+        )
+      } else {
+        await client.query(
+          `INSERT INTO shared_meals (
+             id, plan_id, day_offset, recipe_slug, title, recipe_owner_account_id, status, revision,
+             cooked_at, replaced_at, updated_at
+           ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, now())`,
+          [
+            meal.id,
+            plan.id,
+            meal.dayOffset,
+            meal.recipeSlug,
+            meal.title,
+            meal.recipeOwnerAccountId,
+            meal.status === 'skipped' ? 'proposed' : meal.status,
+            meal.revision,
+            meal.cookedAt,
+            meal.replacedAt,
+          ],
+        )
+      }
       for (const reaction of meal.reactions) {
         await client.query(
           `INSERT INTO meal_reactions (id, shared_meal_id, account_id, reaction, revision, created_at)

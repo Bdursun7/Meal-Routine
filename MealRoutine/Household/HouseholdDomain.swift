@@ -51,6 +51,7 @@ enum SharedMealStatus: String, Codable, Sendable {
     case vetoed
     case replaced
     case cooked
+    case skipped
 
     var title: String {
         switch self {
@@ -59,6 +60,7 @@ enum SharedMealStatus: String, Codable, Sendable {
         case .vetoed: "Veto"
         case .replaced: "Değişti"
         case .cooked: "Pişti"
+        case .skipped: "Atlandı"
         }
     }
 }
@@ -92,6 +94,7 @@ enum HouseholdActivityKind: String, Codable, Sendable {
     case replacement
     case planFinalized
     case mealCooked
+    case mealSkipped
     case groceryChecked
 }
 
@@ -320,6 +323,7 @@ struct SharedMeal: Codable, Equatable, Sendable, Identifiable {
     var updatedAt: Date
     var cookedAt: Date?
     var replacedAt: Date?
+    var skippedAt: Date?
 }
 
 struct SharedMealPlan: Codable, Equatable, Sendable, Identifiable {
@@ -813,10 +817,12 @@ enum HouseholdPlanRules {
     static func mealStatus(
         cookedAt: Date?,
         replacedAt: Date?,
+        skippedAt: Date? = nil,
         reactions: [MealReaction],
         memberIds: [String]
     ) -> SharedMealStatus {
         if cookedAt != nil { return .cooked }
+        if skippedAt != nil { return .skipped }
         if HouseholdConflict.needsDecision(reactions) { return .vetoed }
         let answered = Set(reactions.map(\.userId))
         if !memberIds.isEmpty, memberIds.allSatisfy({ answered.contains($0) }) {
@@ -828,12 +834,12 @@ enum HouseholdPlanRules {
 
     static func planStatus(meals: [SharedMeal], isFinalized: Bool) -> SharedPlanStatus {
         if meals.isEmpty { return .draft }
-        if meals.allSatisfy({ $0.status == .cooked }) { return .completed }
+        if meals.allSatisfy({ $0.status == .cooked || $0.status == .skipped }) { return .completed }
         if meals.contains(where: { $0.status == .vetoed || HouseholdConflict.needsDecision($0.reactions) }) {
             return .needsDecisions
         }
         if meals.contains(where: { $0.status == .cooked }) { return .inProgress }
-        let settled = meals.allSatisfy { $0.status == .accepted || $0.status == .cooked }
+        let settled = meals.allSatisfy { $0.status == .accepted || $0.status == .cooked || $0.status == .skipped }
         if settled { return isFinalized ? .ready : .ready }
         return .draft
     }
@@ -843,6 +849,7 @@ enum HouseholdPlanRules {
             plan.meals[index].status = mealStatus(
                 cookedAt: plan.meals[index].cookedAt,
                 replacedAt: plan.meals[index].replacedAt,
+                skippedAt: plan.meals[index].skippedAt,
                 reactions: plan.meals[index].reactions,
                 memberIds: memberIds
             )
@@ -1225,26 +1232,33 @@ enum HouseholdReducer {
         actor: HouseholdUser,
         now: Date,
         planId: UUID = UUID(),
-        mealIds: [UUID] = []
+        mealIds: [UUID] = [],
+        planRevision: Int = 1,
+        planBaseRevision: Int = 0
     ) throws {
         guard let household = snapshot.household else { throw HouseholdError.notMember }
         guard snapshot.member(actor.id) != nil else { throw HouseholdError.notMember }
         let ids = mealIds.count == drafts.count ? mealIds : drafts.map { $0.preservedID ?? UUID() }
+        let previous = Dictionary(uniqueKeysWithValues: (snapshot.plan?.meals ?? []).map { ($0.id, $0) })
         let meals = drafts.enumerated().map { index, draft in
-            SharedMeal(
-                id: ids[index],
+            let id = ids[index]
+            let prior = previous[id]
+            let sameDish = prior?.recipeSlug == draft.recipeSlug && prior?.title == draft.title
+            return SharedMeal(
+                id: id,
                 planId: planId,
                 dayOffset: draft.dayOffset,
                 recipeSlug: draft.recipeSlug,
                 title: draft.title,
                 recipeOwnerUserId: draft.recipeOwnerUserId,
                 status: draft.cookedAt == nil ? .proposed : .cooked,
-                reactions: [],
-                revision: 1,
-                baseRevision: 0,
+                reactions: sameDish ? (prior?.reactions ?? []) : [],
+                revision: sameDish ? max(prior?.revision ?? 1, 1) : max((prior?.revision ?? 0) + 1, 1),
+                baseRevision: prior?.baseRevision ?? 0,
                 updatedAt: now,
                 cookedAt: draft.cookedAt,
-                replacedAt: nil
+                replacedAt: sameDish ? prior?.replacedAt : nil,
+                skippedAt: sameDish ? prior?.skippedAt : nil
             )
         }
         var plan = SharedMealPlan(
@@ -1254,8 +1268,8 @@ enum HouseholdReducer {
             status: .draft,
             isFinalized: false,
             meals: meals,
-            revision: 1,
-            baseRevision: 0,
+            revision: max(planRevision, 1),
+            baseRevision: planBaseRevision,
             updatedAt: now
         )
         HouseholdPlanRules.refresh(&plan, memberIds: snapshot.members.map(\.userId))
@@ -1398,6 +1412,33 @@ enum HouseholdReducer {
             upsertMemory(signal, in: &snapshot)
             append(&snapshot, kind: .mealCooked, actor: actor, title: meal.title, detail: "Pişti", now: now)
         }
+        refreshPlan(&snapshot)
+        touch(&snapshot, now: now)
+    }
+
+    static func markSkipped(
+        snapshot: inout HouseholdSnapshot,
+        mealId: UUID,
+        actor: HouseholdUser,
+        now: Date
+    ) throws {
+        guard snapshot.member(actor.id) != nil else { throw HouseholdError.notMember }
+        guard var plan = snapshot.plan, let index = plan.meals.firstIndex(where: { $0.id == mealId }) else {
+            throw HouseholdError.mealNotFound
+        }
+        if plan.meals[index].cookedAt != nil || plan.meals[index].skippedAt != nil { return }
+        plan.meals[index].skippedAt = now
+        plan.meals[index].revision += 1
+        plan.meals[index].updatedAt = now
+        plan.revision += 1
+        plan.updatedAt = now
+        let meal = plan.meals[index]
+        snapshot.plan = plan
+        var signal = snapshot.memory.first { $0.recipeSlug == meal.recipeSlug } ?? .empty(slug: meal.recipeSlug)
+        signal.skippedCount += 1
+        signal.revision += 1
+        upsertMemory(signal, in: &snapshot)
+        append(&snapshot, kind: .mealSkipped, actor: actor, title: meal.title, detail: "Atlandı", now: now)
         refreshPlan(&snapshot)
         touch(&snapshot, now: now)
     }
@@ -1894,7 +1935,7 @@ enum HouseholdNotificationPolicy {
         case .planFinalized:
             kind = .planFinalized
             body = "Bu haftanın planı hazır."
-        case .householdCreated, .memberJoined, .memberRemoved, .want, .okay, .mealCooked, .groceryChecked:
+        case .householdCreated, .memberJoined, .memberRemoved, .want, .okay, .mealCooked, .mealSkipped, .groceryChecked:
             kind = nil
             body = ""
         }
@@ -2415,5 +2456,444 @@ enum HouseholdPreferenceChoices {
 
     static func ingredientTitle(_ id: String, dictionary: IngredientDictionary = .shared) -> String {
         dictionary.entry(id)?.name ?? id
+    }
+}
+
+struct BoardReactionWire: Equatable, Sendable, Codable {
+    var id: UUID?
+    var accountId: String
+    var reaction: String
+    var revision: Int
+}
+
+struct BoardMealWire: Equatable, Sendable, Codable {
+    var id: UUID
+    var dayOffset: Int?
+    var recipeSlug: String?
+    var title: String?
+    var recipeOwnerAccountId: String?
+    var status: String?
+    var revision: Int
+    var reactions: [BoardReactionWire]
+    var cookedAt: String?
+    var replacedAt: String?
+    var skippedAt: String?
+
+    init(
+        id: UUID,
+        dayOffset: Int? = nil,
+        recipeSlug: String? = nil,
+        title: String? = nil,
+        recipeOwnerAccountId: String? = nil,
+        status: String? = nil,
+        revision: Int,
+        reactions: [BoardReactionWire] = [],
+        cookedAt: String? = nil,
+        replacedAt: String? = nil,
+        skippedAt: String? = nil
+    ) {
+        self.id = id
+        self.dayOffset = dayOffset
+        self.recipeSlug = recipeSlug
+        self.title = title
+        self.recipeOwnerAccountId = recipeOwnerAccountId
+        self.status = status
+        self.revision = revision
+        self.reactions = reactions
+        self.cookedAt = cookedAt
+        self.replacedAt = replacedAt
+        self.skippedAt = skippedAt
+    }
+}
+
+struct BoardPlanWire: Equatable, Sendable, Codable {
+    var id: UUID
+    var weekStart: String
+    var status: String
+    var isFinalized: Bool
+    var revision: Int
+    var meals: [BoardMealWire]
+}
+
+struct BoardActivityWire: Equatable, Sendable, Codable {
+    var id: UUID
+    var actorAccountId: String
+    var actorName: String
+    var kind: String
+    var mealTitle: String
+    var detail: String
+    var createdAt: String
+}
+
+struct PendingBoardEdit: Equatable, Sendable {
+    var entityType: String
+    var entityId: String
+    var baseRevision: Int?
+    var status: String
+
+    /// Still waiting to be sent. A rejected edit must not hide the server row.
+    var isOpen: Bool {
+        status == "pending" || status == "syncing"
+    }
+
+    var isRejected: Bool {
+        status == "requiresResolution"
+    }
+}
+
+enum HouseholdSyncClock {
+    /// The “updated” clock moves only after a pull or push the server accepted, and only when nothing is still queued.
+    static func shouldAdvanceLastSyncedAt(serverConfirmed: Bool, pendingOutboxCount: Int) -> Bool {
+        serverConfirmed && pendingOutboxCount == 0
+    }
+}
+
+enum HouseholdPreferencePrompt {
+    static func offersRebuild(changed: Bool, hasActiveSharedWeek: Bool) -> Bool {
+        changed && hasActiveSharedWeek
+    }
+}
+
+enum BoardClock {
+    static func parse(_ raw: String?) -> Date? {
+        guard let raw else { return nil }
+        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return nil }
+        let fractional = ISO8601DateFormatter()
+        fractional.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        if let date = fractional.date(from: trimmed) { return date }
+        let plain = ISO8601DateFormatter()
+        plain.formatOptions = [.withInternetDateTime]
+        if let date = plain.date(from: trimmed) { return date }
+        return civilDate(trimmed)
+    }
+
+    static func civilDate(_ raw: String) -> Date? {
+        let parts = raw.split(separator: "-")
+        guard parts.count == 3, let year = Int(parts[0]), let month = Int(parts[1]), let day = Int(parts[2]) else {
+            return nil
+        }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .current
+        return calendar.date(from: DateComponents(year: year, month: month, day: day))
+    }
+
+    static func civilString(_ date: Date) -> String {
+        let parts = Calendar(identifier: .gregorian).dateComponents([.year, .month, .day], from: date)
+        return String(format: "%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 1, parts.day ?? 1)
+    }
+}
+
+/// Copies a household board onto one member's snapshot.
+/// A queued edit stays until the server revision moves past the revision that edit was based on.
+enum HouseholdBoardMerge {
+    static let activitySkew: TimeInterval = 12 * 60 * 60
+
+    static func apply(
+        plans: [BoardPlanWire],
+        activity: [BoardActivityWire],
+        to snapshot: inout HouseholdSnapshot,
+        pending: [PendingBoardEdit] = [],
+        now: Date = Date()
+    ) {
+        applyPlans(plans, to: &snapshot, pending: pending, now: now)
+        let householdId = snapshot.household?.id ?? snapshot.plan?.householdId ?? UUID()
+        let remote = activity.compactMap { row in activityRow(row, householdId: householdId) }
+        snapshot.activities = mergeActivity(local: snapshot.activities, remote: remote)
+    }
+
+    /// Records the revision the server just accepted. A newer local rebuild keeps its meals.
+    static func acknowledge(_ remote: BoardPlanWire, to snapshot: inout HouseholdSnapshot, now: Date = Date()) {
+        let localRevision = snapshot.plan?.revision ?? -1
+        if snapshot.plan == nil || remote.revision > localRevision {
+            apply(plans: [remote], activity: [], to: &snapshot, pending: [], now: now)
+        }
+        guard var plan = snapshot.plan else { return }
+        if plan.id != remote.id, BoardClock.civilString(plan.weekStart) == remote.weekStart {
+            plan.id = remote.id
+        }
+        plan.baseRevision = remote.revision
+        if plan.revision < remote.revision {
+            plan.revision = remote.revision
+        }
+        for index in plan.meals.indices {
+            guard let wire = remote.meals.first(where: { $0.id == plan.meals[index].id }) else { continue }
+            plan.meals[index].baseRevision = max(plan.meals[index].baseRevision, wire.revision)
+            if plan.meals[index].revision <= wire.revision,
+               let updated = mergedMeal(local: plan.meals[index], remote: wire, planId: plan.id, now: now) {
+                plan.meals[index] = updated
+            }
+        }
+        HouseholdPlanRules.refresh(&plan, memberIds: snapshot.members.map(\.userId))
+        snapshot.plan = plan
+    }
+
+    static func apply(
+        meal: BoardMealWire,
+        to snapshot: inout HouseholdSnapshot,
+        pending: [PendingBoardEdit] = [],
+        now: Date = Date()
+    ) {
+        guard var plan = snapshot.plan, let index = plan.meals.firstIndex(where: { $0.id == meal.id }) else { return }
+        let local = plan.meals[index]
+        guard remoteMealWins(local: local, remoteRevision: meal.revision, pending: pending),
+              let updated = mergedMeal(local: local, remote: meal, planId: plan.id, now: now) else { return }
+        plan.meals[index] = updated
+        if meal.revision > plan.revision { plan.revision = meal.revision }
+        HouseholdPlanRules.refresh(&plan, memberIds: snapshot.members.map(\.userId))
+        snapshot.plan = plan
+    }
+
+    static func mergeActivity(local: [HouseholdActivity], remote: [HouseholdActivity]) -> [HouseholdActivity] {
+        let remoteIDs = Set(remote.map(\.id))
+        let keptLocal = local.filter { row in
+            if remoteIDs.contains(row.id) { return false }
+            return !remote.contains { counterpart(row, $0) }
+        }
+        return (remote + keptLocal)
+            .sorted { $0.createdAt > $1.createdAt }
+            .prefix(HouseholdLimits.activityCap)
+            .map { $0 }
+    }
+
+    private static func applyPlans(
+        _ plans: [BoardPlanWire],
+        to snapshot: inout HouseholdSnapshot,
+        pending: [PendingBoardEdit],
+        now: Date
+    ) {
+        let openPlan = pending.contains { $0.isOpen && $0.entityType == "plan" }
+        let rejectedPlan = pending.contains { $0.isRejected && $0.entityType == "plan" }
+        guard let chosen = choosePlan(plans, current: snapshot.plan) else {
+            guard !openPlan else { return }
+            guard let local = snapshot.plan else { return }
+            let neverSynced = local.baseRevision == 0 && local.revision != local.baseRevision
+            if neverSynced { return }
+            if local.baseRevision == local.revision {
+                snapshot.plan = nil
+            }
+            return
+        }
+        guard let weekStart = BoardClock.civilDate(chosen.weekStart) ?? snapshot.plan?.weekStart else { return }
+        let localPlan = snapshot.plan
+        let remoteIsNewer = localPlan.map { chosen.revision > $0.revision } ?? true
+        let serverWonPlan = rejectedPlan && !openPlan
+        if let localPlan, !remoteIsNewer, !serverWonPlan, openPlan || localPlan.revision != localPlan.baseRevision {
+            mergeMealsInPlace(chosen, into: &snapshot, pending: pending, now: now)
+            return
+        }
+        var meals: [SharedMeal] = []
+        var seen = Set<UUID>()
+        for wire in chosen.meals {
+            seen.insert(wire.id)
+            if let local = localPlan?.meals.first(where: { $0.id == wire.id }) {
+                let takeRemote = serverWonPlan || remoteMealWins(local: local, remoteRevision: wire.revision, pending: pending)
+                if takeRemote, let updated = mergedMeal(local: local, remote: wire, planId: chosen.id, now: now) {
+                    meals.append(updated)
+                } else {
+                    meals.append(local)
+                }
+            } else if let created = makeMeal(wire, planId: chosen.id, now: now) {
+                meals.append(created)
+            }
+        }
+        if let localPlan {
+            for local in localPlan.meals where !seen.contains(local.id) && !openEdits(pending, mealID: local.id).isEmpty {
+                meals.append(local)
+            }
+        }
+        let householdId = snapshot.household?.id ?? localPlan?.householdId ?? chosen.id
+        var plan = SharedMealPlan(
+            id: chosen.id,
+            householdId: householdId,
+            weekStart: weekStart,
+            status: SharedPlanStatus(rawValue: chosen.status) ?? localPlan?.status ?? .draft,
+            isFinalized: chosen.isFinalized,
+            meals: meals.sorted { $0.dayOffset < $1.dayOffset },
+            revision: chosen.revision,
+            baseRevision: chosen.revision,
+            updatedAt: localPlan?.updatedAt ?? now
+        )
+        let keptPendingMeal = plan.meals.contains { meal in
+            !openEdits(pending, mealID: meal.id).isEmpty && meal.revision != meal.baseRevision
+        }
+        if keptPendingMeal {
+            plan.revision = max(localPlan?.revision ?? chosen.revision, chosen.revision + 1)
+            plan.baseRevision = chosen.revision
+        }
+        HouseholdPlanRules.refresh(&plan, memberIds: snapshot.members.map(\.userId))
+        snapshot.plan = plan
+    }
+
+    private static func mergeMealsInPlace(
+        _ chosen: BoardPlanWire,
+        into snapshot: inout HouseholdSnapshot,
+        pending: [PendingBoardEdit],
+        now: Date
+    ) {
+        guard var plan = snapshot.plan else { return }
+        for wire in chosen.meals {
+            guard let index = plan.meals.firstIndex(where: { $0.id == wire.id }) else { continue }
+            let local = plan.meals[index]
+            guard remoteMealWins(local: local, remoteRevision: wire.revision, pending: pending),
+                  let updated = mergedMeal(local: local, remote: wire, planId: plan.id, now: now) else { continue }
+            plan.meals[index] = updated
+        }
+        HouseholdPlanRules.refresh(&plan, memberIds: snapshot.members.map(\.userId))
+        snapshot.plan = plan
+    }
+
+    private static func choosePlan(_ plans: [BoardPlanWire], current: SharedMealPlan?) -> BoardPlanWire? {
+        if let current, let match = plans.first(where: { $0.id == current.id }) { return match }
+        if let current {
+            let day = BoardClock.civilString(current.weekStart)
+            let sameWeek = plans.filter { $0.weekStart == day }
+            if let best = sameWeek.max(by: { $0.revision < $1.revision }) { return best }
+        }
+        return plans.max { lhs, rhs in
+            if lhs.weekStart == rhs.weekStart { return lhs.revision < rhs.revision }
+            return lhs.weekStart < rhs.weekStart
+        }
+    }
+
+    private static func remoteMealWins(local: SharedMeal, remoteRevision: Int, pending: [PendingBoardEdit]) -> Bool {
+        let edits = openEdits(pending, mealID: local.id)
+        let rejected = pending.contains { edit in
+            edit.isRejected
+                && (edit.entityType == "meal" || edit.entityType == "reaction")
+                && edit.entityId.lowercased() == local.id.uuidString.lowercased()
+        }
+        if edits.isEmpty {
+            if rejected { return true }
+            return remoteRevision >= local.revision
+        }
+        let base = edits.compactMap(\.baseRevision).max() ?? local.baseRevision
+        return remoteRevision > base && remoteRevision >= local.revision
+    }
+
+    private static func openEdits(_ pending: [PendingBoardEdit], mealID: UUID) -> [PendingBoardEdit] {
+        let key = mealID.uuidString.lowercased()
+        return pending.filter { edit in
+            guard edit.isOpen else { return false }
+            guard edit.entityType == "meal" || edit.entityType == "reaction" else { return false }
+            return edit.entityId.lowercased() == key
+        }
+    }
+
+    private static func mergedMeal(local: SharedMeal, remote: BoardMealWire, planId: UUID, now: Date) -> SharedMeal? {
+        var meal = local
+        meal.planId = planId
+        if let day = remote.dayOffset { meal.dayOffset = day }
+        if let slug = cleaned(remote.recipeSlug) { meal.recipeSlug = slug }
+        if let title = cleaned(remote.title) { meal.title = title }
+        if let owner = cleaned(remote.recipeOwnerAccountId) { meal.recipeOwnerUserId = owner }
+        if let status = remote.status {
+            apply(status: status, remote: remote, to: &meal, now: now)
+        } else {
+            if let cooked = BoardClock.parse(remote.cookedAt) { meal.cookedAt = cooked }
+            if let replaced = BoardClock.parse(remote.replacedAt) { meal.replacedAt = replaced }
+            if let skipped = BoardClock.parse(remote.skippedAt) { meal.skippedAt = skipped }
+        }
+        meal.reactions = remote.reactions.compactMap { reaction in
+            guard let kind = MealReactionKind(rawValue: reaction.reaction) else { return nil }
+            return MealReaction(
+                id: reaction.id ?? UUID(),
+                sharedMealId: meal.id,
+                userId: reaction.accountId,
+                reaction: kind,
+                createdAt: local.reactions.first { $0.userId == reaction.accountId }?.createdAt ?? now,
+                revision: reaction.revision
+            )
+        }
+        meal.revision = remote.revision
+        meal.baseRevision = remote.revision
+        meal.updatedAt = now
+        return meal
+    }
+
+    private static func makeMeal(_ remote: BoardMealWire, planId: UUID, now: Date) -> SharedMeal? {
+        guard let slug = cleaned(remote.recipeSlug) else { return nil }
+        let title = cleaned(remote.title) ?? slug
+        var meal = SharedMeal(
+            id: remote.id,
+            planId: planId,
+            dayOffset: remote.dayOffset ?? 0,
+            recipeSlug: slug,
+            title: title,
+            recipeOwnerUserId: cleaned(remote.recipeOwnerAccountId),
+            status: SharedMealStatus(rawValue: remote.status ?? "") ?? .proposed,
+            reactions: [],
+            revision: remote.revision,
+            baseRevision: remote.revision,
+            updatedAt: now,
+            cookedAt: nil,
+            replacedAt: nil,
+            skippedAt: nil
+        )
+        if let status = remote.status {
+            apply(status: status, remote: remote, to: &meal, now: now)
+        }
+        meal.reactions = remote.reactions.compactMap { reaction in
+            guard let kind = MealReactionKind(rawValue: reaction.reaction) else { return nil }
+            return MealReaction(
+                id: reaction.id ?? UUID(),
+                sharedMealId: meal.id,
+                userId: reaction.accountId,
+                reaction: kind,
+                createdAt: now,
+                revision: reaction.revision
+            )
+        }
+        return meal
+    }
+
+    private static func apply(status: String, remote: BoardMealWire, to meal: inout SharedMeal, now: Date) {
+        switch status {
+        case "cooked":
+            meal.cookedAt = BoardClock.parse(remote.cookedAt) ?? meal.cookedAt ?? now
+            meal.skippedAt = nil
+        case "skipped":
+            meal.skippedAt = BoardClock.parse(remote.skippedAt) ?? meal.skippedAt ?? now
+            meal.cookedAt = nil
+        case "replaced":
+            meal.replacedAt = BoardClock.parse(remote.replacedAt) ?? now
+            meal.cookedAt = nil
+            meal.skippedAt = nil
+        case "proposed", "accepted", "vetoed":
+            meal.cookedAt = nil
+            meal.skippedAt = nil
+        default:
+            break
+        }
+        if let parsed = SharedMealStatus(rawValue: status) {
+            meal.status = parsed
+        }
+    }
+
+    private static func activityRow(_ wire: BoardActivityWire, householdId: UUID) -> HouseholdActivity? {
+        guard let kind = HouseholdActivityKind(rawValue: wire.kind) else { return nil }
+        return HouseholdActivity(
+            id: wire.id,
+            householdId: householdId,
+            actorId: wire.actorAccountId,
+            actorName: wire.actorName,
+            kind: kind,
+            mealTitle: wire.mealTitle,
+            detail: wire.detail,
+            createdAt: BoardClock.parse(wire.createdAt) ?? .distantPast
+        )
+    }
+
+    private static func counterpart(_ local: HouseholdActivity, _ remote: HouseholdActivity) -> Bool {
+        guard local.actorId == remote.actorId, local.kind == remote.kind else { return false }
+        if local.mealTitle == remote.mealTitle && local.detail == remote.detail { return true }
+        let skew = abs(local.createdAt.timeIntervalSince(remote.createdAt))
+        return local.mealTitle == remote.mealTitle && skew <= activitySkew
+    }
+
+    private static func cleaned(_ raw: String?) -> String? {
+        guard let raw else { return nil }
+        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? nil : trimmed
     }
 }

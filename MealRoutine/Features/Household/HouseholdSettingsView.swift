@@ -20,6 +20,8 @@ struct HouseholdSettingsView: View {
     @State private var nameSaveNotice: InlineSaveNotice?
     @State private var preferenceSaveNotice: InlineSaveNotice?
     @State private var showsPreferenceSaveError = false
+    @State private var showsPreferenceRebuildPrompt = false
+    @State private var preferenceRebuildChoiceMade = false
     @State private var showsAllActivities = false
     @State private var planPulse = 0
 
@@ -103,6 +105,29 @@ struct HouseholdSettingsView: View {
         } message: {
             if case .failure(let message) = preferenceSaveNotice {
                 Text(message)
+            }
+        }
+        .alert(
+            "Tercihler kaydedildi. Bu haftanın ortak planını yeni tercihlere göre yeniden kuralım mı?",
+            isPresented: Binding(
+                get: { showsPreferenceRebuildPrompt },
+                set: { presented in
+                    let wasPresented = showsPreferenceRebuildPrompt
+                    showsPreferenceRebuildPrompt = presented
+                    if wasPresented, !presented, !preferenceRebuildChoiceMade {
+                        preferenceSaveNotice = .success("Ev tercihleri kaydedildi. Bu haftanın planı duruyor. Yeni tercihler sonraki haftada uygulanır.")
+                    }
+                    if !presented { preferenceRebuildChoiceMade = false }
+                }
+            )
+        ) {
+            Button("Yeniden kur") {
+                preferenceRebuildChoiceMade = true
+                rebuildSharedWeekFromPreferences()
+            }
+            Button("Sonraki haftada uygula") {
+                preferenceRebuildChoiceMade = true
+                preferenceSaveNotice = .success("Ev tercihleri kaydedildi. Bu haftanın planı duruyor. Yeni tercihler sonraki haftada uygulanır.")
             }
         }
     }
@@ -652,6 +677,8 @@ struct HouseholdSettingsView: View {
     }
 
     private func saveHouseholdPreferences() {
+        let changed = householdPreferenceDraftChanged
+        let hasActiveWeek = hasActiveSharedWeek
         let succeeded = session.updatePreference(
             cookingDays: cookingDays.sorted(),
             maxWeekdayMinutes: maxMinutes,
@@ -661,8 +688,13 @@ struct HouseholdSettingsView: View {
             in: modelContext
         )
         if succeeded {
-            preferenceSaveNotice = .success("Ev tercihleri kaydedildi.")
             showsPreferenceSaveError = false
+            if HouseholdPreferencePrompt.offersRebuild(changed: changed, hasActiveSharedWeek: hasActiveWeek) {
+                preferenceSaveNotice = nil
+                showsPreferenceRebuildPrompt = true
+            } else {
+                preferenceSaveNotice = .success("Ev tercihleri kaydedildi.")
+            }
         } else {
             let message = session.statusMessage?.isEmpty == false
                 ? (session.statusMessage ?? "Kaydedilemedi.")
@@ -670,6 +702,34 @@ struct HouseholdSettingsView: View {
             preferenceSaveNotice = .failure(message)
             showsPreferenceSaveError = true
         }
+    }
+
+    private func rebuildSharedWeekFromPreferences() {
+        let before = session.snapshot.plan?.updatedAt
+        session.generateSharedWeek(in: modelContext)
+        if session.snapshot.plan?.updatedAt != before {
+            planPulse += 1
+            preferenceSaveNotice = .success("Ortak plan yeni tercihlerle yeniden kuruldu.")
+        } else if let message = session.statusMessage, !message.isEmpty {
+            preferenceSaveNotice = .failure(message)
+        }
+    }
+
+    private var hasActiveSharedWeek: Bool {
+        guard let plan = session.snapshot.plan else { return false }
+        return WeekCalendar.isSameDay(plan.weekStart, WeekCalendar.weekStart(containing: .now))
+    }
+
+    private var householdPreferenceDraftChanged: Bool {
+        let saved = session.snapshot.preference
+        let categories = HouseholdPreferenceChoices.categories(from: selectedCategories.sorted())
+        let proteins = HouseholdPreferenceChoices.proteins(from: selectedProteins.sorted())
+        let avoided = HouseholdPreferenceChoices.avoidedIds(from: avoidedIds.sorted())
+        return cookingDays.sorted() != (saved?.cookingDays ?? [])
+            || maxMinutes != (saved?.maxWeekdayMinutes ?? 60)
+            || categories != (saved?.preferredCategories ?? [])
+            || proteins != (saved?.preferredProteins ?? [])
+            || avoided != (saved?.avoidedIngredients ?? [])
     }
 
     private func loadPreference() {

@@ -193,6 +193,43 @@ final class SyncEngineTests: XCTestCase {
         XCTAssertEqual(again.household?.name, "Ev")
     }
 
+    func testBoardPageKeepsPlansActivityAndAReplacement() throws {
+        let planId = UUID(uuidString: "AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA")!
+        let mealId = UUID(uuidString: "BBBBBBBB-BBBB-4BBB-8BBB-BBBBBBBBBBBB")!
+        let activityId = UUID(uuidString: "CCCCCCCC-CCCC-4CCC-8CCC-CCCCCCCCCCCC")!
+        let raw = """
+        {"cursor":4,"grocery":[],"preference":{"cookingDays":[0],"maxWeekdayMinutes":45,"preferredCategories":[],"preferredProteins":[],"avoidedIngredients":[],"revision":2},"plans":[{"id":"\(planId.uuidString)","weekStart":"2030-06-02","status":"draft","isFinalized":false,"revision":2,"meals":[{"id":"\(mealId.uuidString)","dayOffset":0,"recipeSlug":"kofte","title":"Köfte","status":"replaced","revision":3,"cookedAt":null,"replacedAt":"2030-06-02T18:00:00Z","skippedAt":null,"reactions":[{"accountId":"bea","reaction":"want","revision":1}]}]}],"activity":[{"id":"\(activityId.uuidString)","actorAccountId":"ada","actorName":"Ada","kind":"replacement","mealTitle":"Köfte","detail":"Çorba yerine Köfte geldi","createdAt":"2030-06-02T18:00:00Z"}]}
+        """
+        let page = try JSONDecoder().decode(BoardPage.self, from: Data(raw.utf8))
+        XCTAssertEqual(page.plans.first?.meals.first?.recipeSlug, "kofte")
+        XCTAssertEqual(page.plans.first?.meals.first?.title, "Köfte")
+        XCTAssertEqual(page.plans.first?.meals.first?.status, "replaced")
+        XCTAssertEqual(page.activity.first?.detail, "Çorba yerine Köfte geldi")
+        XCTAssertEqual(page.cursor, 4)
+
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let owner = HouseholdUser(id: "ada", displayName: "Ada", createdAt: now)
+        var snapshot = try HouseholdReducer.createHousehold(user: owner, name: "Ev", now: now)
+        try HouseholdReducer.installPlan(
+            snapshot: &snapshot,
+            drafts: [HouseholdMealDraft(dayOffset: 0, recipeSlug: "corba", title: "Çorba", recipeOwnerUserId: nil)],
+            weekStart: now,
+            actor: owner,
+            now: now,
+            mealIds: [mealId]
+        )
+        let remote = try XCTUnwrap(page.plans.first?.meals.first)
+        HouseholdBoardMerge.apply(meal: remote, to: &snapshot, now: now)
+        XCTAssertEqual(snapshot.plan?.meals.first?.recipeSlug, "kofte")
+        XCTAssertEqual(snapshot.plan?.meals.first?.title, "Köfte")
+        let pending = PendingBoardEdit(entityType: "meal", entityId: mealId.uuidString, baseRevision: snapshot.plan?.meals.first?.revision, status: "pending")
+        snapshot.plan?.meals[0].title = "Taslak"
+        snapshot.plan?.meals[0].recipeSlug = "taslak"
+        snapshot.plan?.meals[0].revision += 1
+        HouseholdBoardMerge.apply(meal: remote, to: &snapshot, pending: [pending], now: now)
+        XCTAssertEqual(snapshot.plan?.meals.first?.title, "Taslak")
+    }
+
     func testReactionRevisionDefaultsToZeroAndAdvancesOnTheServer() async throws {
         let reactionId = UUID()
         let mealId = UUID()

@@ -131,7 +131,7 @@ const mutationBody = z.object({
   entityId: z.string().min(1).max(80).transform((value) => (
     z.string().uuid().safeParse(value).success ? value.toLowerCase() : value
   )),
-  operationType: z.enum(['add', 'check', 'replace', 'set', 'upsert', 'update', 'cook', 'remove']),
+  operationType: z.enum(['add', 'check', 'replace', 'set', 'upsert', 'update', 'cook', 'skip', 'remove']),
   baseRevision: z.number().int().nonnegative(),
   payload: z.record(z.string().max(80), z.unknown()).refine((value) => JSON.stringify(value).length <= 16_000),
 })
