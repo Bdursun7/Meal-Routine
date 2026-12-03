@@ -479,7 +479,12 @@ final class HouseholdSession {
         persist(in: context)
     }
 
-    func generateSharedWeek(in context: ModelContext, now: Date = .now) {
+    func generateSharedWeek(
+        in context: ModelContext,
+        wizard: WeekWizardOptions? = nil,
+        draft: WeekDraft? = nil,
+        now: Date = .now
+    ) {
         guard let account else {
             statusMessage = signedInRequired
             return
@@ -518,14 +523,20 @@ final class HouseholdSession {
             let locked = sameWeek ? (snapshot.plan?.meals.filter { $0.cookedAt != nil } ?? []) : []
             var vetoes = Set((snapshot.plan?.meals ?? []).filter { HouseholdConflict.needsDecision($0.reactions) }.map(\.recipeSlug))
             vetoes.formUnion(locked.map(\.recipeSlug))
-            let evenings = min(max(prefs?.eveningsPerWeek ?? 5, 1), MealRecommender.eveningCap)
+            let storedEvenings = min(max(prefs?.eveningsPerWeek ?? 5, 1), MealRecommender.eveningCap)
+            let evenings = min(max(wizard?.evenings ?? storedEvenings, 1), MealRecommender.eveningCap)
             let offsets = preference?.cookingDays ?? []
-            let requestedOffsets = offsets.isEmpty ? Array(0..<evenings) : offsets
+            let requestedOffsets = wizard == nil
+                ? (offsets.isEmpty ? Array(0..<evenings) : offsets)
+                : WeekWizardRanking.dayOffsets(evenings: evenings, cookingDays: offsets)
             let lockedOffsets = Set(locked.map(\.dayOffset))
             let openOffsets = requestedOffsets.filter { !lockedOffsets.contains($0) }
             let allowsHard = (prefs?.difficultyPreference ?? .mostlyEasy) == .openToHard
+            let pantry = wizard?.prioritizePantry == true ? sharedPantryStock(in: context) : []
             let slugs: [String]
-            if openOffsets.isEmpty {
+            if let draft {
+                slugs = draft.slots.filter { !$0.isLocked }.sorted { $0.dayOffset < $1.dayOffset }.map(\.slug)
+            } else if openOffsets.isEmpty {
                 slugs = []
             } else {
                 slugs = HouseholdPlanner.slugs(
@@ -544,7 +555,10 @@ final class HouseholdSession {
                     householdAvoided: avoided,
                     preferredCategories: Set((preference?.preferredCategories ?? []).map { $0.lowercased() }),
                     preferredProteins: Set(preference?.preferredProteins ?? []),
-                    allowsHard: allowsHard
+                    allowsHard: allowsHard,
+                    wizard: wizard,
+                    pantryStock: pantry,
+                    now: now
                 )
             }
             if slugs.isEmpty, locked.isEmpty {
@@ -553,9 +567,12 @@ final class HouseholdSession {
             }
             let names = Dictionary(recipes.map { ($0.slug, $0.displayName) }, uniquingKeysWith: { first, _ in first })
             let owners = Dictionary(snapshot.recipeProjections.map { ($0.slug, $0.ownerUserId) }, uniquingKeysWith: { first, _ in first })
-            var placeOffsets = requestedOffsets
+            var placeOffsets = draft?.slots.map(\.dayOffset) ?? requestedOffsets
             for meal in locked where !placeOffsets.contains(meal.dayOffset) {
                 placeOffsets.append(meal.dayOffset)
+            }
+            if draft != nil {
+                placeOffsets.sort()
             }
             var slugIndex = 0
             var drafts: [HouseholdMealDraft] = []
@@ -629,6 +646,183 @@ final class HouseholdSession {
         } catch {
             statusMessage = error.localizedDescription
         }
+    }
+
+    /// Ranks a shared week without publishing it or writing the local plan.
+    func previewSharedWeek(wizard: WeekWizardOptions, in context: ModelContext, now: Date = .now) -> WeekDraft? {
+        guard account != nil else {
+            statusMessage = signedInRequired
+            return nil
+        }
+        guard snapshot.hasHousehold else { return nil }
+        do {
+            guard let bundle = try sharedPlanningBundle(in: context, wizard: wizard, now: now) else { return nil }
+            let slots = sharedSlots(bundle: bundle, wizard: wizard, now: now)
+            let explanation: String
+            if slots.isEmpty {
+                explanation = PlanExplanationBuilder.emptyPool
+            } else if slots.filter({ !$0.isLocked }).count < bundle.openOffsets.count {
+                explanation = PlanExplanationBuilder.shortPool(filled: slots.count, requested: bundle.requestedOffsets.count)
+            } else {
+                explanation = ""
+            }
+            return WeekDraft(slots: slots, explanation: explanation)
+        } catch {
+            statusMessage = error.localizedDescription
+            return nil
+        }
+    }
+
+    /// Next shared recipe for one open evening. Other preview slugs stay blocked.
+    func swappedSharedPreview(
+        _ draft: WeekDraft,
+        dayOffset: Int,
+        wizard: WeekWizardOptions,
+        in context: ModelContext,
+        now: Date = .now
+    ) -> WeekDraft {
+        guard draft.slots.contains(where: { $0.dayOffset == dayOffset && !$0.isLocked }) else { return draft }
+        do {
+            guard let bundle = try sharedPlanningBundle(in: context, wizard: wizard, now: now) else { return draft }
+            var blocked = Set(draft.slots.map(\.slug))
+            blocked.formUnion(bundle.vetoes)
+            let slugs = HouseholdPlanner.slugs(
+                candidates: bundle.candidates,
+                evenings: 1,
+                dayOffsets: [dayOffset],
+                maxCookMinutes: bundle.maxCookMinutes,
+                weekdayCap: bundle.weekdayCap,
+                tastes: bundle.tastes,
+                memory: bundle.memory,
+                vetoSlugs: blocked,
+                householdAvoided: bundle.avoided,
+                preferredCategories: bundle.preferredCategories,
+                preferredProteins: bundle.preferredProteins,
+                allowsHard: bundle.allowsHard,
+                wizard: wizard,
+                pantryStock: wizard.prioritizePantry ? bundle.pantry : [],
+                now: now
+            )
+            guard let slug = slugs.first else { return draft }
+            var copy = draft
+            copy.slots = WeekWizardDraft.replacing(slots: draft.slots, dayOffset: dayOffset, with: slug)
+            return copy
+        } catch {
+            statusMessage = error.localizedDescription
+            return draft
+        }
+    }
+
+    private struct SharedPlanningBundle {
+        var candidates: [PickerCandidate]
+        var tastes: [MemberTaste]
+        var memory: [HouseholdMemorySignal]
+        var vetoes: Set<String>
+        var avoided: Set<String>
+        var preferredCategories: Set<String>
+        var preferredProteins: Set<String>
+        var allowsHard: Bool
+        var maxCookMinutes: Int
+        var weekdayCap: Int?
+        var requestedOffsets: [Int]
+        var openOffsets: [Int]
+        var locked: [SharedMeal]
+        var pantry: [PantryPlanningStock]
+    }
+
+    private func sharedPlanningBundle(
+        in context: ModelContext,
+        wizard: WeekWizardOptions,
+        now: Date
+    ) throws -> SharedPlanningBundle? {
+        guard let account else { return nil }
+        let recipes = try context.fetch(FetchDescriptor<Recipe>())
+        let feedback = try context.fetch(FetchDescriptor<RecipeFeedback>())
+        let prefs = try UserPrefsStore.existing(in: context)
+        let ratings = FeedbackIndex.latestRatings(in: feedback)
+        let memories = (try? MealMemoryService.snapshots(in: context)) ?? [:]
+        let disliked = Set(prefs?.dislikedIngredientIds ?? [])
+        let selfTaste = MemberTaste(
+            userId: account.id,
+            displayName: HouseholdReducer.displayName(account),
+            memories: memories,
+            dislikedIngredientIds: disliked
+        )
+        var tastes = [selfTaste]
+        tastes.append(contentsOf: snapshot.tasteProjections.filter { $0.userId != account.id }.map(MemberTasteProjectionBuilder.taste(from:)))
+        let preference = snapshot.preference
+        let avoided = Set((preference?.avoidedIngredients ?? []).map { $0.lowercased() })
+        let weekStart = WeekCalendar.weekStart(containing: now)
+        let sameWeek = snapshot.plan.map { WeekCalendar.isSameDay($0.weekStart, weekStart) } ?? false
+        let locked = sameWeek ? (snapshot.plan?.meals.filter { $0.cookedAt != nil } ?? []) : []
+        var vetoes = Set((snapshot.plan?.meals ?? []).filter { HouseholdConflict.needsDecision($0.reactions) }.map(\.recipeSlug))
+        vetoes.formUnion(locked.map(\.recipeSlug))
+        let evenings = wizard.clampedEvenings
+        let requestedOffsets = WeekWizardRanking.dayOffsets(evenings: evenings, cookingDays: preference?.cookingDays ?? [])
+        let lockedOffsets = Set(locked.map(\.dayOffset))
+        return SharedPlanningBundle(
+            candidates: HouseholdPlanBridge.candidates(
+                recipes: recipes,
+                ratings: ratings,
+                projections: snapshot.recipeProjections
+            ),
+            tastes: tastes,
+            memory: snapshot.memory,
+            vetoes: vetoes,
+            avoided: avoided,
+            preferredCategories: Set((preference?.preferredCategories ?? []).map { $0.lowercased() }),
+            preferredProteins: Set(preference?.preferredProteins ?? []),
+            allowsHard: (prefs?.difficultyPreference ?? .mostlyEasy) == .openToHard,
+            maxCookMinutes: prefs?.maxCookMinutes ?? 60,
+            weekdayCap: preference?.maxWeekdayMinutes,
+            requestedOffsets: requestedOffsets,
+            openOffsets: requestedOffsets.filter { !lockedOffsets.contains($0) },
+            locked: locked,
+            pantry: sharedPantryStock(in: context)
+        )
+    }
+
+    private func sharedSlots(bundle: SharedPlanningBundle, wizard: WeekWizardOptions, now: Date) -> [WeekDraftSlot] {
+        let slugs = bundle.openOffsets.isEmpty
+            ? []
+            : HouseholdPlanner.slugs(
+                candidates: bundle.candidates,
+                evenings: wizard.clampedEvenings,
+                dayOffsets: bundle.openOffsets,
+                maxCookMinutes: bundle.maxCookMinutes,
+                weekdayCap: bundle.weekdayCap,
+                tastes: bundle.tastes,
+                memory: bundle.memory,
+                vetoSlugs: bundle.vetoes,
+                householdAvoided: bundle.avoided,
+                preferredCategories: bundle.preferredCategories,
+                preferredProteins: bundle.preferredProteins,
+                allowsHard: bundle.allowsHard,
+                wizard: wizard,
+                pantryStock: wizard.prioritizePantry ? bundle.pantry : [],
+                now: now
+            )
+        var placeOffsets = bundle.requestedOffsets
+        for meal in bundle.locked where !placeOffsets.contains(meal.dayOffset) {
+            placeOffsets.append(meal.dayOffset)
+        }
+        var slugIndex = 0
+        var slots: [WeekDraftSlot] = []
+        for offset in placeOffsets.sorted() {
+            if let kept = bundle.locked.first(where: { $0.dayOffset == offset }) {
+                slots.append(WeekDraftSlot(dayOffset: offset, slug: kept.recipeSlug, isLocked: true))
+            } else if slugIndex < slugs.count {
+                slots.append(WeekDraftSlot(dayOffset: offset, slug: slugs[slugIndex], isLocked: false))
+                slugIndex += 1
+            }
+        }
+        return slots
+    }
+
+    private func sharedPantryStock(in context: ModelContext) -> [PantryPlanningStock] {
+        let householdID = snapshot.household?.id
+        let items = (try? context.fetch(FetchDescriptor<PantryItem>())) ?? []
+        return items.filter { $0.householdID == householdID && $0.quantity > 0 }.map(\.planningStock)
     }
 
     func setReaction(_ reaction: MealReactionKind, mealID: UUID, in context: ModelContext) {

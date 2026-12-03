@@ -61,6 +61,31 @@ enum PantryPlanningSignal {
         return min(24, matches * 8)
     }
 
+    /// Stronger pantry weight for the week wizard. A soon-to-expire match outranks a
+    /// plain stock match, which still outranks a recipe that uses nothing on hand.
+    /// Passed use-by stock stays at zero, same as `score`.
+    static func prioritizedScore(
+        candidate: PickerCandidate,
+        stock: [PantryPlanningStock],
+        now: Date = .now,
+        calendar: Calendar = .current,
+        dictionary: IngredientDictionary = .shared
+    ) -> Int {
+        guard !stock.isEmpty else { return 0 }
+        let keys = candidateKeys(candidate, dictionary)
+        let matches = usable(stock, now: now, calendar: calendar, dictionary: dictionary).filter { keys.contains($0.key) }
+        guard !matches.isEmpty else { return 0 }
+        var total = min(36, matches.count * 12)
+        let soonest = matches.compactMap { item -> Int? in
+            if case .approaching(let daysLeft) = item.status { return daysLeft }
+            return nil
+        }.min()
+        if let soonest {
+            total += 24 - min(soonest, 3) * 6
+        }
+        return total
+    }
+
     /// Stock that may earn a bonus. Unresolved ids never match, and a passed use-by date
     /// is never something the planner nudges the household toward.
     static func usable(
@@ -142,11 +167,15 @@ enum MealRecommender {
         recent: [RecentMealSighting] = [],
         anchoredMeals: [PickerCandidate] = [],
         pantryStock: [PantryPlanningStock] = [],
-        now: Date = .now
+        wizard: WeekWizardOptions? = nil,
+        now: Date = .now,
+        calendar: Calendar = .current,
+        dictionary: IngredientDictionary = .shared
     ) -> [String] {
         let limit = min(max(evenings, 0), eveningCap)
         guard limit > 0 else { return [] }
 
+        let ceiling = WeekWizardRanking.maxCookMinutes(saved: maxCookMinutes, options: wizard)
         var blocked = excludingSlugs
         for meal in anchoredMeals {
             blocked.insert(meal.slug)
@@ -155,7 +184,7 @@ enum MealRecommender {
         var remaining = candidates.filter { candidate in
             passesFilters(
                 candidate,
-                maxCookMinutes: maxCookMinutes,
+                maxCookMinutes: ceiling,
                 dislikedIngredientIds: dislikedIngredientIds,
                 blockedSlugs: blocked
             )
@@ -163,16 +192,38 @@ enum MealRecommender {
         var anchors = anchoredMeals
         var chosen: [String] = []
         var pantryBonus: [String: Int] = [:]
-        if !pantryStock.isEmpty {
+        if let wizard {
+            if wizard.prioritizePantry, !pantryStock.isEmpty {
+                for candidate in remaining {
+                    pantryBonus[candidate.slug] = PantryPlanningSignal.prioritizedScore(
+                        candidate: candidate,
+                        stock: pantryStock,
+                        now: now,
+                        calendar: calendar,
+                        dictionary: dictionary
+                    )
+                }
+            }
+        } else if !pantryStock.isEmpty {
             for candidate in remaining {
-                pantryBonus[candidate.slug] = PantryPlanningSignal.score(candidate: candidate, stock: pantryStock, now: now, calendar: .current)
+                pantryBonus[candidate.slug] = PantryPlanningSignal.score(
+                    candidate: candidate,
+                    stock: pantryStock,
+                    now: now,
+                    calendar: calendar,
+                    dictionary: dictionary
+                )
             }
         }
 
         while chosen.count < limit {
             let ranked = remaining.sorted { lhs, rhs in
-                let left = breakdown(for: lhs, recent: recent, anchoredMeals: anchors, now: now).total + (pantryBonus[lhs.slug] ?? 0)
-                let right = breakdown(for: rhs, recent: recent, anchoredMeals: anchors, now: now).total + (pantryBonus[rhs.slug] ?? 0)
+                let left = breakdown(for: lhs, recent: recent, anchoredMeals: anchors, now: now).total
+                    + (pantryBonus[lhs.slug] ?? 0)
+                    + WeekWizardRanking.tempoBonus(minutes: lhs.totalMinutes, options: wizard)
+                let right = breakdown(for: rhs, recent: recent, anchoredMeals: anchors, now: now).total
+                    + (pantryBonus[rhs.slug] ?? 0)
+                    + WeekWizardRanking.tempoBonus(minutes: rhs.totalMinutes, options: wizard)
                 if left != right { return left > right }
                 return lhs.slug < rhs.slug
             }
@@ -461,4 +512,186 @@ enum MealRecommender {
         "US": "north-america",
         "AU": "oceania",
     ]
+}
+
+/// How long the household wants to cook this week. `dengeli` keeps the saved ceiling.
+enum WeekTempo: String, CaseIterable, Identifiable, Sendable, Equatable {
+    case pratik
+    case dengeli
+    case keyifli
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .pratik: "Pratik"
+        case .dengeli: "Dengeli"
+        case .keyifli: "Keyifli"
+        }
+    }
+
+    var detail: String {
+        switch self {
+        case .pratik: "Hafta içi 30 dk altı tarifler"
+        case .dengeli: "Kayıtlı süre sınırın korunur"
+        case .keyifli: "Daha uzun ve özenli tariflere yer var"
+        }
+    }
+
+    var systemImage: String {
+        switch self {
+        case .pratik: "bolt.fill"
+        case .dengeli: "scalemass.fill"
+        case .keyifli: "leaf.fill"
+        }
+    }
+}
+
+/// Knobs for one wizard run. Existing planners ignore this and keep today's ranking.
+struct WeekWizardOptions: Equatable, Sendable {
+    var evenings: Int
+    var tempo: WeekTempo
+    var prioritizePantry: Bool
+
+    var clampedEvenings: Int {
+        min(max(evenings, 1), MealRecommender.eveningCap)
+    }
+}
+
+/// One evening in a wizard preview. Confirming writes these slugs; nothing is saved before that.
+struct WeekDraftSlot: Equatable, Sendable, Identifiable {
+    var dayOffset: Int
+    var slug: String
+    var isLocked: Bool
+
+    var id: Int { dayOffset }
+}
+
+struct WeekDraft: Equatable, Sendable {
+    var slots: [WeekDraftSlot]
+    var explanation: String
+}
+
+enum WeekWizardDraft {
+    /// Replaces one open evening. A locked evening, a blank slug, or a slug already on another day stays put.
+    static func replacing(slots: [WeekDraftSlot], dayOffset: Int, with slug: String) -> [WeekDraftSlot] {
+        let trimmed = slug.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty,
+              let index = slots.firstIndex(where: { $0.dayOffset == dayOffset }),
+              !slots[index].isLocked,
+              slots[index].slug != trimmed,
+              !slots.contains(where: { $0.dayOffset != dayOffset && $0.slug == trimmed })
+        else { return slots }
+        var copy = slots
+        copy[index].slug = trimmed
+        return copy
+    }
+}
+
+/// Tempo ceiling and pantry weight. `options == nil` is a no-op so older callers stay on the saved max.
+enum WeekWizardRanking {
+    static let pratikCeiling = 30
+    private static let keyifliStretch = 45
+    private static let keyifliFloor = 90
+    private static let absoluteCeiling = 180
+
+    static func maxCookMinutes(saved: Int, options: WeekWizardOptions?) -> Int {
+        guard let options else { return saved }
+        let resolved = max(saved, 1)
+        switch options.tempo {
+        case .pratik:
+            return min(resolved, pratikCeiling)
+        case .dengeli:
+            return resolved
+        case .keyifli:
+            return min(absoluteCeiling, max(resolved + keyifliStretch, keyifliFloor))
+        }
+    }
+
+    /// Extra rank on top of curation. Zero for `dengeli` and for callers that pass no wizard.
+    static func tempoBonus(minutes: Int, options: WeekWizardOptions?) -> Int {
+        guard let options else { return 0 }
+        switch options.tempo {
+        case .pratik:
+            if minutes <= 20 { return 16 }
+            if minutes <= pratikCeiling { return 8 }
+            return 0
+        case .dengeli:
+            return 0
+        case .keyifli:
+            if minutes >= 50 { return 10 }
+            if minutes >= 40 { return 4 }
+            return 0
+        }
+    }
+
+    /// Household cooking days win when the home has them. Otherwise the saved evening count.
+    static func defaultEvenings(saved: Int, cookingDays: [Int]) -> Int {
+        let days = Set(cookingDays.filter { (0...6).contains($0) })
+        if !days.isEmpty {
+            return min(max(days.count, 1), MealRecommender.eveningCap)
+        }
+        return min(max(saved, 1), MealRecommender.eveningCap)
+    }
+
+    /// First choice is the household's cooking days. Extra evenings fill the rest of the week in order.
+    static func dayOffsets(evenings: Int, cookingDays: [Int]) -> [Int] {
+        let count = min(max(evenings, 0), MealRecommender.eveningCap)
+        guard count > 0 else { return [] }
+        let preferred = Array(Set(cookingDays.filter { (0...6).contains($0) })).sorted()
+        if preferred.isEmpty { return Array(0..<count) }
+        if preferred.count >= count { return Array(preferred.prefix(count)) }
+        var offsets = preferred
+        for day in 0...6 where offsets.count < count && !offsets.contains(day) {
+            offsets.append(day)
+        }
+        return offsets.sorted()
+    }
+}
+
+/// Usable pantry rows the wizard can describe. Empty stock stays at zero so the toggle does not invent a count.
+struct PantryWizardStockSummary: Equatable, Sendable {
+    var availableCount: Int
+    var expiringCount: Int
+
+    var detail: String {
+        if availableCount == 0 { return "" }
+        if expiringCount == 0 {
+            return availableCount == 1 ? "1 ürün kilerde" : "\(availableCount) ürün kilerde"
+        }
+        let available = availableCount == 1 ? "1 ürün kilerde" : "\(availableCount) ürün kilerde"
+        let expiring = expiringCount == 1 ? "1'i yakında bitecek" : "\(expiringCount) yakında bitecek"
+        return "\(available) · \(expiring)"
+    }
+
+    static func make(
+        stock: [PantryPlanningStock],
+        now: Date = .now,
+        calendar: Calendar = .current,
+        dictionary: IngredientDictionary = .shared
+    ) -> PantryWizardStockSummary {
+        let usable = PantryPlanningSignal.usable(stock, now: now, calendar: calendar, dictionary: dictionary)
+        var seen: Set<String> = []
+        var expiring: Set<String> = []
+        for item in usable {
+            seen.insert(item.key)
+            if item.status.isApproaching {
+                expiring.insert(item.key)
+            }
+        }
+        return PantryWizardStockSummary(availableCount: seen.count, expiringCount: expiring.count)
+    }
+
+    static func chipTitle(name: String, status: PantryDateStatus) -> String {
+        switch status {
+        case .approaching(let days) where days <= 0:
+            "\(name) · Bugün"
+        case .approaching(let days) where days == 1:
+            "\(name) · Yarın"
+        case .approaching(let days):
+            "\(name) · \(days) gün"
+        default:
+            name
+        }
+    }
 }
