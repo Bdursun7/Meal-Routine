@@ -7,6 +7,20 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		DSB100000000000000000001 /* Fraunces-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DSF100000000000000000001 /* Fraunces-Regular.ttf */; };
+		DSB100000000000000000002 /* Fraunces-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DSF100000000000000000002 /* Fraunces-SemiBold.ttf */; };
+		DSB100000000000000000003 /* Fraunces-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DSF100000000000000000003 /* Fraunces-Bold.ttf */; };
+		DSB100000000000000000004 /* PlusJakartaSans-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DSF100000000000000000004 /* PlusJakartaSans-Regular.ttf */; };
+		DSB100000000000000000005 /* PlusJakartaSans-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DSF100000000000000000005 /* PlusJakartaSans-Medium.ttf */; };
+		DSB100000000000000000006 /* PlusJakartaSans-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DSF100000000000000000006 /* PlusJakartaSans-SemiBold.ttf */; };
+		DSB100000000000000000007 /* PlusJakartaSans-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DSF100000000000000000007 /* PlusJakartaSans-Bold.ttf */; };
+		DSB100000000000000000008 /* JetBrainsMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DSF100000000000000000008 /* JetBrainsMono-Regular.ttf */; };
+		DSB100000000000000000009 /* JetBrainsMono-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DSF100000000000000000009 /* JetBrainsMono-Medium.ttf */; };
+		DSB10000000000000000000A /* OFL-Fraunces.txt in Resources */ = {isa = PBXBuildFile; fileRef = DSF10000000000000000000A /* OFL-Fraunces.txt */; };
+		DSB10000000000000000000B /* OFL-PlusJakartaSans.txt in Resources */ = {isa = PBXBuildFile; fileRef = DSF10000000000000000000B /* OFL-PlusJakartaSans.txt */; };
+		DSB10000000000000000000C /* OFL-JetBrainsMono.txt in Resources */ = {isa = PBXBuildFile; fileRef = DSF10000000000000000000C /* OFL-JetBrainsMono.txt */; };
+		DSB100000000000000000021 /* MealFonts.swift in Sources */ = {isa = PBXBuildFile; fileRef = DSF100000000000000000021 /* MealFonts.swift */; };
+		DSB100000000000000000022 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = DSF100000000000000000022 /* DesignSystem.swift */; };
 		01D6CAFD41E9CB058DC1A728 /* FeedbackReason.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3B186522FC60DF0E087A2D3 /* FeedbackReason.swift */; };
 		101C2736800624D75AABBCCA /* PersonalizedScoringService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 004DEE36A5DE61A40A1AA046 /* PersonalizedScoringService.swift */; };
 		22642CE125DBE26605A07FD8 /* MealPatternCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D0AEAE0B4F2D313EA91C948 /* MealPatternCard.swift */; };
@@ -367,6 +381,20 @@
 		V50F50A0000000000000005 /* ingredients.v1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = ingredients.v1.json; sourceTree = "<group>"; };
 		V52PHOTO0000000000001 /* Photos */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Photos; path = Photos; sourceTree = "<group>"; };
 		V50F50A0000000000000006 /* PantryDomainTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PantryDomainTests.swift; sourceTree = "<group>"; };
+		DSF100000000000000000001 /* Fraunces-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Fraunces-Regular.ttf; sourceTree = "<group>"; };
+		DSF100000000000000000002 /* Fraunces-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Fraunces-SemiBold.ttf; sourceTree = "<group>"; };
+		DSF100000000000000000003 /* Fraunces-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Fraunces-Bold.ttf; sourceTree = "<group>"; };
+		DSF100000000000000000004 /* PlusJakartaSans-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = PlusJakartaSans-Regular.ttf; sourceTree = "<group>"; };
+		DSF100000000000000000005 /* PlusJakartaSans-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = PlusJakartaSans-Medium.ttf; sourceTree = "<group>"; };
+		DSF100000000000000000006 /* PlusJakartaSans-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = PlusJakartaSans-SemiBold.ttf; sourceTree = "<group>"; };
+		DSF100000000000000000007 /* PlusJakartaSans-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = PlusJakartaSans-Bold.ttf; sourceTree = "<group>"; };
+		DSF100000000000000000008 /* JetBrainsMono-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = JetBrainsMono-Regular.ttf; sourceTree = "<group>"; };
+		DSF100000000000000000009 /* JetBrainsMono-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = JetBrainsMono-Medium.ttf; sourceTree = "<group>"; };
+		DSF10000000000000000000A /* OFL-Fraunces.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = OFL-Fraunces.txt; sourceTree = "<group>"; };
+		DSF10000000000000000000B /* OFL-PlusJakartaSans.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = OFL-PlusJakartaSans.txt; sourceTree = "<group>"; };
+		DSF10000000000000000000C /* OFL-JetBrainsMono.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = OFL-JetBrainsMono.txt; sourceTree = "<group>"; };
+		DSF100000000000000000021 /* MealFonts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealFonts.swift; sourceTree = "<group>"; };
+		DSF100000000000000000022 /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -590,7 +618,9 @@
 		CAEC3D8601EA867F5656166D /* Design */ = {
 			isa = PBXGroup;
 			children = (
+				DSF100000000000000000022 /* DesignSystem.swift */,
 				FAE322DFF0918242410BADFA /* FlowLayout.swift */,
+				DSF100000000000000000021 /* MealFonts.swift */,
 				FAF499CC87A59A2C293EB4CE /* Theme.swift */,
 			);
 			path = Design;
@@ -603,6 +633,7 @@
 				FA9B309E6853B11B906A5077 /* Assets.xcassets */,
 				CAEC3D8601EA867F5656166D /* Design */,
 				CA6C2E638F7898ED7EDA22ED /* Features */,
+				DSG100000000000000000001 /* Resources */,
 				CA94A9F7CB7739CBB772F4BA /* Models */,
 				FA4E801F3A031C2E9BA55415 /* PrivacyInfo.xcprivacy */,
 				CA802333BEA7B3D6259764AA /* Recipes */,
@@ -779,6 +810,33 @@
 			path = Household;
 			sourceTree = "<group>";
 		};
+		DSG100000000000000000002 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				DSF100000000000000000001 /* Fraunces-Regular.ttf */,
+				DSF100000000000000000002 /* Fraunces-SemiBold.ttf */,
+				DSF100000000000000000003 /* Fraunces-Bold.ttf */,
+				DSF100000000000000000004 /* PlusJakartaSans-Regular.ttf */,
+				DSF100000000000000000005 /* PlusJakartaSans-Medium.ttf */,
+				DSF100000000000000000006 /* PlusJakartaSans-SemiBold.ttf */,
+				DSF100000000000000000007 /* PlusJakartaSans-Bold.ttf */,
+				DSF100000000000000000008 /* JetBrainsMono-Regular.ttf */,
+				DSF100000000000000000009 /* JetBrainsMono-Medium.ttf */,
+				DSF10000000000000000000A /* OFL-Fraunces.txt */,
+				DSF10000000000000000000B /* OFL-PlusJakartaSans.txt */,
+				DSF10000000000000000000C /* OFL-JetBrainsMono.txt */,
+			);
+			path = Fonts;
+			sourceTree = "<group>";
+		};
+		DSG100000000000000000001 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				DSG100000000000000000002 /* Fonts */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -916,6 +974,18 @@
 				BA341F75B64DDC998C31DB99 /* recipes.v1.json in Resources */,
 				V50B50A0000000000000005 /* ingredients.v1.json in Resources */,
 				V52PHOTOBF000000000001 /* Photos in Resources */,
+				DSB100000000000000000001 /* Fraunces-Regular.ttf in Resources */,
+				DSB100000000000000000002 /* Fraunces-SemiBold.ttf in Resources */,
+				DSB100000000000000000003 /* Fraunces-Bold.ttf in Resources */,
+				DSB100000000000000000004 /* PlusJakartaSans-Regular.ttf in Resources */,
+				DSB100000000000000000005 /* PlusJakartaSans-Medium.ttf in Resources */,
+				DSB100000000000000000006 /* PlusJakartaSans-SemiBold.ttf in Resources */,
+				DSB100000000000000000007 /* PlusJakartaSans-Bold.ttf in Resources */,
+				DSB100000000000000000008 /* JetBrainsMono-Regular.ttf in Resources */,
+				DSB100000000000000000009 /* JetBrainsMono-Medium.ttf in Resources */,
+				DSB10000000000000000000A /* OFL-Fraunces.txt in Resources */,
+				DSB10000000000000000000B /* OFL-PlusJakartaSans.txt in Resources */,
+				DSB10000000000000000000C /* OFL-JetBrainsMono.txt in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -933,6 +1003,8 @@
 				LNCHB1A000000000000001 /* LaunchIntroView.swift in Sources */,
 				BA1FDF56DC9FE0CD11E0BBF1 /* FlowLayout.swift in Sources */,
 				BA48B2F1EACF16B9861A58BB /* Theme.swift in Sources */,
+				DSB100000000000000000021 /* MealFonts.swift in Sources */,
+				DSB100000000000000000022 /* DesignSystem.swift in Sources */,
 				BA7585936B65BFA058FFCD8B /* GroceryView.swift in Sources */,
 				BACE7DEF8AF73D7B0C8C75C8 /* GroceryViewModel.swift in Sources */,
 				BA59788FCE85533EE92FC3A4 /* OnboardingView.swift in Sources */,

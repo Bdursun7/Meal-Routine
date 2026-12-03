@@ -1,63 +1,90 @@
 import SwiftUI
 import UIKit
 
-/// Warm terracotta, cream, and sage tokens.
-/// Light values follow the moodboard. Dark values are a lifted cream, not pure black.
-/// Accent stays the existing terracotta in both modes.
+/// Cream, terracotta, and green tokens from the redesign palette.
+/// Light values match the HTML design system. Dark values use that palette,
+/// with success and warning darkened or lifted so text still clears WCAG AA.
+/// Older names (`accent`, `bgCream`, `card`, …) are aliases of these tokens.
 enum Theme {
-    /// Existing terracotta, #C4622D. Filled CTA, tab tint, Tonight fill, selected chip.
-    static let accent = Color(red: 0.769, green: 0.384, blue: 0.176)
-    static let primary = accent
-    static let onAccent = Color.white
+    static let primary = adaptive(light: ui(0xA84312), dark: ui(0xF4A277))
+    static let onPrimary = adaptive(light: ui(0xFFFFFF), dark: ui(0x5C2105))
+    static let primaryContainer = adaptive(light: ui(0xF5E4D7), dark: ui(0x8C3B14))
+    static let onPrimaryContainer = adaptive(light: ui(0x7A300D), dark: ui(0xFFDBCA))
 
-    /// Text links and text buttons. #A94E1F in light so it clears WCAG AA on cream.
-    static let accentText = adaptive(
-        light: ui(0xA94E1F),
-        dark: ui(0xF0B08A)
-    )
+    static let secondary = adaptive(light: ui(0x37683E), dark: ui(0x9CD1A3))
+    static let onSecondary = adaptive(light: ui(0xFFFFFF), dark: ui(0x17381D))
+    static let secondaryContainer = adaptive(light: ui(0xE1EFE3), dark: ui(0x2E5835))
+    static let onSecondaryContainer = adaptive(light: ui(0x234728), dark: ui(0xD9F2DC))
 
-    /// Waiting and unsure states. Dark enough to read on cream.
-    static let caution = adaptive(
-        light: ui(0x8C4E12),
-        dark: ui(0xE6C07A)
-    )
+    static let tertiary = adaptive(light: ui(0x8B383E), dark: ui(0xFFB3B5))
+    static let onTertiary = adaptive(light: ui(0xFFFFFF), dark: ui(0x5D151E))
+    static let tertiaryContainer = adaptive(light: ui(0xFFDADA), dark: ui(0xA94F55))
+    static let onTertiaryContainer = adaptive(light: ui(0x5D151E), dark: ui(0xFFE8E7))
 
-    /// Success copy. Sage stays for tracks and icons; this is the readable text green.
-    static let positiveText = adaptive(
-        light: ui(0x2E6B3D),
-        dark: ui(0x9DCA9A)
-    )
+    static let error = adaptive(light: ui(0xBA1A1A), dark: ui(0xFFB4AB))
+    static let onError = adaptive(light: ui(0xFFFFFF), dark: ui(0x690005))
+    static let errorContainer = adaptive(light: ui(0xFFDAD6), dark: ui(0x93000A))
+    static let onErrorContainer = adaptive(light: ui(0x93000A), dark: ui(0xFFDAD6))
 
-    /// Screen background. #F8F4ED in light.
-    static let bgCream = adaptive(
-        light: ui(0xF8F4ED),
-        dark: ui(0x1C1916)
-    )
-    static let canvas = bgCream
-    static let cream = bgCream
+    /// Dark success is lifted to #8FCB9A so it stays AA on #181411. The HTML file only specifies the light green.
+    static let success = adaptive(light: ui(0x2E6642), dark: ui(0x8FCB9A))
+    static let onSuccess = adaptive(light: ui(0xFFFFFF), dark: ui(0x0C2E16))
+    static let successContainer = adaptive(light: ui(0xE0F0E5), dark: ui(0x1E4630))
+    static let onSuccessContainer = adaptive(light: ui(0x1E462B), dark: ui(0xD4F5DE))
 
-    /// Slightly lighter than the cream canvas. #FFFCF7 in light.
-    static let cardSurface = adaptive(
-        light: ui(0xFFFCF7),
-        dark: ui(0x2A2622)
-    )
+    /// Dark warning is lifted to #F6C07A. #B45309 on #181411 is below AA for body text.
+    static let warning = adaptive(light: ui(0xB45309), dark: ui(0xF6C07A))
+    static let onWarning = adaptive(light: ui(0xFFFFFF), dark: ui(0x4A2500))
+    static let warningContainer = adaptive(light: ui(0xFEF3C7), dark: ui(0x5C3A10))
+    static let onWarningContainer = adaptive(light: ui(0x78350F), dark: ui(0xFEF3C7))
+
+    static let background = adaptive(light: ui(0xFAF6F0), dark: ui(0x181411))
+    static let onBackground = adaptive(light: ui(0x1F1A17), dark: ui(0xEFE7DC))
+    static let surface = background
+    static let surfaceDim = adaptive(light: ui(0xEBE3D8), dark: ui(0x120F0D))
+    static let surfaceBright = adaptive(light: ui(0xFFFDF9), dark: ui(0x352E29))
+    static let surfaceContainerLowest = adaptive(light: ui(0xFFFFFF), dark: ui(0x100D0B))
+    static let surfaceContainerLow = adaptive(light: ui(0xF5EFE6), dark: ui(0x201B18))
+    static let surfaceContainer = adaptive(light: ui(0xEFE7DC), dark: ui(0x26201C))
+    static let surfaceContainerHigh = adaptive(light: ui(0xE8DFD3), dark: ui(0x302924))
+    static let surfaceContainerHighest = adaptive(light: ui(0xE0D6C8), dark: ui(0x3B332D))
+    static let onSurface = adaptive(light: ui(0x1F1A17), dark: ui(0xEFE7DC))
+    static let surfaceVariant = adaptive(light: ui(0xEFE7DC), dark: ui(0x3B332D))
+    static let onSurfaceVariant = adaptive(light: ui(0x6B5E54), dark: ui(0xC7B8AC))
+    static let outline = adaptive(light: ui(0x8A7B70), dark: ui(0x96877B))
+    static let outlineVariant = adaptive(light: ui(0xE3D9CD), dark: ui(0x473D36))
+    static let inverseSurface = adaptive(light: ui(0x2C2420), dark: ui(0xEFE7DC))
+    static let inverseOnSurface = adaptive(light: ui(0xFAF6F0), dark: ui(0x26201C))
+    static let inversePrimary = adaptive(light: ui(0xF4A277), dark: ui(0xC25621))
+
+    /// Filled CTA, tab tint, selected chip. Follows `primary`.
+    static let accent = primary
+    static let onAccent = onPrimary
+    /// Text links and text buttons. `primary` already clears AA on the cream background.
+    static let accentText = primary
+    /// Waiting and unsure states.
+    static let caution = warning
+    /// Success copy.
+    static let positiveText = success
+
+    /// Screen background.
+    static let bgCream = background
+    static let canvas = background
+    static let cream = background
+
+    /// Cards sit on the lowest surface, white in light mode.
+    static let cardSurface = surfaceContainerLowest
     static let card = cardSurface
 
-    /// Title and body. #2C2A26 in light. Not pure black.
-    static let textCharcoal = adaptive(
-        light: ui(0x2C2A26),
-        dark: ui(0xF7F3EC)
-    )
-    static let ink = textCharcoal
+    /// Title and body.
+    static let textCharcoal = onSurface
+    static let ink = onSurface
 
-    /// Charcoal at 70% in light so secondary copy clears WCAG AA on cream. System secondary in dark.
-    static let secondaryText = adaptive(
-        light: ui(0x2C2A26, alpha: 0.70),
-        dark: .secondaryLabel
-    )
+    /// Secondary copy. #6B5E54 on cream and #C7B8AC on #181411 both clear AA.
+    static let secondaryText = onSurfaceVariant
 
-    /// Success and progress only. #8FA88A. Not a primary color.
-    static let sage = Color(red: 143.0 / 255.0, green: 168.0 / 255.0, blue: 138.0 / 255.0)
+    /// Progress and success tracks. Follows `secondary`.
+    static let sage = secondary
 
     /// Soft lift for cards. Light is black at 10%. Dark is heavier so the edge still reads.
     static let cardShadow = adaptive(
@@ -84,6 +111,7 @@ enum Theme {
         endPoint: .bottom
     )
 
+    /// Existing screen metrics. Later screen PRs adopt the scale below; these stay so current layouts do not reflow.
     static let cardRadius: CGFloat = 22
     static let chipRadius: CGFloat = 14
     static let buttonRadius: CGFloat = 16
@@ -92,6 +120,46 @@ enum Theme {
     static let screenPadding: CGFloat = 20
     static let cardGap: CGFloat = 16
     static let sectionGap: CGFloat = 28
+
+    /// Redesign radii. `radiusDefault` is the HTML default (12). Pill is a full capsule corner.
+    static let radiusSm: CGFloat = 8
+    static let radiusDefault: CGFloat = 12
+    static let radiusMd: CGFloat = 14
+    static let radiusLg: CGFloat = 16
+    static let radiusXl: CGFloat = 20
+    static let radiusPill: CGFloat = 9999
+
+    static let gutterXS: CGFloat = 4
+    static let gutterSM: CGFloat = 8
+    static let gutterMD: CGFloat = 12
+    static let gutterLG: CGFloat = 16
+    static let gutterXL: CGFloat = 24
+    static let sectionSpacing: CGFloat = 32
+    static let pageMargin: CGFloat = 16
+
+    static let touchCompact: CGFloat = 36
+    static let touchRegular: CGFloat = 40
+    static let touchComfortable: CGFloat = 44
+
+    /// State change 100ms ease-out, surface enter 220ms, surface exit 150ms.
+    static let stateChangeDuration: Double = 0.10
+    static let surfaceEnterDuration: Double = 0.22
+    static let surfaceExitDuration: Double = 0.15
+    static let stateChange = Animation.easeOut(duration: stateChangeDuration)
+    static let surfaceEnter = Animation.timingCurve(0.2, 0, 0, 1, duration: surfaceEnterDuration)
+    static let surfaceExit = Animation.timingCurve(0.3, 0, 1, 1, duration: surfaceExitDuration)
+
+    static var displayLg: Font { ThemeTextRole.displayLg.font }
+    static var displayLgMobile: Font { ThemeTextRole.displayLgMobile.font }
+    static var headlineLg: Font { ThemeTextRole.headlineLg.font }
+    static var headlineMd: Font { ThemeTextRole.headlineMd.font }
+    static var titleMd: Font { ThemeTextRole.titleMd.font }
+    static var bodyMd: Font { ThemeTextRole.bodyMd.font }
+    static var bodySm: Font { ThemeTextRole.bodySm.font }
+    static var labelLg: Font { ThemeTextRole.labelLg.font }
+    static var labelSm: Font { ThemeTextRole.labelSm.font }
+    static var monoMd: Font { ThemeTextRole.monoMd.font }
+    static var monoSm: Font { ThemeTextRole.monoSm.font }
 
     private static func ui(_ hex: UInt32, alpha: CGFloat = 1) -> UIColor {
         UIColor(
@@ -106,6 +174,107 @@ enum Theme {
         Color(uiColor: UIColor { traits in
             traits.userInterfaceStyle == .dark ? dark : light
         })
+    }
+}
+
+/// Type scale from the redesign. Sizes are points; line height is the target leading.
+/// `font` scales with Dynamic Type. `.themeText` also scales the extra leading.
+enum ThemeTextRole {
+    case displayLg
+    case displayLgMobile
+    case headlineLg
+    case headlineMd
+    case titleMd
+    case bodyMd
+    case bodySm
+    case labelLg
+    case labelSm
+    case monoMd
+    case monoSm
+
+    var size: CGFloat {
+        switch self {
+        case .displayLg: 36
+        case .displayLgMobile: 28
+        case .headlineLg: 24
+        case .headlineMd: 20
+        case .titleMd: 16
+        case .bodyMd, .labelLg: 14
+        case .bodySm, .monoMd: 13
+        case .labelSm, .monoSm: 12
+        }
+    }
+
+    var lineHeight: CGFloat {
+        switch self {
+        case .displayLg: 42
+        case .displayLgMobile: 34
+        case .headlineLg: 30
+        case .headlineMd: 26
+        case .titleMd: 22
+        case .bodyMd: 20
+        case .bodySm, .monoMd: 18
+        case .labelLg: 18
+        case .labelSm, .monoSm: 16
+        }
+    }
+
+    var tracking: CGFloat {
+        switch self {
+        case .displayLg: -0.5
+        case .displayLgMobile: -0.4
+        case .headlineLg: -0.25
+        case .headlineMd: -0.2
+        case .labelLg: 0.1
+        case .labelSm, .monoSm: 0.2
+        case .titleMd, .bodyMd, .bodySm, .monoMd: 0
+        }
+    }
+
+    var textStyle: Font.TextStyle {
+        switch self {
+        case .displayLg: .largeTitle
+        case .displayLgMobile: .title
+        case .headlineLg: .title2
+        case .headlineMd: .title3
+        case .titleMd: .headline
+        case .bodyMd, .labelLg: .subheadline
+        case .bodySm, .monoMd: .footnote
+        case .labelSm, .monoSm: .caption
+        }
+    }
+
+    var font: Font {
+        switch self {
+        case .displayLg, .displayLgMobile, .headlineLg, .headlineMd:
+            MealFont.display(size: size, relativeTo: textStyle, weight: .semibold)
+        case .titleMd, .labelLg, .labelSm:
+            MealFont.sans(size: size, relativeTo: textStyle, weight: .semibold)
+        case .bodyMd, .bodySm:
+            MealFont.sans(size: size, relativeTo: textStyle, weight: .regular)
+        case .monoMd, .monoSm:
+            MealFont.mono(size: size, relativeTo: textStyle, weight: .medium)
+        }
+    }
+
+    /// Extra points above the font size. SwiftUI adds this on top of the font's own leading.
+    var extraLeading: CGFloat { max(0, lineHeight - size) }
+}
+
+private struct ThemeTextModifier: ViewModifier {
+    var role: ThemeTextRole
+    @ScaledMetric private var extraLeading: CGFloat
+
+    init(role: ThemeTextRole) {
+        self.role = role
+        _extraLeading = ScaledMetric(wrappedValue: role.extraLeading, relativeTo: role.textStyle)
+    }
+
+    func body(content: Content) -> some View {
+        content
+            .font(role.font)
+            .lineSpacing(extraLeading)
+            .tracking(role.tracking)
     }
 }
 
@@ -175,6 +344,11 @@ extension View {
     /// Sheets do not always inherit the root color scheme, so presented screens apply it too.
     func mealAppearance() -> some View {
         modifier(MealAppearanceModifier())
+    }
+
+    /// Applies a redesign text style, including Dynamic Type and the target line spacing.
+    func themeText(_ role: ThemeTextRole) -> some View {
+        modifier(ThemeTextModifier(role: role))
     }
 }
 
