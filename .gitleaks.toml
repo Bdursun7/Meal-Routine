@@ -1,0 +1,14 @@
+# MealRoutine Gitleaks config.
+# Extends the official default rule set and only allowlists known false positives.
+title = "MealRoutine"
+
+[extend]
+useDefault = true
+
+# UserDefaults key in MealExposureLog.swift. Flagged by generic-api-key; it is
+# not a credential and is used as a local storage name only.
+[[allowlists]]
+description = "UserDefaults key mealroutine.recentMealExposures.v1 is not a secret"
+regexes = [
+    '''mealroutine\.recentMealExposures\.v1''',
+]
