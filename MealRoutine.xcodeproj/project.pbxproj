@@ -54,6 +54,7 @@
 		BA0D3D46B2336BA9DD1FB0A6 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8AED7A3E7C62A7A94B6367 /* MainTabView.swift */; };
 		BA0E7E258B03828C5F96A42F /* GroceryListReconciler.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA10CE4E5AB5311C3B15E0B4 /* GroceryListReconciler.swift */; };
 		BA1E98EE077628AD5CBE03FE /* ThisWeekView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8FE074D8A29C1FEC5071EC /* ThisWeekView.swift */; };
+		EE0000000000000000000E01 /* WeekWizardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE0000000000000000000E02 /* WeekWizardView.swift */; };
 		BA1FDF56DC9FE0CD11E0BBF1 /* FlowLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAE322DFF0918242410BADFA /* FlowLayout.swift */; };
 		BA28C9A7989672C326E4F049 /* RecipeDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAF4B89BAA64DD0AE1C50AF8 /* RecipeDetailViewModel.swift */; };
 		BA341F75B64DDC998C31DB99 /* recipes.v1.json in Resources */ = {isa = PBXBuildFile; fileRef = FAAEADD99759A35A9C873AC6 /* recipes.v1.json */; };
@@ -284,6 +285,7 @@
 		FA807B1BE4DFF35E556982D2 /* CookRatingPrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CookRatingPrompt.swift; sourceTree = "<group>"; };
 		FA8AED7A3E7C62A7A94B6367 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
 		FA8FE074D8A29C1FEC5071EC /* ThisWeekView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThisWeekView.swift; sourceTree = "<group>"; };
+		EE0000000000000000000E02 /* WeekWizardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeekWizardView.swift; sourceTree = "<group>"; };
 		FA931EFAD1886F851F0DB5D6 /* RecipeCatalogDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeCatalogDTO.swift; sourceTree = "<group>"; };
 		FA969AA2AD13C618BEC4C2A1 /* ingredient-aliases.tr.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "ingredient-aliases.tr.json"; sourceTree = "<group>"; };
 		FA9A6CAE6502F3D50EEF0A77 /* MealExposureLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealExposureLog.swift; sourceTree = "<group>"; };
@@ -482,6 +484,7 @@
 				BCEA03B7E124F8A4157D6343 /* ReplacementIntent.swift */,
 				FA0A11A1A11A11A11A11A006 /* MealReplacementView.swift */,
 				FA8FE074D8A29C1FEC5071EC /* ThisWeekView.swift */,
+				EE0000000000000000000E02 /* WeekWizardView.swift */,
 				FA197BDEDFA96DDB7489736E /* ThisWeekViewModel.swift */,
 			);
 			path = ThisWeek;
@@ -1027,6 +1030,7 @@
 				BA69131BE80CFCDB5402564E /* RecipeListViewModel.swift in Sources */,
 				BA7E1FE538497240BA53B385 /* RecipePhotoView.swift in Sources */,
 				BA1E98EE077628AD5CBE03FE /* ThisWeekView.swift in Sources */,
+				EE0000000000000000000E01 /* WeekWizardView.swift in Sources */,
 				BAFDF82D8BA293179B331943 /* ThisWeekViewModel.swift in Sources */,
 				BA8333CF580B7DB8EB4C060B /* CatalogImportState.swift in Sources */,
 				BA54FAE479980119E677747B /* GroceryItem.swift in Sources */,

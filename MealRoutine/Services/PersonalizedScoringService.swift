@@ -80,15 +80,22 @@ enum PersonalizedScoringService {
         initialAnchors: [PickerCandidate] = [],
         startDayOffset: Int = 0,
         pantryStock: [PantryPlanningStock] = [],
-        now: Date = .now
+        wizard: WeekWizardOptions? = nil,
+        now: Date = .now,
+        calendar: Calendar = .current,
+        dictionary: IngredientDictionary = .shared
     ) -> (slugs: [String], explanation: String, scores: [String: RecipeMemoryScore]) {
         let limit = min(max(evenings, 0), MealRecommender.eveningCap)
         guard limit > 0 else { return ([], PlanExplanationBuilder.noMemory, [:]) }
 
+        var planning = preferences
+        if wizard != nil {
+            planning.maxCookMinutes = WeekWizardRanking.maxCookMinutes(saved: preferences.maxCookMinutes, options: wizard)
+        }
         let taste = profile(memories: memories, candidates: candidates)
         let strict = pool(
             candidates: candidates,
-            preferences: preferences,
+            preferences: planning,
             memories: memories,
             blockedSlugs: blockedSlugs,
             relaxLovedGap: false,
@@ -98,20 +105,23 @@ enum PersonalizedScoringService {
         let picked = fill(
             pool: strict,
             limit: limit,
-            preferences: preferences,
+            preferences: planning,
             memories: memories,
             taste: taste,
             candidates: candidates,
             initialAnchors: initialAnchors,
             startDayOffset: startDayOffset,
             pantryStock: pantryStock,
-            now: now
+            wizard: wizard,
+            now: now,
+            calendar: calendar,
+            dictionary: dictionary
         )
         let chosen = picked.chosen.count < limit
             ? fill(
                 pool: pool(
                     candidates: candidates,
-                    preferences: preferences,
+                    preferences: planning,
                     memories: memories,
                     blockedSlugs: blockedSlugs,
                     relaxLovedGap: true,
@@ -119,14 +129,17 @@ enum PersonalizedScoringService {
                     now: now
                 ),
                 limit: limit,
-                preferences: preferences,
+                preferences: planning,
                 memories: memories,
                 taste: taste,
                 candidates: candidates,
                 initialAnchors: initialAnchors,
                 startDayOffset: startDayOffset,
                 pantryStock: pantryStock,
-                now: now
+                wizard: wizard,
+                now: now,
+                calendar: calendar,
+                dictionary: dictionary
             )
             : picked
 
@@ -151,7 +164,9 @@ enum PersonalizedScoringService {
                 hasBehavior: taste.dataPointCount > 0
             )
         }
-        explanation = PantryPlanningSignal.annotated(explanation, candidates: chosen.chosen, stock: pantryStock, now: now)
+        if wizard?.prioritizePantry != false {
+            explanation = PantryPlanningSignal.annotated(explanation, candidates: chosen.chosen, stock: pantryStock, now: now, calendar: calendar, dictionary: dictionary)
+        }
         return (chosen.chosen.map(\.slug), explanation, chosen.scores)
     }
 
@@ -240,7 +255,10 @@ enum PersonalizedScoringService {
         initialAnchors: [PickerCandidate],
         startDayOffset: Int,
         pantryStock: [PantryPlanningStock],
-        now: Date
+        wizard: WeekWizardOptions?,
+        now: Date,
+        calendar: Calendar,
+        dictionary: IngredientDictionary
     ) -> (chosen: [PickerCandidate], scores: [String: RecipeMemoryScore]) {
         var remaining = pool
         var anchors = initialAnchors
@@ -250,20 +268,25 @@ enum PersonalizedScoringService {
         let bySlug = Dictionary(candidates.map { ($0.slug, $0) }, uniquingKeysWith: { first, _ in first })
         while chosen.count < limit {
             let ranked = remaining.map { candidate in
-                (
+                let rankedScore = score(
                     candidate,
-                    score(
-                        candidate,
-                        memory: memories[candidate.slug],
-                        taste: taste,
-                        catalogBySlug: bySlug,
-                        preferences: preferences,
-                        anchors: anchors,
-                        dayOffset: offset,
-                        now: now
-                    ),
-                    PantryPlanningSignal.score(candidate: candidate, stock: pantryStock)
+                    memory: memories[candidate.slug],
+                    taste: taste,
+                    catalogBySlug: bySlug,
+                    preferences: preferences,
+                    anchors: anchors,
+                    dayOffset: offset,
+                    now: now
                 )
+                let extra = wizardAdjustment(
+                    candidate,
+                    wizard: wizard,
+                    pantryStock: pantryStock,
+                    now: now,
+                    calendar: calendar,
+                    dictionary: dictionary
+                )
+                return (candidate, rankedScore, extra)
             }
             .sorted { lhs, rhs in
                 if lhs.1.final + lhs.2 != rhs.1.final + rhs.2 { return lhs.1.final + lhs.2 > rhs.1.final + rhs.2 }
@@ -277,6 +300,31 @@ enum PersonalizedScoringService {
             offset += 1
         }
         return (chosen, scores)
+    }
+
+    /// Nil wizard keeps the existing pantry tie-break and adds no tempo weight.
+    private static func wizardAdjustment(
+        _ candidate: PickerCandidate,
+        wizard: WeekWizardOptions?,
+        pantryStock: [PantryPlanningStock],
+        now: Date,
+        calendar: Calendar,
+        dictionary: IngredientDictionary
+    ) -> Int {
+        guard let wizard else {
+            return PantryPlanningSignal.score(candidate: candidate, stock: pantryStock)
+        }
+        var extra = WeekWizardRanking.tempoBonus(minutes: candidate.totalMinutes, options: wizard)
+        if wizard.prioritizePantry {
+            extra += PantryPlanningSignal.prioritizedScore(
+                candidate: candidate,
+                stock: pantryStock,
+                now: now,
+                calendar: calendar,
+                dictionary: dictionary
+            )
+        }
+        return extra
     }
 
     private static func pool(

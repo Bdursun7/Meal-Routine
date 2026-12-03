@@ -2169,14 +2169,20 @@ enum HouseholdPlanner {
         householdAvoided: Set<String>,
         preferredCategories: Set<String> = [],
         preferredProteins: Set<String> = [],
-        allowsHard: Bool = true
+        allowsHard: Bool = true,
+        wizard: WeekWizardOptions? = nil,
+        pantryStock: [PantryPlanningStock] = [],
+        now: Date = .now,
+        calendar: Calendar = .current,
+        dictionary: IngredientDictionary = .shared
     ) -> [String] {
         let offsets = dayOffsets.isEmpty ? Array(0..<max(0, evenings)) : dayOffsets
         var blocked: Set<String> = []
         var anchors: [PickerCandidate] = []
         var chosen: [String] = []
         for offset in offsets.prefix(MealRecommender.eveningCap) {
-            let cap = (offset < 5 ? weekdayCap : nil).map { min(maxCookMinutes, $0) } ?? maxCookMinutes
+            let baseCap = (offset < 5 ? weekdayCap : nil).map { min(maxCookMinutes, $0) } ?? maxCookMinutes
+            let cap = WeekWizardRanking.maxCookMinutes(saved: baseCap, options: wizard)
             let ranked = candidates
                 .filter { candidate in
                     !blocked.contains(candidate.slug)
@@ -2190,17 +2196,27 @@ enum HouseholdPlanner {
                         ) == nil
                 }
                 .map { candidate in
-                    (
+                    var total = HouseholdRecommendation.score(
                         candidate,
-                        HouseholdRecommendation.score(
-                            candidate,
-                            tastes: tastes,
-                            memory: memory,
-                            anchors: anchors,
-                            preferredCategories: preferredCategories,
-                            preferredProteins: preferredProteins
-                        )
+                        tastes: tastes,
+                        memory: memory,
+                        anchors: anchors,
+                        preferredCategories: preferredCategories,
+                        preferredProteins: preferredProteins
                     )
+                    if let wizard {
+                        total += WeekWizardRanking.tempoBonus(minutes: candidate.totalMinutes, options: wizard)
+                        if wizard.prioritizePantry {
+                            total += PantryPlanningSignal.prioritizedScore(
+                                candidate: candidate,
+                                stock: pantryStock,
+                                now: now,
+                                calendar: calendar,
+                                dictionary: dictionary
+                            )
+                        }
+                    }
+                    return (candidate, total)
                 }
                 .sorted { lhs, rhs in
                     if lhs.1 != rhs.1 { return lhs.1 > rhs.1 }

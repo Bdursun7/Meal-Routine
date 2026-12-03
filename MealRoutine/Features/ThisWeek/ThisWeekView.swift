@@ -24,10 +24,21 @@ struct ThisWeekView: View {
     @State private var skipPulse = 0
     @State private var planPulse = 0
     @State private var focusedMealID: UUID?
+    @State private var showsWeekWizard = false
+    @State private var confirmsWeekRebuild = false
 
     private var pantryStock: [PantryPlanningStock] {
         let householdID = household.snapshot.household?.id
         return pantryItems.filter { $0.householdID == householdID && $0.quantity > 0 }.map { $0.planningStock }
+    }
+
+    private var hasReplaceableWeek: Bool {
+        let start = WeekCalendar.weekStart(containing: .now)
+        if household.isHouseholdMode {
+            guard let plan = household.snapshot.plan, WeekCalendar.isSameDay(plan.weekStart, start) else { return false }
+            return !plan.meals.isEmpty
+        }
+        return weeks.contains { WeekCalendar.isSameDay($0.weekStart, start) && !$0.meals.isEmpty }
     }
 
     private var householdSize: Int {
@@ -45,6 +56,21 @@ struct ThisWeekView: View {
                 }
             }
             .navigationTitle("Bu Hafta")
+            .toolbar {
+                if hasReplaceableWeek {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Menu {
+                            Button("Bu haftayı yeniden kur", role: .destructive) {
+                                confirmsWeekRebuild = true
+                            }
+                        } label: {
+                            Image(systemName: "ellipsis.circle")
+                        }
+                        .accessibilityLabel("Hafta menüsü")
+                        .accessibilityIdentifier("week.rebuildMenu")
+                    }
+                }
+            }
             .background(Theme.canvas)
             .navigationDestination(for: RecipeRoute.self) { route in
                 RecipeDetailView(route: route, allowsCookBar: true)
@@ -62,6 +88,19 @@ struct ThisWeekView: View {
                 Button("Tamam", role: .cancel) {}
             } message: {
                 Text(viewModel.alertMessage ?? "")
+            }
+            .alert("Bu haftayı yeniden kur?", isPresented: $confirmsWeekRebuild) {
+                Button("Yeniden kur", role: .destructive) {
+                    showsWeekWizard = true
+                }
+                Button("Vazgeç", role: .cancel) {}
+            } message: {
+                Text("Bu haftanın yemekleri ve market listesi baştan yazılır. Az önce planlanan tarifler bir sonraki kurulumda geride kalır. Önce taslağı görürsün.")
+            }
+            .sheet(isPresented: $showsWeekWizard) {
+                WeekWizardView()
+                    .presentationDragIndicator(.visible)
+                    .presentationBackground(Theme.background)
             }
         }
         .task(id: isTabSelected) {
@@ -117,14 +156,10 @@ struct ThisWeekView: View {
                             : "Akşamlarını birlikte seçelim. Süre sınırını yükseltmek veya sevmediğin malzemeleri azaltmak yeni tarifler açar.",
                         symbolName: "calendar",
                         accentSymbolName: "fork.knife",
-                        actionTitle: household.isHouseholdMode ? "Ortak planı kur" : "Planı yeniden kur",
+                        actionTitle: "Yeni haftayı kur",
                         action: {
                             planPulse += 1
-                            if household.isHouseholdMode {
-                                household.generateSharedWeek(in: modelContext)
-                            } else {
-                                viewModel.regenerate(in: modelContext)
-                            }
+                            showsWeekWizard = true
                         }
                     )
                     }

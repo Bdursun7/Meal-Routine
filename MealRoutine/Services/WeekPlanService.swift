@@ -92,7 +92,10 @@ enum WeekPlanService {
     static func replaceCurrentWeek(
         in context: ModelContext,
         request: PlanRequest,
-        now: Date = .now
+        now: Date = .now,
+        wizard: WeekWizardOptions? = nil,
+        presetSlugs: [String]? = nil,
+        explanationOverride: String? = nil
     ) throws -> PlanWeek {
         if HouseholdSession.shared.isHouseholdMode {
             throw WeekPlanError.sharedWeek
@@ -107,10 +110,14 @@ enum WeekPlanService {
         var memories = try MealMemoryService.snapshots(in: context)
         overlayRecency(recent, onto: &memories)
         let prefs = try UserPrefsStore.existing(in: context)
-        let preferences = prefs?.planningPreferences ?? PlanningPreferences.standard(
+        var preferences = prefs?.planningPreferences ?? PlanningPreferences.standard(
             maxCookMinutes: request.maxCookMinutes,
             dislikedIngredientIds: request.dislikedIngredientIds
         )
+        if wizard != nil || presetSlugs != nil {
+            preferences.dislikedIngredientIds.formUnion(request.dislikedIngredientIds)
+            preferences.maxCookMinutes = request.maxCookMinutes
+        }
         let existing = try currentWeek(in: context, now: now)
         let lockedMeals = existing?.meals.filter { $0.cookedAt != nil } ?? []
         if lockedMeals.isEmpty {
@@ -121,7 +128,10 @@ enum WeekPlanService {
                 candidates: candidates,
                 preferences: preferences,
                 memories: memories,
-                now: now
+                now: now,
+                wizard: wizard,
+                presetSlugs: presetSlugs,
+                explanationOverride: explanationOverride
             )
         }
         guard let existing else {
@@ -132,7 +142,10 @@ enum WeekPlanService {
                 candidates: candidates,
                 preferences: preferences,
                 memories: memories,
-                now: now
+                now: now,
+                wizard: wizard,
+                presetSlugs: presetSlugs,
+                explanationOverride: explanationOverride
             )
         }
         return try refillAroundLockedMeals(
@@ -143,8 +156,150 @@ enum WeekPlanService {
             candidates: candidates,
             preferences: preferences,
             memories: memories,
+            now: now,
+            wizard: wizard,
+            presetSlugs: presetSlugs,
+            explanationOverride: explanationOverride
+        )
+    }
+
+    /// Ranks a week without writing it. Confirm with `applyDraft` so swaps survive.
+    @MainActor
+    static func previewDraft(
+        in context: ModelContext,
+        request: PlanRequest,
+        wizard: WeekWizardOptions,
+        now: Date = .now
+    ) throws -> WeekDraft {
+        if HouseholdSession.shared.isHouseholdMode {
+            throw WeekPlanError.sharedWeek
+        }
+        guard try UserPrefsStore.existing(in: context) != nil else {
+            throw WeekPlanError.missingPreferences
+        }
+        let loaded = try planningContext(in: context, request: request, now: now)
+        let span = min(max(request.evenings, 0), MealRecommender.eveningCap)
+        let lockedMeals = loaded.existing?.meals.filter { $0.cookedAt != nil && (0..<span).contains($0.dayOffset) } ?? []
+        let lockedOffsets = Set(lockedMeals.map(\.dayOffset))
+        let bySlug = Dictionary(loaded.candidates.map { ($0.slug, $0) }, uniquingKeysWith: { first, _ in first })
+        let open = PlannerLock.openCount(lockedOffsets: lockedOffsets, evenings: span)
+        let selection = PersonalizedScoringService.select(
+            candidates: loaded.candidates,
+            evenings: open,
+            preferences: loaded.preferences,
+            memories: loaded.memories,
+            blockedSlugs: Set(lockedMeals.map(\.recipeSlug)),
+            initialAnchors: lockedMeals.compactMap { bySlug[$0.recipeSlug] },
+            pantryStock: pantryStock(in: context),
+            wizard: wizard,
             now: now
         )
+        let merged = PlannerLock.merge(
+            locked: lockedMeals.map { PlannerLock.Slot(dayOffset: $0.dayOffset, slug: $0.recipeSlug) },
+            filled: selection.slugs,
+            evenings: span
+        )
+        let slots = merged.map { slot in
+            WeekDraftSlot(dayOffset: slot.dayOffset, slug: slot.slug, isLocked: lockedOffsets.contains(slot.dayOffset))
+        }
+        let explanation: String
+        if lockedMeals.isEmpty {
+            explanation = selection.explanation
+        } else {
+            explanation = weekExplanation(
+                slots: merged,
+                filledNew: selection.slugs.count,
+                openCount: open,
+                requested: span,
+                candidates: loaded.candidates,
+                memories: loaded.memories
+            )
+        }
+        return WeekDraft(slots: slots, explanation: explanation)
+    }
+
+    /// Writes a preview the user already confirmed. Does not rank again.
+    @MainActor
+    static func applyDraft(
+        _ draft: WeekDraft,
+        in context: ModelContext,
+        request: PlanRequest,
+        now: Date = .now
+    ) throws -> PlanWeek {
+        let open = draft.slots.filter { !$0.isLocked }.sorted { $0.dayOffset < $1.dayOffset }.map(\.slug)
+        return try replaceCurrentWeek(
+            in: context,
+            request: request,
+            now: now,
+            presetSlugs: open,
+            explanationOverride: draft.explanation
+        )
+    }
+
+    /// Next recipe for one open evening. The other evenings stay blocked, including the one being swapped.
+    @MainActor
+    static func swappedDraft(
+        _ draft: WeekDraft,
+        dayOffset: Int,
+        in context: ModelContext,
+        request: PlanRequest,
+        wizard: WeekWizardOptions,
+        now: Date = .now
+    ) throws -> WeekDraft {
+        guard draft.slots.contains(where: { $0.dayOffset == dayOffset && !$0.isLocked }) else { return draft }
+        guard try UserPrefsStore.existing(in: context) != nil else {
+            throw WeekPlanError.missingPreferences
+        }
+        let loaded = try planningContext(in: context, request: request, now: now)
+        let blocked = Set(draft.slots.map(\.slug))
+        let bySlug = Dictionary(loaded.candidates.map { ($0.slug, $0) }, uniquingKeysWith: { first, _ in first })
+        let anchors = draft.slots.compactMap { bySlug[$0.slug] }
+        let selection = PersonalizedScoringService.select(
+            candidates: loaded.candidates,
+            evenings: 1,
+            preferences: loaded.preferences,
+            memories: loaded.memories,
+            blockedSlugs: blocked,
+            initialAnchors: anchors,
+            startDayOffset: dayOffset,
+            pantryStock: pantryStock(in: context),
+            wizard: wizard,
+            now: now
+        )
+        guard let slug = selection.slugs.first else { return draft }
+        var copy = draft
+        copy.slots = WeekWizardDraft.replacing(slots: draft.slots, dayOffset: dayOffset, with: slug)
+        return copy
+    }
+
+    @MainActor
+    private static func planningContext(
+        in context: ModelContext,
+        request: PlanRequest,
+        now: Date
+    ) throws -> (
+        candidates: [PickerCandidate],
+        memories: [String: MealMemorySnapshot],
+        preferences: PlanningPreferences,
+        existing: PlanWeek?
+    ) {
+        let recipes = try context.fetch(FetchDescriptor<Recipe>())
+        let feedback = try context.fetch(FetchDescriptor<RecipeFeedback>())
+        let meals = try context.fetch(FetchDescriptor<PlannedMeal>())
+        let ratings = FeedbackIndex.latestRatings(in: feedback)
+        let candidates = pickerCandidates(from: recipes, ratings: ratings)
+        let recent = recentSightings(meals: meals, feedback: feedback)
+        var memories = try MealMemoryService.snapshots(in: context)
+        overlayRecency(recent, onto: &memories)
+        let prefs = try UserPrefsStore.existing(in: context)
+        var preferences = prefs?.planningPreferences ?? PlanningPreferences.standard(
+            maxCookMinutes: request.maxCookMinutes,
+            dislikedIngredientIds: request.dislikedIngredientIds
+        )
+        preferences.dislikedIngredientIds.formUnion(request.dislikedIngredientIds)
+        preferences.maxCookMinutes = request.maxCookMinutes
+        let existing = try currentWeek(in: context, now: now)
+        return (candidates, memories, preferences, existing)
     }
 
     @MainActor
@@ -155,7 +310,10 @@ enum WeekPlanService {
         candidates: [PickerCandidate],
         preferences: PlanningPreferences,
         memories: [String: MealMemorySnapshot],
-        now: Date
+        now: Date,
+        wizard: WeekWizardOptions?,
+        presetSlugs: [String]?,
+        explanationOverride: String?
     ) throws -> PlanWeek {
         if let existing {
             // Capture the outgoing plan before the week row (and its meals) is deleted.
@@ -177,21 +335,31 @@ enum WeekPlanService {
             // leave the old cooked meals attached to the replacement week.
             try context.save()
         }
-        let selection = PersonalizedScoringService.select(
-            candidates: candidates,
-            evenings: request.evenings,
-            preferences: preferences,
-            memories: memories,
-            pantryStock: pantryStock(in: context),
-            now: now
-        )
-        let slugs = selection.slugs
+        let slugs: [String]
+        let explanation: String
+        if let presetSlugs {
+            let span = min(max(request.evenings, 0), MealRecommender.eveningCap)
+            slugs = Array(presetSlugs.prefix(span))
+            explanation = explanationOverride ?? ""
+        } else {
+            let selection = PersonalizedScoringService.select(
+                candidates: candidates,
+                evenings: request.evenings,
+                preferences: preferences,
+                memories: memories,
+                pantryStock: pantryStock(in: context),
+                wizard: wizard,
+                now: now
+            )
+            slugs = selection.slugs
+            explanation = explanationOverride ?? selection.explanation
+        }
 
         let week = PlanWeek(
             weekStart: WeekCalendar.weekStart(containing: now),
             householdSize: request.householdSize
         )
-        week.explanation = selection.explanation
+        week.explanation = explanation
         context.insert(week)
 
         for (offset, slug) in slugs.enumerated() {
@@ -228,7 +396,10 @@ enum WeekPlanService {
         candidates: [PickerCandidate],
         preferences: PlanningPreferences,
         memories: [String: MealMemorySnapshot],
-        now: Date
+        now: Date,
+        wizard: WeekWizardOptions?,
+        presetSlugs: [String]?,
+        explanationOverride: String?
     ) throws -> PlanWeek {
         let span = min(max(request.evenings, 0), MealRecommender.eveningCap)
         let lockedOffsets = Set(lockedMeals.map(\.dayOffset)).filter { (0..<span).contains($0) }
@@ -258,7 +429,10 @@ enum WeekPlanService {
         var blocked = Set(lockedMeals.map(\.recipeSlug))
         var anchors = lockedMeals.compactMap { bySlug[$0.recipeSlug] }
         var filled: [String] = []
-        if !openOffsets.isEmpty {
+        if let presetSlugs {
+            filled = presetSlugs
+        } else if !openOffsets.isEmpty {
+            let stock = wizard == nil ? [] : pantryStock(in: context)
             for offset in openOffsets {
                 let selection = PersonalizedScoringService.select(
                     candidates: candidates,
@@ -268,6 +442,8 @@ enum WeekPlanService {
                     blockedSlugs: blocked,
                     initialAnchors: anchors,
                     startDayOffset: offset,
+                    pantryStock: stock,
+                    wizard: wizard,
                     now: now
                 )
                 guard let slug = selection.slugs.first else { break }
@@ -295,7 +471,7 @@ enum WeekPlanService {
             )
         }
         existing.householdSize = request.householdSize
-        existing.explanation = weekExplanation(
+        existing.explanation = explanationOverride ?? weekExplanation(
             slots: slots,
             filledNew: filled.count,
             openCount: openOffsets.count,
