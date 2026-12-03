@@ -162,6 +162,9 @@ struct PantryView: View {
         .alert(PantryCopy.saveFailedTitle, isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
             Button("Tamam", role: .cancel) {}
         } message: { Text(errorMessage ?? "") }
+        .onAppear {
+            notificationPreferences = PantryNotificationPreferenceStore.load()
+        }
         .task(id: householdID) {
             session.offerPantryTransferIfNeeded(in: modelContext)
             await refreshFromServer()

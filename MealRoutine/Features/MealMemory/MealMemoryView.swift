@@ -1,6 +1,41 @@
 import SwiftData
 import SwiftUI
 
+private enum MealMemoryBucket: String, CaseIterable, Identifiable {
+    case loved
+    case okay
+    case never
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .loved: "Sevdiklerim"
+        case .okay: "İdare eder"
+        case .never: "Asla"
+        }
+    }
+
+    var rating: MealRating {
+        switch self {
+        case .loved: .loved
+        case .okay: .okay
+        case .never: .never
+        }
+    }
+}
+
+private struct MealMemoryEntry: Identifiable {
+    var slug: String
+    var name: String
+    var timesCooked: Int
+    var rating: MealRating
+    var bucket: MealMemoryBucket
+    var recipe: Recipe?
+
+    var id: String { slug }
+}
+
 struct MealMemoryView: View {
     @Environment(\.modelContext) private var modelContext
     @Query private var recipes: [Recipe]
@@ -8,6 +43,7 @@ struct MealMemoryView: View {
     @Query private var memories: [MealMemory]
     @Query private var prefs: [UserPrefs]
     @State private var viewModel = MealMemoryViewModel()
+    @State private var bucket: MealMemoryBucket = .loved
 
     var body: some View {
         let stored = prefs.min { $0.createdAt < $1.createdAt }
@@ -17,71 +53,86 @@ struct MealMemoryView: View {
             memories: memories,
             prefs: stored
         )
-        List {
-            if let message = viewModel.statusMessage {
-                Section {
+        let entries = memoryEntries
+        ScrollView {
+            VStack(alignment: .leading, spacing: Theme.gutterXL) {
+                Text("Pişirdiğin ve puanladığın akşamlar burada toplanır.")
+                    .themeText(.bodyMd)
+                    .foregroundStyle(Theme.onSurfaceVariant)
+                    .fixedSize(horizontal: false, vertical: true)
+                if let message = viewModel.statusMessage {
                     InlineSaveFeedback(notice: .success(message))
                 }
-            }
-            if !summary.hasHistory {
-                Section {
+                if !summary.hasHistory {
                     WarmEmptyState(
                         title: "Hafızan burada birikecek",
-                        message: "Birkaç akşam pişirince favorilerin, kaçındıkların ve eğilimlerin burada belirir.",
+                        message: "Birkaç akşam pişirince sevdiklerin, idare edenler ve asla demediklerin burada belirir.",
                         symbolName: "fork.knife",
                         accentSymbolName: "heart",
                         isCompact: true
                     )
-                    NavigationLink("Hafıza günlüğü") {
-                        MealHistoryView()
-                    }
-                }
-            } else {
-                nameSection("Favorilerin", rows: summary.favoriteNames)
-                nameSection("En çok pişirilenler", rows: summary.mostCooked)
-                nameSection("Son sevilenler", rows: summary.recentLoved)
-                if summary.patterns.isEmpty {
-                    Section("Alışkanlıklar") {
-                        Text("En az üç kayıt olmadan kesin bir alışkanlık göstermiyoruz.")
-                            .font(.subheadline)
-                            .foregroundStyle(Theme.secondaryText)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
+                    historyLink
                 } else {
-                    Section("Alışkanlıklar") {
-                        ForEach(summary.patterns) { pattern in
-                            MealPatternCard(pattern: pattern) {
-                                viewModel.dismiss(pattern.id, in: modelContext)
-                            }
-                            .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
-                            .listRowBackground(Color.clear)
+                    if let pattern = summary.patterns.first {
+                        habitBanner(pattern)
+                    }
+                    MRSegmentedControl(
+                        items: MealMemoryBucket.allCases,
+                        selection: $bucket,
+                        accessibilityLabel: "Yemek hafızası"
+                    ) { item in
+                        let count = entries.filter { $0.bucket == item }.count
+                        return count > 0 ? "\(item.title) (\(count))" : item.title
+                    }
+                    let visible = entries.filter { $0.bucket == bucket }
+                    if visible.isEmpty {
+                        WarmEmptyState(
+                            title: emptyTitle,
+                            message: emptyMessage,
+                            symbolName: bucket.rating.systemImage,
+                            isCompact: true
+                        )
+                    } else {
+                        ForEach(visible) { entry in
+                            memoryCard(entry)
                         }
                     }
-                }
-                nameSection("Bir daha asla", rows: summary.neverAgain)
-                nameSection("Kaçındığın malzemeler", rows: summary.avoidedIngredients)
-                nameSection("Süresi ağır gelenler", rows: summary.timeConcerns)
-                nameSection("Denediğin yeni tarifler", rows: summary.explored)
-                nameSection("İlk kez giren kategoriler", rows: summary.firstCategories)
-            }
-            Section {
-                if summary.hasHistory {
-                    NavigationLink("Hafıza günlüğü") {
-                        MealHistoryView()
+                    noteCard("En çok pişirilenler", rows: summary.mostCooked)
+                    noteCard("Kaçındığın malzemeler", rows: summary.avoidedIngredients)
+                    noteCard("Süresi ağır gelenler", rows: summary.timeConcerns)
+                    noteCard("Denediğin yeni tarifler", rows: summary.explored)
+                    noteCard("İlk kez giren kategoriler", rows: summary.firstCategories)
+                    if summary.patterns.count > 1 {
+                        VStack(alignment: .leading, spacing: Theme.gutterSM) {
+                            Text("Alışkanlıklar")
+                                .themeText(.titleMd)
+                                .foregroundStyle(Theme.onSurface)
+                            ForEach(Array(summary.patterns.dropFirst())) { pattern in
+                                MealPatternCard(pattern: pattern) {
+                                    viewModel.dismiss(pattern.id, in: modelContext)
+                                }
+                            }
+                        }
                     }
+                    historyLink
                 }
-                Button("Yemek hafızasını sıfırla", role: .destructive) {
-                    viewModel.isConfirmingReset = true
-                }
-                Text("Pişirme geçmişi, puanlar ve öğrenilen sinyaller silinir. Ev halkı, süre ve sevmediğin malzemeler kalır. Bu haftanın planı durur.")
-                    .font(.footnote)
-                    .foregroundStyle(Theme.secondaryText)
-                    .fixedSize(horizontal: false, vertical: true)
+                resetBlock
+            }
+            .padding(Theme.pageMargin)
+            .padding(.bottom, Theme.sectionSpacing)
+        }
+        .background(Theme.background.ignoresSafeArea())
+        .navigationTitle("Yemek Hafızam")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Theme.background, for: .navigationBar)
+        .toolbar {
+            ToolbarItem(placement: .principal) {
+                Text("Yemek Hafızam")
+                    .themeText(.headlineMd)
+                    .foregroundStyle(Theme.onSurface)
+                    .accessibilityAddTraits(.isHeader)
             }
         }
-        .navigationTitle("Yemek hafızan")
-        .navigationBarTitleDisplayMode(.inline)
-        .mealCanvas()
         .mealDismissKeyboardOnScroll()
         .alert("Yemek hafızasını sıfırla?", isPresented: $viewModel.isConfirmingReset) {
             Button("Sıfırla", role: .destructive) {
@@ -103,16 +154,219 @@ struct MealMemoryView: View {
         }
     }
 
+    private var memoryEntries: [MealMemoryEntry] {
+        let bySlug = Dictionary(recipes.map { ($0.slug, $0) }, uniquingKeysWith: { first, _ in first })
+        return memories.compactMap { memory in
+            guard let bucket = Self.bucket(for: memory.snapshot) else { return nil }
+            let recipe = bySlug[memory.recipeSlug]
+            let name = recipe?.displayName ?? memory.recipeSlug
+            return MealMemoryEntry(
+                slug: memory.recipeSlug,
+                name: name,
+                timesCooked: memory.timesCooked,
+                rating: bucket.rating,
+                bucket: bucket,
+                recipe: recipe
+            )
+        }
+        .sorted { lhs, rhs in
+            if lhs.timesCooked != rhs.timesCooked { return lhs.timesCooked > rhs.timesCooked }
+            return lhs.name.localizedStandardCompare(rhs.name) == .orderedAscending
+        }
+    }
+
+    /// The three filters follow the stored rating. A cook with no rating stays out of them.
+    private static func bucket(for snapshot: MealMemorySnapshot) -> MealMemoryBucket? {
+        switch snapshot.latestRating {
+        case .loved: return .loved
+        case .okay: return .okay
+        case .never: return .never
+        case nil:
+            if snapshot.neverAgain { return .never }
+            if snapshot.isFavorite { return .loved }
+            return nil
+        }
+    }
+
+    private var emptyTitle: String {
+        switch bucket {
+        case .loved: "Sevdiğin tarif yok"
+        case .okay: "İdare eder listen boş"
+        case .never: "Asla listen boş"
+        }
+    }
+
+    private var emptyMessage: String {
+        switch bucket {
+        case .loved: "Bir tarife Sevdim dersen burada durur."
+        case .okay: "Bir tarife İdare eder dersen burada durur."
+        case .never: "Bir tarife Bir daha asla dersen sonraki planlarda çıkmaz ve burada durur."
+        }
+    }
+
+    private func habitBanner(_ pattern: MealPattern) -> some View {
+        HStack(alignment: .top, spacing: Theme.gutterMD) {
+            Image(systemName: "sparkles")
+                .font(.body.weight(.semibold))
+                .foregroundStyle(Theme.primary)
+                .frame(width: 40, height: 40)
+                .background(Theme.surfaceContainerLowest, in: RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous))
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Alışkanlık")
+                    .themeText(.titleMd)
+                    .foregroundStyle(Theme.onPrimaryContainer)
+                Text(pattern.message)
+                    .themeText(.bodySm)
+                    .foregroundStyle(Theme.onPrimaryContainer)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button("Bunu gizle") {
+                    viewModel.dismiss(pattern.id, in: modelContext)
+                }
+                .themeText(.labelSm)
+                .foregroundStyle(Theme.primary)
+                .accessibilityHint("Bu alışkanlığı gizler")
+            }
+        }
+        .padding(Theme.gutterLG)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.primaryContainer.opacity(0.6))
+        .clipShape(RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous)
+                .strokeBorder(Theme.primary.opacity(0.15), lineWidth: 1)
+        }
+    }
+
+    private func memoryCard(_ entry: MealMemoryEntry) -> some View {
+        MRCard(padding: Theme.gutterMD) {
+            HStack(alignment: .center, spacing: Theme.gutterMD) {
+                NavigationLink {
+                    RecipeDetailView(route: RecipeRoute(slug: entry.slug), allowsCookBar: false)
+                } label: {
+                    HStack(alignment: .center, spacing: Theme.gutterMD) {
+                        MemoryPhoto(recipe: entry.recipe, name: entry.name)
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(entry.name)
+                                .themeText(.titleMd)
+                                .foregroundStyle(Theme.onSurface)
+                                .lineLimit(2)
+                                .multilineTextAlignment(.leading)
+                            Text(cookLine(entry.timesCooked))
+                                .themeText(.monoSm)
+                                .foregroundStyle(Theme.onSurfaceVariant)
+                            ratingBadge(entry.rating)
+                        }
+                    }
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint("Tarifi açar")
+                Menu {
+                    ForEach(MealRating.allCases) { rating in
+                        Button {
+                            apply(rating, slug: entry.slug)
+                        } label: {
+                            if entry.rating == rating {
+                                Label(rating.title, systemImage: "checkmark")
+                            } else {
+                                Text(rating.title)
+                            }
+                        }
+                    }
+                } label: {
+                    Image(systemName: "ellipsis")
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(Theme.onSurfaceVariant)
+                        .frame(width: 44, height: 44)
+                }
+                .accessibilityLabel("\(entry.name) puanını değiştir")
+            }
+        }
+    }
+
+    private func cookLine(_ count: Int) -> String {
+        if count == 0 { return "Henüz pişirilmedi" }
+        if count == 1 { return "1 kez pişirildi" }
+        return "\(count) kez pişirildi"
+    }
+
+    private func ratingBadge(_ rating: MealRating) -> some View {
+        HStack(spacing: 4) {
+            Image(systemName: rating.systemImage)
+                .accessibilityHidden(true)
+            Text(rating.title)
+        }
+        .themeText(.labelSm)
+        .foregroundStyle(rating == .never ? Theme.onErrorContainer : Theme.onSecondaryContainer)
+        .padding(.horizontal, 8)
+        .padding(.vertical, 3)
+        .background(rating == .never ? Theme.errorContainer : Theme.secondaryContainer, in: Capsule())
+    }
+
+    private func apply(_ rating: MealRating, slug: String) {
+        do {
+            try WeekPlanService.recordFeedback(slug: slug, rating: rating, cooked: false, in: modelContext)
+            viewModel.statusMessage = "Puan güncellendi: \(rating.title)."
+        } catch {
+            viewModel.errorMessage = error.localizedDescription
+        }
+    }
+
     @ViewBuilder
-    private func nameSection(_ title: String, rows: [String]) -> some View {
+    private func noteCard(_ title: String, rows: [String]) -> some View {
         if !rows.isEmpty {
-            Section(title) {
-                ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
-                    Text(row)
-                        .foregroundStyle(Theme.textCharcoal)
-                        .fixedSize(horizontal: false, vertical: true)
+            VStack(alignment: .leading, spacing: Theme.gutterSM) {
+                Text(title)
+                    .themeText(.titleMd)
+                    .foregroundStyle(Theme.onSurface)
+                MRCard {
+                    VStack(alignment: .leading, spacing: Theme.gutterSM) {
+                        ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
+                            Text(row)
+                                .themeText(.bodyMd)
+                                .foregroundStyle(Theme.onSurface)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
                 }
             }
+        }
+    }
+
+    private var historyLink: some View {
+        NavigationLink {
+            MealHistoryView()
+        } label: {
+            HStack {
+                Text("Hafıza günlüğü")
+                    .themeText(.titleMd)
+                    .foregroundStyle(Theme.onSurface)
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .foregroundStyle(Theme.onSurfaceVariant)
+                    .accessibilityHidden(true)
+            }
+            .padding(Theme.gutterLG)
+            .background(Theme.surfaceContainerLowest)
+            .clipShape(RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous))
+            .overlay {
+                RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous)
+                    .strokeBorder(Theme.outlineVariant.opacity(0.8), lineWidth: 1)
+            }
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var resetBlock: some View {
+        VStack(alignment: .leading, spacing: Theme.gutterSM) {
+            Button("Yemek hafızasını sıfırla", role: .destructive) {
+                viewModel.isConfirmingReset = true
+            }
+            .buttonStyle(.mr(.destructive, expands: true))
+            Text("Pişirme geçmişi, puanlar ve öğrenilen sinyaller silinir. Ev halkı, süre ve sevmediğin malzemeler kalır. Bu haftanın planı durur.")
+                .themeText(.bodySm)
+                .foregroundStyle(Theme.onSurfaceVariant)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -123,5 +377,36 @@ struct MealMemoryView: View {
                 if !isPresented { viewModel.errorMessage = nil }
             }
         )
+    }
+}
+
+private struct MemoryPhoto: View {
+    var recipe: Recipe?
+    var name: String
+    @State private var isPhotoShown = false
+
+    var body: some View {
+        Group {
+            if let recipe {
+                RecipePhotoView(
+                    urlString: recipe.photoURL,
+                    author: recipe.photoAuthor,
+                    license: recipe.photoLicense,
+                    layout: .thumbnail,
+                    loadsPhoto: true,
+                    localImagePath: recipe.sourceImagePath,
+                    isPhotoShown: $isPhotoShown
+                )
+            } else {
+                Text(String(name.prefix(1)).uppercased(with: Locale(identifier: "tr_TR")))
+                    .themeText(.titleMd)
+                    .foregroundStyle(Theme.onPrimaryContainer)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(Theme.primaryContainer)
+            }
+        }
+        .frame(width: 72, height: 72)
+        .clipShape(RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous))
+        .accessibilityHidden(true)
     }
 }

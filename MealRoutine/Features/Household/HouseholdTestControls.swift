@@ -56,7 +56,10 @@ struct HouseholdTestModeSection: View {
     var testMode: HouseholdTestMode
 
     var body: some View {
-        Section {
+        VStack(alignment: .leading, spacing: Theme.gutterMD) {
+            Text("Test modu")
+                .themeText(.titleMd)
+                .foregroundStyle(Theme.onSurface)
             Toggle("Test modu", isOn: Binding(
                 get: { testMode.isEnabled },
                 set: { enabled in
@@ -107,11 +110,9 @@ struct HouseholdTestModeSection: View {
                 .accessibilityIdentifier("notification.testDeepLink")
             } else {
                 Text("Ücretli Apple hesabı yoksa bunu aç. Ev kur, kodu gör, Test Partner katılsın.")
-                    .font(.footnote)
-                    .foregroundStyle(Theme.secondaryText)
+                    .themeText(.bodySm)
+                    .foregroundStyle(Theme.onSurfaceVariant)
             }
-        } header: {
-            Text("Test modu")
         }
     }
 }
