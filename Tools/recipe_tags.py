@@ -204,6 +204,9 @@ REMOVE = {
     # "Not fried" describes the potato. The negation guard covers the summary;
     # this stays so a step that says "fried" cannot leak back in.
     "tortilla-espanola": frozenset({"fry"}),
+    # Filo would otherwise tag these as pie+bake and wipe the fry tag.
+    "sigara-boregi": frozenset({"pie", "bake"}),
+    "pacanga-boregi": frozenset({"pie", "bake"}),
 }
 
 # Rules miss the diner-facing format. Keep these few and specific.
@@ -249,6 +252,17 @@ ADD = {
     "arnavut-cigeri": frozenset({"fry"}),
     # Vegetables cooked in oil then folded into tomato sauce; summary avoids "fried".
     "saksuka": frozenset({"fry"}),
+    # Filo would force pie+bake and then drop fry; these are cooked in oil, not baked. Summaries avoid "fried".
+    "sigara-boregi": frozenset({"fry"}),
+    "pacanga-boregi": frozenset({"fry"}),
+    # Floured anchovies turned in a pan; name and summary avoid "fried".
+    "hamsi-tava": frozenset({"fry"}),
+    # Cooked very quickly on a hot pan, wrapped in lavash; summary avoids "fried".
+    "tantuni": frozenset({"fry"}),
+    # Stuffed bulgur shells cooked in hot oil; summary avoids "fried".
+    "icli-kofte": frozenset({"fry"}),
+    # Spooned courgette patties cooked in hot oil; summary avoids "fried".
+    "kabak-mucver": frozenset({"fry"}),
 }
 
 
