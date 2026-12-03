@@ -270,6 +270,7 @@ private struct ReplacementChoiceRow: View {
                 }
                 if isPhotoShown {
                     RecipePhotoCreditText(
+                        urlString: choice.photoURL,
                         author: choice.photoAuthor,
                         license: choice.photoLicense,
                         style: .compact

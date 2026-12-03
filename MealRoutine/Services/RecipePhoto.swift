@@ -2,8 +2,10 @@ import Foundation
 
 /// How a catalog `photo` object is stored and when it may be shown.
 ///
-/// The strings are copied as shipped. Display joins them; it does not fill in a
-/// missing author or license, and it does not replace the catalog photo with a
+/// Bundled MealRoutine plates use `bundle:filename` on `Recipe.photoURL` and the
+/// credit `Görsel: MealRoutine`. Remote Commons or UniTools URLs and personal
+/// `sourceImagePath` files keep the previous path. Display does not invent a
+/// missing author or license, and it does not replace a catalog photo with a
 /// different picture. A Commons download may request a smaller rendition of that
 /// same file.
 enum RecipePhoto {
@@ -13,9 +15,73 @@ enum RecipePhoto {
         var license: String
     }
 
+    /// Catalog and personal photos stored on `Recipe.photoURL`.
+    /// Bundled AI plates use the `bundle:` prefix plus a plain filename (`menemen.jpg`).
+    static let bundlePrefix = "bundle:"
+    /// Shown under a bundled MealRoutine plate. Do not reword.
+    static let bundledCredit = "Görsel: MealRoutine"
+
     /// Seed mapping. Nil and missing JSON fields become empty strings.
-    static func persisted(url: String?, author: String?, license: String?) -> Stored {
-        Stored(url: url ?? "", author: author ?? "", license: license ?? "")
+    /// A `bundle` name wins over a remote `url` so a rewritten row cannot keep a UniTools address.
+    static func persisted(url: String?, author: String?, license: String?, bundle: String? = nil) -> Stored {
+        if let file = sanitizedBundleFileName(bundle) {
+            return Stored(url: bundlePrefix + file, author: "MealRoutine", license: "")
+        }
+        return Stored(url: url ?? "", author: author ?? "", license: license ?? "")
+    }
+
+    /// Plain filename allowed in the Photos folder: `slug.jpg`, `slug.jpeg`, or `slug.heic`.
+    /// Path separators and `..` are rejected so a catalog row cannot escape the folder.
+    static func sanitizedBundleFileName(_ raw: String?) -> String? {
+        let name = trimmed(raw)
+        guard !name.isEmpty else { return nil }
+        guard !name.contains("/") && !name.contains("\\") && !name.contains("..") else { return nil }
+        let allowed = CharacterSet.alphanumerics.union(CharacterSet(charactersIn: ".-_"))
+        guard name.unicodeScalars.allSatisfy({ allowed.contains($0) }) else { return nil }
+        let lower = name.lowercased()
+        guard lower.hasSuffix(".jpg") || lower.hasSuffix(".jpeg") || lower.hasSuffix(".heic") else { return nil }
+        return name
+    }
+
+    /// Filename from a stored `bundle:menemen.jpg` value. Nil when the string is not a bundle photo.
+    static func bundledFileName(from urlString: String) -> String? {
+        let value = trimmed(urlString)
+        guard value.lowercased().hasPrefix(bundlePrefix) else { return nil }
+        return sanitizedBundleFileName(String(value.dropFirst(bundlePrefix.count)))
+    }
+
+    /// File on disk for a bundled photo. Looks in the app bundle, then the repo tree for checks.
+    static func bundledPhotoURL(from urlString: String, bundle: Bundle = .main) -> URL? {
+        guard let filename = bundledFileName(from: urlString) else { return nil }
+        return bundledPhotoResourceURL(filename: filename, bundle: bundle)
+    }
+
+    static func bundledPhotoResourceURL(filename: String, bundle: Bundle = .main) -> URL? {
+        guard let filename = sanitizedBundleFileName(filename) else { return nil }
+        let ns = filename as NSString
+        let ext = ns.pathExtension
+        let stem = ns.deletingPathExtension
+        let subdirectories = ["Photos", "Recipes/Photos"]
+        for directory in subdirectories {
+            if let url = bundle.url(forResource: stem, withExtension: ext, subdirectory: directory) {
+                return url
+            }
+        }
+        if let url = bundle.url(forResource: stem, withExtension: ext) {
+            return url
+        }
+        let cwd = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
+        for relative in ["MealRoutine/Recipes/Photos/\(filename)", "Recipes/Photos/\(filename)"] {
+            let url = cwd.appendingPathComponent(relative)
+            if FileManager.default.isReadableFile(atPath: url.path) {
+                return url
+            }
+        }
+        return nil
+    }
+
+    static func trimmed(_ value: String?) -> String {
+        (value ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     /// Author and license, verbatim, joined only when both are present.
@@ -26,6 +92,16 @@ enum RecipePhoto {
             .filter { !$0.isEmpty }
         guard !parts.isEmpty else { return nil }
         return parts.joined(separator: " · ")
+    }
+
+    /// Full on-screen credit, including the prefix. Bundled plates use `bundledCredit`.
+    /// Remote and personal photos keep `Fotoğraf: author · license`.
+    static func visibleCredit(urlString: String, author: String, license: String) -> String? {
+        if bundledFileName(from: urlString) != nil {
+            return bundledCredit
+        }
+        guard let line = creditLine(author: author, license: license) else { return nil }
+        return "Fotoğraf: \(line)"
     }
 
     /// Hosts the catalog may load a photo from. UniTools JPEGs stay on their own host.
@@ -166,6 +242,7 @@ enum RecipePhoto {
     /// Catalog rows use an allowed HTTPS url. Personal recipes leave that url empty
     /// and keep the file in `sourceImagePath`. Detail already draws that file.
     static func hasCardPhoto(urlString: String, localImagePath: String) -> Bool {
+        if bundledFileName(from: urlString) != nil { return true }
         if remoteURL(from: urlString) != nil { return true }
         return !localImagePath.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }

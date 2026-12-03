@@ -41,6 +41,7 @@ struct RecommendationCard: View {
                 RecommendationReasonView(text: reason)
                 if isPhotoShown {
                     RecipePhotoCreditText(
+                        urlString: photoURL,
                         author: photoAuthor,
                         license: photoLicense,
                         style: .compact

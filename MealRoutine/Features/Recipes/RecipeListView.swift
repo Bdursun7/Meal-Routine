@@ -377,6 +377,7 @@ private struct RecipeListRow: View {
                         }
                         if isPhotoShown {
                             RecipePhotoCreditText(
+                                urlString: recipe.photoURL,
                                 author: recipe.photoAuthor,
                                 license: recipe.photoLicense,
                                 style: .compact

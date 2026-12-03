@@ -101,7 +101,8 @@ enum RecipeSeedService {
         let photo = RecipePhoto.persisted(
             url: dto.photo?.url,
             author: dto.photo?.author,
-            license: dto.photo?.license
+            license: dto.photo?.license,
+            bundle: dto.photo?.bundle
         )
         let recipe = Recipe(
             slug: dto.id,

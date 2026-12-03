@@ -84,6 +84,11 @@ final class PresentationRuleTests: XCTestCase {
         XCTAssertTrue(
             RecipePhoto.hasCardPhoto(urlString: "https://example.com/a.jpg", localImagePath: "RecipeImages/m.jpg")
         )
+        XCTAssertTrue(RecipePhoto.hasCardPhoto(urlString: "bundle:menemen.jpg", localImagePath: ""))
+        XCTAssertEqual(
+            RecipePhoto.visibleCredit(urlString: "bundle:menemen.jpg", author: "", license: ""),
+            RecipePhoto.bundledCredit
+        )
     }
 
     func testCookBarRequiresTheOpenWeek() {

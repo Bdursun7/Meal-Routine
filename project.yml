@@ -30,6 +30,12 @@ targets:
       # Explicit group, not a synchronized folder, so each Swift file is a Compile Sources member.
       - path: MealRoutine
         type: group
+        excludes:
+          - Recipes/Photos/**
+      # Folder reference so every JPEG under Photos is copied as Photos/*.jpg.
+      - path: MealRoutine/Recipes/Photos
+        type: folder
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.mealroutine.app
