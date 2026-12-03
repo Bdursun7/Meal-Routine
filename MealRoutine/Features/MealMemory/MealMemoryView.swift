@@ -18,12 +18,20 @@ struct MealMemoryView: View {
             prefs: stored
         )
         List {
+            if let message = viewModel.statusMessage {
+                Section {
+                    InlineSaveFeedback(notice: .success(message))
+                }
+            }
             if !summary.hasHistory {
                 Section {
-                    Text("Henüz yemek hafızan yok. Birkaç akşam pişirince favoriler, kaçındıkların ve temkinli örüntüler burada belirir.")
-                        .font(.body)
-                        .foregroundStyle(Theme.secondaryText)
-                        .fixedSize(horizontal: false, vertical: true)
+                    WarmEmptyState(
+                        title: "Hafızan burada birikecek",
+                        message: "Birkaç akşam pişirince favorilerin, kaçındıkların ve eğilimlerin burada belirir.",
+                        symbolName: "fork.knife",
+                        accentSymbolName: "heart",
+                        isCompact: true
+                    )
                     NavigationLink("Hafıza günlüğü") {
                         MealHistoryView()
                     }
@@ -33,14 +41,14 @@ struct MealMemoryView: View {
                 nameSection("En çok pişirilenler", rows: summary.mostCooked)
                 nameSection("Son sevilenler", rows: summary.recentLoved)
                 if summary.patterns.isEmpty {
-                    Section("Örüntüler") {
-                        Text("En az üç kayıt olmadan kesin bir örüntü göstermiyoruz.")
+                    Section("Alışkanlıklar") {
+                        Text("En az üç kayıt olmadan kesin bir alışkanlık göstermiyoruz.")
                             .font(.subheadline)
                             .foregroundStyle(Theme.secondaryText)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 } else {
-                    Section("Örüntüler") {
+                    Section("Alışkanlıklar") {
                         ForEach(summary.patterns) { pattern in
                             MealPatternCard(pattern: pattern) {
                                 viewModel.dismiss(pattern.id, in: modelContext)
@@ -74,6 +82,7 @@ struct MealMemoryView: View {
         .navigationTitle("Yemek hafızan")
         .navigationBarTitleDisplayMode(.inline)
         .mealCanvas()
+        .mealDismissKeyboardOnScroll()
         .alert("Yemek hafızasını sıfırla?", isPresented: $viewModel.isConfirmingReset) {
             Button("Sıfırla", role: .destructive) {
                 viewModel.reset(in: modelContext)
@@ -81,11 +90,6 @@ struct MealMemoryView: View {
             Button("Vazgeç", role: .cancel) {}
         } message: {
             Text("Öğrenilen kayıtlar silinir. Kurulum tercihlerin kalır.")
-        }
-        .alert("Güncellendi", isPresented: statusIsPresented) {
-            Button("Tamam", role: .cancel) {}
-        } message: {
-            Text(viewModel.statusMessage ?? "")
         }
         .alert("Kaydedilemedi", isPresented: errorIsPresented) {
             Button("Tamam", role: .cancel) {}
@@ -110,15 +114,6 @@ struct MealMemoryView: View {
                 }
             }
         }
-    }
-
-    private var statusIsPresented: Binding<Bool> {
-        Binding(
-            get: { viewModel.statusMessage != nil },
-            set: { isPresented in
-                if !isPresented { viewModel.statusMessage = nil }
-            }
-        )
     }
 
     private var errorIsPresented: Binding<Bool> {

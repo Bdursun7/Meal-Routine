@@ -14,10 +14,12 @@ struct RecipeListView: View {
     @State private var allowsPhotos = false
     @State private var showsCatalog = false
     @State private var scrolledSlug: String?
+    @State private var showsFilters = false
     @State private var router = CollectionRouter.shared
 
     var body: some View {
-        NavigationStack {
+        @Bindable var viewModel = viewModel
+        return NavigationStack {
             Group {
                 if isTabSelected && showsCatalog {
                     selectedCatalog
@@ -27,6 +29,20 @@ struct RecipeListView: View {
             }
             .navigationTitle("Tarifler")
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button {
+                        showsFilters = true
+                    } label: {
+                        Text(viewModel.activeFilterCount == 0 ? "Filtreler" : "Filtreler (\(viewModel.activeFilterCount))")
+                            .font(.subheadline.weight(.semibold))
+                    }
+                    .accessibilityLabel(
+                        viewModel.activeFilterCount == 0
+                            ? "Filtreler"
+                            : "Filtreler, \(viewModel.activeFilterCount) seçili"
+                    )
+                    .accessibilityIdentifier("recipes.filters")
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
                         Picker("Sıralama", selection: sortBinding) {
@@ -55,6 +71,17 @@ struct RecipeListView: View {
                 if let slug = router.openSlug {
                     RecipeDetailView(route: RecipeRoute(slug: slug), allowsCookBar: false)
                 }
+            }
+            .sheet(isPresented: $showsFilters) {
+                RecipeFilterSheet(
+                    category: $viewModel.category,
+                    cookTime: $viewModel.cookTime,
+                    lovedOnly: $viewModel.lovedOnly,
+                    library: $viewModel.library,
+                    onClear: viewModel.clearChipFilters
+                )
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
             }
             .alert("Kaydedilemedi", isPresented: alertIsPresented) {
                 Button("Tamam", role: .cancel) {}
@@ -96,15 +123,20 @@ struct RecipeListView: View {
                     )
                 } else {
                     List {
-                        Section {
-                            RecipeFilterBar(
-                                category: $viewModel.category,
-                                cookTime: $viewModel.cookTime,
-                                lovedOnly: $viewModel.lovedOnly,
-                                library: $viewModel.library,
-                                showsClear: viewModel.hasActiveFilters,
-                                onClear: viewModel.clearFilters
-                            )
+                        if viewModel.hasChipFilters {
+                            Section {
+                                HStack(alignment: .center, spacing: 12) {
+                                    Text(viewModel.activeFilterSummary)
+                                        .font(.subheadline)
+                                        .foregroundStyle(Theme.textCharcoal)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                    Spacer(minLength: 8)
+                                    Button("Temizle", action: viewModel.clearChipFilters)
+                                        .font(.subheadline.weight(.semibold))
+                                        .foregroundStyle(Theme.accentText)
+                                        .accessibilityHint("Kategori, koleksiyon, süre ve Sevdiklerim filtresini sıfırlar")
+                                }
+                            }
                         }
                         if !viewModel.hasActiveFilters {
                             PersonalizedDiscoveryView(sections: discoverySections, loadsPhoto: allowsPhotos) { slug in
@@ -125,6 +157,7 @@ struct RecipeListView: View {
                         placement: .navigationBarDrawer(displayMode: .always),
                         prompt: "Tarif ara"
                     )
+                    .mealDismissKeyboardOnScroll()
                     .scrollPosition(id: $scrolledSlug)
                 }
         }
@@ -269,74 +302,72 @@ struct RecipeListView: View {
     }
 }
 
-private struct RecipeFilterBar: View {
+private struct RecipeFilterSheet: View {
     @Binding var category: RecipeBrowseCategory
     @Binding var cookTime: RecipeCookTimeFilter
     @Binding var lovedOnly: Bool
     @Binding var library: RecipeLibraryScope
-    var showsClear: Bool
     var onClear: () -> Void
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("Kategori")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
-            HorizontalChipRow {
-                ForEach(RecipeBrowseCategory.allCases) { item in
-                    FilterChip(
-                        title: item.title,
-                        isSelected: category == item,
-                        hint: "Kategoriye göre süzer"
-                    ) {
-                        category = item
+        NavigationStack {
+            Form {
+                Section("Kategori") {
+                    chipRow(RecipeBrowseCategory.allCases) { item in
+                        FilterChip(title: item.title, isSelected: category == item, hint: "Kategoriye göre süzer") {
+                            category = item
+                        }
                     }
                 }
-            }
-
-            Text("Koleksiyon")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
-            HorizontalChipRow {
-                ForEach(RecipeLibraryScope.allCases) { item in
-                    FilterChip(title: item.title, isSelected: library == item, hint: "Koleksiyona göre süzer") {
-                        library = item
+                Section("Koleksiyon") {
+                    chipRow(RecipeLibraryScope.allCases) { item in
+                        FilterChip(title: item.title, isSelected: library == item, hint: "Koleksiyona göre süzer") {
+                            library = item
+                        }
                     }
                 }
-            }
-
-            Text("Süre ve favoriler")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
-            HorizontalChipRow {
-                ForEach(RecipeCookTimeFilter.allCases) { item in
-                    FilterChip(
-                        title: item.title,
-                        isSelected: cookTime == item,
-                        accessibilityTitle: item.accessibilityTitle,
-                        hint: "Pişirme süresine göre süzer"
-                    ) {
-                        cookTime = item
+                Section("Süre") {
+                    chipRow(RecipeCookTimeFilter.allCases) { item in
+                        FilterChip(
+                            title: item.title,
+                            isSelected: cookTime == item,
+                            accessibilityTitle: item.accessibilityTitle,
+                            hint: "Pişirme süresine göre süzer"
+                        ) {
+                            cookTime = item
+                        }
                     }
                 }
-                FilterChip(
-                    title: "Sevdiklerim",
-                    isSelected: lovedOnly,
-                    hint: "Yalnızca sevdiğin tarifleri gösterir"
-                ) {
-                    lovedOnly.toggle()
+                Section {
+                    Toggle("Sevdiklerim", isOn: $lovedOnly)
+                        .accessibilityHint("Yalnızca sevdiğin tarifleri gösterir")
                 }
             }
-
-            if showsClear {
-                Button("Filtreleri temizle", action: onClear)
-                    .font(.subheadline.weight(.semibold))
-                    .frame(minHeight: 44)
-                    .accessibilityHint("Aramayı, kategoriyi, süreyi ve favori filtresini sıfırlar")
+            .mealDismissKeyboardOnScroll()
+            .navigationTitle("Filtreler")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Temizle", action: onClear)
+                        .foregroundStyle(Theme.accentText)
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Bitti") { dismiss() }
+                        .fontWeight(.semibold)
+                }
             }
         }
-        .padding(.vertical, 4)
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .presentationBackground(Theme.canvas)
+        .mealAppearance()
+    }
+
+    private func chipRow<Item: Identifiable>(_ items: [Item], chip: @escaping (Item) -> FilterChip) -> some View {
+        HorizontalChipRow {
+            ForEach(items) { item in
+                chip(item)
+            }
+        }
     }
 }
 
@@ -372,7 +403,7 @@ private struct RecipeListRow: View {
                         if !badges.isEmpty {
                             Text(badges.joined(separator: " · "))
                                 .font(.caption.weight(.semibold))
-                                .foregroundStyle(Theme.accent)
+                                .foregroundStyle(Theme.accentText)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                         if isPhotoShown {

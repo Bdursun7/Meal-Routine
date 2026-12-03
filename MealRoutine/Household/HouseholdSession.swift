@@ -914,7 +914,7 @@ final class HouseholdSession {
             }
             try HouseholdPlanBridge.apply(snapshot: snapshot, in: context)
             persist(in: context)
-            markSyncIdle(in: context)
+            markSyncIdle(in: context, serverConfirmed: true)
             notifyPartners()
         } catch HouseholdError.offline {
             syncState = .offline
@@ -961,7 +961,7 @@ final class HouseholdSession {
         do {
             snapshot = try await pushThrowing()
             persist(in: context)
-            syncState = .idle
+            markSyncIdle(in: context, serverConfirmed: true)
         } catch HouseholdError.offline {
             syncState = .offline
         } catch {
@@ -1250,7 +1250,7 @@ final class HouseholdSession {
                     .applied
                 }
                 PendingOperationStore.replace(updated, keeping: PantrySync.entityType, in: context)
-                markSyncIdle(in: context)
+                markSyncIdle(in: context, serverConfirmed: true)
             } catch HouseholdError.offline {
                 syncState = .offline
             } catch is HouseholdServerConflict {
@@ -1362,7 +1362,7 @@ final class HouseholdSession {
         } else if retried {
             syncState = .offline
         } else {
-            markSyncIdle(in: context)
+            markSyncIdle(in: context, serverConfirmed: true)
         }
         notePantryConflict()
     }
@@ -1380,7 +1380,6 @@ final class HouseholdSession {
             cursor: BoardSyncCursor.load(householdId: householdId)
         ) else { return false }
         BoardSyncCursor.save(page.cursor, householdId: householdId)
-        lastSyncedAt = .now
         var revisions: [String: Int] = [:]
         var appliedMeal = false
         for change in page.changes {
@@ -1402,7 +1401,12 @@ final class HouseholdSession {
             }
         }
         let overridden = Set(BoardDeltaMerge.overriddenMealIDs(pending: pending, remoteRevisions: revisions))
-        guard !overridden.isEmpty else { return false }
+        guard !overridden.isEmpty else {
+            if !hasOutstandingLocalEdits(pending) {
+                lastSyncedAt = .now
+            }
+            return false
+        }
         let resolved = pending.map { item -> SyncWorkItem in
             if overridden.contains(item.entityId) && (item.status == .pending || item.status == .syncing) {
                 return SyncQueueMachine.markConflict(item)
@@ -1515,7 +1519,7 @@ final class HouseholdSession {
             try? HouseholdPlanBridge.apply(snapshot: snapshot, wires: wires, in: context)
             persist(in: context)
             statusMessage = success
-            markSyncIdle(in: context)
+            markSyncIdle(in: context, serverConfirmed: true)
             if let event {
                 Analytics.track(event)
                 if event == .householdJoined {
@@ -1680,7 +1684,7 @@ final class HouseholdSession {
             let wires = await groceryWires()
             try? HouseholdPlanBridge.apply(snapshot: snapshot, wires: wires, in: context)
             persist(in: context)
-            markSyncIdle(in: context)
+            markSyncIdle(in: context, serverConfirmed: true)
         } catch let error as HouseholdError where error == .notMember {
             let previous = snapshot.household?.id
             snapshot = .empty(now: .now)
@@ -1747,10 +1751,19 @@ final class HouseholdSession {
         }.count
     }
 
-    private func markSyncIdle(in context: ModelContext) {
-        lastSyncedAt = .now
-        syncState = .idle
+    /// `serverConfirmed` is a pull or push the server accepted. A local edit that is still queued does not move the clock.
+    private func markSyncIdle(in context: ModelContext, serverConfirmed: Bool) {
         refreshPendingOutboxCount(in: context)
+        if serverConfirmed, pendingOutboxCount == 0 {
+            lastSyncedAt = .now
+        }
+        syncState = .idle
+    }
+
+    private func hasOutstandingLocalEdits(_ pending: [SyncWorkItem]) -> Bool {
+        pending.contains { item in
+            item.status == .pending || item.status == .syncing || item.status == .requiresResolution
+        }
     }
 
     private func notifyPartners() {

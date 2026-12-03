@@ -1,6 +1,6 @@
 import Foundation
 
-/// How Atladım looks on Bu Hafta. The skip itself still only records a memory signal.
+/// How the skip control looks on Bu Hafta. The skip itself still only records a memory signal.
 enum SkipControlAppearance: Equatable, Sendable {
     /// Accent outline. The evening can still be skipped.
     case idle
@@ -35,7 +35,7 @@ enum SkipControl {
     }
 
     static func title(isSkipped: Bool) -> String {
-        isSkipped ? "Atlandı" : "Atladım"
+        isSkipped ? "Atlandı" : "Bu akşam atla"
     }
 
     /// Selected skip uses a filled accent control. Idle stays an outline.

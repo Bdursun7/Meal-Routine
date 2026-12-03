@@ -21,6 +21,7 @@ struct HouseholdSettingsView: View {
     @State private var preferenceSaveNotice: InlineSaveNotice?
     @State private var showsPreferenceSaveError = false
     @State private var showsAllActivities = false
+    @State private var planPulse = 0
 
     var body: some View {
         Form {
@@ -47,6 +48,8 @@ struct HouseholdSettingsView: View {
                 }
             }
         }
+        .mealDismissKeyboardOnScroll()
+        .sensoryFeedback(.success, trigger: planPulse)
         .sheet(isPresented: Binding(get: { session.offersPantryTransfer }, set: { if !$0 { session.offersPantryTransfer = false } })) {
             PantryTransferSheet { choice in
                 if let householdID = session.snapshot.household?.id, choice != .keepSeparate {
@@ -169,9 +172,9 @@ struct HouseholdSettingsView: View {
             Section {
                 HStack {
                     ProgressView()
-                    Text("Eşitleniyor…")
+                    Text("Güncelleniyor")
                 }
-                .accessibilityLabel("Ev halkı eşitleniyor")
+                .accessibilityLabel("Ev halkı güncelleniyor")
             }
         }
         if let message = session.statusMessage, !message.isEmpty {
@@ -207,9 +210,12 @@ struct HouseholdSettingsView: View {
 
     private var createSection: some View {
         Section {
-            TextField("Ev halkının adı", text: $householdName)
-                .textInputAutocapitalization(.words)
-                .accessibilityLabel("Ev halkının adı")
+            LabeledTextField(
+                title: "Ev halkının adı",
+                prompt: "Örneğin Akşam ekibi",
+                text: $householdName,
+                identifier: "household.name"
+            )
             Button("Ev halkı kur") {
                 session.createHousehold(name: householdName, in: modelContext)
             }
@@ -224,10 +230,14 @@ struct HouseholdSettingsView: View {
 
     private var joinSection: some View {
         Section {
-            TextField("Davet kodu", text: $inviteCode)
-                .textInputAutocapitalization(.characters)
-                .autocorrectionDisabled()
-                .accessibilityLabel("Davet kodu")
+            LabeledTextField(
+                title: "Davet kodu",
+                prompt: "6 haneli kod",
+                text: $inviteCode,
+                identifier: "household.inviteCode",
+                capitalization: .characters,
+                autocorrection: false
+            )
             Button("Kodla katıl") {
                 Task { await session.acceptInvite(code: inviteCode, in: modelContext) }
             }
@@ -246,17 +256,20 @@ struct HouseholdSettingsView: View {
         let selfId = session.account?.id ?? ""
         return Section {
             VStack(alignment: .leading, spacing: 8) {
-                Text("Ev adı")
-                    .font(.subheadline)
                 if session.snapshot.role(of: selfId) == .owner {
-                    TextField("Ev halkının yeni adı", text: $renameName)
-                        .textInputAutocapitalization(.words)
-                        .accessibilityLabel("Ev adı")
-                    Button("Adı kaydet") {
+                    LabeledTextField(
+                        title: "Ev adı",
+                        prompt: "Ev halkının yeni adı",
+                        text: $renameName,
+                        identifier: "household.rename.field"
+                    )
+                    ProminentSaveButton(
+                        title: "Ev adını kaydet",
+                        isDirty: householdNameIsDirty,
+                        identifier: "household.rename"
+                    ) {
                         Task { await saveHouseholdName() }
                     }
-                    .disabled(renameName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                    .accessibilityIdentifier("household.rename")
                     InlineSaveFeedback(notice: nameSaveNotice)
                 } else if let name = session.snapshot.household?.name.trimmingCharacters(in: .whitespacesAndNewlines), !name.isEmpty {
                     Text(name)
@@ -274,30 +287,39 @@ struct HouseholdSettingsView: View {
             ForEach(session.snapshot.members) { member in
                 let title = memberTitle(member)
                 VStack(alignment: .leading, spacing: 8) {
-                    HStack {
-                        Text(title)
-                            .font(.body.weight(.semibold))
-                        Spacer()
-                        Text(member.role == .owner ? "Ev sahibi" : "Üye")
-                            .font(.caption.weight(.semibold))
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 4)
-                            .background(Theme.accent.opacity(0.15), in: Capsule())
-                            .foregroundStyle(Theme.secondaryText)
-                    }
-                    .accessibilityElement(children: .combine)
-                    .accessibilityLabel("\(title), \(member.role == .owner ? "Ev sahibi" : "Üye")")
-                    if session.snapshot.role(of: selfId) == .owner, member.role == .member {
+                    HStack(alignment: .center, spacing: 8) {
                         HStack {
-                            Button("Çıkar", role: .destructive) {
-                                pendingAction = .remove(member.userId, title)
+                            Text(title)
+                                .font(.body.weight(.semibold))
+                            Spacer()
+                            Text(member.role == .owner ? "Ev sahibi" : "Üye")
+                                .font(.caption.weight(.semibold))
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 4)
+                                .background(Theme.accent.opacity(0.15), in: Capsule())
+                                .foregroundStyle(Theme.accentText)
+                        }
+                        .accessibilityElement(children: .combine)
+                        .accessibilityLabel("\(title), \(member.role == .owner ? "Ev sahibi" : "Üye")")
+                        if session.snapshot.role(of: selfId) == .owner, member.role == .member {
+                            Menu {
+                                Button("Ev sahipliğini devret") {
+                                    pendingAction = .transfer(member.userId, title)
+                                }
+                                .accessibilityIdentifier("household.transfer")
+                                Button("Çıkar", role: .destructive) {
+                                    pendingAction = .remove(member.userId, title)
+                                }
+                                .accessibilityIdentifier("household.remove")
+                                .accessibilityHint("\(title) ev halkından çıkar")
+                            } label: {
+                                Image(systemName: "ellipsis.circle")
+                                    .font(.title3)
+                                    .foregroundStyle(Theme.accentText)
+                                    .frame(width: 44, height: 44)
                             }
-                            .accessibilityIdentifier("household.remove")
-                            .accessibilityHint("\(title) ev halkından çıkar")
-                            Button("Ev sahipliğini devret") {
-                                pendingAction = .transfer(member.userId, title)
-                            }
-                            .accessibilityIdentifier("household.transfer")
+                            .buttonStyle(.borderless)
+                            .accessibilityLabel("\(title) için işlemler")
                         }
                     }
                 }
@@ -383,6 +405,7 @@ struct HouseholdSettingsView: View {
                     .foregroundStyle(Theme.secondaryText)
             }
             Button("Ortak haftayı kur") {
+                planPulse += 1
                 session.generateSharedWeek(in: modelContext)
             }
             .accessibilityIdentifier("household.generateWeek")
@@ -544,15 +567,27 @@ struct HouseholdSettingsView: View {
                     ? session.snapshot.activities
                     : Array(session.snapshot.activities.prefix(5))
                 ForEach(visible) { activity in
+                    let summary = HouseholdActivityCopy.summary(
+                        kind: activity.kind,
+                        mealTitle: activity.mealTitle,
+                        detail: activity.detail
+                    )
+                    let when = HouseholdSyncStatusLine.relativeText(activity.createdAt)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(activity.actorName)
-                            .font(.subheadline.weight(.semibold))
-                        Text("\(activity.mealTitle) · \(activity.detail)")
+                        HStack(alignment: .firstTextBaseline) {
+                            Text(activity.actorName)
+                                .font(.subheadline.weight(.semibold))
+                            Spacer(minLength: 8)
+                            Text(when)
+                                .font(.caption)
+                                .foregroundStyle(Theme.secondaryText)
+                        }
+                        Text(summary)
                             .font(.footnote)
                             .foregroundStyle(Theme.secondaryText)
                     }
                     .accessibilityElement(children: .combine)
-                    .accessibilityLabel("\(activity.actorName), \(activity.mealTitle), \(activity.detail)")
+                    .accessibilityLabel("\(activity.actorName), \(summary), \(when)")
                 }
                 if session.snapshot.activities.count > 5 {
                     Button(showsAllActivities
@@ -599,6 +634,12 @@ struct HouseholdSettingsView: View {
 
     private var pendingInvite: HouseholdInvite? {
         session.snapshot.invites.last { $0.status == .pending && $0.expiresAt > .now }
+    }
+
+    private var householdNameIsDirty: Bool {
+        let draft = renameName.trimmingCharacters(in: .whitespacesAndNewlines)
+        let saved = session.snapshot.household?.name.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        return !draft.isEmpty && draft != saved
     }
 
     private func saveHouseholdName() async {
@@ -714,13 +755,14 @@ struct HouseholdReactionBar: View {
                         .font(.subheadline)
                         .foregroundStyle(Theme.textCharcoal)
                     Spacer()
-                    Text(row.symbol)
-                        .accessibilityHidden(true)
+                    Text(row.spoken)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(row.spoken == "Bekliyor" ? Theme.caution : Theme.textCharcoal)
                 }
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel("\(row.name), \(row.spoken)")
             }
-            Label(chrome.label.title, systemImage: chrome.needsDecision ? "exclamationmark.triangle" : "checkmark.circle")
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(chrome.needsDecision ? Theme.accent : Theme.sage)
+            HouseholdReactionStatusLine(chrome: chrome)
             HStack(spacing: 8) {
                 ForEach(MealReactionKind.allCases) { kind in
                     Button {
@@ -728,10 +770,12 @@ struct HouseholdReactionBar: View {
                     } label: {
                         Text("\(kind.symbol) \(kind.title)")
                             .font(.caption.weight(.semibold))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.65)
                             .frame(maxWidth: .infinity, minHeight: 44)
                     }
                     .buttonStyle(.bordered)
-                    .tint(chrome.myReaction == kind ? Theme.accent : Theme.secondaryText)
+                    .tint(chrome.myReaction == kind ? Theme.accentText : Theme.secondaryText)
                     .disabled(isWorking)
                     .accessibilityLabel(kind.title)
                     .accessibilityAddTraits(chrome.myReaction == kind ? .isSelected : [])
@@ -739,6 +783,44 @@ struct HouseholdReactionBar: View {
             }
         }
         .accessibilityElement(children: .contain)
+    }
+}
+
+struct HouseholdReactionStatusLine: View {
+    var chrome: HouseholdMealChrome
+
+    var body: some View {
+        let waiting = chrome.rows.filter { $0.spoken == "Bekliyor" }.map(\.name)
+        let status = Self.presentation(label: chrome.label, waitingNames: waiting)
+        HStack(spacing: 6) {
+            Image(systemName: status.symbol)
+                .foregroundStyle(status.tone)
+            Text(status.title)
+                .foregroundStyle(status.tone)
+        }
+        .font(.footnote.weight(.semibold))
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(status.title)
+    }
+
+    private static func presentation(
+        label: HouseholdCompatibilityLabel,
+        waitingNames: [String]
+    ) -> (title: String, symbol: String, tone: Color) {
+        switch label {
+        case .needsDecision:
+            return (label.title, "exclamationmark.triangle", Theme.accentText)
+        case .unsure:
+            let title: String
+            if waitingNames.count == 1, let name = waitingNames.first, !name.isEmpty {
+                title = "\(name) henüz emin değil"
+            } else {
+                title = label.title
+            }
+            return (title, "questionmark.circle", Theme.caution)
+        case .greatMatch, .goodMatch:
+            return (label.title, "checkmark.circle", Theme.positiveText)
+        }
     }
 }
 
@@ -750,47 +832,55 @@ struct HouseholdSyncStatusLine: View {
 
     var body: some View {
         HStack(alignment: .center, spacing: 8) {
-            if state == .syncing {
-                ProgressView()
+            HStack(alignment: .center, spacing: 8) {
+                if state == .syncing {
+                    ProgressView()
+                }
+                Text(statusText)
+                    .font(.footnote)
+                    .foregroundStyle(Theme.secondaryText)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            Text(statusText)
-                .font(.footnote)
-                .foregroundStyle(Theme.secondaryText)
-                .fixedSize(horizontal: false, vertical: true)
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel(statusText)
             Spacer(minLength: 8)
             if state == .failed {
                 Button("Yeniden dene", action: onRetry)
                     .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Theme.accentText)
+                    .buttonStyle(.borderless)
                     .accessibilityIdentifier("household.sync.retry")
+                    .accessibilityLabel("Yeniden dene")
             }
         }
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel(statusText)
     }
 
     private var statusText: String {
         switch state {
         case .syncing:
-            return "Eşitleniyor…"
+            return "Güncelleniyor"
         case .offline:
             if pendingCount > 0 {
                 return "Çevrimdışı · \(pendingCount) değişiklik bekliyor"
             }
             return "Çevrimdışı"
         case .failed:
-            return "Eşitlenemedi"
+            return "Güncellenemedi"
         case .idle:
-            if let lastSyncedAt {
-                return "Eşitlendi · \(Self.timeText(lastSyncedAt))"
+            if pendingCount > 0 {
+                return "Kaydedildi · \(pendingCount) değişiklik gönderilecek"
             }
-            return "Eşitlendi"
+            if let lastSyncedAt {
+                return "Güncellendi · \(Self.relativeText(lastSyncedAt))"
+            }
+            return "Bu telefonda"
         }
     }
 
-    private static func timeText(_ date: Date) -> String {
-        let formatter = DateFormatter()
+    static func relativeText(_ date: Date, now: Date = .now) -> String {
+        let formatter = RelativeDateTimeFormatter()
         formatter.locale = Locale(identifier: "tr_TR")
-        formatter.dateFormat = "HH:mm"
-        return formatter.string(from: date)
+        formatter.unitsStyle = .full
+        return formatter.localizedString(for: date, relativeTo: now)
     }
 }

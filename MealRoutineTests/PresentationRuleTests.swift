@@ -47,7 +47,7 @@ final class PresentationRuleTests: XCTestCase {
             .idle
         )
         XCTAssertFalse(SkipControl.usesFilledAccent(.idle))
-        XCTAssertEqual(SkipControl.title(isSkipped: false), "Atladım")
+        XCTAssertEqual(SkipControl.title(isSkipped: false), "Bu akşam atla")
 
         let selected = SkipControl.appearance(isSkipped: true, isCooked: false, isWorking: false)
         XCTAssertEqual(selected, .selected)
