@@ -187,7 +187,7 @@ struct AccountView: View {
                 }
                 .accessibilityIdentifier("migration.retry")
             }
-            if HouseholdTestMode.shared.isEnabled {
+            if HouseholdTestLaunch.showsTestModeControls, HouseholdTestMode.shared.isEnabled {
                 Button("Test aktarımını dene") {
                     Task { await migration.runFake(in: modelContext) }
                 }

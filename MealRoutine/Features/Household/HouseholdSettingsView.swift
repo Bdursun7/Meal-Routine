@@ -20,7 +20,9 @@ struct HouseholdSettingsView: View {
 
     var body: some View {
         Form {
-            HouseholdTestModeSection(session: session, testMode: testMode)
+            if HouseholdTestLaunch.showsTestModeControls {
+                HouseholdTestModeSection(session: session, testMode: testMode)
+            }
             if migrationHoldsHousehold {
                 migrationHoldSection
             } else {
@@ -52,7 +54,7 @@ struct HouseholdSettingsView: View {
         .navigationTitle("Ev halkı")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            if testMode.isEnabled {
+            if HouseholdTestLaunch.showsTestModeControls, testMode.isEnabled {
                 ToolbarItem(placement: .topBarTrailing) {
                     HouseholdTestBadge()
                 }
@@ -279,7 +281,7 @@ struct HouseholdSettingsView: View {
         if session.snapshot.role(of: session.account?.id ?? "") == .owner,
            session.snapshot.members.count < HouseholdLimits.maxMembers {
             Section {
-                if testMode.isEnabled, !session.showsPartnerControls {
+                if HouseholdTestLaunch.showsTestModeControls, testMode.isEnabled, !session.showsPartnerControls {
                     Button("Test Partner katılsın") {
                         Task { await session.simulatePartnerJoin(in: modelContext) }
                     }
@@ -346,7 +348,7 @@ struct HouseholdSettingsView: View {
             }
             .accessibilityIdentifier("household.generateWeek")
             .accessibilityHint("İki kişinin hafızasına ve bu haftanın vetolarına göre plan kurar")
-            if testMode.isEnabled, session.showsPartnerControls {
+            if HouseholdTestLaunch.showsTestModeControls, testMode.isEnabled, session.showsPartnerControls {
                 Text("Test Partner evde. Tepkiler ortak haftanın yemeklerinde ve Bu Hafta kartında. Market işareti Market’te.")
                     .font(.footnote)
                     .foregroundStyle(Theme.secondaryText)

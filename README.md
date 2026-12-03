@@ -39,13 +39,13 @@ Profil → Evdekiler. Ortak pantry sunucudadır (`0012_pantry`). Kişisel pantry
 
 ## V4.1 API
 
-Shared household data is server-authoritative. The database is Postgres on your Mac, not a hosted service. Schema files are `server/db/migrations/`. Setup commands are in `server/db/README.md`. The **MealRoutine Local** scheme still uses test mode (`FakeHouseholdBackend`) and, when test mode is off, calls `http://localhost:8080`. That local Info.plist allows cleartext only on the local network so the simulator can reach the API.
+Shared household data is server-authoritative. The database is Postgres on your Mac, not a hosted service. Schema files are `server/db/migrations/`. Setup commands are in `server/db/README.md`. The **MealRoutine Local** scheme calls `http://localhost:8080`. Sign in with **Yerel test girişi** (`POST /v1/auth/dev` when `NODE_ENV=development`). The user-facing Test modu toggle is hidden on a normal Run and on TestFlight; UI tests still pass `-HouseholdTestMode` to use `FakeHouseholdBackend`. That local Info.plist allows cleartext only on the local network so the simulator can reach the API.
 
 ## V4 Household
 
 Optional Sign in with Apple and CloudKit. Without a household, This Week stays the personal plan. With one, two people share the week, reactions, a this-week veto (not Never Again), the grocery checks, and a short decision history. Personal meal memory is not copied. See `docs/v4-household.md`.
 
-No paid Apple Developer account: open the **MealRoutine Local** scheme (`Debug-Local`, no Sign in with Apple / iCloud / Push entitlements), run on a simulator, then Profil → Birlikte planla → **Test modu**. That path is one device and a fake partner. It does not prove CloudKit sync or real push.
+No paid Apple Developer account: open the **MealRoutine Local** scheme (`Debug-Local`) and run on a simulator. Use Profil → **Yerel test girişi** against the local API. That path does not prove Sign in with Apple, CloudKit sync, or real push.
 
 ## V1 scope
 

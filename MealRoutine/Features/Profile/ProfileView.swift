@@ -106,7 +106,7 @@ struct ProfileView: View {
                         HStack {
                             Text("Birlikte planla")
                             Spacer()
-                            if testMode.isEnabled {
+                            if HouseholdTestLaunch.showsTestModeControls, testMode.isEnabled {
                                 HouseholdTestBadge()
                             }
                         }

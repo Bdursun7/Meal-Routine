@@ -1,9 +1,12 @@
 import Foundation
 import Observation
 
-/// Launch argument for UI tests and a fresh simulator run: `-HouseholdTestMode`.
+/// Launch argument for UI tests: `-HouseholdTestMode`.
 /// `-HouseholdTestReset` wipes the test household once at startup so a UI test
 /// does not reuse a household left on the simulator.
+///
+/// Normal Run and TestFlight never pass this argument. A sticky
+/// `mealroutine.householdTestMode` value from an older build is ignored.
 enum HouseholdTestLaunch {
     static let argument = "-HouseholdTestMode"
     static let resetArgument = "-HouseholdTestReset"
@@ -17,9 +20,29 @@ enum HouseholdTestLaunch {
         ProcessInfo.processInfo.arguments.contains(resetArgument)
     }
 
+    /// The in-app Test modu section, badges, and partner controls.
+    /// Debug UI tests that pass `-HouseholdTestMode` still see them; Release
+    /// and a normal simulator Run do not.
+    static var showsTestModeControls: Bool {
+        showsTestModeControls(launchRequested: isRequestedByLaunch)
+    }
+
+    static func showsTestModeControls(launchRequested: Bool) -> Bool {
+        #if DEBUG
+        launchRequested
+        #else
+        false
+        #endif
+    }
+
     /// Apple sign-in, CloudKit, and push stay off for this process.
+    /// A persisted test-mode flag from an older build does not hide Apple sign-in.
     static var allowsAppleServices: Bool {
-        if isRequestedByLaunch || UserDefaults.standard.bool(forKey: storageKey) {
+        allowsAppleServices(launchRequested: isRequestedByLaunch)
+    }
+
+    static func allowsAppleServices(launchRequested: Bool) -> Bool {
+        if launchRequested {
             return false
         }
         #if HOUSEHOLD_LOCAL
@@ -125,12 +148,15 @@ final class HouseholdTestMode {
 
     init(defaults: UserDefaults = .standard, launchArguments: [String] = ProcessInfo.processInfo.arguments) {
         self.defaults = defaults
-        let stored = defaults.bool(forKey: HouseholdTestLaunch.storageKey)
         let requested = launchArguments.contains(HouseholdTestLaunch.argument)
-        isEnabled = requested || stored
         if requested {
             defaults.set(true, forKey: HouseholdTestLaunch.storageKey)
             isEnabled = true
+        } else {
+            // Drop a sticky flag left by an older build so a normal launch
+            // cannot stay in test mode or hide Sign in with Apple.
+            defaults.set(false, forKey: HouseholdTestLaunch.storageKey)
+            isEnabled = false
         }
     }
 

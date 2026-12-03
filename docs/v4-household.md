@@ -86,19 +86,11 @@ Abonelik, kiler, bütçe ve web istemcisi bu sürümde yoktur.
 
 ## Test modu
 
-Ücretli Apple Developer hesabı olmadan ev halkını **tek simülatörde** veya ücretsiz kişisel ekiple denemek için. Test modu açıkken Sign in with Apple, CloudKit ve push çağrılmaz. Aynı `HouseholdSyncTransport` soyutlamasının sahte uygulaması (`FakeHouseholdBackend`) panoyu bellekte tutar; SwiftData yalnızca bu telefonun önbelleğidir.
+Kullanıcıya açık Test modu anahtarı normal çalıştırmada ve TestFlight’ta gizlidir. Eski bir derlemenin bıraktığı `mealroutine.householdTestMode` bayrağı, `-HouseholdTestMode` olmadan yok sayılır ve Sign in with Apple’ı gizlemez.
 
-Açmak:
+Simülatörde gerçek ev halkını denemek için **MealRoutine Local** şeması ve Profil’deki **Yerel test girişi** (`http://localhost:8080`, `POST /v1/auth/dev`) kullanılır.
 
-1. Profil → Birlikte planla → **Test modu**
-2. **Test olarak gir** (Apple kimliği yok)
-3. Ev halkı kur, **Partnerini davet et** (kod ve `mealroutine://` bağlantısı görünür)
-4. **Test Partner katılsın**
-5. Ortak haftayı kur. Bu Hafta kartında ve ev ekranında Test Partner adına İstiyorum / Olur / Bu hafta olmaz denir. Veto **Karar gerekiyor** açar. **Partner yerine koysun** bu haftanın vetosunu eleyen bir yemek seçer. Market’te **Test Partner işaretlesin** ortak işareti yazar. Kararlar listesi ve uygulama içi bildirim şeridi aynı telefonda durur.
-
-**Test verisini sıfırla** test evini, partneri ve bildirim günlüğünü siler. Test modu kapalıyken gerçek CloudKit yolu değişmez. Tek başına plan da değişmez.
-
-UI testi `-HouseholdTestMode` ile açılır.
+UI testi hâlâ `-HouseholdTestMode` (ve gerekirse `-HouseholdTestReset`) ile açılır. O zaman `FakeHouseholdBackend` panoyu bellekte tutar; Sign in with Apple, CloudKit ve push çağrılmaz. Bu yol iki cihaz arasında gerçek eşitlemeyi kanıtlamaz.
 
 ### Ücretsiz imza
 

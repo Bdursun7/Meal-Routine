@@ -24,7 +24,7 @@ struct RootView: View {
     var body: some View {
         ZStack {
             VStack(spacing: 0) {
-                if let notice = testMode.banner {
+                if HouseholdTestLaunch.showsTestModeControls, let notice = testMode.banner {
                     HouseholdTestBanner(notice: notice, onOpen: {
                         if let url = URL(string: notice.route) {
                             NotificationRouter.shared.apply(NotificationDeepLink.parse(url))

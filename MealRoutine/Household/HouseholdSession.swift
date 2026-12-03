@@ -42,7 +42,9 @@ final class HouseholdSession {
     var isHouseholdMode: Bool { account != nil && snapshot.hasHousehold }
 
     var showsPartnerControls: Bool {
-        isTestMode && snapshot.member(HouseholdTestPartner.userID) != nil
+        HouseholdTestLaunch.showsTestModeControls
+            && isTestMode
+            && snapshot.member(HouseholdTestPartner.userID) != nil
     }
 
     func start(in context: ModelContext) async {
