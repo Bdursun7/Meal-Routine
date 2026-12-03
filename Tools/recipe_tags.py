@@ -263,6 +263,18 @@ ADD = {
     "icli-kofte": frozenset({"fry"}),
     # Spooned courgette patties cooked in hot oil; summary avoids "fried".
     "kabak-mucver": frozenset({"fry"}),
+    # Shoestring potatoes cooked in hot oil under beef from the coals; summary avoids "fried".
+    "cokertme-kebabi": frozenset({"fry"}),
+    # Beef, pepper and tomato cooked together on a sac or skillet; summary avoids "fried".
+    "sac-tava": frozenset({"fry"}),
+    # Aubergine slices cooked in hot oil, then baked with mince; summary avoids "fried".
+    "patlican-oturtma": frozenset({"fry"}),
+    # Thin floured liver cooked fast in hot oil; name and summary avoid "fried".
+    "edirne-cigeri": frozenset({"fry"}),
+    # Chicken livers cooked quickly with onion and pepper; summary avoids "fried".
+    "tavuk-ciger-sote": frozenset({"fry"}),
+    # Çiğ börek is cooked in hot oil; summary avoids "fried". Dough is flour, not filo.
+    "cig-borek": frozenset({"fry"}),
 }
 
 
