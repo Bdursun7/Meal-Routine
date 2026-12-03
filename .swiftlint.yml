@@ -1,0 +1,49 @@
+# Safety-first starter config. Style rules are left out or kept as warnings so
+# existing code does not fail CI on formatting. Do not pass --strict until a
+# dedicated cleanup is agreed.
+included:
+  - MealRoutine
+  - MealRoutineTests
+  - MealRoutineUITests
+  - ShareExtension
+  - Tools
+
+excluded:
+  - server
+  - MealRoutine/Recipes/Photos
+  - DerivedData
+  - .build
+
+# Only enable rules that catch bugs or unsafe patterns, not style nits.
+only_rules:
+  - blanket_disable_command
+  - compiler_protocol_init
+  - discarded_notification_center_observer
+  - duplicate_conditions
+  - duplicate_imports
+  - force_cast
+  - force_try
+  - identical_operands
+  - implicitly_unwrapped_optional
+  - invalid_swiftlint_command
+  - notification_center_detachment
+  - overridden_super_call
+  - prohibited_super_call
+  - private_unit_test
+  - redundant_nil_coalescing
+  - trailing_semicolon
+  - unavailable_function
+  - unneeded_break_in_switch
+  - unneeded_override
+  - unused_closure_parameter
+  - unused_control_flow_label
+  - unused_enumerated
+  - unused_optional_binding
+  - unused_setter_value
+  - weak_delegate
+
+force_cast:
+  severity: warning
+
+force_try:
+  severity: warning
