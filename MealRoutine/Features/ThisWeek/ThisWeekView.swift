@@ -217,7 +217,7 @@ struct ThisWeekView: View {
                 Text("Bu hafta")
                     .font(.subheadline)
                     .foregroundStyle(Theme.secondaryText)
-                if testMode.isEnabled {
+                if HouseholdTestLaunch.showsTestModeControls, testMode.isEnabled {
                     HouseholdTestBadge()
                 }
                 if let status = household.snapshot.plan?.status {

@@ -167,7 +167,7 @@ Profil’in en altındaki sürüm satırına 2 saniye içinde 7 kez dokun. Sayfa
 
 Oturum jetonu host’a bağlı değildir. Aynı Mac ve aynı `JWT_SECRET` arkasında adres değişince yeniden giriş gerekmez. Adres yokken ev halkı CloudKit’e düşmez; ekranda `sunucu adresi yok` yazar.
 
-Test modunu kapalı bırak. Açıkken ev halkı sahte sunucudadır.
+TestFlight ve normal simülatör çalıştırmasında Test modu anahtarı görünmez. Ev halkı sahte sunucuya düşmez. UI testleri hâlâ `-HouseholdTestMode` ile açılır.
 
 ## 8. Apple portal
 

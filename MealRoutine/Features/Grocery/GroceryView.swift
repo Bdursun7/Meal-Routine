@@ -98,7 +98,7 @@ struct GroceryView: View {
         return List {
                 if household.isHouseholdMode {
                     Section {
-                        if testMode.isEnabled {
+                        if HouseholdTestLaunch.showsTestModeControls, testMode.isEnabled {
                             HouseholdTestBadge()
                         }
                         Text("Ortak liste. Biri işaretleyince diğerinde de kapanır.")

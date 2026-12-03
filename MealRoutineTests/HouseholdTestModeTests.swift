@@ -307,6 +307,46 @@ final class HouseholdTestModeTests: XCTestCase {
         XCTAssertEqual(partnerChecks["sogan|adet"], true as Bool?)
     }
 
+    func testPersistedFlagDoesNotEnableTestModeWithoutLaunchArgument() {
+        let suite = "household-test-stale-\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defaults.set(true, forKey: HouseholdTestLaunch.storageKey)
+        let mode = HouseholdTestMode(defaults: defaults, launchArguments: [])
+        XCTAssertFalse(mode.isEnabled)
+        XCTAssertFalse(defaults.bool(forKey: HouseholdTestLaunch.storageKey))
+        mode.setEnabled(true)
+        XCTAssertTrue(mode.isEnabled)
+        defaults.removePersistentDomain(forName: suite)
+    }
+
+    func testLaunchArgumentEnablesTestMode() {
+        let suite = "household-test-launch-\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defaults.set(false, forKey: HouseholdTestLaunch.storageKey)
+        let mode = HouseholdTestMode(
+            defaults: defaults,
+            launchArguments: [HouseholdTestLaunch.argument]
+        )
+        XCTAssertTrue(mode.isEnabled)
+        XCTAssertTrue(defaults.bool(forKey: HouseholdTestLaunch.storageKey))
+        defaults.removePersistentDomain(forName: suite)
+    }
+
+    func testAppleServicesAndControlsIgnorePersistedFlagWithoutLaunchArgument() {
+        XCTAssertFalse(HouseholdTestLaunch.allowsAppleServices(launchRequested: true))
+        XCTAssertFalse(HouseholdTestLaunch.showsTestModeControls(launchRequested: false))
+        #if DEBUG
+        XCTAssertTrue(HouseholdTestLaunch.showsTestModeControls(launchRequested: true))
+        #else
+        XCTAssertFalse(HouseholdTestLaunch.showsTestModeControls(launchRequested: true))
+        #endif
+        #if HOUSEHOLD_LOCAL
+        XCTAssertFalse(HouseholdTestLaunch.allowsAppleServices(launchRequested: false))
+        #else
+        XCTAssertTrue(HouseholdTestLaunch.allowsAppleServices(launchRequested: false))
+        #endif
+    }
+
     private func assertHouseholdError(
         _ error: Error,
         _ expected: HouseholdError,
