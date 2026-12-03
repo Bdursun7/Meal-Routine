@@ -440,4 +440,163 @@ describe('shared board sync', () => {
     expect(missingKey.statusCode).toBe(400)
     await app.close()
   })
+
+  it('syncs a rebuilt week, a meal replacement, and cooked or skipped state to the other member', async () => {
+    const { app } = session()
+    const ada = await signIn(app, 'ada-sync', 'Ada')
+    const bea = await signIn(app, 'bea-sync', 'Bea')
+    const householdId = await createHousehold(app, ada.auth)
+    const invite = await app.inject({ method: 'POST', url: `/v1/households/${householdId}/invites`, headers: ada.auth })
+    const code = invite.json().household.invites[0].code as string
+    expect((await app.inject({ method: 'POST', url: `/v1/invites/${code}/accept`, headers: bea.auth })).statusCode).toBe(200)
+
+    const empty = await app.inject({ method: 'GET', url: `/v1/households/${householdId}/board`, headers: bea.auth })
+    expect(empty.statusCode).toBe(200)
+    expect(empty.json().plans).toEqual([])
+    expect(empty.json().activity).toEqual([])
+
+    const created = await mutate(app, householdId, ada.auth, 'plan-create', {
+      entityType: 'plan',
+      entityId: planId,
+      operationType: 'upsert',
+      baseRevision: 0,
+      payload: {
+        weekStart: '2030-06-02',
+        status: 'draft',
+        isFinalized: false,
+        meals: [
+          { id: mealId, dayOffset: 0, recipeSlug: 'corba', title: 'Çorba' },
+          { id: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbc', dayOffset: 2, recipeSlug: 'not-a-real-recipe', title: 'Bilinmeyen' },
+        ],
+      },
+    })
+    expect(created.statusCode).toBe(200)
+    const replay = await mutate(app, householdId, ada.auth, 'plan-create', {
+      entityType: 'plan',
+      entityId: planId,
+      operationType: 'upsert',
+      baseRevision: 0,
+      payload: {
+        weekStart: '2030-06-02',
+        status: 'draft',
+        isFinalized: false,
+        meals: [
+          { id: mealId, dayOffset: 0, recipeSlug: 'corba', title: 'Çorba' },
+          { id: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbc', dayOffset: 2, recipeSlug: 'not-a-real-recipe', title: 'Bilinmeyen' },
+        ],
+      },
+    })
+    expect(replay.statusCode).toBe(200)
+    expect(replay.json()).toEqual(created.json())
+
+    const rebuilt = await mutate(app, householdId, ada.auth, 'plan-rebuild', {
+      entityType: 'plan',
+      entityId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaab',
+      operationType: 'upsert',
+      baseRevision: 0,
+      payload: {
+        weekStart: '2030-06-02',
+        status: 'draft',
+        isFinalized: false,
+        meals: [
+          { id: mealId, dayOffset: 0, recipeSlug: 'pilav', title: 'Pilav', status: 'proposed' },
+          { id: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbd', dayOffset: 3, recipeSlug: 'not-a-real-recipe', title: 'Bilinmeyen' },
+        ],
+      },
+    })
+    expect(rebuilt.statusCode).toBe(200)
+    expect(rebuilt.json().entityId).toBe(planId)
+    expect(rebuilt.json().entity.meals).toEqual([
+      expect.objectContaining({ id: mealId, dayOffset: 0, recipeSlug: 'pilav', title: 'Pilav', status: 'proposed' }),
+      expect.objectContaining({ dayOffset: 3, recipeSlug: 'not-a-real-recipe', title: 'Bilinmeyen' }),
+    ])
+
+    const replaced = await mutate(app, householdId, ada.auth, 'meal-replace', {
+      entityType: 'meal',
+      entityId: mealId,
+      operationType: 'replace',
+      baseRevision: rebuilt.json().entity.meals[0].revision,
+      payload: { recipeSlug: 'kofte', title: 'Köfte' },
+    })
+    expect(replaced.statusCode).toBe(200)
+    expect(replaced.json().entity).toMatchObject({ recipeSlug: 'kofte', title: 'Köfte', status: 'replaced' })
+    const replaceAgain = await mutate(app, householdId, ada.auth, 'meal-replace', {
+      entityType: 'meal',
+      entityId: mealId,
+      operationType: 'replace',
+      baseRevision: rebuilt.json().entity.meals[0].revision,
+      payload: { recipeSlug: 'kofte', title: 'Köfte' },
+    })
+    expect(replaceAgain.json()).toEqual(replaced.json())
+
+    const want = await mutate(app, householdId, bea.auth, 'bea-want', {
+      entityType: 'reaction',
+      entityId: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbd',
+      operationType: 'set',
+      baseRevision: 0,
+      payload: { reaction: 'want', mealRevision: 1 },
+    })
+    expect(want.statusCode).toBe(200)
+    expect(want.json().entity.reactions[0].reaction).toBe('want')
+
+    const cooked = await mutate(app, householdId, ada.auth, 'ada-cook', {
+      entityType: 'meal',
+      entityId: mealId,
+      operationType: 'cook',
+      baseRevision: replaced.json().entity.revision,
+      payload: {},
+    })
+    expect(cooked.statusCode).toBe(200)
+    expect(cooked.json().entity.status).toBe('cooked')
+    expect(typeof cooked.json().entity.cookedAt).toBe('string')
+
+    const skipped = await mutate(app, householdId, bea.auth, 'bea-skip', {
+      entityType: 'meal',
+      entityId: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbd',
+      operationType: 'skip',
+      baseRevision: want.json().entity.revision,
+      payload: {},
+    })
+    expect(skipped.statusCode).toBe(200)
+    expect(skipped.json().entity.status).toBe('skipped')
+    expect(typeof skipped.json().entity.skippedAt).toBe('string')
+
+    const staleRebuild = await mutate(app, householdId, ada.auth, 'plan-stale', {
+      entityType: 'plan',
+      entityId: planId,
+      operationType: 'upsert',
+      baseRevision: 0,
+      payload: {
+        weekStart: '2030-06-02',
+        status: 'draft',
+        isFinalized: false,
+        meals: [{ id: mealId, dayOffset: 0, recipeSlug: 'eski', title: 'Eski' }],
+      },
+    })
+    expect(staleRebuild.statusCode).toBe(409)
+    expect(staleRebuild.json().error).toBe('version_conflict')
+
+    const board = await app.inject({ method: 'GET', url: `/v1/households/${householdId}/board`, headers: bea.auth })
+    expect(board.statusCode).toBe(200)
+    expect(board.json().plans).toHaveLength(1)
+    const meals = board.json().plans[0].meals as { dayOffset: number; recipeSlug: string; title: string; status: string }[]
+    expect(meals.map((meal) => [meal.dayOffset, meal.recipeSlug, meal.title, meal.status])).toEqual([
+      [0, 'kofte', 'Köfte', 'cooked'],
+      [3, 'not-a-real-recipe', 'Bilinmeyen', 'skipped'],
+    ])
+    const activity = board.json().activity as { kind: string; mealTitle: string; detail: string }[]
+    expect(activity.filter((row) => row.kind === 'replacement')).toEqual([
+      expect.objectContaining({ mealTitle: 'Köfte', detail: 'Pilav yerine Köfte geldi' }),
+    ])
+    expect(activity.filter((row) => row.kind === 'mealCooked')).toHaveLength(1)
+    expect(activity.filter((row) => row.kind === 'mealSkipped')).toEqual([
+      expect.objectContaining({ mealTitle: 'Bilinmeyen', detail: 'Atlandı' }),
+    ])
+    expect(activity.filter((row) => row.kind === 'want')).toEqual([
+      expect.objectContaining({ detail: 'İstiyorum' }),
+    ])
+    const replacementLines = activity.filter((row) => row.kind === 'replacement').map((row) => row.detail)
+    expect(new Set(replacementLines).size).toBe(replacementLines.length)
+    await app.close()
+  })
 })

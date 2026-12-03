@@ -588,12 +588,18 @@ final class HouseholdSession {
                 statusMessage = PlanExplanationBuilder.emptyPool
                 return
             }
+            let preservedPlanId = sameWeek ? snapshot.plan?.id : nil
+            let serverBase = sameWeek ? (snapshot.plan?.baseRevision ?? 0) : 0
+            let nextRevision = sameWeek ? (snapshot.plan?.revision ?? 0) + 1 : 1
             try HouseholdReducer.installPlan(
                 snapshot: &snapshot,
                 drafts: drafts,
                 weekStart: weekStart,
                 actor: account,
-                now: now
+                now: now,
+                planId: preservedPlanId ?? UUID(),
+                planRevision: nextRevision,
+                planBaseRevision: serverBase
             )
             try HouseholdPlanBridge.apply(snapshot: snapshot, in: context, now: now)
             if openOffsets.isEmpty {
@@ -616,7 +622,7 @@ final class HouseholdSession {
                     entityType: "plan",
                     entityId: plan.id.uuidString,
                     operationType: "upsert",
-                    body: BoardMutationEncoder.plan(plan, baseRevision: 0),
+                    body: BoardMutationEncoder.plan(plan, baseRevision: serverBase),
                     in: context
                 )
             }
@@ -710,6 +716,24 @@ final class HouseholdSession {
                 entityId: mealID.uuidString,
                 operationType: "cook",
                 body: BoardMutationEncoder.cook(mealId: mealID, baseRevision: mealRevision),
+                in: context
+            )
+        } catch {
+            statusMessage = nil
+        }
+    }
+
+    func noteSkipped(mealID: UUID, in context: ModelContext) {
+        guard let account, snapshot.plan?.meals.contains(where: { $0.id == mealID }) == true else { return }
+        do {
+            let mealRevision = snapshot.plan?.meals.first { $0.id == mealID }?.revision ?? 0
+            try HouseholdReducer.markSkipped(snapshot: &snapshot, mealId: mealID, actor: account, now: .now)
+            persist(in: context)
+            finishSharedEdit(
+                entityType: "meal",
+                entityId: mealID.uuidString,
+                operationType: "skip",
+                body: BoardMutationEncoder.skip(mealId: mealID, baseRevision: mealRevision),
                 in: context
             )
         } catch {
@@ -1313,6 +1337,10 @@ final class HouseholdSession {
         let updated = await SyncDrainer.drain(items: board, online: true, now: now, jitterUnit: jitter) { item in
             do {
                 let result = try await api.mutate(householdId: householdId, idempotencyKey: item.idempotencyKey, body: item.payload)
+                if let plan = result.plan {
+                    HouseholdBoardMerge.acknowledge(plan, to: &self.snapshot)
+                    self.persist(in: context)
+                }
                 if let meal = result.meal {
                     BoardReactionSync.apply(meal, to: &self.snapshot)
                     self.persist(in: context)
@@ -1381,28 +1409,44 @@ final class HouseholdSession {
         ) else { return false }
         BoardSyncCursor.save(page.cursor, householdId: householdId)
         var revisions: [String: Int] = [:]
+        let edits = pending.map {
+            PendingBoardEdit(entityType: $0.entityType, entityId: $0.entityId, baseRevision: BoardDeltaMerge.mealRevision(in: $0.payload), status: $0.status.rawValue)
+        }
+        let planBefore = snapshot.plan
         var appliedMeal = false
         for change in page.changes {
-            if change.entityType == "meal" {
+            if change.entityType == "meal" || change.entityType == "reaction" {
                 revisions[change.entityId.lowercased()] = change.revision
             }
+            if let plan = change.plan {
+                HouseholdBoardMerge.apply(plans: [plan], activity: [], to: &snapshot, pending: edits, now: .now)
+                appliedMeal = true
+            }
             if let meal = change.meal {
-                BoardReactionSync.apply(meal, to: &snapshot)
+                BoardReactionSync.apply(meal, to: &snapshot, pending: edits)
                 appliedMeal = true
             }
         }
-        if appliedMeal {
-            persist(in: context)
-        }
-        if page.changes.contains(where: { $0.entityType == "grocery" }) {
+        var appliedBoard = false
+        if page.changes.contains(where: { ["grocery", "plan", "meal", "reaction", "preference"].contains($0.entityType) }) {
             if let board = try? await api.board(householdId: householdId) {
-                HouseholdRemoteMerge.applyBoardPreference(board.preference, householdId: householdId, to: &snapshot)
-                try? HouseholdPlanBridge.materialize(board.grocery, in: context)
+                applyBoardPage(board, pending: edits, in: context)
+                appliedMeal = true
+                appliedBoard = true
             }
+        }
+        if !appliedBoard, snapshot.plan != planBefore {
+            try? HouseholdPlanBridge.apply(snapshot: snapshot, in: context)
+        }
+        if appliedMeal || snapshot.plan != planBefore {
+            persist(in: context)
         }
         let overridden = Set(BoardDeltaMerge.overriddenMealIDs(pending: pending, remoteRevisions: revisions))
         guard !overridden.isEmpty else {
-            if !hasOutstandingLocalEdits(pending) {
+            if HouseholdSyncClock.shouldAdvanceLastSyncedAt(
+                serverConfirmed: true,
+                pendingOutboxCount: pending.filter { hasOutstandingLocalEdits([$0]) }.count
+            ) {
                 lastSyncedAt = .now
             }
             return false
@@ -1515,7 +1559,7 @@ final class HouseholdSession {
         do {
             let state = try await work()
             snapshot = HouseholdRemoteMerge.apply(state, to: snapshot, now: .now)
-            let wires = await groceryWires()
+            let wires = await groceryWires(in: context)
             try? HouseholdPlanBridge.apply(snapshot: snapshot, wires: wires, in: context)
             persist(in: context)
             statusMessage = success
@@ -1681,7 +1725,7 @@ final class HouseholdSession {
         do {
             let state = try await lifecycleAPI().current()
             snapshot = HouseholdRemoteMerge.apply(state, to: snapshot, now: .now)
-            let wires = await groceryWires()
+            let wires = await groceryWires(in: context)
             try? HouseholdPlanBridge.apply(snapshot: snapshot, wires: wires, in: context)
             persist(in: context)
             markSyncIdle(in: context, serverConfirmed: true)
@@ -1707,13 +1751,34 @@ final class HouseholdSession {
         isTestMode ? "Test modunda önce Test olarak gir." : (HouseholdError.notSignedIn.errorDescription ?? "")
     }
 
-    private func groceryWires() async -> [SharedGroceryWire] {
+    private func groceryWires(in context: ModelContext) async -> [SharedGroceryWire] {
         guard usesHouseholdAPI, let householdId = snapshot.household?.id else { return [] }
         guard let page = try? await BoardSyncClient(client: lifecycleAPI().client).board(householdId: householdId) else {
             return []
         }
         HouseholdRemoteMerge.applyBoardPreference(page.preference, householdId: householdId, to: &snapshot)
+        let edits = PendingOperationStore.items(in: context).map {
+            PendingBoardEdit(entityType: $0.entityType, entityId: $0.entityId, baseRevision: BoardDeltaMerge.mealRevision(in: $0.payload), status: $0.status.rawValue)
+        }
+        HouseholdBoardMerge.apply(plans: page.plans, activity: page.activity, to: &snapshot, pending: edits, now: .now)
         return page.grocery
+    }
+
+    private func applyBoardPage(_ page: BoardPage, pending: [PendingBoardEdit], in context: ModelContext) {
+        guard let householdId = snapshot.household?.id else { return }
+        HouseholdRemoteMerge.applyBoardPreference(page.preference, householdId: householdId, to: &snapshot)
+        let before = snapshot.plan
+        HouseholdBoardMerge.apply(
+            plans: page.plans,
+            activity: page.activity,
+            to: &snapshot,
+            pending: pending,
+            now: .now
+        )
+        if snapshot.plan != before {
+            try? HouseholdPlanBridge.apply(snapshot: snapshot, in: context)
+        }
+        try? HouseholdPlanBridge.materialize(page.grocery, in: context)
     }
 
     private func activeTransport() -> any HouseholdSyncTransport {
@@ -1754,7 +1819,7 @@ final class HouseholdSession {
     /// `serverConfirmed` is a pull or push the server accepted. A local edit that is still queued does not move the clock.
     private func markSyncIdle(in context: ModelContext, serverConfirmed: Bool) {
         refreshPendingOutboxCount(in: context)
-        if serverConfirmed, pendingOutboxCount == 0 {
+        if HouseholdSyncClock.shouldAdvanceLastSyncedAt(serverConfirmed: serverConfirmed, pendingOutboxCount: pendingOutboxCount) {
             lastSyncedAt = .now
         }
         syncState = .idle

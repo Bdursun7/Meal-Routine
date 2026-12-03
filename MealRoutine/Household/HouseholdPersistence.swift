@@ -189,6 +189,7 @@ enum HouseholdPlanBridge {
                 servings: prefs.householdSize,
                 cookedAt: shared.cookedAt
             )
+            meal.skippedAt = shared.skippedAt
             meal.titleSnapshot = shared.title
             context.insert(meal)
             meal.week = week

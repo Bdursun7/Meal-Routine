@@ -10,6 +10,32 @@ struct BoardMealEntity: Decodable, Equatable, Sendable {
     var id: UUID
     var revision: Int
     var reactions: [BoardReactionEntity]
+    var dayOffset: Int?
+    var recipeSlug: String?
+    var title: String?
+    var recipeOwnerAccountId: String?
+    var status: String?
+    var cookedAt: String?
+    var replacedAt: String?
+    var skippedAt: String?
+
+    var wire: BoardMealWire {
+        BoardMealWire(
+            id: id,
+            dayOffset: dayOffset,
+            recipeSlug: recipeSlug,
+            title: title,
+            recipeOwnerAccountId: recipeOwnerAccountId,
+            status: status,
+            revision: revision,
+            reactions: reactions.map {
+                BoardReactionWire(id: $0.id, accountId: $0.accountId, reaction: $0.reaction, revision: $0.revision)
+            },
+            cookedAt: cookedAt,
+            replacedAt: replacedAt,
+            skippedAt: skippedAt
+        )
+    }
 }
 
 struct BoardReactionEntity: Decodable, Equatable, Sendable {
@@ -25,6 +51,7 @@ struct BoardMutationResult: Decodable, Equatable, Sendable {
     var entityId: String
     var revision: Int
     var meal: BoardMealEntity?
+    var plan: BoardPlanWire?
 
     private enum CodingKeys: String, CodingKey {
         case cursor, entityType, entityId, revision, entity
@@ -37,39 +64,20 @@ struct BoardMutationResult: Decodable, Equatable, Sendable {
         entityId = try container.decode(String.self, forKey: .entityId)
         revision = try container.decode(Int.self, forKey: .revision)
         meal = try? container.decode(BoardMealEntity.self, forKey: .entity)
+        plan = entityType == "plan" ? (try? container.decode(BoardPlanWire.self, forKey: .entity)) : nil
     }
 }
 
 enum BoardReactionSync {
-    /// Copies server reaction revisions onto the local meal. A higher local revision is kept
-    /// so an edit that has not reached the server yet is not reset to 0.
-    static func apply(_ meal: BoardMealEntity, to snapshot: inout HouseholdSnapshot) {
-        guard var plan = snapshot.plan, let index = plan.meals.firstIndex(where: { $0.id == meal.id }) else { return }
-        if meal.revision >= plan.meals[index].revision {
-            plan.meals[index].revision = meal.revision
-            plan.meals[index].baseRevision = meal.revision
-        }
-        for remote in meal.reactions {
-            if let existing = plan.meals[index].reactions.firstIndex(where: { $0.userId == remote.accountId }) {
-                guard remote.revision >= plan.meals[index].reactions[existing].revision else { continue }
-                plan.meals[index].reactions[existing].revision = remote.revision
-                if let kind = MealReactionKind(rawValue: remote.reaction) {
-                    plan.meals[index].reactions[existing].reaction = kind
-                }
-            } else if let kind = MealReactionKind(rawValue: remote.reaction) {
-                plan.meals[index].reactions.append(
-                    MealReaction(
-                        id: remote.id ?? UUID(),
-                        sharedMealId: meal.id,
-                        userId: remote.accountId,
-                        reaction: kind,
-                        createdAt: .now,
-                        revision: remote.revision
-                    )
-                )
-            }
-        }
-        snapshot.plan = plan
+    /// Copies the server meal onto the local plan, including a replacement's slug and title.
+    /// A higher local revision is kept so an edit that has not reached the server yet is not reset.
+    static func apply(
+        _ meal: BoardMealEntity,
+        to snapshot: inout HouseholdSnapshot,
+        pending: [PendingBoardEdit] = [],
+        now: Date = .now
+    ) {
+        HouseholdBoardMerge.apply(meal: meal.wire, to: &snapshot, pending: pending, now: now)
     }
 }
 
@@ -85,6 +93,7 @@ struct BoardChangeRow: Decodable, Equatable, Sendable {
     var operationType: String
     var revision: Int
     var meal: BoardMealEntity?
+    var plan: BoardPlanWire?
 
     private enum CodingKeys: String, CodingKey {
         case cursor, entityType, entityId, operationType, revision, payload
@@ -98,6 +107,7 @@ struct BoardChangeRow: Decodable, Equatable, Sendable {
         operationType = try container.decode(String.self, forKey: .operationType)
         revision = try container.decode(Int.self, forKey: .revision)
         meal = try? container.decode(BoardMealEntity.self, forKey: .payload)
+        plan = entityType == "plan" ? (try? container.decode(BoardPlanWire.self, forKey: .payload)) : nil
     }
 }
 
@@ -223,11 +233,6 @@ enum BoardMutationEncoder {
     }
 
     static func plan(_ plan: SharedMealPlan, baseRevision: Int) -> Data {
-        let formatter = DateFormatter()
-        formatter.calendar = Calendar(identifier: .gregorian)
-        formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.timeZone = TimeZone(secondsFromGMT: 0)
-        formatter.dateFormat = "yyyy-MM-dd"
         let meals: [[String: Any]] = plan.meals.map { meal in
             [
                 "id": meal.id.uuidString,
@@ -243,7 +248,7 @@ enum BoardMutationEncoder {
             operationType: "upsert",
             baseRevision: baseRevision,
             payload: [
-                "weekStart": formatter.string(from: plan.weekStart),
+                "weekStart": BoardClock.civilString(plan.weekStart),
                 "status": plan.status.rawValue,
                 "isFinalized": plan.isFinalized,
                 "meals": meals,
@@ -280,6 +285,16 @@ enum BoardMutationEncoder {
             entityType: "meal",
             entityId: mealId.uuidString,
             operationType: "cook",
+            baseRevision: baseRevision,
+            payload: [:]
+        )
+    }
+
+    static func skip(mealId: UUID, baseRevision: Int) -> Data {
+        encode(
+            entityType: "meal",
+            entityId: mealId.uuidString,
+            operationType: "skip",
             baseRevision: baseRevision,
             payload: [:]
         )
@@ -335,6 +350,22 @@ struct BoardPreferenceWire: Decodable, Equatable, Sendable {
 struct BoardPage: Decodable, Equatable, Sendable {
     var grocery: [SharedGroceryWire]
     var preference: BoardPreferenceWire?
+    var plans: [BoardPlanWire]
+    var activity: [BoardActivityWire]
+    var cursor: Int?
+
+    private enum CodingKeys: String, CodingKey {
+        case grocery, preference, plans, activity, cursor
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        grocery = try container.decodeIfPresent([SharedGroceryWire].self, forKey: .grocery) ?? []
+        preference = try container.decodeIfPresent(BoardPreferenceWire.self, forKey: .preference)
+        plans = try container.decodeIfPresent([BoardPlanWire].self, forKey: .plans) ?? []
+        activity = try container.decodeIfPresent([BoardActivityWire].self, forKey: .activity) ?? []
+        cursor = try container.decodeIfPresent(Int.self, forKey: .cursor)
+    }
 }
 
 private struct BoardErrorBody: Decodable {

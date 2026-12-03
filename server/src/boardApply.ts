@@ -4,13 +4,13 @@ import { isoTimestamp } from './householdTypes.js'
 import type { ActivityRow, BoardDocument, ChangeRow, GroceryRow, MealRow, PlanRow } from './boardTypes.js'
 
 const PLAN_STATUS = new Set(['draft', 'needsDecisions', 'ready', 'inProgress', 'completed'])
-const MEAL_STATUS = new Set(['proposed', 'accepted', 'vetoed', 'replaced', 'cooked'])
+const MEAL_STATUS = new Set(['proposed', 'accepted', 'vetoed', 'replaced', 'cooked', 'skipped'])
 const REACTIONS = new Set(['want', 'okay', 'veto'])
 
 export interface MutationInput {
   entityType: 'grocery' | 'meal' | 'reaction' | 'plan' | 'preference'
   entityId: string
-  operationType: 'add' | 'check' | 'replace' | 'set' | 'upsert' | 'update' | 'cook' | 'remove'
+  operationType: 'add' | 'check' | 'replace' | 'set' | 'upsert' | 'update' | 'cook' | 'skip' | 'remove'
   baseRevision: number
   payload: Record<string, unknown>
 }
@@ -120,19 +120,38 @@ export function applyMutation(
     entity = publicGrocery(row)
     revision = row.revision
     pushActivity(next, actor, now, 'groceryChecked', row.itemKey, row.isChecked ? 'İşaretlendi' : 'İşaret kalktı')
-  } else if (input.entityType === 'meal' && (input.operationType === 'replace' || input.operationType === 'cook')) {
+  } else if (input.entityType === 'meal' && (input.operationType === 'replace' || input.operationType === 'cook' || input.operationType === 'skip')) {
     const meal = findMeal(next, input.entityId)
     if (meal.revision !== input.baseRevision) conflict('meal', meal.id, publicMeal(meal))
     if (input.operationType === 'cook') {
-      meal.status = 'cooked'
-      pushActivity(next, actor, now, 'mealCooked', meal.title, 'Pişti')
+      if (meal.status !== 'cooked') {
+        meal.status = 'cooked'
+        meal.cookedAt = isoTimestamp(now)
+        meal.skippedAt = null
+        meal.revision += 1
+        pushActivity(next, actor, now, 'mealCooked', meal.title, 'Pişti')
+      }
+    } else if (input.operationType === 'skip') {
+      if (meal.status !== 'cooked' && meal.status !== 'skipped') {
+        meal.status = 'skipped'
+        meal.skippedAt = isoTimestamp(now)
+        meal.cookedAt = null
+        meal.revision += 1
+        pushActivity(next, actor, now, 'mealSkipped', meal.title, 'Atlandı')
+      }
     } else {
+      const previousTitle = meal.title
+      const nextTitle = text(input.payload.title, 'title')
       meal.recipeSlug = text(input.payload.recipeSlug, 'recipeSlug')
-      meal.title = text(input.payload.title, 'title')
+      meal.title = nextTitle
       meal.status = 'replaced'
-      pushActivity(next, actor, now, 'replacement', meal.title, 'Yemek değişti')
+      meal.replacedAt = isoTimestamp(now)
+      meal.cookedAt = null
+      meal.skippedAt = null
+      meal.reactions = []
+      meal.revision += 1
+      pushActivity(next, actor, now, 'replacement', nextTitle, replacementDetail(previousTitle, nextTitle))
     }
-    meal.revision += 1
     entity = publicMeal(meal)
     revision = meal.revision
   } else if (input.entityType === 'reaction' && input.operationType === 'set') {
@@ -171,7 +190,7 @@ export function applyMutation(
       now,
       reactionName === 'veto' ? 'veto' : reactionName,
       meal.title,
-      reactionName === 'veto' ? 'Bu hafta olmaz' : 'Tepki güncellendi',
+      reactionDetail(reactionName),
     )
   } else if (input.entityType === 'preference' && input.operationType === 'update') {
     const preference = next.preference
@@ -193,24 +212,36 @@ export function applyMutation(
     if (!PLAN_STATUS.has(status)) throw new AppError('invalid_request', 400)
     let plan = next.plans.find((row) => row.id === input.entityId)
     if (!plan) {
+      const sameWeek = next.plans.find((row) => row.weekStart === weekStart)
+      if (sameWeek) {
+        if (!canRevisePlan(sameWeek, input.baseRevision)) conflict('plan', sameWeek.id, publicPlan(sameWeek))
+        plan = sameWeek
+      }
+    }
+    if (!plan) {
       if (input.baseRevision !== 0) conflict('plan', input.entityId, null)
+      const createdId = uuid(input.entityId)
       plan = {
-        id: uuid(input.entityId),
+        id: createdId,
         householdId: next.preference.householdId,
         weekStart,
         status: status as PlanRow['status'],
         isFinalized: bool(input.payload.isFinalized ?? false, 'isFinalized'),
         revision: 1,
-        meals: mealsFrom(input.payload.meals, uuid(input.entityId)),
+        meals: stampMeals(mealsFrom(input.payload.meals, createdId), now),
       }
       next.plans.push(plan)
-      pushActivity(next, actor, now, 'planGenerated', weekStart, 'Ortak plan kuruldu')
+      pushActivity(next, actor, now, 'planGenerated', 'Bu hafta', 'Ortak plan kuruldu')
     } else {
-      if (plan.revision !== input.baseRevision) conflict('plan', plan.id, publicPlan(plan))
+      if (!canRevisePlan(plan, input.baseRevision)) conflict('plan', plan.id, publicPlan(plan))
+      const incoming = input.payload.meals === undefined ? null : stampMeals(mealsFrom(input.payload.meals, plan.id), now)
+      const mealsChanged = incoming !== null && !sameMeals(plan.meals, incoming)
       plan.weekStart = weekStart
       plan.status = status as PlanRow['status']
       plan.isFinalized = bool(input.payload.isFinalized ?? plan.isFinalized, 'isFinalized')
+      if (incoming) plan.meals = mergePlanMeals(plan.meals, incoming)
       plan.revision += 1
+      if (mealsChanged) pushActivity(next, actor, now, 'planGenerated', 'Bu hafta', 'Ortak plan kuruldu')
     }
     entity = publicPlan(plan)
     revision = plan.revision
@@ -260,8 +291,88 @@ function mealsFrom(value: unknown, planId: string): MealRow[] {
       status: status as MealRow['status'],
       revision: 1,
       reactions: [],
+      cookedAt: null,
+      replacedAt: null,
+      skippedAt: null,
     }
   })
+}
+
+/** A create, or a rebuild of a week nobody has edited yet, may use base 0. */
+function canRevisePlan(plan: PlanRow, baseRevision: number): boolean {
+  if (baseRevision === plan.revision) return true
+  if (baseRevision !== 0 || plan.revision !== 1) return false
+  return plan.meals.every((meal) => meal.revision === 1 && meal.reactions.length === 0)
+}
+
+function stampMeals(meals: MealRow[], now: Date): MealRow[] {
+  const stamp = isoTimestamp(now)
+  return meals.map((meal) => {
+    const copy = { ...meal }
+    if (copy.status === 'cooked') copy.cookedAt = copy.cookedAt ?? stamp
+    if (copy.status === 'replaced') copy.replacedAt = copy.replacedAt ?? stamp
+    if (copy.status === 'skipped') copy.skippedAt = copy.skippedAt ?? stamp
+    if (copy.status !== 'cooked') copy.cookedAt = null
+    if (copy.status !== 'skipped') copy.skippedAt = null
+    return copy
+  })
+}
+
+function sameMeals(current: MealRow[], incoming: MealRow[]): boolean {
+  if (current.length !== incoming.length) return false
+  const byId = new Map(current.map((meal) => [meal.id, meal]))
+  return incoming.every((meal) => {
+    const existing = byId.get(meal.id)
+    return existing !== undefined
+      && existing.dayOffset === meal.dayOffset
+      && existing.recipeSlug === meal.recipeSlug
+      && existing.title === meal.title
+      && existing.status === meal.status
+  })
+}
+
+/** Keeps reactions on an evening whose dish did not change. A new dish starts clean. */
+function mergePlanMeals(current: MealRow[], incoming: MealRow[]): MealRow[] {
+  const byId = new Map(current.map((meal) => [meal.id, meal]))
+  return incoming.map((meal) => {
+    const existing = byId.get(meal.id)
+    if (!existing) return meal
+    const sameDish = existing.recipeSlug === meal.recipeSlug && existing.title === meal.title
+    if (!sameDish) {
+      return {
+        ...meal,
+        revision: existing.revision + 1,
+        reactions: [],
+        cookedAt: meal.status === 'cooked' ? meal.cookedAt : null,
+        replacedAt: meal.status === 'replaced' ? meal.replacedAt : null,
+        skippedAt: meal.status === 'skipped' ? meal.skippedAt : null,
+      }
+    }
+    const moved = existing.dayOffset !== meal.dayOffset || existing.status !== meal.status
+    if (!moved) return existing
+    return {
+      ...existing,
+      dayOffset: meal.dayOffset,
+      status: meal.status,
+      cookedAt: meal.status === 'cooked' ? (existing.cookedAt ?? meal.cookedAt) : null,
+      skippedAt: meal.status === 'skipped' ? (existing.skippedAt ?? meal.skippedAt) : null,
+      replacedAt: meal.status === 'replaced' ? (existing.replacedAt ?? meal.replacedAt) : existing.replacedAt,
+      revision: existing.revision + 1,
+    }
+  })
+}
+
+function replacementDetail(previousTitle: string, nextTitle: string): string {
+  const previous = previousTitle.trim() || 'Önceki yemek'
+  const next = nextTitle.trim() || 'Yeni yemek'
+  return `${previous} yerine ${next} geldi`
+}
+
+function reactionDetail(reactionName: string): string {
+  if (reactionName === 'want') return 'İstiyorum'
+  if (reactionName === 'okay') return 'Olur'
+  if (reactionName === 'veto') return 'Bu hafta olmaz'
+  return 'Tepki güncellendi'
 }
 
 function pushActivity(
@@ -312,6 +423,9 @@ function publicMeal(meal: MealRow) {
     recipeOwnerAccountId: meal.recipeOwnerAccountId,
     status: meal.status,
     revision: meal.revision,
+    cookedAt: meal.cookedAt,
+    replacedAt: meal.replacedAt,
+    skippedAt: meal.skippedAt,
     reactions: meal.reactions.map((reaction) => ({
       id: reaction.id,
       accountId: reaction.accountId,

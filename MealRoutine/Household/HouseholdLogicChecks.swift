@@ -25,6 +25,7 @@ enum HouseholdLogicChecks {
         check("notifications") { try assertNotifications() }
         check("plan status") { try assertPlanStatus() }
         check("replacement log") { try assertReplacementLog() }
+        check("two member board sync") { try assertTwoMemberBoardSync() }
         return failures
     }
 
@@ -555,6 +556,217 @@ enum HouseholdLogicChecks {
         try expect(logged.mealTitle == "Köfte", "new title stays on the row")
         let legacy = HouseholdActivityCopy.summary(kind: .replacement, mealTitle: "Menemen", detail: "Yerine Menemen geldi")
         try expect(legacy == "Menemen · Yerine Menemen geldi", "old rows stay readable")
+    }
+
+    private static func assertTwoMemberBoardSync() throws {
+        let now = Date(timeIntervalSince1970: 1_700_000_000)
+        let adaUser = HouseholdUser(id: "ada", displayName: "Ada", createdAt: now)
+        let beaUser = HouseholdUser(id: "bea", displayName: "Bea", createdAt: now)
+        var ada = try joined(owner: adaUser, partner: beaUser, now: now)
+        let monday = UUID(uuidString: "BBBBBBBB-BBBB-4BBB-8BBB-BBBBBBBBBBBB")!
+        let wednesday = UUID(uuidString: "CCCCCCCC-CCCC-4CCC-8CCC-CCCCCCCCCCCC")!
+        try HouseholdReducer.installPlan(
+            snapshot: &ada,
+            drafts: [
+                HouseholdMealDraft(dayOffset: 0, recipeSlug: "corba", title: "Çorba", recipeOwnerUserId: nil),
+                HouseholdMealDraft(dayOffset: 2, recipeSlug: "not-a-real-recipe", title: "Bilinmeyen", recipeOwnerUserId: nil),
+            ],
+            weekStart: now,
+            actor: adaUser,
+            now: now,
+            mealIds: [monday, wednesday]
+        )
+        var bea = ada
+        bea.plan = nil
+        bea.activities = []
+        let created = boardWire(from: ada)
+        HouseholdBoardMerge.apply(plans: created.plans, activity: created.activity, to: &bea, now: now)
+        try expect(bea.plan?.meals.map(\.dayOffset) == [0, 2], "shared days")
+        try expect(bea.plan?.meals.map(\.recipeSlug) == ["corba", "not-a-real-recipe"], "unknown slug is kept")
+        try expect(bea.plan?.meals.map(\.title) == ["Çorba", "Bilinmeyen"], "shared titles")
+        try expect(bea.plan?.meals.map(\.status) == ada.plan?.meals.map(\.status), "shared status")
+
+        try HouseholdReducer.replaceMeal(
+            snapshot: &ada,
+            mealId: monday,
+            slug: "kofte",
+            title: "Köfte",
+            recipeOwnerUserId: nil,
+            actor: adaUser,
+            now: now.addingTimeInterval(60)
+        )
+        let replaced = boardWire(from: ada)
+        HouseholdBoardMerge.apply(plans: replaced.plans, activity: replaced.activity, to: &bea, now: now.addingTimeInterval(60))
+        let mondayMeal = bea.plan?.meals.first { $0.id == monday }
+        try expect(mondayMeal?.recipeSlug == "kofte", "replacement slug")
+        try expect(mondayMeal?.title == "Köfte", "replacement title")
+        let logged = bea.activities.first { $0.kind == .replacement }
+        try expect(logged?.detail == "Çorba yerine Köfte geldi", "replacement sentence")
+        let optimistic = HouseholdActivity(
+            id: UUID(),
+            householdId: bea.household?.id ?? UUID(),
+            actorId: adaUser.id,
+            actorName: "Ada",
+            kind: .replacement,
+            mealTitle: "Köfte",
+            detail: "Çorba yerine Köfte geldi",
+            createdAt: now.addingTimeInterval(30)
+        )
+        bea.activities.insert(optimistic, at: 0)
+        HouseholdBoardMerge.apply(plans: replaced.plans, activity: replaced.activity, to: &bea, now: now.addingTimeInterval(90))
+        try expect(bea.activities.filter { $0.kind == .replacement }.count == 1, "replacement log is not duplicated")
+
+        try HouseholdReducer.setReaction(snapshot: &ada, mealId: wednesday, user: beaUser, reaction: .want, now: now.addingTimeInterval(40))
+        try HouseholdReducer.setReaction(snapshot: &ada, mealId: wednesday, user: adaUser, reaction: .okay, now: now.addingTimeInterval(50))
+        try HouseholdReducer.markCooked(snapshot: &ada, mealId: monday, actor: adaUser, now: now.addingTimeInterval(120), cooked: true)
+        try HouseholdReducer.markSkipped(snapshot: &ada, mealId: wednesday, actor: beaUser, now: now.addingTimeInterval(130))
+        let states = boardWire(from: ada)
+        HouseholdBoardMerge.apply(plans: states.plans, activity: states.activity, to: &bea, now: now.addingTimeInterval(130))
+        try expect(bea.plan?.meals.first { $0.id == monday }?.status == .cooked, "cooked syncs")
+        try expect(bea.plan?.meals.first { $0.id == wednesday }?.status == .skipped, "skipped syncs")
+        try expect(bea.plan?.meals.first { $0.id == wednesday }?.reactions.contains { $0.reaction == .want } == true, "want syncs")
+        try expect(bea.plan?.meals.first { $0.id == wednesday }?.reactions.contains { $0.reaction == .okay } == true, "okay syncs")
+        try expect(bea.activities.contains { $0.kind == .mealCooked }, "cooked karar")
+        try expect(bea.activities.contains { $0.kind == .mealSkipped }, "skipped karar")
+
+        guard var queued = bea.plan, let index = queued.meals.firstIndex(where: { $0.id == wednesday }) else {
+            throw CheckError("queued meal")
+        }
+        let base = queued.meals[index].revision
+        queued.meals[index].recipeSlug = "taslak"
+        queued.meals[index].title = "Taslak"
+        queued.meals[index].revision = base + 1
+        bea.plan = queued
+        let pending = PendingBoardEdit(entityType: "meal", entityId: wednesday.uuidString, baseRevision: base, status: "pending")
+        HouseholdBoardMerge.apply(plans: states.plans, activity: [], to: &bea, pending: [pending], now: now.addingTimeInterval(200))
+        try expect(bea.plan?.meals.first { $0.id == wednesday }?.recipeSlug == "taslak", "outbox keeps the local dish")
+
+        var newer = states
+        guard let mealIndex = newer.plans[0].meals.firstIndex(where: { $0.id == wednesday }) else {
+            throw CheckError("wednesday wire")
+        }
+        newer.plans[0].meals[mealIndex].recipeSlug = "pilav"
+        newer.plans[0].meals[mealIndex].title = "Pilav"
+        newer.plans[0].meals[mealIndex].revision = base + 4
+        newer.plans[0].revision = (bea.plan?.revision ?? 0) + 4
+        HouseholdBoardMerge.apply(plans: newer.plans, activity: [], to: &bea, pending: [pending], now: now.addingTimeInterval(220))
+        try expect(bea.plan?.meals.first { $0.id == wednesday }?.recipeSlug == "pilav", "newer remote wins over the outbox")
+        try expect(bea.plan?.meals.first { $0.id == wednesday }?.title == "Pilav", "newer remote title")
+
+        if var rejectedPlan = bea.plan, let rejectedIndex = rejectedPlan.meals.firstIndex(where: { $0.id == wednesday }) {
+            rejectedPlan.meals[rejectedIndex].recipeSlug = "taslak"
+            rejectedPlan.meals[rejectedIndex].title = "Taslak"
+            rejectedPlan.meals[rejectedIndex].revision += 1
+            rejectedPlan.revision += 1
+            bea.plan = rejectedPlan
+            let rejected = PendingBoardEdit(entityType: "plan", entityId: rejectedPlan.id.uuidString, baseRevision: states.plans[0].revision, status: "requiresResolution")
+            HouseholdBoardMerge.apply(plans: states.plans, activity: [], to: &bea, pending: [rejected], now: now.addingTimeInterval(240))
+            try expect(bea.plan?.meals.first { $0.id == wednesday }?.recipeSlug == "not-a-real-recipe", "rejected rebuild yields to the server")
+        }
+
+        var synced = bea
+        if var plan = synced.plan {
+            plan.baseRevision = plan.revision
+            synced.plan = plan
+        }
+        HouseholdBoardMerge.apply(plans: [], activity: [], to: &synced, now: now)
+        try expect(synced.plan == nil, "empty board clears a synced plan")
+        var unsent = ada
+        unsent.plan?.baseRevision = 0
+        unsent.plan?.revision = 1
+        HouseholdBoardMerge.apply(plans: [], activity: [], to: &unsent, now: now)
+        try expect(unsent.plan != nil, "empty board keeps an unsent plan")
+
+        let future = ISO8601DateFormatter().string(from: now.addingTimeInterval(3_600))
+        let skewed = BoardActivityWire(
+            id: UUID(),
+            actorAccountId: adaUser.id,
+            actorName: "Ada",
+            kind: "veto",
+            mealTitle: "Pilav",
+            detail: "Bu hafta olmaz",
+            createdAt: future
+        )
+        let unknown = BoardActivityWire(
+            id: UUID(),
+            actorAccountId: adaUser.id,
+            actorName: "Ada",
+            kind: "not-a-kind",
+            mealTitle: "Pilav",
+            detail: "yok",
+            createdAt: future
+        )
+        let beforeSkew = bea.activities.count
+        HouseholdBoardMerge.apply(plans: bea.plan.map { [boardPlan($0)] } ?? [], activity: [skewed, unknown], to: &bea, now: now)
+        try expect(bea.activities.contains { $0.id == skewed.id }, "future server time is kept")
+        try expect(!bea.activities.contains { $0.detail == "yok" }, "unknown activity kind is ignored")
+        HouseholdBoardMerge.apply(plans: bea.plan.map { [boardPlan($0)] } ?? [], activity: [skewed, unknown], to: &bea, now: now)
+        try expect(bea.activities.filter { $0.id == skewed.id }.count == 1, "skewed row is not duplicated")
+        try expect(bea.activities.count == beforeSkew + 1, "one new karar")
+
+        let raw = """
+        {"id":"\(monday.uuidString)","dayOffset":0,"recipeSlug":"kofte","title":"Köfte","status":"cooked","revision":3,"reactions":[]}
+        """
+        let decoded = try JSONDecoder().decode(BoardMealWire.self, from: Data(raw.utf8))
+        try expect(decoded.recipeSlug == "kofte", "meal wire decodes")
+        try expect(!HouseholdSyncClock.shouldAdvanceLastSyncedAt(serverConfirmed: false, pendingOutboxCount: 0), "failed sync does not move the clock")
+        try expect(!HouseholdSyncClock.shouldAdvanceLastSyncedAt(serverConfirmed: true, pendingOutboxCount: 2), "queued edits do not move the clock")
+        try expect(HouseholdSyncClock.shouldAdvanceLastSyncedAt(serverConfirmed: true, pendingOutboxCount: 0), "clear outbox moves the clock")
+        var acknowledged = ada
+        if var plan = acknowledged.plan {
+            plan.baseRevision = 0
+            acknowledged.plan = plan
+            var server = boardPlan(plan)
+            server.revision = plan.revision
+            HouseholdBoardMerge.acknowledge(server, to: &acknowledged, now: now)
+            try expect(acknowledged.plan?.baseRevision == plan.revision, "ack stores the server revision")
+            try expect(acknowledged.plan?.meals.map(\.recipeSlug) == plan.meals.map(\.recipeSlug), "ack keeps the local week")
+        }
+        try expect(HouseholdPreferencePrompt.offersRebuild(changed: true, hasActiveSharedWeek: true), "changed week offers rebuild")
+        try expect(!HouseholdPreferencePrompt.offersRebuild(changed: false, hasActiveSharedWeek: true), "same preferences stay quiet")
+        try expect(!HouseholdPreferencePrompt.offersRebuild(changed: true, hasActiveSharedWeek: false), "no active week stays quiet")
+    }
+
+    private static func boardWire(from snapshot: HouseholdSnapshot) -> (plans: [BoardPlanWire], activity: [BoardActivityWire]) {
+        let plans = snapshot.plan.map { [boardPlan($0)] } ?? []
+        let activity = snapshot.activities.map { row in
+            BoardActivityWire(
+                id: row.id,
+                actorAccountId: row.actorId,
+                actorName: row.actorName,
+                kind: row.kind.rawValue,
+                mealTitle: row.mealTitle,
+                detail: row.detail,
+                createdAt: ISO8601DateFormatter().string(from: row.createdAt)
+            )
+        }
+        return (plans, activity)
+    }
+
+    private static func boardPlan(_ plan: SharedMealPlan) -> BoardPlanWire {
+        BoardPlanWire(
+            id: plan.id,
+            weekStart: BoardClock.civilString(plan.weekStart),
+            status: plan.status.rawValue,
+            isFinalized: plan.isFinalized,
+            revision: plan.revision,
+            meals: plan.meals.map { meal in
+                BoardMealWire(
+                    id: meal.id,
+                    dayOffset: meal.dayOffset,
+                    recipeSlug: meal.recipeSlug,
+                    title: meal.title,
+                    status: meal.status.rawValue,
+                    revision: meal.revision,
+                    reactions: meal.reactions.map {
+                        BoardReactionWire(id: $0.id, accountId: $0.userId, reaction: $0.reaction.rawValue, revision: $0.revision)
+                    },
+                    cookedAt: meal.cookedAt.map { ISO8601DateFormatter().string(from: $0) },
+                    replacedAt: meal.replacedAt.map { ISO8601DateFormatter().string(from: $0) },
+                    skippedAt: meal.skippedAt.map { ISO8601DateFormatter().string(from: $0) }
+                )
+            }
+        )
     }
 
     private static func joined(owner: HouseholdUser, partner: HouseholdUser, now: Date) throws -> HouseholdSnapshot {

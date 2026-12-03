@@ -23,9 +23,13 @@ export interface MealRow {
   recipeSlug: string
   title: string
   recipeOwnerAccountId: string | null
-  status: 'proposed' | 'accepted' | 'vetoed' | 'replaced' | 'cooked'
+  status: 'proposed' | 'accepted' | 'vetoed' | 'replaced' | 'cooked' | 'skipped'
   revision: number
   reactions: ReactionRow[]
+  /** Server clock. Null until that state is recorded. */
+  cookedAt: string | null
+  replacedAt: string | null
+  skippedAt: string | null
 }
 
 export interface PlanRow {
@@ -137,6 +141,9 @@ export function publicBoard(document: BoardDocument) {
         recipeOwnerAccountId: meal.recipeOwnerAccountId,
         status: meal.status,
         revision: meal.revision,
+        cookedAt: meal.cookedAt,
+        replacedAt: meal.replacedAt,
+        skippedAt: meal.skippedAt,
         reactions: meal.reactions.map((reaction) => ({
           id: reaction.id,
           accountId: reaction.accountId,
