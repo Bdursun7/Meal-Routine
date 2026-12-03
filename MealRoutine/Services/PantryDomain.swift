@@ -1748,6 +1748,45 @@ extension PantryPlanningSignal {
     }
 }
 
+/// How a recipe lines up with stock already at home.
+/// Hidden when the pantry has no usable quantity, so the UI never invents a match.
+enum PantryCatalogMatch: Equatable, Sendable {
+    case hidden
+    case ready
+    case missing(Int)
+
+    var title: String? {
+        switch self {
+        case .hidden:
+            nil
+        case .ready:
+            "Kilerde hazır"
+        case .missing(let count):
+            count == 1 ? "1 malzeme eksik" : "\(count) malzeme eksik"
+        }
+    }
+
+    var isReady: Bool {
+        if case .ready = self { return true }
+        return false
+    }
+
+    static func make(
+        needed: Set<String>,
+        stock: [PantryPlanningStock],
+        dictionary: IngredientDictionary = .shared
+    ) -> PantryCatalogMatch {
+        let usable = stock.filter { $0.quantity > 0 }
+        guard !usable.isEmpty else { return .hidden }
+        let onHand = Set(usable.compactMap { dictionary.canonicalId($0.ingredientId) })
+        let required = Set(needed.compactMap { dictionary.canonicalId($0) })
+        guard !required.isEmpty else { return .hidden }
+        let missing = required.subtracting(onHand).count
+        if missing == 0 { return .ready }
+        return .missing(missing)
+    }
+}
+
 // MARK: - V5.1 cook, threshold, reminders
 
 /// Opening a plan, checking a line, completing a market row, or regenerating a plan

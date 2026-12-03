@@ -5,6 +5,7 @@ struct GroceryView: View {
     var isTabSelected: Bool
     @Environment(\.modelContext) private var modelContext
     @Query private var weeks: [PlanWeek]
+    @Query private var pantryItems: [PantryItem]
     @State private var viewModel = GroceryViewModel()
     @State private var household = HouseholdSession.shared
     @State private var testMode = HouseholdTestMode.shared
@@ -40,15 +41,32 @@ struct GroceryView: View {
             }
             .safeAreaInset(edge: .top, spacing: 0) {
                 if isTabSelected && showsMarket {
-                    Picker("Bölüm", selection: $showsPantry) {
-                        Text("Market").tag(false)
-                        Text("Kiler").tag(true)
+                    let marketCount = viewModel.presentation(weeks: weeks).totalCount
+                    MRSegmentedControl(
+                        items: [false, true],
+                        selection: $showsPantry,
+                        accessibilityLabel: "Market veya Kiler"
+                    ) { isPantry in
+                        isPantry ? "Kiler (\(pantryCount))" : "Market (\(marketCount))"
                     }
-                    .pickerStyle(.segmented)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 8)
-                    .background(Theme.bgCream)
+                    .padding(.horizontal, Theme.pageMargin)
+                    .padding(.vertical, Theme.gutterSM)
+                    .background(Theme.background)
                     .accessibilityIdentifier("market.pantry.switch")
+                }
+            }
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if isTabSelected && showsMarket && !showsPantry {
+                    Button {
+                        viewModel.isPresentingAdd = true
+                    } label: {
+                        Label("Ürün ekle", systemImage: "plus")
+                    }
+                    .buttonStyle(.mr(.primary, shape: .pill, expands: true))
+                    .padding(.horizontal, Theme.pageMargin)
+                    .padding(.vertical, Theme.gutterSM)
+                    .background(Theme.background)
+                    .accessibilityHint("Markete malzeme ekler")
                 }
             }
             .sensoryFeedback(.warning, trigger: deletePulse)
@@ -152,6 +170,7 @@ struct GroceryView: View {
                     }
                 } else if list.isEmpty {
                     Section {
+                        MRSearchField(prompt: "Listede ara", text: $viewModel.searchText, identifier: "grocery.search")
                         WarmEmptyState(
                             title: "Sonuç yok",
                             message: "Bu aramayla eşleşen malzeme yok.",
@@ -162,7 +181,7 @@ struct GroceryView: View {
                         .listRowBackground(Theme.bgCream)
                     }
                 } else {
-                    marketSections(list)
+                    marketSections(list, progress: fullList)
                 }
             }
             .refreshable {
@@ -170,16 +189,14 @@ struct GroceryView: View {
             }
             .mealCanvas()
             .mealDismissKeyboardOnScroll()
-            .searchable(
-                text: $viewModel.searchText,
-                placement: .navigationBarDrawer(displayMode: .always),
-                prompt: "Malzeme ara"
-            )
     }
 
     @ViewBuilder
-    private func marketSections(_ list: GroceryListPresentation) -> some View {
+    private func marketSections(_ list: GroceryListPresentation, progress: GroceryListPresentation) -> some View {
+        @Bindable var viewModel = self.viewModel
         Section {
+            VStack(alignment: .leading, spacing: Theme.gutterMD) {
+            MRSearchField(prompt: "Listede ara", text: $viewModel.searchText, identifier: "grocery.search")
             HStack(alignment: .center, spacing: 12) {
                 Image(systemName: "cart.fill")
                     .font(.body.weight(.semibold))
@@ -191,17 +208,20 @@ struct GroceryView: View {
                     )
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("\(list.checkedCount)/\(list.totalCount) alındı")
-                        .font(.headline)
-                        .foregroundStyle(Theme.textCharcoal)
-                    Text(progressDetail(list))
-                        .font(.footnote)
-                        .foregroundStyle(Theme.secondaryText)
+                    HStack {
+                        Text(household.isHouseholdMode ? "Ortak alışveriş ilerlemesi" : "Alışveriş ilerlemesi")
+                            .themeText(.labelSm)
+                            .foregroundStyle(Theme.onSurfaceVariant)
+                        Spacer()
+                        Text("\(progress.checkedCount) / \(progress.totalCount) alındı")
+                            .themeText(.monoSm)
+                            .foregroundStyle(Theme.primary)
+                    }
+                    progressBar(done: progress.checkedCount, total: progress.totalCount)
+                    Text(progressDetail(progress))
+                        .themeText(.bodySm)
+                        .foregroundStyle(Theme.onSurfaceVariant)
                         .fixedSize(horizontal: false, vertical: true)
-                    ThinSageProgress(
-                        value: Double(list.checkedCount),
-                        total: Double(max(list.totalCount, 1))
-                    )
                     Button(viewModel.usesPantryCoverage ? PantryCopy.showFullNeed : PantryCopy.computeMissing) {
                         viewModel.setPantryCoverage(!viewModel.usesPantryCoverage, in: modelContext)
                     }
@@ -212,6 +232,7 @@ struct GroceryView: View {
                             .foregroundStyle(.orange)
                     }
                 }
+            }
             }
             .padding(.vertical, 6)
             .listRowBackground(Theme.card)
@@ -298,6 +319,48 @@ struct GroceryView: View {
         return "\(row.name) alınacak"
     }
 
+    private var pantryCount: Int {
+        let householdID = household.snapshot.household?.id
+        return pantryItems.filter { $0.householdID == householdID }.count
+    }
+
+    private func progressBar(done: Int, total: Int) -> some View {
+        GeometryReader { geo in
+            let fraction = total > 0 ? min(1, Double(done) / Double(total)) : 0
+            ZStack(alignment: .leading) {
+                Capsule().fill(Theme.surfaceContainer)
+                Capsule()
+                    .fill(Theme.primary)
+                    .frame(width: max(0, geo.size.width * fraction))
+            }
+        }
+        .frame(height: 8)
+        .accessibilityHidden(true)
+    }
+
+    /// Household check attribution. Nil outside a household, or when nobody is recorded.
+    private func buyerName(for row: GroceryRowPresentation) -> String? {
+        guard household.isHouseholdMode, row.isChecked || row.isMixed else { return nil }
+        let groceries = weeks.flatMap(\.groceries)
+        let matched = groceries.filter { row.partIDs.contains($0.uuid) }
+        let completions = household.snapshot.groceryCompletions.filter(\.isChecked)
+        for item in matched {
+            let key = HouseholdGroceryKey.make(
+                ingredientId: item.ingredientId,
+                unit: item.unit,
+                isManual: item.isManual,
+                uuid: item.uuid
+            )
+            guard let completion = completions.first(where: {
+                $0.itemKey == key || HouseholdGroceryKey.samePlanIdentity($0.itemKey, key)
+            }) else { continue }
+            let name = household.snapshot.member(completion.updatedBy)?.displayName
+                .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            if !name.isEmpty { return name }
+        }
+        return nil
+    }
+
     private func progressDetail(_ list: GroceryListPresentation) -> String {
         let remaining = list.totalCount - list.checkedCount
         if remaining == 0 { return "Liste tamam" }
@@ -343,8 +406,9 @@ struct GroceryView: View {
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(row.name)
+                    .themeText(.bodyMd)
                     .strikethrough(row.isChecked)
-                    .foregroundStyle(row.isChecked ? Theme.secondaryText : Theme.textCharcoal)
+                    .foregroundStyle(row.isChecked ? Theme.onSurfaceVariant : Theme.onSurface)
                     .fixedSize(horizontal: false, vertical: true)
                 GroceryQuantityControl(row: row, viewModel: viewModel)
                 if let remaining = row.remainingDetail, !row.isChecked {
@@ -360,8 +424,13 @@ struct GroceryView: View {
                 }
                 if let caption = row.sourceCaption {
                     Text(caption)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .themeText(.bodySm)
+                        .foregroundStyle(Theme.onSurfaceVariant)
+                }
+                if let buyer = buyerName(for: row) {
+                    Text("\(buyer) aldı")
+                        .themeText(.bodySm)
+                        .foregroundStyle(Theme.onSurfaceVariant)
                 }
                 if showsAisle {
                     Text(row.category.title)

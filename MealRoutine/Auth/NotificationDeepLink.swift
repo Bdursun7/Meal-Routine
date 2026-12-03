@@ -79,7 +79,7 @@ final class NotificationRouter {
     func apply(_ route: NotificationRoute) {
         switch route {
         case .join(let code):
-            tab = .profile
+            tab = .household
             showJoin = true
             inviteCode = code
             highlightedMealID = nil

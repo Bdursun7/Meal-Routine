@@ -8,6 +8,7 @@ struct RecipeListView: View {
     @Query private var feedback: [RecipeFeedback]
     @Query private var memories: [MealMemory]
     @Query private var prefs: [UserPrefs]
+    @Query private var pantryItems: [PantryItem]
     @State private var viewModel = RecipeListViewModel()
     @State private var household = HouseholdSession.shared
     @State private var discovery = DiscoveryViewModel()
@@ -111,7 +112,10 @@ struct RecipeListView: View {
     private var selectedCatalog: some View {
         @Bindable var viewModel = self.viewModel
         let ratings = FeedbackIndex.latestRatings(in: feedback)
-        let visible = viewModel.filtered(recipes, ratings: ratings, memories: memories)
+        let matched = viewModel.filtered(recipes, ratings: ratings, memories: memories)
+        let visible = viewModel.pantryReadyOnly
+            ? matched.filter { pantryMatch(for: $0).isReady }
+            : matched
         let memoryBySlug = Dictionary(memories.map { ($0.recipeSlug, $0) }, uniquingKeysWith: { first, _ in first })
         Group {
             if recipes.isEmpty {
@@ -123,6 +127,23 @@ struct RecipeListView: View {
                     )
                 } else {
                     List {
+                        Section {
+                            MRSearchField(prompt: "Tarif veya malzeme ara", text: $viewModel.searchText, identifier: "recipes.search")
+                            HorizontalChipRow {
+                                ForEach(RecipeQuickFilter.allCases) { filter in
+                                    MRChip(
+                                        title: filter.title,
+                                        isSelected: quickFilterIsOn(filter),
+                                        hint: "Tarif listesini süzer"
+                                    ) {
+                                        viewModel.applyQuickFilter(filter)
+                                    }
+                                    .accessibilityIdentifier("recipes.quick.\(filter.rawValue)")
+                                }
+                            }
+                        }
+                        .listRowBackground(Theme.background)
+                        .listRowSeparator(.hidden)
                         if viewModel.hasChipFilters {
                             Section {
                                 HStack(alignment: .center, spacing: 12) {
@@ -152,14 +173,31 @@ struct RecipeListView: View {
                         }
                     }
                     .mealCanvas()
-                    .searchable(
-                        text: $viewModel.searchText,
-                        placement: .navigationBarDrawer(displayMode: .always),
-                        prompt: "Tarif ara"
-                    )
                     .mealDismissKeyboardOnScroll()
                     .scrollPosition(id: $scrolledSlug)
                 }
+        }
+    }
+
+    private var pantryStock: [PantryPlanningStock] {
+        let householdID = household.snapshot.household?.id
+        return pantryItems.filter { $0.householdID == householdID && $0.quantity > 0 }.map(\.planningStock)
+    }
+
+    private func pantryMatch(for recipe: Recipe) -> PantryCatalogMatch {
+        PantryCatalogMatch.make(needed: recipe.ingredientIDs, stock: pantryStock)
+    }
+
+    private func quickFilterIsOn(_ filter: RecipeQuickFilter) -> Bool {
+        switch filter {
+        case .all:
+            !viewModel.hasChipFilters
+        case .pantryReady:
+            viewModel.pantryReadyOnly
+        case .under30:
+            viewModel.cookTime == .upTo30
+        case .favorites:
+            viewModel.lovedOnly
         }
     }
 
@@ -237,6 +275,7 @@ struct RecipeListView: View {
                 recipe: recipe,
                 isLoved: ratings[recipe.slug] == .loved,
                 badges: RecipeCollectionLabels.badges(for: recipe),
+                pantryTitle: pantryMatch(for: recipe).title,
                 loadsPhoto: allowsPhotos,
                 onToggleFavorite: {
                     viewModel.toggleFavorite(
@@ -375,14 +414,15 @@ private struct RecipeListRow: View {
     var recipe: Recipe
     var isLoved: Bool
     var badges: [String] = []
+    var pantryTitle: String?
     var loadsPhoto: Bool
     var onToggleFavorite: () -> Void
     @State private var isPhotoShown = false
 
     var body: some View {
-        HStack(alignment: .top, spacing: 12) {
+        HStack(alignment: .center, spacing: 14) {
             NavigationLink(value: RecipeRoute(slug: recipe.slug)) {
-                HStack(alignment: .top, spacing: 12) {
+                HStack(alignment: .center, spacing: 14) {
                     RecipePhotoView(
                         urlString: recipe.photoURL,
                         author: recipe.photoAuthor,
@@ -392,19 +432,31 @@ private struct RecipeListRow: View {
                         localImagePath: recipe.sourceImagePath,
                         isPhotoShown: $isPhotoShown
                     )
+                    .frame(width: 80, height: 80)
+                    .clipShape(RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous))
                     VStack(alignment: .leading, spacing: 4) {
                         Text(recipe.displayName)
-                            .font(.headline)
-                            .fixedSize(horizontal: false, vertical: true)
+                            .themeText(.titleMd)
+                            .foregroundStyle(Theme.onSurface)
+                            .lineLimit(2)
                         Text(rowSubtitle(recipe))
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                            .fixedSize(horizontal: false, vertical: true)
+                            .themeText(.monoSm)
+                            .foregroundStyle(Theme.onSurfaceVariant)
+                        if let category = categoryTitle {
+                            Text(category)
+                                .themeText(.labelSm)
+                                .foregroundStyle(Theme.onPrimaryContainer)
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 2)
+                                .background(Theme.primaryContainer, in: Capsule())
+                        }
                         if !badges.isEmpty {
                             Text(badges.joined(separator: " · "))
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(Theme.accentText)
-                                .fixedSize(horizontal: false, vertical: true)
+                                .themeText(.labelSm)
+                                .foregroundStyle(Theme.primary)
+                        }
+                        if let pantryTitle {
+                            MRBadge(title: pantryTitle, tone: .pantryMatch)
                         }
                         if isPhotoShown {
                             RecipePhotoCreditText(
@@ -417,7 +469,6 @@ private struct RecipeListRow: View {
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.vertical, 2)
                 }
                 .contentShape(Rectangle())
             }
@@ -427,15 +478,21 @@ private struct RecipeListRow: View {
             Button(action: onToggleFavorite) {
                 Image(systemName: isLoved ? "heart.fill" : "heart")
                     .font(.title3)
-                    .foregroundStyle(isLoved ? Theme.accent : Color.secondary)
+                    .foregroundStyle(isLoved ? Theme.primary : Theme.onSurfaceVariant)
                     .frame(minWidth: 44, minHeight: 44)
             }
             .buttonStyle(.borderless)
             .accessibilityLabel(isLoved ? "Favorilerde" : "Favorilere ekle")
             .accessibilityHint(isLoved ? "Sevdiklerim listesinden çıkarır" : "Pişirmeden Sevdiklerime ekler")
         }
-        .padding(.vertical, 4)
-        .listRowBackground(Theme.card)
+        .padding(.vertical, 6)
+        .listRowBackground(Theme.surfaceContainerLowest)
+    }
+
+    private var categoryTitle: String? {
+        let title = CategoryLabel.turkish(recipe.unitoolsCategory)
+        if title.isEmpty || title == recipe.unitoolsCategory { return recipe.tags.first }
+        return title
     }
 
     private func rowSubtitle(_ recipe: Recipe) -> String {

@@ -16,19 +16,16 @@ struct RecommendationReasonView: View {
 
 struct FamiliarityBadgeLabel: View {
     var title: String
-    /// Hero photos need a solid capsule. Cream cards use a light tint of the same color.
-    var onDarkBackground = false
 
-    private var isNew: Bool { title == FamiliarityBadge.new.title }
-    private var tint: Color { isNew ? Theme.accent : Theme.sage }
+    private var tone: MRBadgeTone {
+        title == FamiliarityBadge.new.title ? .fresh : .familiar
+    }
 
     var body: some View {
-        Text(title)
-            .font(.caption.weight(.semibold))
-            .foregroundStyle(onDarkBackground ? Color.white : tint)
-            .padding(.horizontal, 8)
-            .padding(.vertical, 4)
-            .background(onDarkBackground ? tint : tint.opacity(0.18), in: Capsule())
-            .accessibilityLabel(title)
+        MRBadge(
+            title: title,
+            tone: tone,
+            systemImage: tone == .familiar ? "heart.fill" : nil
+        )
     }
 }

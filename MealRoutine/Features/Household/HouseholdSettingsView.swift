@@ -61,7 +61,7 @@ struct HouseholdSettingsView: View {
                 session.resolvePantryTransfer()
             }
         }
-        .navigationTitle("Ev halkı")
+        .navigationTitle("Ev Halkı")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if HouseholdTestLaunch.showsTestModeControls, testMode.isEnabled {
@@ -808,34 +808,45 @@ struct HouseholdReactionBar: View {
     var onReact: (MealReactionKind) -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 10) {
             ForEach(chrome.rows) { row in
-                HStack {
+                HStack(spacing: 6) {
+                    Text(initials(row.name))
+                        .themeText(.labelSm)
+                        .foregroundStyle(Theme.onPrimaryContainer)
+                        .frame(width: 24, height: 24)
+                        .background(Theme.primaryContainer, in: Circle())
+                        .accessibilityHidden(true)
                     Text(row.name)
-                        .font(.subheadline)
-                        .foregroundStyle(Theme.textCharcoal)
-                    Spacer()
+                        .themeText(.bodySm)
+                        .foregroundStyle(Theme.onSurface)
                     Text(row.spoken)
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(row.spoken == "Bekliyor" ? Theme.caution : Theme.textCharcoal)
+                        .themeText(.bodySm)
+                        .foregroundStyle(voteColor(row.spoken))
                 }
                 .accessibilityElement(children: .combine)
                 .accessibilityLabel("\(row.name), \(row.spoken)")
             }
             HouseholdReactionStatusLine(chrome: chrome)
-            HStack(spacing: 8) {
+            HStack(spacing: Theme.gutterSM) {
                 ForEach(MealReactionKind.allCases) { kind in
                     Button {
                         onReact(kind)
                     } label: {
-                        Text("\(kind.symbol) \(kind.title)")
-                            .font(.caption.weight(.semibold))
+                        Label(kind.title, systemImage: symbol(kind))
+                            .themeText(.labelSm)
                             .lineLimit(1)
-                            .minimumScaleFactor(0.65)
-                            .frame(maxWidth: .infinity, minHeight: 44)
+                            .minimumScaleFactor(0.7)
+                            .frame(maxWidth: .infinity, minHeight: Theme.touchRegular)
+                            .foregroundStyle(chrome.myReaction == kind ? Theme.onPrimaryContainer : Theme.onSurface)
+                            .background(chrome.myReaction == kind ? Theme.primaryContainer : Theme.surfaceContainerLowest)
+                            .clipShape(RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous))
+                            .overlay {
+                                RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous)
+                                    .strokeBorder(chrome.myReaction == kind ? Theme.primary : Theme.outlineVariant, lineWidth: 1)
+                            }
                     }
-                    .buttonStyle(.bordered)
-                    .tint(chrome.myReaction == kind ? Theme.accentText : Theme.secondaryText)
+                    .buttonStyle(.plain)
                     .disabled(isWorking)
                     .accessibilityLabel(kind.title)
                     .accessibilityAddTraits(chrome.myReaction == kind ? .isSelected : [])
@@ -843,6 +854,34 @@ struct HouseholdReactionBar: View {
             }
         }
         .accessibilityElement(children: .contain)
+    }
+
+    private func initials(_ name: String) -> String {
+        let parts = name.split(whereSeparator: { $0.isWhitespace })
+        let letters = parts.prefix(2).compactMap { $0.first }
+        if letters.isEmpty { return "?" }
+        return String(letters).uppercased(with: Locale(identifier: "tr_TR"))
+    }
+
+    private func voteColor(_ spoken: String) -> Color {
+        switch spoken {
+        case MealReactionKind.want.title, MealReactionKind.okay.title:
+            Theme.success
+        case MealReactionKind.veto.title:
+            Theme.error
+        case "Bekliyor":
+            Theme.primary
+        default:
+            Theme.onSurfaceVariant
+        }
+    }
+
+    private func symbol(_ kind: MealReactionKind) -> String {
+        switch kind {
+        case .want: "heart"
+        case .okay: "hand.thumbsup"
+        case .veto: "xmark"
+        }
     }
 }
 

@@ -23,13 +23,14 @@ final class SmokeUITests: XCTestCase {
         super.record(issue)
     }
 
-    func testLaunchShowsTheFourTabs() {
+    func testLaunchShowsTheFiveTabs() {
         let app = launch()
         XCTAssertTrue(app.navigationBars["Bu Hafta"].waitForExistence(timeout: 20))
         XCTAssertFalse(app.tabBars.buttons["Hafıza"].exists)
         let tabs = [
             ("Tarifler", "Tarifler"),
             ("Market", "Market"),
+            ("Ev Halkı", "Ev Halkı"),
             ("Profil", "Profil"),
             ("Bu Hafta", "Bu Hafta"),
         ]
@@ -307,6 +308,15 @@ final class SmokeUITests: XCTestCase {
         let tab = app.tabBars.buttons["Profil"]
         XCTAssertTrue(tab.waitForExistence(timeout: 10))
         tab.tap()
+        let settings = app.descendants(matching: .any)["profile.settings"]
+        if !settings.waitForExistence(timeout: 3) || !settings.isHittable {
+            for _ in 0..<4 {
+                app.swipeUp()
+                if settings.exists, settings.isHittable { break }
+            }
+        }
+        XCTAssertTrue(settings.waitForExistence(timeout: 8))
+        settings.tap()
         let open = app.descendants(matching: .any)["pantry.open"]
         if !open.waitForExistence(timeout: 3) || !open.isHittable {
             for _ in 0..<4 {

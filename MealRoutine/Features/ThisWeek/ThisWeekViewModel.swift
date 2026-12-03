@@ -18,6 +18,8 @@ struct WeekMealPresentation: Identifiable, Equatable {
     var badgeTitle: String?
     var isSkipped: Bool = false
     var household: HouseholdMealChrome? = nil
+    /// Calendar day of the evening. Zero when a caller does not care.
+    var dayNumber: Int = 0
 
     /// Cooked meals do not offer Atladım. Cook wins if both flags were set.
     var showsSkip: Bool { SkipControl.showsAffordance(isCooked: isCooked) }
@@ -156,7 +158,8 @@ final class ThisWeekViewModel {
                     slug: meal.recipeSlug,
                     reason: reason,
                     badgeTitle: badge?.title,
-                    isSkipped: SkipControl.recordsAsSkipped(skippedAt: meal.skippedAt, cookedAt: meal.cookedAt)
+                    isSkipped: SkipControl.recordsAsSkipped(skippedAt: meal.skippedAt, cookedAt: meal.cookedAt),
+                    dayNumber: Calendar.current.component(.day, from: date)
                 )
             }
         cachedMealsKey = key

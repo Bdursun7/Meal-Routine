@@ -2,6 +2,25 @@ import Foundation
 import Observation
 import SwiftData
 
+/// One-tap chips above the catalog. The Filtreler sheet keeps category and collection.
+enum RecipeQuickFilter: String, CaseIterable, Identifiable {
+    case all
+    case pantryReady
+    case under30
+    case favorites
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .all: "Tümü"
+        case .pantryReady: "Kilerdekilerle hazır"
+        case .under30: "30 dk altı"
+        case .favorites: "Favoriler"
+        }
+    }
+}
+
 @MainActor
 @Observable
 final class RecipeListViewModel {
@@ -9,6 +28,8 @@ final class RecipeListViewModel {
     var category: RecipeBrowseCategory = .all
     var cookTime: RecipeCookTimeFilter = .any
     var lovedOnly = false
+    /// Recipes whose catalog ingredients are all on hand. Ignored when the pantry is empty.
+    var pantryReadyOnly = false
     var library: RecipeLibraryScope = .all
     var sort: RecipeLibrarySort = .alphabetical
     var errorMessage: String?
@@ -21,7 +42,7 @@ final class RecipeListViewModel {
     }
 
     var hasChipFilters: Bool {
-        category != .all || cookTime != .any || lovedOnly || library != .all
+        category != .all || cookTime != .any || lovedOnly || pantryReadyOnly || library != .all
     }
 
     var hasActiveFilters: Bool {
@@ -34,6 +55,7 @@ final class RecipeListViewModel {
         if library != .all { count += 1 }
         if cookTime != .any { count += 1 }
         if lovedOnly { count += 1 }
+        if pantryReadyOnly { count += 1 }
         return count
     }
 
@@ -43,6 +65,7 @@ final class RecipeListViewModel {
         if library != .all { parts.append(library.title) }
         if cookTime != .any { parts.append(cookTime.title) }
         if lovedOnly { parts.append("Sevdiklerim") }
+        if pantryReadyOnly { parts.append("Kilerdekilerle hazır") }
         return parts.joined(separator: " · ")
     }
 
@@ -50,6 +73,7 @@ final class RecipeListViewModel {
         category = .all
         cookTime = .any
         lovedOnly = false
+        pantryReadyOnly = false
         library = .all
     }
 
@@ -58,8 +82,23 @@ final class RecipeListViewModel {
         category = .all
         cookTime = .any
         lovedOnly = false
+        pantryReadyOnly = false
         library = .all
         sort = .alphabetical
+    }
+
+    /// Quick chips on Tarifler. Category and collection stay with the Filtreler sheet.
+    func applyQuickFilter(_ filter: RecipeQuickFilter) {
+        switch filter {
+        case .all:
+            clearChipFilters()
+        case .pantryReady:
+            pantryReadyOnly.toggle()
+        case .under30:
+            cookTime = cookTime == .upTo30 ? .any : .upTo30
+        case .favorites:
+            lovedOnly.toggle()
+        }
     }
 
     func filtered(
@@ -116,6 +155,7 @@ final class RecipeListViewModel {
         hasher.combine(category.rawValue)
         hasher.combine(cookTime.rawValue)
         hasher.combine(lovedOnly)
+        hasher.combine(pantryReadyOnly)
         hasher.combine(library.rawValue)
         hasher.combine(sort.rawValue)
         for (slug, rating) in ratings.sorted(by: { $0.key < $1.key }) {
