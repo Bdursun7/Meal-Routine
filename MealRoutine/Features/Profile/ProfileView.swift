@@ -15,6 +15,8 @@ struct ProfileView: View {
     @State private var versionTaps = 0
     @State private var lastVersionTap = Date.distantPast
     @State private var showsServerAddress = false
+    @State private var confirmsWeekRebuild = false
+    @State private var weekRebuildPulse = 0
     @AppStorage("mealroutine.analyticsOptOut") private var analyticsOptOut = false
     @AppStorage("mealroutine.crashReportsOptIn") private var crashReports = false
 
@@ -122,8 +124,14 @@ struct ProfileView: View {
 
                 Section("Ev") {
                     Stepper(value: $viewModel.householdSize, in: HouseholdSizeLimits.range) {
-                        Text("Ev halkı: \(viewModel.householdSize)")
+                        HStack {
+                            Text("Kişi sayısı")
+                            Spacer()
+                            Text("\(viewModel.householdSize)")
+                                .foregroundStyle(Theme.secondaryText)
+                        }
                     }
+                    .accessibilityLabel("Kişi sayısı, \(viewModel.householdSize)")
                     Picker("Akşam sayısı", selection: $viewModel.evenings) {
                         ForEach(EveningCountOptions.values, id: \.self) { count in
                             Text(EveningCountOptions.label(count)).tag(count)
@@ -137,11 +145,11 @@ struct ProfileView: View {
                     Button("Porsiyonu kaydet") {
                         viewModel.savePortions(in: modelContext)
                     }
-                    Text("Ev halkını kaydetmek bu haftanın her akşamını aynı porsiyona çeker. Tarif detayı ve market aynı sayıyı kullanır. Miktarı değişen satırın işareti kalkar; aynı miktar işaretli kalır.")
+                    Text("Kişi sayısını kaydetmek bu haftanın her akşamını aynı porsiyona çeker. Tarif detayı ve market aynı sayıyı kullanır. Miktarı değişen satırın işareti kalkar; aynı miktar işaretli kalır.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
-                    Button("Bu haftayı yeniden kur") {
-                        viewModel.rebuildWeek(in: modelContext)
+                    Button("Bu haftayı yeniden kur", role: .destructive) {
+                        confirmsWeekRebuild = true
                     }
                     Text("Yeniden kurmak bu haftanın yemeklerini ve market listesini baştan yazar. Az önce planlanan tarifler bir sonraki kurulumda geride kalır.")
                         .font(.footnote)
@@ -161,16 +169,18 @@ struct ProfileView: View {
                 }
 
                 Section("Sevmediğin malzemeler") {
-                    let names = viewModel.dislikedNames(in: recipes)
-                    if names.isEmpty {
-                        Text("Yok")
-                            .foregroundStyle(.secondary)
-                    } else {
-                        Text(names.joined(separator: ", "))
-                    }
-                    Button("Kurulumu tekrar aç") {
-                        viewModel.reopenOnboarding(in: modelContext)
-                    }
+                    IngredientChipPicker(
+                        selectedIds: dislikedBinding,
+                        searchPrompt: "Malzeme ara",
+                        searchIdentifier: "profile.disliked.search",
+                        titleForID: { id in
+                            DislikeChipMerge.group(containing: id)?.name
+                                ?? HouseholdPreferenceChoices.ingredientTitle(id)
+                        }
+                    )
+                    Text("Sevmediğin malzemeler sonraki hafta planlarına ve yemek değişimlerine girmez. Bu kesin bir filtredir. Kurulum yeniden açılmaz.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
                 }
 
                 Section("Yemek hafızan") {
@@ -179,7 +189,7 @@ struct ProfileView: View {
                     } label: {
                         Text("Yemek hafızan")
                     }
-                    .accessibilityHint("Favorileri, örüntüleri ve kaçınılanları açar")
+                    .accessibilityHint("Favorileri, alışkanlıkları ve kaçınılanları açar")
                     Text("Pişirdiklerin ve puanların bir sonraki planı etkiler. Açık hafta kendiliğinden silinmez.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
@@ -266,17 +276,11 @@ struct ProfileView: View {
                             Text(item.title).tag(item)
                         }
                     }
-                    .pickerStyle(.inline)
+                    .pickerStyle(.menu)
                     .accessibilityHint("Açık, koyu veya sistem görünümünü seçer")
                     Text("Sistem, telefonun açık veya koyu ayarını kullanır.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
-                    NavigationLink {
-                        PrivacyView()
-                    } label: {
-                        Text("Gizlilik")
-                    }
-                    .accessibilityHint("Verinin cihazda kaldığını açıklar")
                     Button("Yerel veriyi sıfırla", role: .destructive) {
                         viewModel.isConfirmingReset = true
                     }
@@ -298,26 +302,36 @@ struct ProfileView: View {
                         .foregroundStyle(.secondary)
                 }
 
-                Section("Hakkında") {
-                    Text(Attribution.mealRoutine)
-                        .font(.footnote.weight(.semibold))
-                        .textSelection(.enabled)
-                    Text("Paket içindeki 325 akşam yemeği MealRoutine özgün metnidir ve CC BY-SA taşımaz. Yeniden yazılan satırların fotoğraf kredisi Görsel: MealRoutine olur. Henüz yeniden yazılmamış bazı satırlar hâlâ ayrı bir Commons fotoğraf kredisi taşıyabilir; yazar ve lisans tarif metninin lisansı değildir.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                    Text("Tarif fotoğrafları katalogdaki yazar ve lisansla gösterilir. Açılmış bir fotoğraf cihazda kalır. Fotoğraf yoksa veya henüz indirilmediyse çatal-bıçak görseli durur. Hafta, market ve pişirme fotoğrafsız da çalışır.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
+                Section("Hakkında ve Gizlilik") {
+                    NavigationLink {
+                        PrivacyView()
+                    } label: {
+                        Text("Hakkında ve Gizlilik")
+                    }
+                    .accessibilityHint("Tarif kaynaklarını, fotoğraf kredilerini ve gizliliği açıklar")
                     Text("Sürüm \(appVersion)")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .onTapGesture(perform: registerVersionTap)
                         .accessibilityIdentifier("profile.version")
+                        #if DEBUG
                         .accessibilityHint("Sunucu adresini açmak için yedi kez dokun")
+                        #endif
                 }
             }
             .navigationTitle("Profil")
             .mealCanvas()
+            .mealDismissKeyboardOnScroll()
+            .sensoryFeedback(.success, trigger: weekRebuildPulse)
+            .alert("Bu haftayı yeniden kur?", isPresented: $confirmsWeekRebuild) {
+                Button("Yeniden kur", role: .destructive) {
+                    weekRebuildPulse += 1
+                    viewModel.rebuildWeek(in: modelContext)
+                }
+                Button("Vazgeç", role: .cancel) {}
+            } message: {
+                Text("Bu haftanın yemekleri ve market listesi baştan yazılır. Az önce planlanan tarifler bir sonraki kurulumda geride kalır.")
+            }
             .alert("Güncellendi", isPresented: statusIsPresented) {
                 Button("Tamam", role: .cancel) {}
             } message: {
@@ -383,6 +397,13 @@ struct ProfileView: View {
             versionTaps = 0
             showsServerAddress = true
         }
+    }
+
+    private var dislikedBinding: Binding<Set<String>> {
+        Binding(
+            get: { Set(viewModel.dislikedIDs) },
+            set: { viewModel.saveDislikes(Array($0), in: modelContext) }
+        )
     }
 
     private var statusIsPresented: Binding<Bool> {

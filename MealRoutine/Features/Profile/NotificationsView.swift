@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct NotificationsView: View {
     @State private var sync = NotificationSync.shared
@@ -9,9 +10,15 @@ struct NotificationsView: View {
                 Toggle("Bildirimler", isOn: toggle(\.masterEnabled, requestPermission: true))
                     .accessibilityIdentifier("notifications.master")
                 if sync.permissionDenied {
-                    Text("İzin kapalı. Telefon ayarlarından açabilirsin.")
+                    Text("Bildirim izni kapalı. Telefondan açabilirsin.")
                         .font(.footnote)
                         .foregroundStyle(Theme.secondaryText)
+                    Button("Ayarları aç") {
+                        guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
+                        UIApplication.shared.open(url)
+                    }
+                    .foregroundStyle(Theme.accentText)
+                    .accessibilityIdentifier("notifications.openSettings")
                 }
             } header: {
                 Text("Genel")
@@ -19,7 +26,7 @@ struct NotificationsView: View {
             Section {
                 Toggle("Davet", isOn: toggle(\.invitesEnabled))
                 Toggle("Haftalık plan", isOn: toggle(\.weeklyPlanEnabled))
-                Toggle("Veto", isOn: toggle(\.mealVetoEnabled))
+                Toggle("Bu hafta olmaz", isOn: toggle(\.mealVetoEnabled))
                 Toggle("Yemek değişikliği", isOn: toggle(\.mealReplacementEnabled))
                 Toggle("Plan kesinleşti", isOn: toggle(\.planFinalizedEnabled))
             } header: {
@@ -33,6 +40,7 @@ struct NotificationsView: View {
                 }
             }
         }
+        .mealDismissKeyboardOnScroll()
         .navigationTitle("Bildirimler")
         .navigationBarTitleDisplayMode(.inline)
         .task {

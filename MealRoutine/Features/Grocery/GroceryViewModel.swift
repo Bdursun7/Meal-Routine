@@ -227,7 +227,12 @@ final class GroceryViewModel {
             match.quantity = next
             match.updatedAt = .now
             match.revision += 1
-            try? context.save()
+            do {
+                try context.save()
+            } catch {
+                errorMessage = "Kiler kaydı yazılamadı."
+                return
+            }
             PantryStockSideEffects.afterQuantityChange(item: match, previousQuantity: previous, in: context)
             if PantryOutbox.record(.update, match, baseVersion: base, in: context) {
                 Task { await PantryOutbox.flush(in: context) }
@@ -260,7 +265,12 @@ final class GroceryViewModel {
             location: .pantry
         )
         context.insert(created)
-        try? context.save()
+        do {
+            try context.save()
+        } catch {
+            errorMessage = "Kiler kaydı yazılamadı."
+            return
+        }
         if let chosen, IngredientDictionary.isCustom(chosen.id) {
             PantryIngredientStore.remember(chosen, householdID: householdID)
         }
@@ -274,12 +284,16 @@ final class GroceryViewModel {
               let householdID = HouseholdSession.shared.snapshot.household?.id,
               let api = PantrySync.repository() else { return }
         let key = PantryMarketCoverage.idempotencyKey(for: needs)
-        _ = try? await api.reconcile(
-            householdId: householdID,
-            operation: "compute-missing",
-            lines: needs,
-            idempotencyKey: key
-        )
+        do {
+            _ = try await api.reconcile(
+                householdId: householdID,
+                operation: "compute-missing",
+                lines: needs,
+                idempotencyKey: key
+            )
+        } catch {
+            errorMessage = "Market listesi güncellenemedi."
+        }
     }
 
     func beginQuantityEdit(_ row: GroceryRowPresentation) {

@@ -17,6 +17,7 @@ OUT="${TMPDIR:-/tmp}/household-checks"
   "$ROOT/MealRoutine/Services/RecommendationReasonService.swift" \
   "$ROOT/MealRoutine/Services/PersonalizedScoringService.swift" \
   "$ROOT/MealRoutine/Services/MealReplacement.swift" \
+  "$ROOT/MealRoutine/Services/RecipeBrowse.swift" \
   "$ROOT/MealRoutine/Household/HouseholdDomain.swift" \
   "$ROOT/MealRoutine/Household/HouseholdLogicChecks.swift" \
   "$ROOT/MealRoutine/Services/IngredientDictionary.swift" \

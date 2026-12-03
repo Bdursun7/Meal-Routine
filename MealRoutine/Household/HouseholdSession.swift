@@ -26,6 +26,8 @@ final class HouseholdSession {
     var account: HouseholdUser?
     var snapshot: HouseholdSnapshot = .empty()
     var syncState: HouseholdSyncState = .idle
+    var lastSyncedAt: Date?
+    var pendingOutboxCount = 0
     var statusMessage: String?
     var pendingInviteCode: String?
     var offersPantryTransfer = false
@@ -71,6 +73,7 @@ final class HouseholdSession {
         await refresh(in: context)
         await consumePendingInvite(in: context)
         await drainPending(in: context)
+        refreshPendingOutboxCount(in: context)
     }
 
     func adoptAccount(id: String, displayName: String?) {
@@ -329,12 +332,17 @@ final class HouseholdSession {
     }
 
     func renameHousehold(name: String, in context: ModelContext) {
-        guard let account else { return }
+        Task { await saveHouseholdName(name, in: context) }
+    }
+
+    func saveHouseholdName(_ name: String, in context: ModelContext) async {
+        guard account != nil else { return }
         if usesHouseholdAPI {
-            Task { await self.renameRemote(name: name, in: context) }
+            await renameRemote(name: name, in: context)
             return
         }
         if refuseMissingServer() { return }
+        guard let account else { return }
         do {
             try HouseholdReducer.rename(snapshot: &snapshot, userId: account.id, name: name, now: .now)
             persist(in: context)
@@ -408,6 +416,7 @@ final class HouseholdSession {
         }
     }
 
+    @discardableResult
     func updatePreference(
         cookingDays: [Int],
         maxWeekdayMinutes: Int,
@@ -415,8 +424,8 @@ final class HouseholdSession {
         preferredProteins: [String],
         avoidedIngredients: [String],
         in context: ModelContext
-    ) {
-        guard let account else { return }
+    ) -> Bool {
+        guard let account else { return false }
         let categories = HouseholdPreferenceChoices.categories(from: preferredCategories)
         let proteins = HouseholdPreferenceChoices.proteins(from: preferredProteins)
         let avoided = HouseholdPreferenceChoices.avoidedIds(from: avoidedIngredients)
@@ -451,8 +460,11 @@ final class HouseholdSession {
                 ),
                 in: context
             )
+            statusMessage = "Ev tercihleri kaydedildi."
+            return true
         } catch {
             statusMessage = error.localizedDescription
+            return false
         }
     }
 
@@ -901,8 +913,8 @@ final class HouseholdSession {
                 snapshot = try await pushThrowing()
             }
             try HouseholdPlanBridge.apply(snapshot: snapshot, in: context)
-            syncState = .idle
             persist(in: context)
+            markSyncIdle(in: context, serverConfirmed: true)
             notifyPartners()
         } catch HouseholdError.offline {
             syncState = .offline
@@ -949,7 +961,7 @@ final class HouseholdSession {
         do {
             snapshot = try await pushThrowing()
             persist(in: context)
-            syncState = .idle
+            markSyncIdle(in: context, serverConfirmed: true)
         } catch HouseholdError.offline {
             syncState = .offline
         } catch {
@@ -1238,7 +1250,7 @@ final class HouseholdSession {
                     .applied
                 }
                 PendingOperationStore.replace(updated, keeping: PantrySync.entityType, in: context)
-                syncState = .idle
+                markSyncIdle(in: context, serverConfirmed: true)
             } catch HouseholdError.offline {
                 syncState = .offline
             } catch is HouseholdServerConflict {
@@ -1350,7 +1362,7 @@ final class HouseholdSession {
         } else if retried {
             syncState = .offline
         } else {
-            syncState = .idle
+            markSyncIdle(in: context, serverConfirmed: true)
         }
         notePantryConflict()
     }
@@ -1389,7 +1401,12 @@ final class HouseholdSession {
             }
         }
         let overridden = Set(BoardDeltaMerge.overriddenMealIDs(pending: pending, remoteRevisions: revisions))
-        guard !overridden.isEmpty else { return false }
+        guard !overridden.isEmpty else {
+            if !hasOutstandingLocalEdits(pending) {
+                lastSyncedAt = .now
+            }
+            return false
+        }
         let resolved = pending.map { item -> SyncWorkItem in
             if overridden.contains(item.entityId) && (item.status == .pending || item.status == .syncing) {
                 return SyncQueueMachine.markConflict(item)
@@ -1502,7 +1519,7 @@ final class HouseholdSession {
             try? HouseholdPlanBridge.apply(snapshot: snapshot, wires: wires, in: context)
             persist(in: context)
             statusMessage = success
-            syncState = .idle
+            markSyncIdle(in: context, serverConfirmed: true)
             if let event {
                 Analytics.track(event)
                 if event == .householdJoined {
@@ -1667,7 +1684,7 @@ final class HouseholdSession {
             let wires = await groceryWires()
             try? HouseholdPlanBridge.apply(snapshot: snapshot, wires: wires, in: context)
             persist(in: context)
-            syncState = .idle
+            markSyncIdle(in: context, serverConfirmed: true)
         } catch let error as HouseholdError where error == .notMember {
             let previous = snapshot.household?.id
             snapshot = .empty(now: .now)
@@ -1723,8 +1740,30 @@ final class HouseholdSession {
 
     private func persist(in context: ModelContext) {
         HouseholdCacheStore.save(snapshot, in: context, key: clientCacheKey)
+        refreshPendingOutboxCount(in: context)
         guard isTestMode, let data = try? FakeHouseholdBackend.shared.exportData() else { return }
         HouseholdCacheStore.saveData(data, in: context, key: HouseholdCacheBox.testServerKey)
+    }
+
+    func refreshPendingOutboxCount(in context: ModelContext) {
+        pendingOutboxCount = PendingOperationStore.items(in: context).filter { item in
+            item.status == .pending || item.status == .syncing || item.status == .requiresResolution
+        }.count
+    }
+
+    /// `serverConfirmed` is a pull or push the server accepted. A local edit that is still queued does not move the clock.
+    private func markSyncIdle(in context: ModelContext, serverConfirmed: Bool) {
+        refreshPendingOutboxCount(in: context)
+        if serverConfirmed, pendingOutboxCount == 0 {
+            lastSyncedAt = .now
+        }
+        syncState = .idle
+    }
+
+    private func hasOutstandingLocalEdits(_ pending: [SyncWorkItem]) -> Bool {
+        pending.contains { item in
+            item.status == .pending || item.status == .syncing || item.status == .requiresResolution
+        }
     }
 
     private func notifyPartners() {

@@ -42,7 +42,7 @@ enum RecipeCookTimeFilter: String, CaseIterable, Identifiable, Sendable {
 
     var title: String {
         switch self {
-        case .any: "Hepsi"
+        case .any: "Tümü"
         case .upTo30: "30 dk"
         case .upTo45: "45 dk"
         case .upTo60: "60 dk"

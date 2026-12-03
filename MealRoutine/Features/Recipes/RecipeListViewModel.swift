@@ -28,6 +28,31 @@ final class RecipeListViewModel {
         hasChipFilters || hasSearchText
     }
 
+    var activeFilterCount: Int {
+        var count = 0
+        if category != .all { count += 1 }
+        if library != .all { count += 1 }
+        if cookTime != .any { count += 1 }
+        if lovedOnly { count += 1 }
+        return count
+    }
+
+    var activeFilterSummary: String {
+        var parts: [String] = []
+        if category != .all { parts.append(category.title) }
+        if library != .all { parts.append(library.title) }
+        if cookTime != .any { parts.append(cookTime.title) }
+        if lovedOnly { parts.append("Sevdiklerim") }
+        return parts.joined(separator: " · ")
+    }
+
+    func clearChipFilters() {
+        category = .all
+        cookTime = .any
+        lovedOnly = false
+        library = .all
+    }
+
     func clearFilters() {
         searchText = ""
         category = .all

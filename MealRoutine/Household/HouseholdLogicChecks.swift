@@ -24,6 +24,7 @@ enum HouseholdLogicChecks {
         check("recipe ownership") { try assertRecipeOwnership() }
         check("notifications") { try assertNotifications() }
         check("plan status") { try assertPlanStatus() }
+        check("replacement log") { try assertReplacementLog() }
         return failures
     }
 
@@ -502,6 +503,58 @@ enum HouseholdLogicChecks {
         try HouseholdReducer.finalize(snapshot: &snapshot, actor: owner, now: now)
         try expect(snapshot.plan?.isFinalized == true, "finalized")
         try expect(snapshot.activities.contains { $0.kind == .planFinalized }, "history")
+    }
+
+    private static func assertReplacementLog() throws {
+        let now = Date(timeIntervalSince1970: 1_700_000_000)
+        let owner = HouseholdUser(id: "owner", displayName: "Ada", createdAt: now)
+        var snapshot = try HouseholdReducer.createHousehold(user: owner, name: "Ev", now: now)
+        try HouseholdReducer.installPlan(
+            snapshot: &snapshot,
+            drafts: [HouseholdMealDraft(dayOffset: 0, recipeSlug: "menemen", title: "Menemen", recipeOwnerUserId: nil)],
+            weekStart: now,
+            actor: owner,
+            now: now
+        )
+        guard let mealId = snapshot.plan?.meals.first?.id else { throw CheckError("meal") }
+        try HouseholdReducer.setReaction(snapshot: &snapshot, mealId: mealId, user: owner, reaction: .want, now: now)
+        try HouseholdReducer.setReaction(
+            snapshot: &snapshot,
+            mealId: mealId,
+            user: owner,
+            reaction: .okay,
+            now: now.addingTimeInterval(20)
+        )
+        let collapsed = snapshot.activities.filter { HouseholdActivityCopy.isReaction($0.kind) }
+        try expect(collapsed.count == 1, "rapid repeat collapsed")
+        try expect(collapsed.first?.kind == .okay, "latest vote kept")
+        try expect(collapsed.first?.detail == "Olur", "latest label kept")
+        try HouseholdReducer.setReaction(
+            snapshot: &snapshot,
+            mealId: mealId,
+            user: owner,
+            reaction: .veto,
+            now: now.addingTimeInterval(90)
+        )
+        let later = snapshot.activities.filter { HouseholdActivityCopy.isReaction($0.kind) }
+        try expect(later.count == 2, "later vote stays")
+        try HouseholdReducer.replaceMeal(
+            snapshot: &snapshot,
+            mealId: mealId,
+            slug: "kofte",
+            title: "Köfte",
+            recipeOwnerUserId: nil,
+            actor: owner,
+            now: now.addingTimeInterval(120)
+        )
+        guard let logged = snapshot.activities.first(where: { $0.kind == .replacement }) else {
+            throw CheckError("replacement row")
+        }
+        let line = HouseholdActivityCopy.summary(kind: logged.kind, mealTitle: logged.mealTitle, detail: logged.detail)
+        try expect(line == "Menemen yerine Köfte geldi", "old and new titles")
+        try expect(logged.mealTitle == "Köfte", "new title stays on the row")
+        let legacy = HouseholdActivityCopy.summary(kind: .replacement, mealTitle: "Menemen", detail: "Yerine Menemen geldi")
+        try expect(legacy == "Menemen · Yerine Menemen geldi", "old rows stay readable")
     }
 
     private static func joined(owner: HouseholdUser, partner: HouseholdUser, now: Date) throws -> HouseholdSnapshot {
