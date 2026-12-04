@@ -175,6 +175,41 @@ final class SyncEngineTests: XCTestCase {
         XCTAssertTrue(keys.paths.contains("/v1/households/\(householdId.uuidString)/mutations"))
     }
 
+    func testMutationFailuresAreClassifiedForTheDrain() async throws {
+        let store = MemoryTokenStore()
+        store.save(AuthTokenSet(
+            accessToken: "sync-access",
+            refreshToken: "sync-refresh",
+            accessExpiresAt: now.addingTimeInterval(900),
+            accountId: "11111111-1111-4111-8111-111111111111",
+            displayName: "Ada"
+        ))
+        let householdId = UUID(uuidString: "AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA")!
+        let api = makeClient(store: store)
+        let body = BoardMutationEncoder.groceryAdd(id: UUID(), itemKey: "sut|l", quantity: 1, baseRevision: 0)
+        let cases: [(Int, String, [String: String], BoardSyncFailure)] = [
+            (400, #"{"error":"invalid_request"}"#, [:], .rejected(code: "invalid_request")),
+            (404, #"{"error":"not_found"}"#, [:], .rejected(code: "not_found")),
+            (429, #"{"error":"rate_limited"}"#, ["Retry-After": "17"], .throttled(retryAfter: 17)),
+            (530, "<html>tunnel gone</html>", [:], .unreachable),
+            (500, #"{"error":"internal"}"#, [:], .retry),
+        ]
+        for (status, raw, headers, expected) in cases {
+            SyncURLProtocol.handler = { _ in
+                (
+                    HTTPURLResponse(url: URL(string: "http://localhost:8080")!, statusCode: status, httpVersion: nil, headerFields: headers)!,
+                    Data(raw.utf8)
+                )
+            }
+            do {
+                try await api.mutate(householdId: householdId, idempotencyKey: UUID().uuidString, body: body)
+                XCTFail("expected \(expected) for \(status)")
+            } catch let failure as BoardSyncFailure {
+                XCTAssertEqual(failure, expected, "status \(status)")
+            }
+        }
+    }
+
     func testFakeBackendCanSimulateOfflineWithoutDroppingTheBoard() async throws {
         let backend = FakeHouseholdBackend()
         let owner = HouseholdUser(id: "owner", displayName: "Ada", createdAt: now)

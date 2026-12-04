@@ -93,14 +93,19 @@ struct RootView: View {
             Task { await household.acceptInvite(code: code, in: modelContext) }
         }
         .onChange(of: scenePhase) { _, phase in
+            HouseholdSession.shared.setForegroundActive(phase == .active && !isSeeding && seedError == nil, in: modelContext)
             guard phase == .active, !isSeeding, seedError == nil else { return }
             drainCaptures()
             Task { await HouseholdSession.shared.start(in: modelContext) }
+        }
+        .onChange(of: isSeeding) { _, seeding in
+            HouseholdSession.shared.setForegroundActive(!seeding && seedError == nil && scenePhase == .active, in: modelContext)
         }
         .onAppear {
             ProductEventSync.installIfNeeded()
             Analytics.trackOnce(.appOpened)
             SyncEngine.shared.start {
+                HouseholdSession.shared.resetFailedEdits(in: modelContext)
                 Task { await HouseholdSession.shared.drainPending(in: modelContext) }
             }
             Task { await ProductEventSync.flushIfAllowed() }

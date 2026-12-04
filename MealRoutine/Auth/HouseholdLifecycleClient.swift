@@ -112,6 +112,8 @@ struct HouseholdLifecycleAPI: Sendable {
             throw HouseholdError.sessionExpired
         } catch AuthAPIError.transport {
             throw HouseholdError.offline
+        } catch AuthAPIError.rateLimited {
+            throw HouseholdError.serverBusy
         } catch {
             throw HouseholdError.offline
         }
@@ -147,8 +149,12 @@ struct HouseholdLifecycleAPI: Sendable {
         case "session_expired":
             return .sessionExpired
         default:
-            if status == 401 { return .sessionExpired }
-            return .syncFailed("Sunucu \(status) döndü.")
+            switch BoardResponseClass.classify(status: status, errorCode: code) {
+            case .sessionExpired: return .sessionExpired
+            case .unreachable: return .serverUnreachable
+            case .throttled: return .serverBusy
+            default: return .syncFailed("Sunucu \(status) döndü.")
+            }
         }
     }
 
@@ -250,18 +256,21 @@ enum HouseholdRemoteMerge {
     }
 
     /// Copies a synced board preference onto the snapshot. A local edit that has not
-    /// reached the server stays put.
+    /// reached the server stays put. `serverWins` is set when the server refused that edit.
     static func applyBoardPreference(
         _ board: BoardPreferenceWire?,
         householdId: UUID,
-        to snapshot: inout HouseholdSnapshot
+        to snapshot: inout HouseholdSnapshot,
+        serverWins: Bool = false
     ) {
         guard let board else { return }
         guard var preference = snapshot.preference, preference.householdId == householdId else {
             snapshot.preference = preference(householdId: householdId, board: board)
             return
         }
-        guard preference.revision == preference.baseRevision, board.revision >= preference.revision else { return }
+        if !serverWins {
+            guard preference.revision == preference.baseRevision, board.revision >= preference.revision else { return }
+        }
         preference.cookingDays = board.cookingDays
         preference.maxWeekdayMinutes = max(15, board.maxWeekdayMinutes)
         preference.preferredCategories = board.preferredCategories

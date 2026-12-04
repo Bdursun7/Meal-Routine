@@ -131,6 +131,9 @@ enum HouseholdError: Error, Equatable, LocalizedError, Sendable {
     case notSignedIn
     case sessionExpired
     case offline
+    /// The phone is online but the server address does not answer.
+    case serverUnreachable
+    case serverBusy
     case syncFailed(String)
 
     var errorDescription: String? {
@@ -169,6 +172,10 @@ enum HouseholdError: Error, Equatable, LocalizedError, Sendable {
             "Oturumun sona erdi. Tekrar giriş yap."
         case .offline:
             "iCloud şu an yok. Değişiklik bu telefonda duruyor."
+        case .serverUnreachable:
+            "Sunucuya ulaşılamıyor. Değişiklik bu telefonda duruyor."
+        case .serverBusy:
+            "Sunucu şu an yoğun. Biraz sonra yeniden denenecek."
         case .syncFailed(let detail):
             "Eşitleme tamamlanamadı. \(detail)"
         }
@@ -2553,7 +2560,176 @@ struct PendingBoardEdit: Equatable, Sendable {
     }
 
     var isRejected: Bool {
-        status == "requiresResolution"
+        status == "requiresResolution" || status == "discarded"
+    }
+}
+
+enum HouseholdSyncState: Equatable, Sendable {
+    case idle
+    case syncing
+    /// The phone has no network path.
+    case offline
+    /// The phone is online but the server address does not answer.
+    case unreachable
+    /// The refresh token is gone. The household stays on screen until the user signs in again.
+    case sessionExpired
+    case failed
+}
+
+/// The one sync value screens read. F4 draws it as the green/red pill.
+struct HouseholdSyncStatus: Equatable, Sendable {
+    enum Phase: Equatable, Sendable {
+        case connected
+        case syncing
+        case offline
+        case unreachable
+        case sessionExpired
+        case error
+    }
+
+    var phase: Phase
+    var lastSyncedAt: Date?
+    var pendingCount: Int
+
+    init(state: HouseholdSyncState, lastSyncedAt: Date?, pendingCount: Int) {
+        switch state {
+        case .idle: phase = .connected
+        case .syncing: phase = .syncing
+        case .offline: phase = .offline
+        case .unreachable: phase = .unreachable
+        case .sessionExpired: phase = .sessionExpired
+        case .failed: phase = .error
+        }
+        self.lastSyncedAt = lastSyncedAt
+        self.pendingCount = pendingCount
+    }
+
+    var isHealthy: Bool { phase == .connected || phase == .syncing }
+
+    var offersRetry: Bool { phase == .error || phase == .unreachable }
+
+    /// `relative` renders `lastSyncedAt`, for example "2 dk önce".
+    func title(relative: (Date) -> String) -> String {
+        switch phase {
+        case .syncing:
+            return "Güncelleniyor"
+        case .offline:
+            return pendingCount > 0 ? "Çevrimdışı · \(pendingCount) değişiklik bekliyor" : "Çevrimdışı"
+        case .unreachable:
+            return pendingCount > 0
+                ? "Sunucuya ulaşılamıyor · \(pendingCount) değişiklik bekliyor"
+                : "Sunucuya ulaşılamıyor"
+        case .sessionExpired:
+            return "Oturum sona erdi · Tekrar giriş yap"
+        case .error:
+            return "Güncellenemedi"
+        case .connected:
+            if pendingCount > 0 { return "Kaydedildi · \(pendingCount) değişiklik gönderilecek" }
+            if let lastSyncedAt { return "Güncellendi · \(relative(lastSyncedAt))" }
+            return "Bu telefonda"
+        }
+    }
+}
+
+/// How the household sync treats one HTTP answer from the server.
+enum BoardResponseClass: Equatable, Sendable {
+    case applied
+    case conflict
+    /// Something on the server failed for this request. Counts against the item's retry budget.
+    case retry
+    /// Rate limited or busy. Nothing is wrong with the edit, so it waits and stays queued.
+    case throttled(retryAfter: TimeInterval?)
+    /// The tunnel or host is down (Cloudflare 52x/530, 502-504). The edit stays queued.
+    case unreachable
+    case sessionExpired
+    /// Refused for good. Sending the same body again cannot succeed.
+    case rejected(code: String?)
+
+    static func classify(status: Int, errorCode: String?, retryAfter: String? = nil) -> BoardResponseClass {
+        switch status {
+        case 200..<300:
+            return .applied
+        case 401:
+            return .sessionExpired
+        case 409 where errorCode == "version_conflict":
+            return .conflict
+        case 408, 425, 429:
+            return .throttled(retryAfter: retryAfterSeconds(retryAfter))
+        case 502, 503, 504, 520...530:
+            return .unreachable
+        case 500..<600:
+            return .retry
+        case 400..<500:
+            return .rejected(code: errorCode)
+        default:
+            return .retry
+        }
+    }
+
+    static let maxRetryAfter: TimeInterval = 300
+
+    static func retryAfterSeconds(_ header: String?) -> TimeInterval? {
+        guard let raw = header?.trimmingCharacters(in: .whitespaces), let seconds = Double(raw), seconds.isFinite else {
+            return nil
+        }
+        return min(maxRetryAfter, max(1, seconds))
+    }
+}
+
+enum BoardSyncCopy {
+    private static let discardedTail = "değişiklik sunucuda kabul edilmedi. Sunucudaki hali gösteriliyor."
+    static let failed = "Bazı değişiklikler gönderilemedi. Yeniden dene."
+    static let unreadable = "Sunucu yanıtı okunamadı. Biraz sonra yeniden denenecek."
+
+    static func discarded(_ count: Int) -> String {
+        count == 1 ? "Bir \(discardedTail)" : "\(count) \(discardedTail)"
+    }
+
+    /// Messages This Week shows under the status line.
+    static func isBoardNotice(_ message: String) -> Bool {
+        message == SharedConflictNotice.mealUpdated || message.hasSuffix(discardedTail) || message == failed
+    }
+}
+
+extension HouseholdSyncState {
+    /// A request that never reached the server. With a working network path the address is the problem.
+    static func transportFailure(pathSatisfied: Bool, remoteAPI: Bool) -> HouseholdSyncState {
+        remoteAPI && pathSatisfied ? .unreachable : .offline
+    }
+}
+
+enum HouseholdSyncPoll {
+    static let interval: TimeInterval = 25
+    /// Every fourth tick also reloads members and invites, which the change feed does not carry.
+    static let fullRefreshEvery = 4
+
+    static func shouldPoll(householdMode: Bool, remoteAPI: Bool, online: Bool, state: HouseholdSyncState) -> Bool {
+        householdMode && remoteAPI && online && state != .sessionExpired
+    }
+}
+
+/// Holds automatic board drains back while the server is unavailable. A manual retry ignores it.
+struct HouseholdSyncGate: Equatable, Sendable {
+    private(set) var deferrals = 0
+    private(set) var notBefore: Date?
+
+    func allows(now: Date) -> Bool {
+        guard let notBefore else { return true }
+        return now >= notBefore
+    }
+
+    /// Returns the wait before the next automatic attempt. `Retry-After` wins when it is longer.
+    mutating func postpone(now: Date, retryAfter: TimeInterval?, jitterUnit: Double = 0) -> TimeInterval {
+        let backoff = SyncBackoff.delay(retryCount: deferrals, jitterUnit: jitterUnit)
+        let wait = max(backoff, retryAfter ?? 0)
+        deferrals += 1
+        notBefore = now.addingTimeInterval(wait)
+        return wait
+    }
+
+    mutating func reset() {
+        deferrals = 0
+        notBefore = nil
     }
 }
 

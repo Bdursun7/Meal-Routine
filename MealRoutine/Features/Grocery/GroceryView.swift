@@ -167,6 +167,10 @@ struct GroceryView: View {
                 }
             }
             Analytics.track(.groceryOpened)
+            if household.isHouseholdMode, !household.isTestMode {
+                await household.refresh(in: modelContext)
+                await household.drainPending(in: modelContext)
+            }
         }
     }
 
@@ -222,6 +226,9 @@ struct GroceryView: View {
             }
             .refreshable {
                 viewModel.rebuild(in: modelContext)
+                if household.isHouseholdMode {
+                    await household.syncNow(in: modelContext)
+                }
             }
             .mealCanvas()
             .mealDismissKeyboardOnScroll()

@@ -1,5 +1,7 @@
 import Foundation
+#if canImport(SwiftData)
 import SwiftData
+#endif
 #if canImport(Network)
 import Network
 #endif
@@ -10,6 +12,8 @@ enum PendingOperationStatus: String, Codable, Sendable, Equatable {
     case completed
     case failed
     case requiresResolution
+    /// The server refused the edit for good. The server row wins and the item is dropped after the next board pull.
+    case discarded
 }
 
 /// One queued shared edit. `id` is the Idempotency-Key and stays the same across retries.
@@ -22,8 +26,41 @@ struct SyncWorkItem: Equatable, Sendable, Identifiable {
     var createdAt: Date
     var retryCount: Int
     var status: PendingOperationStatus
+    var lastAttemptAt: Date?
+
+    init(
+        id: UUID,
+        entityType: String,
+        entityId: String,
+        operationType: String,
+        payload: Data,
+        createdAt: Date,
+        retryCount: Int,
+        status: PendingOperationStatus,
+        lastAttemptAt: Date? = nil
+    ) {
+        self.id = id
+        self.entityType = entityType
+        self.entityId = entityId
+        self.operationType = operationType
+        self.payload = payload
+        self.createdAt = createdAt
+        self.retryCount = retryCount
+        self.status = status
+        self.lastAttemptAt = lastAttemptAt
+    }
 
     var idempotencyKey: String { id.uuidString }
+
+    /// Still a local change the server has not taken. Conflicts and refused edits are settled by the server row.
+    var isOutstanding: Bool {
+        status == .pending || status == .syncing || status == .failed
+    }
+
+    /// Settled by the server row. Dropped once a full board pull has been applied.
+    var isSettledByServer: Bool {
+        status == .requiresResolution || status == .discarded
+    }
 }
 
 enum SyncBackoff {
@@ -63,10 +100,37 @@ enum SyncQueueMachine {
         return copy
     }
 
-    static func markRetry(_ item: SyncWorkItem) -> SyncWorkItem {
+    static func markRetry(_ item: SyncWorkItem, now: Date = Date()) -> SyncWorkItem {
         var copy = item
         copy.retryCount += 1
+        copy.lastAttemptAt = now
         copy.status = copy.retryCount >= Self.maxRetries ? .failed : .pending
+        return copy
+    }
+
+    /// The server or the path was unavailable. The edit itself is fine, so the retry budget is untouched.
+    static func markDeferred(_ item: SyncWorkItem, now: Date = Date()) -> SyncWorkItem {
+        var copy = item
+        copy.lastAttemptAt = now
+        copy.status = .pending
+        return copy
+    }
+
+    /// The server refused this edit for good. The server row wins.
+    static func markDiscarded(_ item: SyncWorkItem, now: Date = Date()) -> SyncWorkItem {
+        var copy = item
+        copy.lastAttemptAt = now
+        copy.status = .discarded
+        return copy
+    }
+
+    /// A failed edit is still the user's change. A manual retry, a foreground return, or a reconnect sends it again.
+    static func resetFailed(_ item: SyncWorkItem) -> SyncWorkItem {
+        guard item.status == .failed else { return item }
+        var copy = item
+        copy.status = .pending
+        copy.retryCount = 0
+        copy.lastAttemptAt = nil
         return copy
     }
 
@@ -87,7 +151,7 @@ enum SyncQueueMachine {
         guard item.status == .pending else { return false }
         if item.retryCount == 0 { return true }
         let wait = SyncBackoff.delay(retryCount: item.retryCount - 1, jitterUnit: jitterUnit)
-        return now.timeIntervalSince(item.createdAt) >= wait
+        return now.timeIntervalSince(item.lastAttemptAt ?? item.createdAt) >= wait
     }
 }
 
@@ -95,7 +159,12 @@ enum SyncSendResult: Equatable, Sendable {
     case applied
     case conflict
     case retry
+    /// Pantry: the request was refused. The item stays visible as failed so the user can retry or discard it.
     case rejected
+    /// Board: the request was refused for good. The server row wins.
+    case discard
+    /// The server or path is unavailable. This item and every later one stay queued as they are.
+    case deferred
 }
 
 enum SyncDrainer {
@@ -108,8 +177,9 @@ enum SyncDrainer {
     ) async -> [SyncWorkItem] {
         guard online else { return items }
         var output: [SyncWorkItem] = []
+        var halted = false
         for item in items {
-            guard SyncQueueMachine.isReady(item, now: now, jitterUnit: jitterUnit) else {
+            guard !halted, SyncQueueMachine.isReady(item, now: now, jitterUnit: jitterUnit) else {
                 output.append(item)
                 continue
             }
@@ -121,12 +191,17 @@ enum SyncDrainer {
                 case .conflict:
                     output.append(SyncQueueMachine.markConflict(syncing))
                 case .retry:
-                    output.append(SyncQueueMachine.markRetry(syncing))
+                    output.append(SyncQueueMachine.markRetry(syncing, now: now))
                 case .rejected:
                     output.append(SyncQueueMachine.markFailed(syncing))
+                case .discard:
+                    output.append(SyncQueueMachine.markDiscarded(syncing, now: now))
+                case .deferred:
+                    output.append(SyncQueueMachine.markDeferred(syncing, now: now))
+                    halted = true
                 }
             } catch {
-                output.append(SyncQueueMachine.markRetry(syncing))
+                output.append(SyncQueueMachine.markRetry(syncing, now: now))
             }
         }
         return output
@@ -156,6 +231,61 @@ enum BoardDeltaMerge {
     }
 }
 
+enum SyncOutbox {
+    /// The entity types the household board endpoint accepts.
+    static let boardEntityTypes: Set<String> = ["grocery", "meal", "reaction", "plan", "preference"]
+    static let settledRetention: TimeInterval = 24 * 60 * 60
+
+    static func isBoard(_ item: SyncWorkItem) -> Bool {
+        boardEntityTypes.contains(item.entityType)
+    }
+
+    /// Rows worth keeping on disk. Sent rows go at once. Server-settled board rows go after a day
+    /// even if no board pull lands. Pantry conflicts stay until the user picks a side.
+    static func retained(_ items: [SyncWorkItem], now: Date = Date()) -> [SyncWorkItem] {
+        items.filter { item in
+            if item.status == .completed { return false }
+            if isBoard(item), item.isSettledByServer {
+                return now.timeIntervalSince(item.lastAttemptAt ?? item.createdAt) < settledRetention
+            }
+            return true
+        }
+    }
+
+    /// The drain result, plus anything queued while the drain was waiting on the network.
+    /// A row that was rewritten meanwhile under the same id keeps its newer body.
+    static func merging(_ drained: [SyncWorkItem], snapshot: [SyncWorkItem], stored: [SyncWorkItem]) -> [SyncWorkItem] {
+        var before: [UUID: Data] = [:]
+        for item in snapshot { before[item.id] = item.payload }
+        let fresh = stored.filter { item in before[item.id].map { $0 != item.payload } ?? true }
+        let freshIDs = Set(fresh.map(\.id))
+        return drained.filter { !freshIDs.contains($0.id) } + fresh
+    }
+
+    /// A full board pull has been applied with these rows as rejected, so the server values are on screen.
+    static func resolvingSettled(_ items: [SyncWorkItem]) -> [SyncWorkItem] {
+        items.filter { !(isBoard($0) && $0.isSettledByServer) }
+    }
+
+    /// Edits the household status line still owes the server. Pantry failures have their own screen.
+    static func outstandingCount(_ items: [SyncWorkItem], pantryEntityType: String) -> Int {
+        items.filter { item in
+            if item.entityType == pantryEntityType { return item.status == .pending || item.status == .syncing }
+            return item.isOutstanding
+        }.count
+    }
+
+    /// Seconds until the first edit waiting on its own backoff may go again.
+    static func nextRetryDelay(_ items: [SyncWorkItem], now: Date) -> TimeInterval? {
+        items.compactMap { item -> TimeInterval? in
+            guard item.status == .pending, item.retryCount > 0 else { return nil }
+            let wait = SyncBackoff.delay(retryCount: item.retryCount - 1, jitterUnit: 0)
+            return max(0, wait - now.timeIntervalSince(item.lastAttemptAt ?? item.createdAt))
+        }.min()
+    }
+}
+
+#if canImport(SwiftData)
 @Model
 final class PendingOperation {
     var id: UUID
@@ -166,6 +296,7 @@ final class PendingOperation {
     var createdAt: Date
     var retryCount: Int
     var status: String
+    var lastAttemptAt: Date?
 
     init(
         id: UUID,
@@ -175,7 +306,8 @@ final class PendingOperation {
         payload: Data,
         createdAt: Date,
         retryCount: Int,
-        status: String
+        status: String,
+        lastAttemptAt: Date? = nil
     ) {
         self.id = id
         self.entityType = entityType
@@ -185,6 +317,7 @@ final class PendingOperation {
         self.createdAt = createdAt
         self.retryCount = retryCount
         self.status = status
+        self.lastAttemptAt = lastAttemptAt
     }
 
     var workItem: SyncWorkItem {
@@ -196,10 +329,12 @@ final class PendingOperation {
             payload: payload,
             createdAt: createdAt,
             retryCount: retryCount,
-            status: PendingOperationStatus(rawValue: status) ?? .pending
+            status: PendingOperationStatus(rawValue: status) ?? .pending,
+            lastAttemptAt: lastAttemptAt
         )
     }
 }
+#endif
 
 enum BoardSyncCursor {
     static func load(householdId: UUID) -> Int {
@@ -215,6 +350,7 @@ enum BoardSyncCursor {
     }
 }
 
+#if canImport(SwiftData)
 enum PendingOperationStore {
     @MainActor
     static func items(in context: ModelContext) -> [SyncWorkItem] {
@@ -228,7 +364,7 @@ enum PendingOperationStore {
         for row in stored {
             context.delete(row)
         }
-        for item in items {
+        for item in SyncOutbox.retained(items) {
             context.insert(PendingOperation(
                 id: item.id,
                 entityType: item.entityType,
@@ -237,7 +373,8 @@ enum PendingOperationStore {
                 payload: item.payload,
                 createdAt: item.createdAt,
                 retryCount: item.retryCount,
-                status: item.status.rawValue
+                status: item.status.rawValue,
+                lastAttemptAt: item.lastAttemptAt
             ))
         }
         try? context.save()
@@ -301,3 +438,4 @@ final class SyncEngine {
         #endif
     }
 }
+#endif

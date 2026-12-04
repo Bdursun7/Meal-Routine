@@ -94,7 +94,9 @@ struct PantryView: View {
 
     private var hasFailed: Bool { pantryOperations.contains { $0.status == .failed } }
 
-    private var isOffline: Bool { !SyncEngine.shared.online || session.syncState == .offline }
+    private var isOffline: Bool {
+        !SyncEngine.shared.online || session.syncState == .offline || session.syncState == .unreachable
+    }
 
     var body: some View {
         List {

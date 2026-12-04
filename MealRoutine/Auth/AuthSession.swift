@@ -242,7 +242,7 @@ final class AuthSession {
         pendingGoogleToken = nil
         showsSessionExpired = true
         statusMessage = AuthAPIError.sessionExpired.message
-        if !HouseholdTestMode.shared.isEnabled {
+        if !HouseholdTestMode.shared.isEnabled, !HouseholdSession.shared.noteSessionExpired() {
             HouseholdSession.shared.dropAccount(message: AuthAPIError.sessionExpired.message)
         }
     }

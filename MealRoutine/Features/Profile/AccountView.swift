@@ -131,12 +131,12 @@ struct AccountView: View {
         MRCard {
             VStack(alignment: .leading, spacing: Theme.gutterMD) {
                 HStack(spacing: Theme.gutterMD) {
-                    Image(systemName: household.syncState == .failed ? "icloud.slash" : "checkmark.icloud.fill")
+                    Image(systemName: syncIsBroken ? "icloud.slash" : "checkmark.icloud.fill")
                         .font(.body.weight(.semibold))
-                        .foregroundStyle(household.syncState == .failed ? Theme.error : Theme.onSuccessContainer)
+                        .foregroundStyle(syncIsBroken ? Theme.error : Theme.onSuccessContainer)
                         .frame(width: 44, height: 44)
                         .background(
-                            household.syncState == .failed ? Theme.errorContainer : Theme.successContainer,
+                            syncIsBroken ? Theme.errorContainer : Theme.successContainer,
                             in: RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous)
                         )
                         .accessibilityHidden(true)
@@ -145,9 +145,7 @@ struct AccountView: View {
                             .themeText(.titleMd)
                             .foregroundStyle(Theme.onSurface)
                         HouseholdSyncStatusLine(
-                            state: household.syncState,
-                            lastSyncedAt: household.lastSyncedAt,
-                            pendingCount: household.pendingOutboxCount,
+                            status: household.syncStatus,
                             onRetry: { refreshSync() }
                         )
                     }
@@ -167,14 +165,23 @@ struct AccountView: View {
         case .syncing: "Eşitleniyor"
         case .failed: "Eşitlenemedi"
         case .offline: "Çevrimdışı"
+        case .unreachable: "Sunucuya ulaşılamıyor"
+        case .sessionExpired: "Oturum sona erdi"
         case .idle: "Bulut senkronizasyonu"
+        }
+    }
+
+    private var syncIsBroken: Bool {
+        switch household.syncState {
+        case .failed, .unreachable, .sessionExpired: true
+        case .idle, .syncing, .offline: false
         }
     }
 
     private func refreshSync() {
         Task {
             await auth.restore()
-            await household.refresh(in: modelContext)
+            await household.syncNow(in: modelContext)
         }
     }
 

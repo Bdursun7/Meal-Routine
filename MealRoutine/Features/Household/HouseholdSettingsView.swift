@@ -50,6 +50,9 @@ struct HouseholdSettingsView: View {
                     joinCard
                 } else {
                     statusCopy
+                    if session.syncState == .sessionExpired {
+                        reauthCard
+                    }
                     summaryCard
                     householdInfoCard
                     membersCard
@@ -63,6 +66,14 @@ struct HouseholdSettingsView: View {
             }
             .padding(Theme.pageMargin)
             .padding(.bottom, Theme.sectionSpacing)
+        }
+        .refreshable {
+            await session.syncNow(in: modelContext)
+        }
+        .task {
+            guard session.account != nil, !session.isTestMode else { return }
+            await session.refresh(in: modelContext)
+            await session.drainPending(in: modelContext)
         }
         .background(Theme.background.ignoresSafeArea())
         .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -246,15 +257,23 @@ struct HouseholdSettingsView: View {
     private var syncCard: some View {
         MRCard {
             HouseholdSyncStatusLine(
-                state: session.syncState,
-                lastSyncedAt: session.lastSyncedAt,
-                pendingCount: session.pendingOutboxCount,
+                status: session.syncStatus,
                 onRetry: {
-                    Task { await session.refresh(in: modelContext) }
+                    Task { await session.syncNow(in: modelContext) }
                 }
             )
         }
         .accessibilityIdentifier("household.sync")
+    }
+
+    private var reauthCard: some View {
+        MRCard {
+            VStack(alignment: .leading, spacing: Theme.gutterMD) {
+                sectionTitle("Oturum sona erdi", subtitle: "Ortak hafta bu telefonda duruyor. Değişikliklerin, tekrar giriş yapınca gönderilir.")
+                AccountSignInButtons()
+            }
+        }
+        .accessibilityIdentifier("household.reauth")
     }
 
     @ViewBuilder
@@ -262,7 +281,7 @@ struct HouseholdSettingsView: View {
         if let message = session.statusMessage, !message.isEmpty {
             Text(message)
                 .themeText(.bodySm)
-                .foregroundStyle(session.syncState == .failed ? Theme.error : Theme.onSurfaceVariant)
+                .foregroundStyle(session.syncStatus.isHealthy || session.syncState == .offline ? Theme.onSurfaceVariant : Theme.error)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
         } else if !session.hasHousehold, session.syncState == .syncing {
@@ -1224,16 +1243,19 @@ struct HouseholdReactionStatusLine: View {
 }
 
 struct HouseholdSyncStatusLine: View {
-    var state: HouseholdSyncState
-    var lastSyncedAt: Date?
-    var pendingCount: Int
+    var status: HouseholdSyncStatus
     var onRetry: () -> Void
 
     var body: some View {
         HStack(alignment: .center, spacing: 8) {
             HStack(alignment: .center, spacing: 8) {
-                if state == .syncing {
+                if status.phase == .syncing {
                     ProgressView()
+                } else {
+                    Circle()
+                        .fill(dotTone)
+                        .frame(width: 8, height: 8)
+                        .accessibilityHidden(true)
                 }
                 Text(statusText)
                     .themeText(.bodySm)
@@ -1242,8 +1264,9 @@ struct HouseholdSyncStatusLine: View {
             }
             .accessibilityElement(children: .combine)
             .accessibilityLabel(statusText)
+            .accessibilityIdentifier("household.sync.status")
             Spacer(minLength: 8)
-            if state == .failed {
+            if status.offersRetry {
                 Button("Yeniden dene", action: onRetry)
                     .themeText(.labelSm)
                     .foregroundStyle(Theme.primary)
@@ -1255,33 +1278,19 @@ struct HouseholdSyncStatusLine: View {
     }
 
     private var statusTone: Color {
-        switch state {
-        case .failed: Theme.error
+        switch status.phase {
+        case .error, .unreachable, .sessionExpired: Theme.error
         case .syncing: Theme.primary
-        case .offline, .idle: Theme.onSurfaceVariant
+        case .offline, .connected: Theme.onSurfaceVariant
         }
     }
 
+    private var dotTone: Color {
+        status.isHealthy ? Theme.positiveText : Theme.error
+    }
+
     private var statusText: String {
-        switch state {
-        case .syncing:
-            return "Güncelleniyor"
-        case .offline:
-            if pendingCount > 0 {
-                return "Çevrimdışı · \(pendingCount) değişiklik bekliyor"
-            }
-            return "Çevrimdışı"
-        case .failed:
-            return "Güncellenemedi"
-        case .idle:
-            if pendingCount > 0 {
-                return "Kaydedildi · \(pendingCount) değişiklik gönderilecek"
-            }
-            if let lastSyncedAt {
-                return "Güncellendi · \(Self.relativeText(lastSyncedAt))"
-            }
-            return "Bu telefonda"
-        }
+        status.title { Self.relativeText($0) }
     }
 
     static func relativeText(_ date: Date, now: Date = .now) -> String {
