@@ -9,11 +9,6 @@ struct HouseholdSettingsView: View {
     @State private var householdName = ""
     @State private var inviteCode = ""
     @State private var cookingDays: Set<Int> = []
-    @State private var maxMinutes = 60
-    @State private var selectedCategories: Set<String> = []
-    @State private var selectedProteins: Set<String> = []
-    @State private var avoidedIds: Set<String> = []
-    @State private var avoidedQuery = ""
     @State private var renameName = ""
     @State private var pendingAction: HouseholdDestructiveAction?
     @State private var migration = LocalMigrationCenter.shared
@@ -22,7 +17,7 @@ struct HouseholdSettingsView: View {
     @State private var showsPreferenceSaveError = false
     @State private var showsPreferenceRebuildPrompt = false
     @State private var preferenceRebuildChoiceMade = false
-    @State private var showsAllActivities = false
+    @State private var showsWeekWizard = false
     @State private var planPulse = 0
     @FocusState private var focusedField: HouseholdFocus?
 
@@ -57,10 +52,8 @@ struct HouseholdSettingsView: View {
                     householdInfoCard
                     membersCard
                     inviteCard
-                    planCard
                     preferenceCard
-                    avoidedCard
-                    activityCard
+                    planCard
                     dangerCard
                 }
             }
@@ -162,15 +155,20 @@ struct HouseholdSettingsView: View {
                 Text(message)
             }
         }
+        .sheet(isPresented: $showsWeekWizard) {
+            WeekWizardView()
+                .presentationDragIndicator(.visible)
+                .presentationBackground(Theme.background)
+        }
         .alert(
-            "Tercihler kaydedildi. Bu haftanın ortak planını yeni tercihlere göre yeniden kuralım mı?",
+            "Pişirme günleri kaydedildi. Bu haftanın ortak planını yeni günlere göre yeniden kuralım mı?",
             isPresented: Binding(
                 get: { showsPreferenceRebuildPrompt },
                 set: { presented in
                     let wasPresented = showsPreferenceRebuildPrompt
                     showsPreferenceRebuildPrompt = presented
                     if wasPresented, !presented, !preferenceRebuildChoiceMade {
-                        preferenceSaveNotice = .success("Ev tercihleri kaydedildi. Bu haftanın planı duruyor. Yeni tercihler sonraki haftada uygulanır.")
+                        preferenceSaveNotice = .success(Self.daysKeptCopy)
                     }
                     if !presented { preferenceRebuildChoiceMade = false }
                 }
@@ -178,11 +176,12 @@ struct HouseholdSettingsView: View {
         ) {
             Button("Yeniden kur") {
                 preferenceRebuildChoiceMade = true
-                rebuildSharedWeekFromPreferences()
+                preferenceSaveNotice = nil
+                showsWeekWizard = true
             }
             Button("Sonraki haftada uygula") {
                 preferenceRebuildChoiceMade = true
-                preferenceSaveNotice = .success("Ev tercihleri kaydedildi. Bu haftanın planı duruyor. Yeni tercihler sonraki haftada uygulanır.")
+                preferenceSaveNotice = .success(Self.daysKeptCopy)
             }
         }
     }
@@ -527,15 +526,7 @@ struct HouseholdSettingsView: View {
         let title = memberTitle(member)
         let role = member.role == .owner ? "Ev sahibi" : "Üye"
         return HStack(spacing: Theme.gutterMD) {
-            Text(initials(title))
-                .themeText(.labelLg)
-                .foregroundStyle(member.role == .owner ? Theme.onSecondaryContainer : Theme.onPrimaryContainer)
-                .frame(width: 40, height: 40)
-                .background(
-                    member.role == .owner ? Theme.secondaryContainer : Theme.primaryContainer,
-                    in: Circle()
-                )
-                .accessibilityHidden(true)
+            MemberAvatarView(name: title, isOwner: member.role == .owner, size: 40)
             VStack(alignment: .leading, spacing: 4) {
                 Text(title)
                     .themeText(.titleMd)
@@ -651,17 +642,24 @@ struct HouseholdSettingsView: View {
                                 .foregroundStyle(Theme.onSurfaceVariant)
                         }
                     } else {
-                        Text("Henüz ortak plan yok. Bu Hafta kişisel planınla durur, ta ki birlikte bir hafta kurana kadar.")
+                        Text("Henüz ortak plan yok. Bu Hafta kişisel planınla durur, ta ki ev yöneticisi ortak haftayı kurana kadar.")
                             .themeText(.bodySm)
                             .foregroundStyle(Theme.onSurfaceVariant)
                     }
-                    Button("Ortak haftayı kur") {
-                        planPulse += 1
-                        session.generateSharedWeek(in: modelContext)
+                    if session.isHouseholdOwner {
+                        Button(hasActiveSharedWeek ? "Ortak haftayı yeniden kur" : "Ortak haftayı kur") {
+                            planPulse += 1
+                            showsWeekWizard = true
+                        }
+                        .buttonStyle(.mr(.primary, expands: true))
+                        .accessibilityIdentifier("household.generateWeek")
+                        .accessibilityHint("Herkesin ev tercihleriyle önce bir taslak gösterir")
+                    } else {
+                        Text(HouseholdPermissions.ownerOnlyBuild)
+                            .themeText(.bodySm)
+                            .foregroundStyle(Theme.onSurfaceVariant)
+                            .accessibilityIdentifier("household.generateWeek.ownerOnly")
                     }
-                    .buttonStyle(.mr(.primary, expands: true))
-                    .accessibilityIdentifier("household.generateWeek")
-                    .accessibilityHint("İki kişinin hafızasına ve bu haftanın kararlarına göre plan kurar")
                     if HouseholdTestLaunch.showsTestModeControls, testMode.isEnabled, session.showsPartnerControls {
                         Text("Test Partner evde. Tepkiler ortak haftanın yemeklerinde ve Bu Hafta kartında. Market işareti Market’te.")
                             .themeText(.bodySm)
@@ -708,196 +706,101 @@ struct HouseholdSettingsView: View {
     }
 
     private var preferenceCard: some View {
-        VStack(alignment: .leading, spacing: Theme.gutterSM) {
-            sectionTitle("Ev tercihleri", subtitle: "Bunlar evin ortak ayarı. Kişisel yemek hafızan burada durmaz.")
+        let selfId = session.account?.id
+        let canEditDays = HouseholdPermissions.canEditCookingDays(session.snapshot, userId: selfId)
+        return VStack(alignment: .leading, spacing: Theme.gutterSM) {
+            sectionTitle("Ev tercihleri", subtitle: "Herkes kendi tercihini girer. Ortak hafta hepsini birleştirir.")
             MRCard {
                 VStack(alignment: .leading, spacing: Theme.gutterLG) {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(alignment: .top, spacing: Theme.gutterLG) {
+                            ForEach(session.snapshot.members) { member in
+                                memberPreferenceLink(member, selfId: selfId)
+                            }
+                        }
+                        .padding(.vertical, 2)
+                    }
+                    Text(mergedSummary)
+                        .themeText(.bodySm)
+                        .foregroundStyle(Theme.onSurfaceVariant)
+                        .accessibilityIdentifier("household.preferences.merged")
+                    Divider().overlay(Theme.outlineVariant.opacity(0.5))
                     chipGroup(title: "Pişirme günleri") {
                         ForEach(0..<7, id: \.self) { offset in
                             MRChip(
                                 title: WeekCalendar.dayTitle(offset: offset),
                                 isSelected: cookingDays.contains(offset),
-                                hint: "Bu günü ortak plana alır"
+                                hint: canEditDays ? "Bu günü ortak plana alır" : HouseholdPermissions.ownerOnlyDays
                             ) {
+                                guard canEditDays else { return }
                                 if cookingDays.contains(offset) {
                                     cookingDays.remove(offset)
                                 } else {
                                     cookingDays.insert(offset)
                                 }
                             }
+                            .disabled(!canEditDays)
                         }
                     }
-                    chipGroup(title: "Hafta içi süre") {
-                        ForEach(CookTimeOptions.minutes, id: \.self) { minutes in
-                            MRChip(
-                                title: CookTimeOptions.label(minutes),
-                                isSelected: maxMinutes == minutes,
-                                hint: "Hafta içi süreyi seçer"
-                            ) {
-                                maxMinutes = minutes
-                            }
-                        }
-                    }
-                    chipGroup(title: "Tercih edilen türler") {
-                        ForEach(HouseholdPreferenceChoices.categories) { category in
-                            MRChip(
-                                title: category.title,
-                                isSelected: selectedCategories.contains(category.rawValue),
-                                hint: "Bu türü ev tercihlerine ekler"
-                            ) {
-                                toggle(category.rawValue, in: &selectedCategories)
-                            }
-                        }
-                    }
-                    chipGroup(title: "Tercih edilen protein") {
-                        ForEach(HouseholdPreferenceChoices.proteinKeys, id: \.self) { key in
-                            MRChip(
-                                title: HouseholdPreferenceChoices.proteinTitle(key),
-                                isSelected: selectedProteins.contains(key),
-                                hint: "Bu proteini ev tercihlerine ekler"
-                            ) {
-                                toggle(key, in: &selectedProteins)
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    private var avoidedCard: some View {
-        VStack(alignment: .leading, spacing: Theme.gutterSM) {
-            sectionTitle("Evde kaçınılan malzemeler", subtitle: "Ortak planda bu malzemeler elenir.")
-            MRCard {
-                VStack(alignment: .leading, spacing: Theme.gutterMD) {
-                    MRSearchField(
-                        prompt: "Malzeme ara",
-                        text: $avoidedQuery,
-                        identifier: "household.avoided.search"
-                    )
-                    if !avoidedChipIDs.isEmpty {
-                        FlowLayout(spacing: Theme.gutterSM) {
-                            ForEach(avoidedChipIDs, id: \.self) { id in
-                                MRChip(
-                                    title: HouseholdPreferenceChoices.ingredientTitle(id),
-                                    isRemovable: true,
-                                    hint: "Listeden çıkarır"
-                                ) {
-                                    avoidedIds.remove(id)
-                                }
-                            }
-                        }
-                        .accessibilityIdentifier("ingredient.selected")
-                    }
-                    avoidedSearchResults
-                    Button("Ev tercihlerini kaydet") {
-                        saveHouseholdPreferences()
-                    }
-                    .buttonStyle(.mr(.primary, expands: true))
-                    .disabled(!householdPreferenceDraftChanged)
-                    .accessibilityIdentifier("household.preferences.save")
-                    InlineSaveFeedback(notice: preferenceSaveNotice)
-                }
-            }
-        }
-    }
-
-    @ViewBuilder
-    private var avoidedSearchResults: some View {
-        let trimmed = avoidedQuery.trimmingCharacters(in: .whitespacesAndNewlines)
-        if !trimmed.isEmpty {
-            let matches = IngredientDictionary.shared.search(trimmed, limit: 8)
-            if matches.isEmpty {
-                Text("Eşleşen malzeme yok.")
-                    .themeText(.bodySm)
-                    .foregroundStyle(Theme.onSurfaceVariant)
-            } else {
-                ForEach(matches) { entry in
-                    Button {
-                        if avoidedIds.contains(entry.id) {
-                            avoidedIds.remove(entry.id)
-                        } else {
-                            avoidedIds.insert(entry.id)
-                        }
-                        avoidedQuery = ""
-                    } label: {
-                        HStack {
-                            Text(entry.name)
-                                .themeText(.bodyMd)
-                                .foregroundStyle(Theme.onSurface)
-                            Spacer()
-                            if avoidedIds.contains(entry.id) {
-                                Image(systemName: "checkmark")
-                                    .foregroundStyle(Theme.primary)
-                            }
-                        }
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("ingredient.match.\(entry.id)")
-                }
-            }
-        }
-    }
-
-    private var avoidedChipIDs: [String] {
-        avoidedIds.sorted()
-    }
-
-    private var activityCard: some View {
-        VStack(alignment: .leading, spacing: Theme.gutterSM) {
-            sectionTitle("Kararlar", subtitle: "Planın nasıl bu hale geldiğini gösterir.")
-            MRCard {
-                VStack(alignment: .leading, spacing: Theme.gutterMD) {
-                    if session.snapshot.activities.isEmpty {
-                        Text("Henüz ortak bir karar yok.")
+                    if canEditDays {
+                        Text("Gün seçmezsen haftayı kurarken akşam sayısını sen seçersin.")
                             .themeText(.bodySm)
                             .foregroundStyle(Theme.onSurfaceVariant)
+                        Button("Pişirme günlerini kaydet") {
+                            saveCookingDays()
+                        }
+                        .buttonStyle(.mr(.primary, expands: true))
+                        .disabled(!cookingDaysChanged)
+                        .accessibilityIdentifier("household.preferences.save")
+                        InlineSaveFeedback(notice: preferenceSaveNotice)
                     } else {
-                        let visible = showsAllActivities
-                            ? session.snapshot.activities
-                            : Array(session.snapshot.activities.prefix(5))
-                        ForEach(visible) { activity in
-                            activityRow(activity)
-                        }
-                        if session.snapshot.activities.count > 5 {
-                            Button(showsAllActivities
-                                   ? "Daha az göster"
-                                   : "Fazlasını göster (\(session.snapshot.activities.count - 5))") {
-                                showsAllActivities.toggle()
-                            }
-                            .buttonStyle(.mr(.outline, expands: true))
-                            .accessibilityIdentifier("household.activities.toggle")
-                        }
+                        Text(HouseholdPermissions.ownerOnlyDays)
+                            .themeText(.bodySm)
+                            .foregroundStyle(Theme.onSurfaceVariant)
+                            .accessibilityIdentifier("household.cookingDays.ownerOnly")
                     }
                 }
             }
         }
     }
 
-    private func activityRow(_ activity: HouseholdActivity) -> some View {
-        let summary = HouseholdActivityCopy.summary(
-            kind: activity.kind,
-            mealTitle: activity.mealTitle,
-            detail: activity.detail
-        )
-        let when = HouseholdSyncStatusLine.relativeText(activity.createdAt)
-        return VStack(alignment: .leading, spacing: 2) {
-            HStack(alignment: .firstTextBaseline) {
-                Text(activity.actorName)
-                    .themeText(.titleMd)
+    private func memberPreferenceLink(_ member: HouseholdMember, selfId: String?) -> some View {
+        let title = memberTitle(member)
+        let isSelf = HouseholdPermissions.canEditPreferences(of: member.userId, userId: selfId)
+        let saved = session.memberPreference(for: member.userId)?.isSaved == true
+        return NavigationLink {
+            HouseholdMemberPreferenceEditor(memberId: member.userId)
+        } label: {
+            VStack(spacing: 6) {
+                MemberAvatarView(
+                    name: title,
+                    isOwner: member.role == .owner,
+                    badge: isSelf ? .edit : .view
+                )
+                Text(isSelf ? "Sen" : title)
+                    .themeText(.labelLg)
                     .foregroundStyle(Theme.onSurface)
-                Spacer(minLength: 8)
-                Text(when)
+                    .lineLimit(1)
+                Text(saved ? (isSelf ? "Düzenle" : "Gör") : "Girilmedi")
                     .themeText(.labelSm)
                     .foregroundStyle(Theme.onSurfaceVariant)
             }
-            Text(summary)
-                .themeText(.bodySm)
-                .foregroundStyle(Theme.onSurfaceVariant)
+            .frame(minWidth: 72)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(activity.actorName), \(summary), \(when)")
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(isSelf ? "Ev tercihlerini düzenle" : "\(title) için ev tercihlerini gör")
+        .accessibilityIdentifier(isSelf ? "household.memberPreferences.self" : "household.memberPreferences.\(member.userId)")
+    }
+
+    private var mergedSummary: String {
+        guard session.snapshot.memberPreferences != nil else {
+            return "Ortak hafta herkesin sevmediklerini eler; süre ve zorlukta en sıkı seçim geçerli olur."
+        }
+        let merged = session.mergedMemberPreferences
+        let avoided = merged.avoidedIngredients.count
+        let avoidedLine = avoided == 0 ? "elenen malzeme yok" : "\(avoided) malzeme elenir"
+        return "Ortak hafta: en fazla \(CookTimeOptions.label(merged.maxCookMinutes)) · \(merged.difficulty.title) · \(avoidedLine)."
     }
 
     private var dangerCard: some View {
@@ -957,21 +860,6 @@ struct HouseholdSettingsView: View {
         .accessibilityElement(children: .contain)
     }
 
-    private func toggle(_ key: String, in selection: inout Set<String>) {
-        if selection.contains(key) {
-            selection.remove(key)
-        } else {
-            selection.insert(key)
-        }
-    }
-
-    private func initials(_ name: String) -> String {
-        let parts = name.split(whereSeparator: { $0.isWhitespace })
-        let letters = parts.prefix(2).compactMap { $0.first }
-        if letters.isEmpty { return "?" }
-        return String(letters).uppercased(with: Locale(identifier: "tr_TR"))
-    }
-
     private var pendingInvite: HouseholdInvite? {
         session.snapshot.invites.last { $0.status == .pending && $0.expiresAt > .now }
     }
@@ -994,15 +882,18 @@ struct HouseholdSettingsView: View {
         }
     }
 
-    private func saveHouseholdPreferences() {
-        let changed = householdPreferenceDraftChanged
+    private static let daysKeptCopy = "Pişirme günleri kaydedildi. Bu haftanın planı duruyor. Yeni günler sonraki kurulumda uygulanır."
+
+    private func saveCookingDays() {
+        let changed = cookingDaysChanged
         let hasActiveWeek = hasActiveSharedWeek
+        let saved = session.snapshot.preference
         let succeeded = session.updatePreference(
             cookingDays: cookingDays.sorted(),
-            maxWeekdayMinutes: maxMinutes,
-            preferredCategories: selectedCategories.sorted(),
-            preferredProteins: selectedProteins.sorted(),
-            avoidedIngredients: avoidedIds.sorted(),
+            maxWeekdayMinutes: saved?.maxWeekdayMinutes ?? HouseholdMemberPreferenceMerge.defaultMaxCookMinutes,
+            preferredCategories: saved?.preferredCategories ?? [],
+            preferredProteins: saved?.preferredProteins ?? [],
+            avoidedIngredients: saved?.avoidedIngredients ?? [],
             in: modelContext
         )
         if succeeded {
@@ -1011,7 +902,7 @@ struct HouseholdSettingsView: View {
                 preferenceSaveNotice = nil
                 showsPreferenceRebuildPrompt = true
             } else {
-                preferenceSaveNotice = .success("Ev tercihleri kaydedildi.")
+                preferenceSaveNotice = .success("Pişirme günleri kaydedildi.")
             }
         } else {
             let message = session.statusMessage?.isEmpty == false
@@ -1022,47 +913,18 @@ struct HouseholdSettingsView: View {
         }
     }
 
-    private func rebuildSharedWeekFromPreferences() {
-        let before = session.snapshot.plan?.updatedAt
-        session.generateSharedWeek(in: modelContext)
-        if session.snapshot.plan?.updatedAt != before {
-            planPulse += 1
-            preferenceSaveNotice = .success("Ortak plan yeni tercihlerle yeniden kuruldu.")
-        } else if let message = session.statusMessage, !message.isEmpty {
-            preferenceSaveNotice = .failure(message)
-        }
-    }
-
     private var hasActiveSharedWeek: Bool {
         guard let plan = session.snapshot.plan else { return false }
         return WeekCalendar.isSameDay(plan.weekStart, WeekCalendar.weekStart(containing: .now))
     }
 
-    private var householdPreferenceDraftChanged: Bool {
-        let saved = session.snapshot.preference
-        let categories = HouseholdPreferenceChoices.categories(from: selectedCategories.sorted())
-        let proteins = HouseholdPreferenceChoices.proteins(from: selectedProteins.sorted())
-        let avoided = HouseholdPreferenceChoices.avoidedIds(from: avoidedIds.sorted())
-        return cookingDays.sorted() != (saved?.cookingDays ?? [])
-            || maxMinutes != (saved?.maxWeekdayMinutes ?? 60)
-            || categories != (saved?.preferredCategories ?? [])
-            || proteins != (saved?.preferredProteins ?? [])
-            || avoided != (saved?.avoidedIngredients ?? [])
+    private var cookingDaysChanged: Bool {
+        cookingDays.sorted() != (session.snapshot.preference?.cookingDays ?? []).sorted()
     }
 
     private func loadPreference() {
         renameName = session.snapshot.household?.name ?? ""
-        guard let preference = session.snapshot.preference else {
-            selectedCategories = []
-            selectedProteins = []
-            avoidedIds = []
-            return
-        }
-        cookingDays = Set(preference.cookingDays)
-        maxMinutes = preference.maxWeekdayMinutes
-        selectedCategories = Set(HouseholdPreferenceChoices.categories(from: preference.preferredCategories))
-        selectedProteins = Set(HouseholdPreferenceChoices.proteins(from: preference.preferredProteins))
-        avoidedIds = Set(HouseholdPreferenceChoices.avoidedIds(from: preference.avoidedIngredients))
+        cookingDays = Set(session.snapshot.preference?.cookingDays ?? [])
     }
 }
 

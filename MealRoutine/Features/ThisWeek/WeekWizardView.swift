@@ -79,7 +79,17 @@ struct WeekWizardView: View {
 
     private var stepSettings: some View {
         VStack(alignment: .leading, spacing: 20) {
-            eveningSection
+            if !canBuild {
+                Text(HouseholdPermissions.ownerOnlyBuild)
+                    .themeText(.bodySm)
+                    .foregroundStyle(Theme.onSurfaceVariant)
+                    .accessibilityIdentifier("weekWizard.ownerOnly")
+            }
+            if let sharedDays {
+                sharedDaysSection(sharedDays)
+            } else {
+                eveningSection
+            }
             tempoSection
             pantrySection
         }
@@ -124,6 +134,30 @@ struct WeekWizardView: View {
                 RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous)
                     .strokeBorder(Theme.outlineVariant.opacity(0.8), lineWidth: 1)
             }
+        }
+    }
+
+    /// Shared weeks cook on the household's days. Only the owner changes them, in Ev Halkı.
+    private func sharedDaysSection(_ days: [Int]) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Pişirme günleri")
+                .themeText(.titleMd)
+                .foregroundStyle(Theme.onSurface)
+            Text(days.map { WeekCalendar.dayTitle(offset: $0) }.joined(separator: ", "))
+                .themeText(.bodyMd)
+                .foregroundStyle(Theme.primary)
+                .accessibilityIdentifier("weekWizard.sharedDays")
+            Text("Ortak hafta ev halkının pişirme günlerine kurulur. Günleri Ev Halkı > Ev tercihleri'nden yönetici değiştirir.")
+                .themeText(.bodySm)
+                .foregroundStyle(Theme.onSurfaceVariant)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(Theme.gutterMD)
+        .background(Theme.surfaceContainerLowest)
+        .clipShape(RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous)
+                .strokeBorder(Theme.outlineVariant.opacity(0.8), lineWidth: 1)
         }
     }
 
@@ -381,10 +415,10 @@ struct WeekWizardView: View {
                     Button {
                         buildPreview()
                     } label: {
-                        Label("Taslağı oluştur (\(EveningCountOptions.label(evenings)))", systemImage: "sparkles")
+                        Label("Taslağı oluştur (\(EveningCountOptions.label(options.evenings)))", systemImage: "sparkles")
                     }
                     .buttonStyle(.mr(.primary, expands: true))
-                    .disabled(isWorking)
+                    .disabled(isWorking || !canBuild)
                     .accessibilityIdentifier("weekWizard.generate")
                 } else {
                     HStack(spacing: Theme.gutterSM) {
@@ -411,7 +445,19 @@ struct WeekWizardView: View {
     }
 
     private var options: WeekWizardOptions {
-        WeekWizardOptions(evenings: evenings, tempo: tempo, prioritizePantry: prioritizePantry)
+        WeekWizardOptions(evenings: sharedDays?.count ?? evenings, tempo: tempo, prioritizePantry: prioritizePantry)
+    }
+
+    private var canBuild: Bool {
+        !household.isHouseholdMode || household.isHouseholdOwner
+    }
+
+    /// The household's cooking days when this is a shared week that has them.
+    private var sharedDays: [Int]? {
+        guard household.isHouseholdMode else { return nil }
+        let days = household.snapshot.preference?.cookingDays ?? []
+        guard SharedWeekRules.fixedEvenings(cookingDays: days) != nil else { return nil }
+        return SharedWeekRules.dayOffsets(cookingDays: days, evenings: nil)
     }
 
     private var storedPrefs: UserPrefs? {
@@ -468,7 +514,7 @@ struct WeekWizardView: View {
     private func loadDefaultsIfNeeded() {
         guard !didLoadDefaults else { return }
         didLoadDefaults = true
-        let saved = storedPrefs?.eveningsPerWeek ?? 5
+        let saved = household.isHouseholdMode ? SharedWeekRules.defaultEvenings : (storedPrefs?.eveningsPerWeek ?? 5)
         let days = household.isHouseholdMode ? (household.snapshot.preference?.cookingDays ?? []) : []
         evenings = WeekWizardRanking.defaultEvenings(saved: saved, cookingDays: days)
         prioritizePantry = pantrySummary.availableCount > 0
@@ -491,12 +537,7 @@ struct WeekWizardView: View {
         swapNote = nil
         let wizard = options
         if household.isHouseholdMode {
-            guard let preview = household.previewSharedWeek(wizard: wizard, in: modelContext) else {
-                errorMessage = household.statusMessage ?? "Taslak oluşturulamadı."
-                return
-            }
-            draft = preview
-            step = 2
+            Task { await buildSharedPreview() }
             return
         }
         guard let request = planRequest() else {
@@ -509,6 +550,22 @@ struct WeekWizardView: View {
         } catch {
             errorMessage = error.localizedDescription
         }
+    }
+
+    /// Fetches the canonical board first, so the draft starts from the server's week.
+    private func buildSharedPreview() async {
+        isWorking = true
+        defer { isWorking = false }
+        guard await household.prepareSharedBuild(in: modelContext) else {
+            errorMessage = household.statusMessage ?? HouseholdPermissions.ownerOnlyBuild
+            return
+        }
+        guard let preview = household.previewSharedWeek(wizard: options, in: modelContext) else {
+            errorMessage = household.statusMessage ?? "Taslak oluşturulamadı."
+            return
+        }
+        draft = preview
+        step = 2
     }
 
     private func swap(_ slot: WeekDraftSlot) {

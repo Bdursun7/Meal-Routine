@@ -42,8 +42,16 @@ struct ThisWeekView: View {
     }
 
     private var householdSize: Int {
+        if household.isHouseholdMode {
+            return SharedWeekRules.servings(memberCount: household.snapshot.members.count)
+        }
         let stored = prefs.min { $0.createdAt < $1.createdAt }?.householdSize ?? 2
         return HouseholdSizeLimits.clamped(stored)
+    }
+
+    /// Members see the shared week; only the owner builds or rebuilds it.
+    private var canBuildWeek: Bool {
+        !household.isHouseholdMode || household.isHouseholdOwner
     }
 
     var body: some View {
@@ -57,7 +65,7 @@ struct ThisWeekView: View {
             }
             .navigationTitle("Bu Hafta")
             .toolbar {
-                if hasReplaceableWeek {
+                if hasReplaceableWeek && canBuildWeek {
                     ToolbarItem(placement: .topBarTrailing) {
                         Menu {
                             Button("Bu haftayı yeniden kur", role: .destructive) {
@@ -130,6 +138,15 @@ struct ThisWeekView: View {
         }
     }
 
+    private var emptyWeekMessage: String {
+        guard household.isHouseholdMode else {
+            return "Akşamlarını birlikte seçelim. Süre sınırını yükseltmek veya sevmediğin malzemeleri azaltmak yeni tarifler açar."
+        }
+        return canBuildWeek
+            ? "Herkesin ev tercihleriyle ortak bir plan kuralım. Kişisel hafızanız yerinde kalır."
+            : "Ortak haftayı ev yöneticisi kurar. Kurulunca burada görünür. Ev tercihlerini Ev Halkı'ndan güncelleyebilirsin."
+    }
+
     @ViewBuilder
     private var selectedWeek: some View {
         let storedPrefs = prefs.min { $0.createdAt < $1.createdAt }
@@ -155,16 +172,14 @@ struct ThisWeekView: View {
                                 syncBanner
                                 WarmEmptyState(
                                 title: household.isHouseholdMode ? "Ortak hafta henüz yok" : "Bu hafta henüz kurulmadı",
-                                message: household.isHouseholdMode
-                                    ? "İkiniz de bakabileceğiniz bir plan kuralım. Kişisel hafızanız yerinde kalır."
-                                    : "Akşamlarını birlikte seçelim. Süre sınırını yükseltmek veya sevmediğin malzemeleri azaltmak yeni tarifler açar.",
+                                message: emptyWeekMessage,
                                 symbolName: "calendar",
                                 accentSymbolName: "fork.knife",
-                                actionTitle: "Yeni haftayı kur",
-                                action: {
+                                actionTitle: canBuildWeek ? "Yeni haftayı kur" : nil,
+                                action: canBuildWeek ? {
                                     planPulse += 1
                                     showsWeekWizard = true
-                                }
+                                } : nil
                             )
                             }
                             .frame(maxWidth: .infinity, minHeight: proxy.size.height)
