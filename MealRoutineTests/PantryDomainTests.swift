@@ -956,12 +956,9 @@ final class PantryDomainTests: XCTestCase {
         XCTAssertTrue(raw.contains("71"), raw)
         let shown = PantryCookConsumption.formatAmount((0.5).squareRoot(), unit: "tsp")
         XCTAssertFalse(shown.contains("71"), shown)
-        XCTAssertEqual(shown, QuantityFormat.quantityAndUnit(quantity: 0.75, unit: "tsp"))
-        XCTAssertEqual(
-            PantryCookConsumption.formatAmount(1.125, unit: "kg"),
-            QuantityFormat.quantityAndUnit(quantity: 1.125, unit: "kg")
-        )
-        XCTAssertEqual(PantryCookConsumption.formatAmount(1, unit: "tsp"), QuantityFormat.quantityAndUnit(quantity: 1, unit: "tsp"))
+        XCTAssertEqual(shown, "½ tatlı kaşığı")
+        XCTAssertEqual(PantryCookConsumption.formatAmount(1.125, unit: "kg"), "1,1 kg")
+        XCTAssertEqual(PantryCookConsumption.formatAmount(1, unit: "tsp"), "1 tatlı kaşığı")
     }
 
     func testLowStockNotifiesOnceThenRearmsOnlyAfterARise() {
@@ -1302,6 +1299,48 @@ final class PantryDomainTests: XCTestCase {
         let duringLead = early.date(from: DateComponents(year: 2026, month: 2, day: 28, hour: 12))!
         let skippedPast = PantryDateReminders.plan(itemId: "milk", displayName: "Süt", dateType: .bestBefore, dateValue: "2026-03-01", quantity: 1, remindersEnabled: true, schedule: .standard, timeZone: zone, now: duringLead)
         XCTAssertEqual(skippedPast.map { "\($0.month)-\($0.day)" }, ["3-1"])
+    }
+
+    func testReminderTimeDefaultsToNineWhenTheStoredPreferencesHaveNoClock() throws {
+        let json = """
+        {"lowStockNotificationsEnabled":true,"dateReminderEnabled":true,"dateReminderSchedule":{"enabled":true,"bestBeforeDaysBefore":[2,0],"useByDaysBefore":[1,0]}}
+        """.data(using: .utf8)!
+        let decoded = try JSONDecoder().decode(PantryNotificationPreferences.self, from: json)
+        XCTAssertTrue(decoded.dateReminderEnabled)
+        XCTAssertEqual(decoded.reminderHour, 9)
+        XCTAssertEqual(decoded.reminderMinute, 0)
+        let stored = try JSONEncoder().encode(decoded)
+        let again = try JSONDecoder().decode(PantryNotificationPreferences.self, from: stored)
+        XCTAssertEqual(again, decoded)
+
+        let shifted = """
+        {"lowStockNotificationsEnabled":false,"dateReminderEnabled":true,"dateReminderSchedule":{"enabled":true,"bestBeforeDaysBefore":[2,0],"useByDaysBefore":[1,0]},"reminderHour":18,"reminderMinute":30}
+        """.data(using: .utf8)!
+        let chosen = try JSONDecoder().decode(PantryNotificationPreferences.self, from: shifted)
+        XCTAssertEqual(chosen.reminderHour, 18)
+        XCTAssertEqual(chosen.reminderMinute, 30)
+
+        let wild = """
+        {"lowStockNotificationsEnabled":false,"dateReminderEnabled":false,"dateReminderSchedule":{"enabled":true,"bestBeforeDaysBefore":[2,0],"useByDaysBefore":[1,0]},"reminderHour":99,"reminderMinute":-4}
+        """.data(using: .utf8)!
+        let clamped = try JSONDecoder().decode(PantryNotificationPreferences.self, from: wild)
+        XCTAssertEqual(clamped.reminderHour, 23)
+        XCTAssertEqual(clamped.reminderMinute, 0)
+    }
+
+    func testReminderPlanUsesTheChosenClock() {
+        let zone = TimeZone(identifier: "Europe/Istanbul")!
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = zone
+        let now = calendar.date(from: DateComponents(year: 2026, month: 2, day: 1, hour: 8))!
+        let fires = PantryDateReminders.plan(
+            itemId: "milk", displayName: "Süt", dateType: .bestBefore, dateValue: "2026-03-01",
+            quantity: 1, remindersEnabled: true, schedule: .standard, timeZone: zone,
+            hour: 18, minute: 30, now: now
+        )
+        XCTAssertFalse(fires.isEmpty)
+        XCTAssertEqual(Set(fires.map(\.hour)), [18])
+        XCTAssertEqual(Set(fires.map(\.minute)), [30])
     }
 
     func testLocationTabsFilterThePantryListAndPreselectAPlace() {

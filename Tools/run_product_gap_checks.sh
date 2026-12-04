@@ -22,6 +22,7 @@ OUT="${TMPDIR:-/tmp}/meal-product-gap-checks"
   "$ROOT/MealRoutine/Services/PreferenceInsight.swift" \
   "$ROOT/MealRoutine/Services/Analytics.swift" \
   "$ROOT/MealRoutine/Support/Formatters.swift" \
+  "$ROOT/MealRoutine/Services/KitchenQuantity.swift" \
   "$ROOT/MealRoutine/Services/IngredientDictionary.swift" \
   "$ROOT/MealRoutine/Services/PantryDomain.swift" \
   "$ROOT/MealRoutine/Services/UnitNormalization.swift" \

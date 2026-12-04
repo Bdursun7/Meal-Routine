@@ -177,7 +177,7 @@ final class GroceryViewModel {
                 isManual: item.isManual,
                 sourceRaw: item.sourceRaw,
                 remainingDetail: item.uncoveredQuantity.map { remaining in
-                    PantryCopy.stillToBuy(QuantityFormat.quantityAndUnit(quantity: remaining, unit: item.unit))
+                    PantryCopy.stillToBuy(KitchenQuantity.format(quantity: remaining, unit: item.unit, purpose: .shopping))
                 } ?? (usesPantryCoverage && !item.isManual && !item.isChecked && item.quantity == 0 ? PantryCopy.covered : nil)
             )
         }

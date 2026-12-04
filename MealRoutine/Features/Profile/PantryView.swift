@@ -178,8 +178,11 @@ struct PantryView: View {
         Binding(
             get: { notificationPreferences[keyPath: keyPath] },
             set: { value in
-                notificationPreferences[keyPath: keyPath] = value
-                PantryNotificationPreferenceStore.save(notificationPreferences)
+                // Reload first so a toggle here cannot write back a stale reminder clock.
+                var next = PantryNotificationPreferenceStore.load()
+                next[keyPath: keyPath] = value
+                notificationPreferences = next
+                PantryNotificationPreferenceStore.save(next)
                 if value { PantryLocalNotifications.requestAccess() }
                 rescheduleReminders()
             }
@@ -190,8 +193,10 @@ struct PantryView: View {
         Binding(
             get: { notificationPreferences.dateReminderSchedule.enabled },
             set: { value in
-                notificationPreferences.dateReminderSchedule.enabled = value
-                PantryNotificationPreferenceStore.save(notificationPreferences)
+                var next = PantryNotificationPreferenceStore.load()
+                next.dateReminderSchedule.enabled = value
+                notificationPreferences = next
+                PantryNotificationPreferenceStore.save(next)
                 if value { PantryLocalNotifications.requestAccess() }
                 rescheduleReminders()
             }

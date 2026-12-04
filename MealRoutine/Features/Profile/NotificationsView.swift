@@ -118,13 +118,14 @@ struct NotificationsView: View {
                                 .foregroundStyle(Theme.onSurfaceVariant)
                         }
                         Spacer(minLength: 8)
-                        Text(reminderClock)
-                            .themeText(.monoMd)
-                            .foregroundStyle(Theme.onPrimaryContainer)
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 6)
-                            .background(Theme.primaryContainer, in: RoundedRectangle(cornerRadius: Theme.radiusSm, style: .continuous))
-                            .accessibilityLabel("Hatırlatma saati \(reminderClock)")
+                        DatePicker(
+                            "Hatırlatma saati",
+                            selection: reminderBinding,
+                            displayedComponents: .hourAndMinute
+                        )
+                        .labelsHidden()
+                        .datePickerStyle(.compact)
+                        .accessibilityIdentifier("notifications.reminderTime")
                     }
                     .padding(Theme.gutterLG)
                 }
@@ -180,8 +181,25 @@ struct NotificationsView: View {
         Divider().overlay(Theme.outlineVariant.opacity(0.5))
     }
 
-    private var reminderClock: String {
-        String(format: "%02d:%02d", PantryDateReminders.fireHour, PantryDateReminders.fireMinute)
+    private var reminderBinding: Binding<Date> {
+        Binding(
+            get: {
+                var parts = DateComponents()
+                parts.hour = pantryPreferences.reminderHour
+                parts.minute = pantryPreferences.reminderMinute
+                return Calendar.current.date(from: parts) ?? Date()
+            },
+            set: { newValue in
+                let parts = Calendar.current.dateComponents([.hour, .minute], from: newValue)
+                let hour = min(max(parts.hour ?? PantryDateReminders.fireHour, 0), 23)
+                let minute = min(max(parts.minute ?? PantryDateReminders.fireMinute, 0), 59)
+                guard hour != pantryPreferences.reminderHour || minute != pantryPreferences.reminderMinute else { return }
+                pantryPreferences.reminderHour = hour
+                pantryPreferences.reminderMinute = minute
+                PantryNotificationPreferenceStore.save(pantryPreferences)
+                rescheduleReminders()
+            }
+        )
     }
 
     private func toggleRow(title: String, subtitle: String, isOn: Binding<Bool>, identifier: String) -> some View {
