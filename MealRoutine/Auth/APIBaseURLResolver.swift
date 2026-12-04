@@ -8,6 +8,10 @@ enum APIBaseURLResolver {
     static let manualKey = "mealroutine.apiBaseURL.manual"
     static let cacheKey = "mealroutine.apiBaseURL.cache"
     static let fetchedAtKey = "mealroutine.apiBaseURL.fetchedAt"
+    /// Set when the manual address stopped answering and the gist had another one. Saving or clearing the manual address resets it.
+    static let manualSuspendedKey = "mealroutine.apiBaseURL.manualSuspended"
+    /// How often an unreachable server may force a gist re-read.
+    static let recoveryInterval: TimeInterval = 60
 
     struct Input: Equatable, Sendable {
         var manual: String?
@@ -15,6 +19,7 @@ enum APIBaseURLResolver {
         var remote: String?
         var plist: String?
         var localFallback: String?
+        var manualSuspended = false
     }
 
     enum Source: String, Equatable, Sendable {
@@ -43,7 +48,7 @@ enum APIBaseURLResolver {
     }
 
     static func resolve(_ input: Input) -> Resolution {
-        if let url = normalize(input.manual) { return Resolution(url: url, source: .manual) }
+        if !input.manualSuspended, let url = normalize(input.manual) { return Resolution(url: url, source: .manual) }
         if let url = normalize(input.cached) { return Resolution(url: url, source: .cache) }
         if let url = normalize(input.remote) { return Resolution(url: url, source: .remote) }
         if let url = normalize(input.plist) { return Resolution(url: url, source: .plist) }
@@ -80,6 +85,13 @@ enum APIBaseURLResolver {
             return nil
         }
         return normalize(raw)?.absoluteString
+    }
+
+    /// The manual address failed while the phone was online. It steps aside only when the gist names a different server.
+    static func shouldSuspendManual(_ input: Input) -> Bool {
+        guard !input.manualSuspended, let manual = normalize(input.manual) else { return false }
+        guard let gist = normalize(input.cached) ?? normalize(input.remote) else { return false }
+        return gist != manual
     }
 
     /// A successful gist read replaces the last-good cache, so the next resolve uses it.

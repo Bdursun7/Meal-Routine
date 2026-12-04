@@ -18,6 +18,11 @@ struct ServerAddressSheet: View {
                     Text("Kaynak: \(resolution.source.title)")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
+                    if UserDefaults.standard.bool(forKey: APIBaseURLResolver.manualSuspendedKey) {
+                        Text("Elle adres yanıt vermedi. Uzak adres kullanılıyor.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
                     if let remote = MealRoutineConfig.remoteConfigURL {
                         Text("Uzak yapılandırma: \(remote.absoluteString)")
                             .font(.footnote)
@@ -74,12 +79,14 @@ struct ServerAddressSheet: View {
             return
         }
         UserDefaults.standard.set(url.absoluteString, forKey: APIBaseURLResolver.manualKey)
+        UserDefaults.standard.removeObject(forKey: APIBaseURLResolver.manualSuspendedKey)
         draft = url.absoluteString
         note = "Elle adres kaydedildi."
     }
 
     private func clearManual() {
         UserDefaults.standard.removeObject(forKey: APIBaseURLResolver.manualKey)
+        UserDefaults.standard.removeObject(forKey: APIBaseURLResolver.manualSuspendedKey)
         draft = ""
         note = "Elle adres silindi."
     }

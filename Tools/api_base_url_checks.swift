@@ -71,6 +71,35 @@ private func assertValidation() {
     check(APIBaseURLResolver.cacheAfterRemotePayload(broken, currentCache: "http://10.0.0.8") == nil, "invalid cache is not kept")
 }
 
+private func assertManualFallback() {
+    let input = APIBaseURLResolver.Input(
+        manual: "https://dead.trycloudflare.com",
+        cached: "https://new.trycloudflare.com",
+        remote: nil,
+        plist: "https://plist.example",
+        localFallback: nil
+    )
+    check(APIBaseURLResolver.shouldSuspendManual(input), "dead manual steps aside for a different gist address")
+    var suspended = input
+    suspended.manualSuspended = true
+    let fallback = resolved(suspended)
+    check(fallback.source == .cache && fallback.url?.absoluteString == "https://new.trycloudflare.com", "suspended manual routes to the gist cache")
+    check(!APIBaseURLResolver.shouldSuspendManual(suspended), "already suspended")
+
+    var same = input
+    same.cached = "https://dead.trycloudflare.com/"
+    check(!APIBaseURLResolver.shouldSuspendManual(same), "gist agrees with manual, keep it")
+    var noGist = input
+    noGist.cached = nil
+    check(!APIBaseURLResolver.shouldSuspendManual(noGist), "plist alone does not replace a manual address")
+    var remoteOnly = noGist
+    remoteOnly.remote = "https://remote.trycloudflare.com"
+    check(APIBaseURLResolver.shouldSuspendManual(remoteOnly), "an unstored remote payload also counts as the gist")
+    var noManual = input
+    noManual.manual = nil
+    check(!APIBaseURLResolver.shouldSuspendManual(noManual), "nothing to suspend")
+}
+
 private func assertPushGate() {
     check(HouseholdLocalPushGate.deliversLocalNotification(testMode: false, remoteAPIConfigured: false), "local banner without remote api")
     check(!HouseholdLocalPushGate.deliversLocalNotification(testMode: false, remoteAPIConfigured: true), "suppress copy when remote push is configured")
@@ -83,6 +112,7 @@ struct APIBaseURLChecks {
     static func main() {
         assertPriority()
         assertValidation()
+        assertManualFallback()
         assertPushGate()
         if failures > 0 {
             fputs("\(failures) api base url checks failed\n", stderr)
