@@ -162,9 +162,15 @@ enum HouseholdPlanBridge {
     ) throws {
         guard let plan = snapshot.plan else { return }
         guard WeekCalendar.isSameDay(plan.weekStart, WeekCalendar.weekStart(containing: now)) else { return }
-        guard let prefs = try UserPrefsStore.existing(in: context) else { return }
+        guard try UserPrefsStore.existing(in: context) != nil else { return }
+        let servings = SharedWeekRules.servings(memberCount: snapshot.members.count)
         var kept: [HouseholdKeptGrocery] = []
+        var overrides: [UUID: Int] = [:]
         if let existing = try WeekPlanService.currentWeek(in: context, now: now) {
+            overrides = HouseholdServingsOverride.kept(
+                weekSize: existing.householdSize,
+                meals: existing.meals.map { (id: $0.uuid, servings: $0.servings) }
+            )
             kept = HouseholdGroceryPreserve.kept(existing.groceries.map(keptGrocery))
             let keptMeals = Set(plan.meals.map(\.id))
             let retired = Set(existing.meals.map(\.uuid)).subtracting(keptMeals)
@@ -178,7 +184,7 @@ enum HouseholdPlanBridge {
             context.delete(existing)
             try context.save()
         }
-        let week = PlanWeek(weekStart: plan.weekStart, householdSize: prefs.householdSize)
+        let week = PlanWeek(weekStart: plan.weekStart, householdSize: servings)
         week.explanation = "Bu hafta \(HouseholdWeekCopy.headline(members: snapshot.members)) için kuruldu."
         context.insert(week)
         for shared in plan.meals.sorted(by: { $0.dayOffset < $1.dayOffset }) {
@@ -186,7 +192,7 @@ enum HouseholdPlanBridge {
                 uuid: shared.id,
                 dayOffset: shared.dayOffset,
                 recipeSlug: shared.recipeSlug,
-                servings: prefs.householdSize,
+                servings: overrides[shared.id] ?? servings,
                 cookedAt: shared.cookedAt
             )
             meal.skippedAt = shared.skippedAt

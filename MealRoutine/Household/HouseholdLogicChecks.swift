@@ -30,7 +30,242 @@ enum HouseholdLogicChecks {
         check("sync queue retry and reset") { try assertSyncQueueRetryAndReset() }
         check("sync outbox settles and merges") { try assertSyncOutbox() }
         check("sync status and gate") { try assertSyncStatusAndGate() }
+        check("member preference merge") { try assertMemberPreferenceMerge() }
+        check("planner uses merged preferences") { try assertPlannerUsesMergedPreferences() }
+        check("shared week rules") { try assertSharedWeekRules() }
+        check("owner only permissions") { try assertOwnerOnlyPermissions() }
+        check("server plan wins second install") { try assertServerPlanWinsSecondInstall() }
+        check("member preference sync") { try assertMemberPreferenceSync() }
         return failures
+    }
+
+    private static func memberRow(
+        _ userId: String,
+        avoided: [String] = [],
+        minutes: Int = 60,
+        difficulty: DifficultyPreference = .mostlyEasy,
+        categories: [String] = [],
+        proteins: [String] = [],
+        revision: Int = 1
+    ) -> HouseholdMemberPreference {
+        HouseholdMemberPreference(
+            userId: userId,
+            avoidedIngredients: avoided,
+            maxCookMinutes: minutes,
+            difficulty: difficulty,
+            preferredCategories: categories,
+            preferredProteins: proteins,
+            revision: revision,
+            baseRevision: revision,
+            updatedAt: nil
+        )
+    }
+
+    private static func assertMemberPreferenceMerge() throws {
+        let ada = memberRow("ada", avoided: ["mushroom"], minutes: 45, difficulty: .openToHard, categories: ["Soup"], proteins: ["poultry"])
+        let bea = memberRow("bea", avoided: ["eggplant", "mushroom"], minutes: 30, difficulty: .easyOnly, proteins: ["legume"])
+        let merged = HouseholdMemberPreferenceMerge.merge([ada, bea], memberIds: ["ada", "bea"])
+        try expect(merged.avoidedIngredients == ["mushroom", "eggplant"], "dislikes are a union")
+        try expect(merged.maxCookMinutes == 30, "shortest time limit wins")
+        try expect(merged.difficulty == .easyOnly, "most restrictive difficulty wins")
+        try expect(merged.preferredCategories == ["soup"] && merged.preferredProteins == ["poultry", "legume"], "boosts are a union")
+        try expect(merged.contributors == ["ada", "bea"], "both members count")
+
+        let unsaved = HouseholdMemberPreference.unsaved(userId: "bea")
+        let onlyAda = HouseholdMemberPreferenceMerge.merge([ada, unsaved], memberIds: ["ada", "bea"])
+        try expect(onlyAda.maxCookMinutes == 45 && onlyAda.difficulty == .openToHard, "unsaved member does not drag the merge to defaults")
+        let formerMember = HouseholdMemberPreferenceMerge.merge([ada, bea], memberIds: ["ada"])
+        try expect(formerMember.avoidedIngredients == ["mushroom"], "a member who left no longer counts")
+        let empty = HouseholdMemberPreferenceMerge.merge([], memberIds: ["ada"])
+        try expect(empty.maxCookMinutes == 60 && empty.difficulty == .mostlyEasy && empty.contributors.isEmpty, "nobody saved uses defaults")
+
+        try expect(HouseholdMemberPreferenceMerge.allows(recipeDifficulty: "", preference: .easyOnly), "unknown difficulty passes")
+        try expect(!HouseholdMemberPreferenceMerge.allows(recipeDifficulty: "medium", preference: .easyOnly), "easy only blocks medium")
+        try expect(!HouseholdMemberPreferenceMerge.allows(recipeDifficulty: "hard", preference: .openToMedium), "medium blocks hard")
+        try expect(HouseholdMemberPreferenceMerge.allows(recipeDifficulty: "Hard", preference: .openToHard), "open to hard allows hard")
+    }
+
+    private static func assertPlannerUsesMergedPreferences() throws {
+        let now = Date(timeIntervalSince1970: 1_700_000_000)
+        let adaUser = HouseholdUser(id: "ada", displayName: "Ada", createdAt: now)
+        let beaUser = HouseholdUser(id: "bea", displayName: "Bea", createdAt: now)
+        var snapshot = try joined(owner: adaUser, partner: beaUser, now: now)
+        snapshot.memberPreferences = [
+            memberRow("ada", minutes: 45, difficulty: .openToHard),
+            memberRow("bea", avoided: ["mushroom"], minutes: 30, difficulty: .mostlyEasy),
+        ]
+        let rule = SharedWeekRules.planningRule(snapshot: snapshot, evenings: 3)
+        try expect(rule.dayOffsets == [0, 1, 2], "no cooking days uses the evening count from Monday")
+        try expect(rule.maxCookMinutes == 30 && rule.difficulty == .mostlyEasy && rule.avoided == ["mushroom"], "rule comes from merged member rows")
+
+        var hard = candidate("hunkar", score: 99, minutes: 25)
+        hard.difficulty = "hard"
+        let slow = candidate("guvec", score: 98, minutes: 40)
+        let mushroom = candidate("mantar", score: 97, minutes: 20, ingredientIds: ["mushroom"])
+        let fine = [candidate("corba", score: 60, minutes: 20, category: "soup"), candidate("pilav", score: 55, minutes: 25, category: "side"), candidate("salata", score: 50, minutes: 15, category: "salad")]
+        let blank = { (user: HouseholdUser) in MemberTaste(userId: user.id, displayName: user.displayName, memories: [:], dislikedIngredientIds: []) }
+        let slugs = HouseholdPlanner.slugs(
+            candidates: [hard, slow, mushroom] + fine,
+            evenings: rule.dayOffsets.count,
+            dayOffsets: rule.dayOffsets,
+            maxCookMinutes: rule.maxCookMinutes,
+            weekdayCap: nil,
+            tastes: [blank(adaUser), blank(beaUser)],
+            memory: [],
+            vetoSlugs: [],
+            householdAvoided: rule.avoided,
+            preferredCategories: rule.preferredCategories,
+            preferredProteins: rule.preferredProteins,
+            allowsHard: rule.difficulty == .openToHard,
+            difficulty: rule.difficulty,
+            now: now
+        )
+        try expect(slugs.count == 3, "three evenings filled")
+        try expect(!slugs.contains("hunkar"), "difficulty filter from the strictest member")
+        try expect(!slugs.contains("guvec"), "shortest time limit applies")
+        try expect(!slugs.contains("mantar"), "one member's dislike is a hard filter")
+
+        var legacy = snapshot
+        legacy.memberPreferences = nil
+        legacy.preference = HouseholdPreference(
+            id: UUID(),
+            householdId: snapshot.household?.id ?? UUID(),
+            cookingDays: [4, 0, 2],
+            maxWeekdayMinutes: 35,
+            preferredCategories: ["Soup"],
+            preferredProteins: [],
+            avoidedIngredients: ["Eggplant"],
+            revision: 1,
+            baseRevision: 1
+        )
+        let legacyRule = SharedWeekRules.planningRule(snapshot: legacy, evenings: 2)
+        try expect(legacyRule.dayOffsets == [0, 2, 4], "household cooking days decide the evenings")
+        try expect(legacyRule.maxCookMinutes == 35 && legacyRule.avoided == ["eggplant"] && legacyRule.preferredCategories == ["soup"], "older server falls back to the household row")
+    }
+
+    private static func assertSharedWeekRules() throws {
+        try expect(SharedWeekRules.dayOffsets(cookingDays: [5, 1, 1, 9, 3], evenings: 6) == [1, 3, 5], "cooking days win over the evening count")
+        try expect(SharedWeekRules.dayOffsets(cookingDays: [], evenings: nil) == [0, 1, 2, 3, 4], "default five evenings")
+        try expect(SharedWeekRules.dayOffsets(cookingDays: [], evenings: 2) == [0, 1], "owner-picked count without cooking days")
+        try expect(SharedWeekRules.fixedEvenings(cookingDays: [6, 0]) == 2, "fixed count from cooking days")
+        try expect(SharedWeekRules.fixedEvenings(cookingDays: []) == nil, "no fixed count without cooking days")
+        try expect(SharedWeekRules.servings(memberCount: 2) == 2, "two members cook for two")
+        try expect(SharedWeekRules.servings(memberCount: 0) == 1 && SharedWeekRules.servings(memberCount: 40) == 12, "servings clamp")
+        let kept = UUID()
+        let follows = UUID()
+        let overrides = HouseholdServingsOverride.kept(weekSize: 2, meals: [(id: kept, servings: 4), (id: follows, servings: 2)])
+        try expect(overrides == [kept: 4], "an evening changed by hand keeps its servings")
+    }
+
+    private static func assertOwnerOnlyPermissions() throws {
+        let now = Date(timeIntervalSince1970: 1_700_000_000)
+        let adaUser = HouseholdUser(id: "ada", displayName: "Ada", createdAt: now)
+        let beaUser = HouseholdUser(id: "bea", displayName: "Bea", createdAt: now)
+        let snapshot = try joined(owner: adaUser, partner: beaUser, now: now)
+        try expect(HouseholdPermissions.canBuildSharedWeek(snapshot, userId: "ada"), "owner builds")
+        try expect(!HouseholdPermissions.canBuildSharedWeek(snapshot, userId: "bea"), "member does not build")
+        try expect(HouseholdPermissions.canEditCookingDays(snapshot, userId: "ada"), "owner picks days")
+        try expect(!HouseholdPermissions.canEditCookingDays(snapshot, userId: "bea"), "member does not pick days")
+        try expect(!HouseholdPermissions.canBuildSharedWeek(snapshot, userId: nil), "signed out does not build")
+        try expect(!HouseholdPermissions.canBuildSharedWeek(HouseholdSnapshot.empty(now: Date(timeIntervalSince1970: 1_700_000_000)), userId: "ada"), "no household, no shared build")
+        try expect(HouseholdPermissions.canEditPreferences(of: "BEA", userId: "bea"), "member edits own row")
+        try expect(!HouseholdPermissions.canEditPreferences(of: "ada", userId: "bea"), "member only reads others")
+    }
+
+    private static func assertServerPlanWinsSecondInstall() throws {
+        let now = Date(timeIntervalSince1970: 1_700_000_000)
+        let adaUser = HouseholdUser(id: "ada", displayName: "Ada", createdAt: now)
+        let beaUser = HouseholdUser(id: "bea", displayName: "Bea", createdAt: now)
+        var ada = try joined(owner: adaUser, partner: beaUser, now: now)
+        try HouseholdReducer.installPlan(
+            snapshot: &ada,
+            drafts: [
+                HouseholdMealDraft(dayOffset: 0, recipeSlug: "corba", title: "Çorba", recipeOwnerUserId: nil),
+                HouseholdMealDraft(dayOffset: 2, recipeSlug: "kofte", title: "Köfte", recipeOwnerUserId: nil),
+            ],
+            weekStart: now,
+            actor: adaUser,
+            now: now
+        )
+        let canonical = try unwrap(ada.plan, "server plan")
+
+        var phone = ada
+        try HouseholdReducer.installPlan(
+            snapshot: &phone,
+            drafts: [HouseholdMealDraft(dayOffset: 1, recipeSlug: "pilav", title: "Pilav", recipeOwnerUserId: nil)],
+            weekStart: now,
+            actor: adaUser,
+            now: now
+        )
+        let local = try unwrap(phone.plan, "second install")
+        try expect(local.id != canonical.id, "second install has its own id")
+
+        var inFlight = phone
+        let open = PendingBoardEdit(entityType: "plan", entityId: local.id.uuidString, baseRevision: 0, status: "pending")
+        HouseholdBoardMerge.apply(plans: [boardPlan(canonical)], activity: [], to: &inFlight, pending: [open], now: now)
+        try expect(inFlight.plan?.id == local.id, "an edit still in flight is not overwritten")
+
+        var refused = phone
+        let rejected = PendingBoardEdit(entityType: "plan", entityId: local.id.uuidString, baseRevision: 0, status: "requiresResolution")
+        HouseholdBoardMerge.apply(plans: [boardPlan(canonical)], activity: [], to: &refused, pending: [rejected], now: now)
+        try expect(refused.plan?.id == canonical.id, "refused install adopts the server plan")
+        try expect(refused.plan?.meals.map(\.recipeSlug) == ["corba", "kofte"], "server meals replace the local week")
+
+        var stray = phone
+        HouseholdBoardMerge.apply(plans: [boardPlan(canonical)], activity: [], to: &stray, pending: [], now: now)
+        try expect(stray.plan?.id == canonical.id && stray.plan?.meals.map(\.dayOffset) == [0, 2], "a local plan the server never took gives way")
+        try expect(stray.plan?.baseRevision == stray.plan?.revision, "adopted plan has nothing left to send")
+        try expect(BoardSyncCopy.isBoardNotice(BoardSyncCopy.planKeptOnServer), "plan kept notice clears with the board")
+    }
+
+    private static func assertMemberPreferenceSync() throws {
+        let wire = MemberPreferenceWire(
+            accountId: "BEA",
+            displayName: "Bea",
+            role: "member",
+            revision: 3,
+            updatedAt: "2026-12-04T10:00:00Z",
+            avoidedIngredients: ["mushroom"],
+            maxCookMinutes: 30,
+            difficulty: "easyOnly",
+            preferredCategories: nil,
+            preferredProteins: ["legume"]
+        )
+        let row = wire.preference
+        try expect(row.userId == "bea" && row.revision == 3 && row.baseRevision == 3 && !row.hasPendingUpload, "wire row is synced")
+        try expect(row.difficulty == .easyOnly && row.preferredCategories.isEmpty && row.updatedAt != nil, "wire fields decode")
+        var unknown = wire
+        unknown.difficulty = "chef"
+        try expect(unknown.preference.difficulty == .mostlyEasy, "unknown difficulty falls back")
+
+        var mine = memberRow("bea", minutes: 20, revision: 4)
+        mine.baseRevision = 3
+        let kept = MemberPreferenceSync.adopt(server: [wire], local: [mine], selfId: "bea")
+        try expect(kept.first?.maxCookMinutes == 20 && kept.first?.hasPendingUpload == true, "unsent own edit on the same base is kept")
+        var moved = wire
+        moved.revision = 5
+        let replaced = MemberPreferenceSync.adopt(server: [moved], local: [mine], selfId: "bea")
+        try expect(replaced.first?.maxCookMinutes == 30 && replaced.first?.revision == 5, "newer server row wins")
+        let other = MemberPreferenceSync.adopt(server: [wire], local: [mine], selfId: "ada")
+        try expect(other.first?.maxCookMinutes == 30, "another member's local copy never wins")
+
+        let body = MemberPreferenceSync.body(memberRow("bea", minutes: 500, revision: 2))
+        try expect(body["maxCookMinutes"] as? Int == 240 && body["baseRevision"] as? Int == 2, "body clamps time and sends the base")
+
+        var local = HouseholdSnapshot.empty(now: Date(timeIntervalSince1970: 1_700_000_000))
+        local.memberPreferences = [mine]
+        var server = HouseholdSnapshot.empty(now: Date(timeIntervalSince1970: 1_700_000_000))
+        server.memberPreferences = [row]
+        try expect(HouseholdConflictResolver.hasPending(local), "pending own row counts as unsent")
+        let merged = HouseholdConflictResolver.merge(local: local, server: server)
+        try expect(merged.memberPreferences?.first?.maxCookMinutes == 20, "test-mode merge keeps the unsent edit")
+
+        let starter = MemberPreferenceSync.starter(userId: "bea", personalAvoided: ["mushroom", "mushroom"], personalMaxCookMinutes: 45, personalDifficulty: .openToMedium)
+        try expect(starter.avoidedIngredients == ["mushroom"] && starter.difficulty == .openToMedium && !starter.isSaved, "first edit starts from personal settings")
+
+        let old = try JSONEncoder().encode(HouseholdSnapshot.empty(now: Date(timeIntervalSince1970: 1_700_000_000)))
+        let decoded = try JSONDecoder().decode(HouseholdSnapshot.self, from: old)
+        try expect(decoded.memberPreferences == nil, "a cache from before member rows still decodes")
     }
 
     private static func assertBoardResponseClasses() throws {

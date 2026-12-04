@@ -211,6 +211,47 @@ struct BoardSyncClient: Sendable {
     }
 }
 
+/// The server already holds a newer row for this member. `server` is that row when it could be read.
+struct MemberPreferenceConflict: Error, Equatable {
+    var server: MemberPreferenceWire?
+}
+
+extension BoardSyncClient {
+    /// `nil` when the server predates per-member preferences (no route).
+    func memberPreferences(householdId: UUID) async throws -> MemberPreferenceListWire? {
+        let (data, http) = try await perform(
+            method: "GET",
+            path: "/v1/households/\(householdId.uuidString)/member-preferences",
+            body: nil,
+            headers: [:]
+        )
+        if http.statusCode == 404 { return nil }
+        guard (200..<300).contains(http.statusCode) else { throw failure(http, data) }
+        return try JSONDecoder().decode(MemberPreferenceListWire.self, from: data)
+    }
+
+    func saveMemberPreference(householdId: UUID, row: HouseholdMemberPreference) async throws -> MemberPreferenceWire {
+        let body = try JSONSerialization.data(withJSONObject: MemberPreferenceSync.body(row))
+        let (data, http) = try await perform(
+            method: "PUT",
+            path: "/v1/households/\(householdId.uuidString)/member-preferences/\(row.userId.lowercased())",
+            body: body,
+            headers: [:]
+        )
+        if (200..<300).contains(http.statusCode) {
+            return try JSONDecoder().decode(MemberPreferenceWire.self, from: data)
+        }
+        if http.statusCode == 409 {
+            throw MemberPreferenceConflict(server: (try? JSONDecoder().decode(MemberPreferenceConflictBody.self, from: data))?.server)
+        }
+        throw failure(http, data)
+    }
+}
+
+private struct MemberPreferenceConflictBody: Decodable {
+    var server: MemberPreferenceWire?
+}
+
 enum BoardMutationEncoder {
     static func reaction(mealId: UUID, reactionBase: Int, mealRevision: Int, reaction: String) -> Data {
         encode(
@@ -262,7 +303,8 @@ enum BoardMutationEncoder {
         )
     }
 
-    static func plan(_ plan: SharedMealPlan, baseRevision: Int) -> Data {
+    /// `replacing` is the server revision an owner rebuild expects. The server refuses any other second install.
+    static func plan(_ plan: SharedMealPlan, baseRevision: Int, replacing expectedRevision: Int? = nil) -> Data {
         let meals: [[String: Any]] = plan.meals.map { meal in
             [
                 "id": meal.id.uuidString,
@@ -272,17 +314,22 @@ enum BoardMutationEncoder {
                 "status": meal.status.rawValue,
             ]
         }
+        var payload: [String: Any] = [
+            "weekStart": BoardClock.civilString(plan.weekStart),
+            "status": plan.status.rawValue,
+            "isFinalized": plan.isFinalized,
+            "meals": meals,
+        ]
+        if let expectedRevision {
+            payload["replace"] = true
+            payload["expectedRevision"] = expectedRevision
+        }
         return encode(
             entityType: "plan",
             entityId: plan.id.uuidString,
             operationType: "upsert",
             baseRevision: baseRevision,
-            payload: [
-                "weekStart": BoardClock.civilString(plan.weekStart),
-                "status": plan.status.rawValue,
-                "isFinalized": plan.isFinalized,
-                "meals": meals,
-            ]
+            payload: payload
         )
     }
 

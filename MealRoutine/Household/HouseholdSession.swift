@@ -505,6 +505,11 @@ final class HouseholdSession {
         let proteins = HouseholdPreferenceChoices.proteins(from: preferredProteins)
         let avoided = HouseholdPreferenceChoices.avoidedIds(from: avoidedIngredients)
         let preferenceBefore = snapshot.preference
+        if Set(preferenceBefore?.cookingDays ?? []) != Set(cookingDays),
+           !HouseholdPermissions.canEditCookingDays(snapshot, userId: account.id) {
+            statusMessage = HouseholdPermissions.ownerOnlyDays
+            return false
+        }
         let preferenceBase = preferenceBefore.map { preference in
             preference.baseRevision == 0 ? preference.revision : preference.baseRevision
         } ?? 1
@@ -565,6 +570,10 @@ final class HouseholdSession {
             return
         }
         guard snapshot.hasHousehold else { return }
+        guard HouseholdPermissions.canBuildSharedWeek(snapshot, userId: account.id) else {
+            statusMessage = HouseholdPermissions.ownerOnlyBuild
+            return
+        }
         do {
             let recipes = try context.fetch(FetchDescriptor<Recipe>())
             let feedback = try context.fetch(FetchDescriptor<RecipeFeedback>())
@@ -589,24 +598,17 @@ final class HouseholdSession {
                     now: now
                 )
             )
-            var tastes = [selfTaste]
-            tastes.append(contentsOf: snapshot.tasteProjections.filter { $0.userId != account.id }.map(MemberTasteProjectionBuilder.taste(from:)))
-            let preference = snapshot.preference
-            let avoided = Set((preference?.avoidedIngredients ?? []).map { $0.lowercased() })
+            let tastes = sharedTastes(selfTaste)
+            let rule = SharedWeekRules.planningRule(snapshot: snapshot, evenings: wizard?.clampedEvenings)
             let weekStart = WeekCalendar.weekStart(containing: now)
             let sameWeek = snapshot.plan.map { WeekCalendar.isSameDay($0.weekStart, weekStart) } ?? false
             let locked = sameWeek ? (snapshot.plan?.meals.filter { $0.cookedAt != nil } ?? []) : []
             var vetoes = Set((snapshot.plan?.meals ?? []).filter { HouseholdConflict.needsDecision($0.reactions) }.map(\.recipeSlug))
             vetoes.formUnion(locked.map(\.recipeSlug))
-            let storedEvenings = min(max(prefs?.eveningsPerWeek ?? 5, 1), MealRecommender.eveningCap)
-            let evenings = min(max(wizard?.evenings ?? storedEvenings, 1), MealRecommender.eveningCap)
-            let offsets = preference?.cookingDays ?? []
-            let requestedOffsets = wizard == nil
-                ? (offsets.isEmpty ? Array(0..<evenings) : offsets)
-                : WeekWizardRanking.dayOffsets(evenings: evenings, cookingDays: offsets)
+            let requestedOffsets = rule.dayOffsets
+            let evenings = requestedOffsets.count
             let lockedOffsets = Set(locked.map(\.dayOffset))
             let openOffsets = requestedOffsets.filter { !lockedOffsets.contains($0) }
-            let allowsHard = (prefs?.difficultyPreference ?? .mostlyEasy) == .openToHard
             let pantry = wizard?.prioritizePantry == true ? sharedPantryStock(in: context) : []
             let slugs: [String]
             if let draft {
@@ -622,15 +624,16 @@ final class HouseholdSession {
                     ),
                     evenings: evenings,
                     dayOffsets: openOffsets,
-                    maxCookMinutes: prefs?.maxCookMinutes ?? 60,
-                    weekdayCap: preference?.maxWeekdayMinutes,
+                    maxCookMinutes: rule.maxCookMinutes,
+                    weekdayCap: nil,
                     tastes: tastes,
                     memory: snapshot.memory,
                     vetoSlugs: vetoes,
-                    householdAvoided: avoided,
-                    preferredCategories: Set((preference?.preferredCategories ?? []).map { $0.lowercased() }),
-                    preferredProteins: Set(preference?.preferredProteins ?? []),
-                    allowsHard: allowsHard,
+                    householdAvoided: rule.avoided,
+                    preferredCategories: rule.preferredCategories,
+                    preferredProteins: rule.preferredProteins,
+                    allowsHard: rule.difficulty == .openToHard,
+                    difficulty: rule.difficulty,
                     wizard: wizard,
                     pantryStock: pantry,
                     now: now
@@ -714,7 +717,7 @@ final class HouseholdSession {
                     entityType: "plan",
                     entityId: plan.id.uuidString,
                     operationType: "upsert",
-                    body: BoardMutationEncoder.plan(plan, baseRevision: serverBase),
+                    body: BoardMutationEncoder.plan(plan, baseRevision: serverBase, replacing: serverBase > 0 ? serverBase : nil),
                     in: context
                 )
             }
@@ -723,13 +726,160 @@ final class HouseholdSession {
         }
     }
 
+    /// Member taste keeps memories and vetoes. Dislikes come only from the merged household preferences,
+    /// so the shared week does not depend on which phone built it.
+    private func sharedTastes(_ selfTaste: MemberTaste) -> [MemberTaste] {
+        var tastes = [selfTaste]
+        tastes.append(contentsOf: snapshot.tasteProjections.filter { $0.userId != selfTaste.userId }.map(MemberTasteProjectionBuilder.taste(from:)))
+        return tastes.map { taste in
+            var copy = taste
+            copy.dislikedIngredientIds = []
+            return copy
+        }
+    }
+
+    var isHouseholdOwner: Bool {
+        HouseholdPermissions.isOwner(snapshot, userId: account?.id)
+    }
+
+    /// Owner check, then the server board and member rows, so a build starts from the canonical week.
+    /// A local plan the server does not hold is replaced by the server plan here (server wins).
+    func prepareSharedBuild(in context: ModelContext) async -> Bool {
+        guard let account else {
+            statusMessage = signedInRequired
+            return false
+        }
+        guard HouseholdPermissions.canBuildSharedWeek(snapshot, userId: account.id) else {
+            statusMessage = HouseholdPermissions.ownerOnlyBuild
+            return false
+        }
+        if usesHouseholdAPI, let householdId = snapshot.household?.id {
+            do {
+                try await reloadBoard(householdId: householdId, in: context)
+            } catch {
+                statusMessage = Self.boardNeededBeforeBuild
+                return false
+            }
+            await refreshMemberPreferences(householdId: householdId, in: context)
+        } else if isTestMode {
+            await refresh(in: context)
+        }
+        guard HouseholdPermissions.canBuildSharedWeek(snapshot, userId: account.id) else {
+            statusMessage = HouseholdPermissions.ownerOnlyBuild
+            return false
+        }
+        return true
+    }
+
+    static let boardNeededBeforeBuild = "Sunucudaki ortak hafta alınamadı. Bağlantını kontrol edip yeniden dene."
+
+    func memberPreference(for userId: String) -> HouseholdMemberPreference? {
+        snapshot.memberPreferences?.first { $0.userId.caseInsensitiveCompare(userId) == .orderedSame }
+    }
+
+    var mergedMemberPreferences: HouseholdMergedPreferences {
+        HouseholdMemberPreferenceMerge.merge(snapshot.memberPreferences ?? [], memberIds: snapshot.members.map(\.userId))
+    }
+
+    /// Saves the signed-in member's own row. Other members' rows are read-only.
+    @discardableResult
+    func saveOwnMemberPreference(_ edited: HouseholdMemberPreference, in context: ModelContext) async -> Bool {
+        guard let account, snapshot.hasHousehold else {
+            statusMessage = signedInRequired
+            return false
+        }
+        guard HouseholdPermissions.canEditPreferences(of: edited.userId, userId: account.id) else {
+            statusMessage = "Yalnızca kendi tercihlerini değiştirebilirsin."
+            return false
+        }
+        let current = memberPreference(for: account.id)
+        var row = edited
+        row.userId = account.id.lowercased()
+        row.avoidedIngredients = Array(Set(row.avoidedIngredients)).sorted()
+        row.baseRevision = current?.baseRevision ?? 0
+        row.revision = row.baseRevision + 1
+        row.updatedAt = .now
+        var rows = snapshot.memberPreferences ?? []
+        rows.removeAll { $0.userId.caseInsensitiveCompare(account.id) == .orderedSame }
+        rows.append(row)
+        snapshot.memberPreferences = rows
+        persist(in: context)
+        guard usesHouseholdAPI, let householdId = snapshot.household?.id else {
+            if isTestMode {
+                finishSharedEdit(entityType: "memberPreference", entityId: row.userId, operationType: "update", body: Data(), in: context)
+            }
+            statusMessage = Self.savedPreferenceCopy(isOwner: isHouseholdOwner)
+            return true
+        }
+        return await pushOwnMemberPreference(householdId: householdId, in: context)
+    }
+
+    private static func savedPreferenceCopy(isOwner: Bool) -> String {
+        isOwner
+            ? "Tercihlerin kaydedildi. Haftayı yeniden kurduğunda uygulanır."
+            : "Tercihlerin kaydedildi. Yönetici haftayı yeniden kurduğunda uygulanır."
+    }
+
+    @discardableResult
+    private func pushOwnMemberPreference(householdId: UUID, in context: ModelContext) async -> Bool {
+        guard let account, let row = memberPreference(for: account.id), row.hasPendingUpload else { return true }
+        let api = BoardSyncClient(client: lifecycleAPI().client)
+        do {
+            let saved = try await api.saveMemberPreference(householdId: householdId, row: row)
+            replaceMemberPreference(saved.preference)
+            persist(in: context)
+            statusMessage = Self.savedPreferenceCopy(isOwner: isHouseholdOwner)
+            return true
+        } catch let conflict as MemberPreferenceConflict {
+            if let server = conflict.server {
+                replaceMemberPreference(server.preference)
+            } else {
+                await refreshMemberPreferences(householdId: householdId, in: context, pushPending: false)
+            }
+            persist(in: context)
+            statusMessage = "Tercihlerin başka bir cihazda değişmiş. Sunucudaki hali gösteriliyor."
+            return false
+        } catch BoardSyncFailure.rejected(let code) {
+            await refreshMemberPreferences(householdId: householdId, in: context, pushPending: false)
+            statusMessage = code == "not_found"
+                ? "Sunucu ev tercihlerini henüz desteklemiyor."
+                : "Tercihlerin sunucuda kabul edilmedi."
+            return false
+        } catch {
+            statusMessage = "Tercihlerin bu telefonda duruyor. Bağlantı gelince gönderilecek."
+            return false
+        }
+    }
+
+    private func replaceMemberPreference(_ row: HouseholdMemberPreference) {
+        var rows = snapshot.memberPreferences ?? []
+        rows.removeAll { $0.userId.caseInsensitiveCompare(row.userId) == .orderedSame }
+        rows.append(row)
+        snapshot.memberPreferences = rows
+    }
+
+    /// Server rows replace the cache. An unsent own edit on the same base is kept and sent again.
+    private func refreshMemberPreferences(householdId: UUID, in context: ModelContext, pushPending: Bool = true) async {
+        let api = BoardSyncClient(client: lifecycleAPI().client)
+        guard let page = try? await api.memberPreferences(householdId: householdId) else { return }
+        snapshot.memberPreferences = MemberPreferenceSync.adopt(server: page.members, local: snapshot.memberPreferences, selfId: account?.id)
+        persist(in: context)
+        if pushPending, let id = account?.id, memberPreference(for: id)?.hasPendingUpload == true {
+            await pushOwnMemberPreference(householdId: householdId, in: context)
+        }
+    }
+
     /// Ranks a shared week without publishing it or writing the local plan.
     func previewSharedWeek(wizard: WeekWizardOptions, in context: ModelContext, now: Date = .now) -> WeekDraft? {
-        guard account != nil else {
+        guard let account else {
             statusMessage = signedInRequired
             return nil
         }
         guard snapshot.hasHousehold else { return nil }
+        guard HouseholdPermissions.canBuildSharedWeek(snapshot, userId: account.id) else {
+            statusMessage = HouseholdPermissions.ownerOnlyBuild
+            return nil
+        }
         do {
             guard let bundle = try sharedPlanningBundle(in: context, wizard: wizard, now: now) else { return nil }
             let slots = sharedSlots(bundle: bundle, wizard: wizard, now: now)
@@ -766,14 +916,15 @@ final class HouseholdSession {
                 evenings: 1,
                 dayOffsets: [dayOffset],
                 maxCookMinutes: bundle.maxCookMinutes,
-                weekdayCap: bundle.weekdayCap,
+                weekdayCap: nil,
                 tastes: bundle.tastes,
                 memory: bundle.memory,
                 vetoSlugs: blocked,
                 householdAvoided: bundle.avoided,
                 preferredCategories: bundle.preferredCategories,
                 preferredProteins: bundle.preferredProteins,
-                allowsHard: bundle.allowsHard,
+                allowsHard: bundle.difficulty == .openToHard,
+                difficulty: bundle.difficulty,
                 wizard: wizard,
                 pantryStock: wizard.prioritizePantry ? bundle.pantry : [],
                 now: now
@@ -796,9 +947,8 @@ final class HouseholdSession {
         var avoided: Set<String>
         var preferredCategories: Set<String>
         var preferredProteins: Set<String>
-        var allowsHard: Bool
+        var difficulty: DifficultyPreference
         var maxCookMinutes: Int
-        var weekdayCap: Int?
         var requestedOffsets: [Int]
         var openOffsets: [Int]
         var locked: [SharedMeal]
@@ -813,27 +963,23 @@ final class HouseholdSession {
         guard let account else { return nil }
         let recipes = try context.fetch(FetchDescriptor<Recipe>())
         let feedback = try context.fetch(FetchDescriptor<RecipeFeedback>())
-        let prefs = try UserPrefsStore.existing(in: context)
         let ratings = FeedbackIndex.latestRatings(in: feedback)
         let memories = (try? MealMemoryService.snapshots(in: context)) ?? [:]
-        let disliked = Set(prefs?.dislikedIngredientIds ?? [])
-        let selfTaste = MemberTaste(
-            userId: account.id,
-            displayName: HouseholdReducer.displayName(account),
-            memories: memories,
-            dislikedIngredientIds: disliked
+        let tastes = sharedTastes(
+            MemberTaste(
+                userId: account.id,
+                displayName: HouseholdReducer.displayName(account),
+                memories: memories,
+                dislikedIngredientIds: []
+            )
         )
-        var tastes = [selfTaste]
-        tastes.append(contentsOf: snapshot.tasteProjections.filter { $0.userId != account.id }.map(MemberTasteProjectionBuilder.taste(from:)))
-        let preference = snapshot.preference
-        let avoided = Set((preference?.avoidedIngredients ?? []).map { $0.lowercased() })
+        let rule = SharedWeekRules.planningRule(snapshot: snapshot, evenings: wizard.clampedEvenings)
         let weekStart = WeekCalendar.weekStart(containing: now)
         let sameWeek = snapshot.plan.map { WeekCalendar.isSameDay($0.weekStart, weekStart) } ?? false
         let locked = sameWeek ? (snapshot.plan?.meals.filter { $0.cookedAt != nil } ?? []) : []
         var vetoes = Set((snapshot.plan?.meals ?? []).filter { HouseholdConflict.needsDecision($0.reactions) }.map(\.recipeSlug))
         vetoes.formUnion(locked.map(\.recipeSlug))
-        let evenings = wizard.clampedEvenings
-        let requestedOffsets = WeekWizardRanking.dayOffsets(evenings: evenings, cookingDays: preference?.cookingDays ?? [])
+        let requestedOffsets = rule.dayOffsets
         let lockedOffsets = Set(locked.map(\.dayOffset))
         return SharedPlanningBundle(
             candidates: HouseholdPlanBridge.candidates(
@@ -844,12 +990,11 @@ final class HouseholdSession {
             tastes: tastes,
             memory: snapshot.memory,
             vetoes: vetoes,
-            avoided: avoided,
-            preferredCategories: Set((preference?.preferredCategories ?? []).map { $0.lowercased() }),
-            preferredProteins: Set(preference?.preferredProteins ?? []),
-            allowsHard: (prefs?.difficultyPreference ?? .mostlyEasy) == .openToHard,
-            maxCookMinutes: prefs?.maxCookMinutes ?? 60,
-            weekdayCap: preference?.maxWeekdayMinutes,
+            avoided: rule.avoided,
+            preferredCategories: rule.preferredCategories,
+            preferredProteins: rule.preferredProteins,
+            difficulty: rule.difficulty,
+            maxCookMinutes: rule.maxCookMinutes,
             requestedOffsets: requestedOffsets,
             openOffsets: requestedOffsets.filter { !lockedOffsets.contains($0) },
             locked: locked,
@@ -862,17 +1007,18 @@ final class HouseholdSession {
             ? []
             : HouseholdPlanner.slugs(
                 candidates: bundle.candidates,
-                evenings: wizard.clampedEvenings,
+                evenings: bundle.requestedOffsets.count,
                 dayOffsets: bundle.openOffsets,
                 maxCookMinutes: bundle.maxCookMinutes,
-                weekdayCap: bundle.weekdayCap,
+                weekdayCap: nil,
                 tastes: bundle.tastes,
                 memory: bundle.memory,
                 vetoSlugs: bundle.vetoes,
                 householdAvoided: bundle.avoided,
                 preferredCategories: bundle.preferredCategories,
                 preferredProteins: bundle.preferredProteins,
-                allowsHard: bundle.allowsHard,
+                allowsHard: bundle.difficulty == .openToHard,
+                difficulty: bundle.difficulty,
                 wizard: wizard,
                 pantryStock: wizard.prioritizePantry ? bundle.pantry : [],
                 now: now
@@ -1579,6 +1725,7 @@ final class HouseholdSession {
         }
         var halt: Error?
         var discarded = 0
+        var planRefused = false
         var updated = board
         if board.contains(where: { SyncQueueMachine.isReady($0, now: now) }) {
             syncState = .syncing
@@ -1603,6 +1750,7 @@ final class HouseholdSession {
                     }
                     return .applied
                 } catch BoardSyncFailure.conflict(let meal) {
+                    if item.entityType == "plan" { planRefused = true }
                     if let meal {
                         BoardReactionSync.apply(meal, to: &self.snapshot)
                         self.persist(in: context)
@@ -1614,6 +1762,7 @@ final class HouseholdSession {
                     return .conflict
                 } catch BoardSyncFailure.rejected(_) {
                     discarded += 1
+                    if item.entityType == "plan" { planRefused = true }
                     if item.operationType == "cook" {
                         PantryCookClaimStore.mark(item.entityId, .rejected)
                         PantryCookClaimStore.dropHeld(item.entityId)
@@ -1662,7 +1811,9 @@ final class HouseholdSession {
         let newlyFailed = updated.contains { item in
             item.status == .failed && previous[item.id] != .failed
         }
-        if discarded > 0 {
+        if planRefused {
+            statusMessage = BoardSyncCopy.planKeptOnServer
+        } else if discarded > 0 {
             statusMessage = BoardSyncCopy.discarded(discarded)
         } else if conflicted {
             statusMessage = SharedConflictNotice.mealUpdated
@@ -2208,6 +2359,9 @@ final class HouseholdSession {
             if let boardFailure {
                 settleSyncFailure(boardFailure, in: context)
                 return
+            }
+            if let householdId = snapshot.household?.id {
+                await refreshMemberPreferences(householdId: householdId, in: context)
             }
             resolveSettledEdits(in: context)
             boardGate.reset()
