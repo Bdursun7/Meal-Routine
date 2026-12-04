@@ -495,13 +495,18 @@ struct ProminentSaveButton: View {
 
 /// Single-row chip scroller. Replaces wrapping `FlowLayout` for compact filter bars.
 struct HorizontalChipRow<Content: View>: View {
-    var spacing: CGFloat = 8
-    @ViewBuilder var content: () -> Content
+    var spacing: CGFloat
+    var content: Content
+
+    init(spacing: CGFloat = 8, @ViewBuilder content: () -> Content) {
+        self.spacing = spacing
+        self.content = content()
+    }
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: spacing) {
-                content()
+                content
             }
         }
     }
