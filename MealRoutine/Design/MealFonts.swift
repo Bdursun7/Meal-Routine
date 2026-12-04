@@ -1,46 +1,27 @@
 import SwiftUI
 import UIKit
 
-/// Bundled Fraunces, Plus Jakarta Sans, and JetBrains Mono.
+/// Bundled Plus Jakarta Sans.
 ///
-/// PostScript names were read from the static instances (name ID 6) with fontTools
-/// and checked again with `fc-scan`. Fraunces is cut from the official variable font
-/// at optical size 36, SOFT 0, WONK 1 — the mobile display/headline range.
+/// PostScript names were read from the static instances (name ID 6).
 /// If a face is not registered (previews, tests, a missing bundle), helpers return a
-/// system font of the same design so SwiftUI never asks for a missing name.
+/// system font so SwiftUI never asks for a missing name.
 enum MealFont {
-    static let frauncesRegular = "Fraunces-Regular"
-    static let frauncesSemibold = "Fraunces-SemiBold"
-    static let frauncesBold = "Fraunces-Bold"
-
     static let jakartaRegular = "PlusJakartaSans-Regular"
     static let jakartaMedium = "PlusJakartaSans-Medium"
     static let jakartaSemibold = "PlusJakartaSans-SemiBold"
     static let jakartaBold = "PlusJakartaSans-Bold"
 
-    static let monoRegular = "JetBrainsMono-Regular"
-    static let monoMedium = "JetBrainsMono-Medium"
-
     static let bundledFileNames = [
-        "Fraunces-Regular.ttf",
-        "Fraunces-SemiBold.ttf",
-        "Fraunces-Bold.ttf",
         "PlusJakartaSans-Regular.ttf",
         "PlusJakartaSans-Medium.ttf",
         "PlusJakartaSans-SemiBold.ttf",
-        "PlusJakartaSans-Bold.ttf",
-        "JetBrainsMono-Regular.ttf",
-        "JetBrainsMono-Medium.ttf"
+        "PlusJakartaSans-Bold.ttf"
     ]
 
+    /// Headings use Plus Jakarta Sans, the same family as body text.
     static func display(size: CGFloat, relativeTo style: Font.TextStyle, weight: Font.Weight) -> Font {
-        custom(
-            frauncesName(for: weight),
-            size: size,
-            relativeTo: style,
-            weight: weight,
-            design: .serif
-        )
+        sans(size: size, relativeTo: style, weight: weight)
     }
 
     static func sans(size: CGFloat, relativeTo style: Font.TextStyle, weight: Font.Weight) -> Font {
@@ -53,14 +34,30 @@ enum MealFont {
         )
     }
 
+    /// Counts and clocks use Plus Jakarta Sans as well. One family across the app.
     static func mono(size: CGFloat, relativeTo style: Font.TextStyle, weight: Font.Weight) -> Font {
-        custom(
-            monoName(for: weight),
-            size: size,
-            relativeTo: style,
-            weight: weight,
-            design: .monospaced
-        )
+        sans(size: size, relativeTo: style, weight: weight)
+    }
+
+    /// A system text style, drawn in Plus Jakarta Sans so Dynamic Type still applies.
+    static func text(_ style: Font.TextStyle, weight: Font.Weight? = nil) -> Font {
+        let (size, fallback) = metrics(style)
+        return sans(size: size, relativeTo: style, weight: weight ?? fallback)
+    }
+
+    private static func metrics(_ style: Font.TextStyle) -> (CGFloat, Font.Weight) {
+        if style == .largeTitle { return (34, .bold) }
+        if style == .title { return (28, .regular) }
+        if style == .title2 { return (22, .regular) }
+        if style == .title3 { return (20, .regular) }
+        if style == .headline { return (17, .semibold) }
+        if style == .body { return (17, .regular) }
+        if style == .callout { return (16, .regular) }
+        if style == .subheadline { return (15, .regular) }
+        if style == .footnote { return (13, .regular) }
+        if style == .caption { return (12, .regular) }
+        if style == .caption2 { return (11, .regular) }
+        return (17, .regular)
     }
 
     static func isAvailable(_ postScriptName: String) -> Bool {
@@ -80,14 +77,6 @@ enum MealFont {
         return .system(style, design: design).weight(weight)
     }
 
-    private static func frauncesName(for weight: Font.Weight) -> String {
-        switch rank(weight) {
-        case 7...: return frauncesBold
-        case 6: return frauncesSemibold
-        default: return frauncesRegular
-        }
-    }
-
     private static func jakartaName(for weight: Font.Weight) -> String {
         switch rank(weight) {
         case 7...: return jakartaBold
@@ -95,11 +84,6 @@ enum MealFont {
         case 5: return jakartaMedium
         default: return jakartaRegular
         }
-    }
-
-    private static func monoName(for weight: Font.Weight) -> String {
-        if rank(weight) >= 5 { return monoMedium }
-        return monoRegular
     }
 
     /// Ordered so a heavier requested weight still resolves when we only ship a few faces.

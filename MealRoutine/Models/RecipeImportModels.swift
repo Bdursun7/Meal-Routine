@@ -334,11 +334,8 @@ struct RecipeForm: Equatable, Sendable {
     }
 
     mutating func moveIngredient(id: UUID, by offset: Int) {
-        guard offset != 0, let index = ingredientIndex(id) else { return }
-        let destination = index + offset
-        guard ingredients.indices.contains(destination) else { return }
-        let item = ingredients.remove(at: index)
-        ingredients.insert(item, at: destination)
+        guard let index = ingredientIndex(id), ingredients.indices.contains(index + offset) else { return }
+        ingredients.swapAt(index, index + offset)
     }
 
     mutating func removeStep(id: UUID) {
@@ -347,11 +344,8 @@ struct RecipeForm: Equatable, Sendable {
     }
 
     mutating func moveStep(id: UUID, by offset: Int) {
-        guard offset != 0, let index = stepIndex(id) else { return }
-        let destination = index + offset
-        guard steps.indices.contains(destination) else { return }
-        let item = steps.remove(at: index)
-        steps.insert(item, at: destination)
+        guard let index = stepIndex(id), steps.indices.contains(index + offset) else { return }
+        steps.swapAt(index, index + offset)
     }
 }
 

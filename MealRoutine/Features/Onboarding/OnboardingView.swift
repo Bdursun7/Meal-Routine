@@ -38,7 +38,7 @@ struct OnboardingView: View {
                             viewModel.goBack()
                         } label: {
                             Image(systemName: "chevron.backward")
-                                .font(.body.weight(.semibold))
+                                .font(.system(.body, weight: .semibold))
                                 .frame(minWidth: 44, minHeight: 44)
                         }
                         .accessibilityLabel("Geri")
@@ -149,7 +149,7 @@ struct OnboardingView: View {
                         .foregroundStyle(Theme.onSurfaceVariant)
                         .fixedSize(horizontal: false, vertical: true)
                     Text("Hesap açmadan, yaklaşık bir dakikada başlarsın.")
-                        .font(.subheadline.weight(.semibold))
+                        .font(MealFont.text(.subheadline, weight: .semibold))
                         .foregroundStyle(.secondary)
                 }
 
@@ -172,13 +172,13 @@ struct OnboardingView: View {
         return ScrollView {
             VStack(alignment: .leading, spacing: 28) {
                 Text("Kaç kişisiniz, haftada kaç akşam, en fazla kaç dakika?")
-                    .font(.body)
+                    .font(MealFont.text(.body))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
 
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Kişi sayısı")
-                        .font(.headline)
+                        .font(MealFont.text(.headline))
                     Stepper(value: $viewModel.householdSize, in: HouseholdSizeLimits.range) {
                         Text("\(viewModel.householdSize)")
                             .accessibilityHidden(true)
@@ -190,9 +190,9 @@ struct OnboardingView: View {
 
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Akşam sayısı")
-                        .font(.headline)
+                        .font(MealFont.text(.headline))
                     Text("Haftada kaç akşam planlayalım?")
-                        .font(.subheadline)
+                        .font(MealFont.text(.subheadline))
                         .foregroundStyle(.secondary)
                     FlowLayout {
                         ForEach(EveningCountOptions.values, id: \.self) { count in
@@ -205,13 +205,13 @@ struct OnboardingView: View {
                         }
                     }
                     Text("Haftada en fazla 7 akşam.")
-                        .font(.subheadline)
+                        .font(MealFont.text(.subheadline))
                         .foregroundStyle(.secondary)
                 }
 
                 VStack(alignment: .leading, spacing: 8) {
                     Text("En fazla pişirme")
-                        .font(.headline)
+                        .font(MealFont.text(.headline))
                     FlowLayout {
                         ForEach(CookTimeOptions.minutes, id: \.self) { minutes in
                             selectionChip(
@@ -234,7 +234,7 @@ struct OnboardingView: View {
         return ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 Text("İşaretlediklerin bu haftanın seçimine girmez. Seçmeden de devam edebilirsin.")
-                    .font(.body)
+                    .font(MealFont.text(.body))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 if viewModel.chips.isEmpty {
@@ -266,10 +266,10 @@ struct OnboardingView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 Text("Birkaç tarife ne dersin?")
-                    .font(.title2.bold())
+                    .font(MealFont.text(.title2, weight: .bold))
                     .fixedSize(horizontal: false, vertical: true)
                 Text("En fazla sekiz tarif. Sevdiklerini ve bir daha istemediklerini işaretlemen yeter.")
-                    .font(.body)
+                    .font(MealFont.text(.body))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
 
@@ -292,7 +292,7 @@ struct OnboardingView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 Text("Hafta, aşağıdaki tercihlerle kurulur.")
-                    .font(.body)
+                    .font(MealFont.text(.body))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
 
@@ -315,7 +315,7 @@ struct OnboardingView: View {
         VStack(spacing: 8) {
             if viewModel.step == .summary, let errorMessage = viewModel.errorMessage {
                 Text(errorMessage)
-                    .font(.footnote)
+                    .font(MealFont.text(.footnote))
                     .foregroundStyle(.red)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .fixedSize(horizontal: false, vertical: true)
@@ -373,7 +373,7 @@ struct OnboardingView: View {
         let index = viewModel.step.rawValue
         return VStack(alignment: .leading, spacing: 6) {
             Text("\(index)/\(OnboardingStep.progressTotal)")
-                .font(.subheadline.weight(.semibold))
+                .font(MealFont.text(.subheadline, weight: .semibold))
                 .foregroundStyle(Theme.accent)
                 .accessibilityLabel("Adım \(index) / \(OnboardingStep.progressTotal)")
             ProgressView(value: Double(index), total: Double(OnboardingStep.progressTotal))
@@ -389,7 +389,7 @@ struct OnboardingView: View {
                 .frame(width: 28)
                 .accessibilityHidden(true)
             Text(text)
-                .font(.body)
+                .font(MealFont.text(.body))
                 .fixedSize(horizontal: false, vertical: true)
         }
         .accessibilityElement(children: .combine)
@@ -398,7 +398,7 @@ struct OnboardingView: View {
     private func selectionChip(title: String, isSelected: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title)
-                .font(.body)
+                .font(MealFont.text(.body))
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 16)
                 .frame(minHeight: 44)
@@ -416,10 +416,10 @@ struct OnboardingView: View {
     private func tasteCard(_ recipe: Recipe) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(recipe.displayName)
-                .font(.headline)
+                .font(MealFont.text(.headline))
                 .fixedSize(horizontal: false, vertical: true)
             Text("\(recipe.totalMinutes) dk · \(DifficultyLabel.turkish(recipe.difficulty))")
-                .font(.subheadline)
+                .font(MealFont.text(.subheadline))
                 .foregroundStyle(.secondary)
             ratingButtons(for: recipe.slug)
         }
@@ -444,7 +444,7 @@ struct OnboardingView: View {
                         viewModel.ratings[slug] = rating
                     }
                 }
-                .font(.subheadline.weight(.semibold))
+                .font(MealFont.text(.subheadline, weight: .semibold))
                 .frame(minHeight: 44)
                 .padding(.horizontal, 4)
                 .buttonStyle(.bordered)
@@ -458,9 +458,9 @@ struct OnboardingView: View {
         HStack(alignment: .center, spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
                 Text(title)
-                    .font(.headline)
+                    .font(MealFont.text(.headline))
                 Text(value)
-                    .font(.body)
+                    .font(MealFont.text(.body))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }

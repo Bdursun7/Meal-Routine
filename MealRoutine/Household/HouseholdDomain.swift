@@ -211,6 +211,7 @@ enum HouseholdError: Error, Equatable, LocalizedError, Sendable {
     case serverUnreachable
     case serverBusy
     case syncFailed(String)
+    /// The refresh task was cancelled. The previous screen state stays; nothing is shown.
 
     var errorDescription: String? {
         switch self {
@@ -256,7 +257,21 @@ enum HouseholdError: Error, Equatable, LocalizedError, Sendable {
             "Sunucu şu an yoğun. Biraz sonra yeniden denenecek."
         case .syncFailed(let detail):
             "Eşitleme tamamlanamadı. \(detail)"
+        case .cancelled:
+            nil
         }
+    }
+}
+
+/// A cancelled URL task is not an offline server. Callers must ignore it.
+enum SyncCancellation {
+    static func isCancelled(_ error: Error) -> Bool {
+        if error is CancellationError { return true }
+        if let urlError = error as? URLError, urlError.code == .cancelled { return true }
+        if let auth = error as? AuthAPIError, auth == .cancelled { return true }
+        if let household = error as? HouseholdError, household == .cancelled { return true }
+        if let board = error as? BoardSyncFailure, board == .cancelled { return true }
+        return false
     }
 }
 

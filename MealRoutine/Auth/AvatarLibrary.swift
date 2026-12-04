@@ -111,8 +111,11 @@ final class AvatarLibrary {
         _ = token
         guard let accountId else { return 0 }
         if let pinned = pinnedVersion[accountId.lowercased()] { return pinned }
-        if let serverVersion { return serverVersion }
-        return UserDefaults.standard.integer(forKey: versionKey(accountId))
+        if let serverVersion, serverVersion > 0 { return serverVersion }
+        if serverVersion == nil {
+            return UserDefaults.standard.integer(forKey: versionKey(accountId))
+        }
+        return 0
     }
 
     func importItem(_ item: PhotosPickerItem, accountId: String, remote: Bool) async -> Int? {
@@ -166,7 +169,10 @@ final class AvatarLibrary {
     /// Pulls this phone's own photo so a second device, or a home with no household row yet, still shows it.
     func refreshOwn(accountId: String) async {
         guard remoteEnabled else { return }
+        let started = token
         guard let result = await downloadDetailed(accountId: accountId) else { return }
+        // A pick that landed while this request was in flight already has the new photo.
+        guard token == started else { return }
         if result.status == 404 {
             clearLocal(accountId)
             pinnedVersion[accountId.lowercased()] = 0
@@ -196,17 +202,23 @@ final class AvatarLibrary {
             isUploading = false
             token += 1
         }
+        let preview = max(1, (pinnedVersion[accountId.lowercased()] ?? UserDefaults.standard.integer(forKey: versionKey(accountId))) + 1)
+        if let image = UIImage(data: jpeg) {
+            remember(jpeg, image: image, accountId: accountId, version: preview)
+            pinnedVersion[accountId.lowercased()] = preview
+            token += 1
+        }
         let version: Int
         if remote {
             guard let uploaded = await upload(jpeg) else {
                 notice = "Fotoğraf yüklenemedi."
-                return nil
+                return preview
             }
             version = uploaded
         } else {
-            version = UserDefaults.standard.integer(forKey: versionKey(accountId)) + 1
+            version = preview
         }
-        if let image = UIImage(data: jpeg) {
+        if version != preview, let image = UIImage(data: jpeg) {
             remember(jpeg, image: image, accountId: accountId, version: version)
         }
         pinnedVersion[accountId.lowercased()] = version
@@ -350,8 +362,8 @@ struct ProfileAvatarControl: View {
                 }
             }
         }
-        .onChange(of: pickerItem?.itemIdentifier) { _, identifier in
-            guard identifier != nil, let item = pickerItem, let accountId else { return }
+        .onChange(of: pickerItem) { _, item in
+            guard let item, let accountId else { return }
             Task {
                 if let uploaded = await library.importItem(item, accountId: accountId, remote: remote) {
                     onVersion(uploaded)

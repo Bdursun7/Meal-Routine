@@ -210,7 +210,7 @@ struct LaunchIntroView: View {
     private var wordmark: some View {
         VStack(spacing: 10) {
             Text("MealRoutine")
-                .font(.system(size: 34, weight: .bold, design: .rounded))
+                .font(MealFont.sans(size: 34, relativeTo: .largeTitle, weight: .bold))
                 .foregroundStyle(LaunchIntroPalette.cream)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
@@ -219,7 +219,7 @@ struct LaunchIntroView: View {
                 .frame(width: subtitleIn || reduceMotion ? 72 : 16, height: 4)
                 .opacity(morphed ? 1 : 0)
             Text(LaunchIntroCopy.subtitle)
-                .font(.subheadline.weight(.medium))
+                .font(MealFont.text(.subheadline, weight: .medium))
                 .foregroundStyle(LaunchIntroPalette.cream.opacity(0.74))
                 .multilineTextAlignment(.center)
                 .opacity(subtitleIn ? 1 : 0)

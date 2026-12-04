@@ -48,9 +48,6 @@ struct WeekWizardView: View {
 
     private var header: some View {
         HStack(spacing: Theme.gutterSM) {
-            Button("Vazgeç") { dismiss() }
-                .buttonStyle(.mr(.outline, shape: .pill))
-                .accessibilityIdentifier("weekWizard.dismiss")
             Text("Yeni Haftayı Kur")
                 .themeText(.titleMd)
                 .foregroundStyle(Theme.onSurface)
@@ -186,7 +183,7 @@ struct WeekWizardView: View {
     private func stepperButton(systemImage: String, label: String, enabled: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: systemImage)
-                .font(.body.weight(.semibold))
+                .font(.system(.body, weight: .semibold))
                 .frame(width: Theme.touchComfortable, height: Theme.touchComfortable)
                 .foregroundStyle(enabled ? Theme.onSurface : Theme.onSurfaceVariant)
                 .background(Theme.surfaceContainerLow)
@@ -217,7 +214,7 @@ struct WeekWizardView: View {
         } label: {
             HStack(spacing: Theme.gutterMD) {
                 Image(systemName: item.systemImage)
-                    .font(.body.weight(.semibold))
+                    .font(.system(.body, weight: .semibold))
                     .foregroundStyle(selected ? Theme.primary : Theme.onSurfaceVariant)
                     .frame(width: 40, height: 40)
                     .background(selected ? Theme.primaryContainer : Theme.surfaceContainer)
@@ -233,7 +230,7 @@ struct WeekWizardView: View {
                 }
                 Spacer(minLength: Theme.gutterSM)
                 Image(systemName: selected ? "checkmark.circle.fill" : "circle")
-                    .font(.title3)
+                    .font(.system(.title3))
                     .foregroundStyle(selected ? Theme.primary : Theme.outline)
             }
             .padding(14)
@@ -300,7 +297,7 @@ struct WeekWizardView: View {
         HStack(spacing: 6) {
             if chip.expiring || prioritizePantry {
                 Image(systemName: "checkmark")
-                    .font(.caption.weight(.bold))
+                    .font(.system(.caption, weight: .bold))
             }
             Text(chip.title)
                 .themeText(.labelSm)

@@ -35,24 +35,21 @@ struct CookRatingPrompt: View {
     }
 
     private var promptContent: some View {
-        ScrollView {
-            promptStack
-        }
-        .frame(maxHeight: 560)
+        promptStack
     }
 
     private var promptStack: some View {
         VStack(spacing: 16) {
             VStack(spacing: 6) {
                 Text("Bu yemek nasıldı?")
-                    .font(.title3.bold())
+                    .font(MealFont.text(.title3, weight: .bold))
                     .foregroundStyle(Theme.ink)
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: .infinity)
                     .focused($isTitleFocused)
                     .accessibilityAddTraits(.isHeader)
                 Text("Seçtiğin puan kaydedilir.")
-                    .font(.subheadline)
+                    .font(MealFont.text(.subheadline))
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: .infinity)
@@ -67,9 +64,10 @@ struct CookRatingPrompt: View {
 
             VStack(alignment: .leading, spacing: 8) {
                 Text("İstersen bir not ekle")
-                    .font(.caption.weight(.semibold))
+                    .font(MealFont.sans(size: 13, relativeTo: .caption, weight: .semibold))
                     .foregroundStyle(Theme.secondaryText)
-                FlowLayout(spacing: 8) {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
                     ForEach(FeedbackReason.allCases) { reason in
                         FilterChip(
                             title: reason.title,
@@ -82,6 +80,7 @@ struct CookRatingPrompt: View {
                                 reasons.insert(reason)
                             }
                         }
+                        }
                     }
                 }
             }
@@ -91,7 +90,7 @@ struct CookRatingPrompt: View {
                 guard let selected else { return }
                 onSave(selected, FeedbackReason.allCases.filter { reasons.contains($0) })
             }
-            .font(.body.weight(.semibold))
+            .font(MealFont.text(.body, weight: .semibold))
             .foregroundStyle(Theme.onAccent)
             .frame(maxWidth: .infinity, minHeight: 48)
             .background(selected == nil ? Theme.accent.opacity(0.35) : Theme.accent)
@@ -101,7 +100,7 @@ struct CookRatingPrompt: View {
             .accessibilityIdentifier("cook.rating.save")
 
             Button("Vazgeç", action: onCancel)
-                .font(.body.weight(.semibold))
+                .font(MealFont.text(.body, weight: .semibold))
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .keyboardShortcut(.cancelAction)
@@ -116,17 +115,17 @@ struct CookRatingPrompt: View {
         } label: {
             HStack(spacing: 12) {
                 Image(systemName: rating.systemImage)
-                    .font(.body.weight(.semibold))
+                    .font(.system(.body, weight: .semibold))
                     .frame(width: 24)
                     .accessibilityHidden(true)
                 Text(rating.title)
-                    .font(.body.weight(.semibold))
+                    .font(MealFont.text(.body, weight: .semibold))
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 8)
                 if isCurrent {
                     Text("Mevcut")
-                        .font(.caption.weight(.semibold))
+                        .font(MealFont.text(.caption, weight: .semibold))
                         .foregroundStyle(Theme.accent)
                 }
             }
@@ -156,11 +155,11 @@ struct SavedRatingToast: View {
         Button(action: onDismiss) {
             HStack(spacing: 8) {
                 Image(systemName: "checkmark.circle.fill")
-                    .font(.title3)
+                    .font(.system(.title3))
                     .foregroundStyle(Theme.sage)
                     .accessibilityHidden(true)
                 Text(notice.message)
-                    .font(.subheadline.weight(.semibold))
+                    .font(MealFont.text(.subheadline, weight: .semibold))
                     .foregroundStyle(Theme.ink)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)

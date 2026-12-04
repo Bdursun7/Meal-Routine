@@ -198,29 +198,35 @@ struct PantryView: View {
         }
     }
 
+    private func symbolNote(_ title: String, systemImage: String, style: Font.TextStyle, weight: Font.Weight? = nil) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Image(systemName: systemImage)
+                .font(.system(style, weight: weight))
+            Text(title)
+                .font(MealFont.text(style, weight: weight))
+        }
+    }
+
     @ViewBuilder
     private var statusSections: some View {
         if householdID == nil {
             Section {
-                Label(PantryCopy.personalBanner, systemImage: "iphone")
-                    .font(.footnote)
+                symbolNote(PantryCopy.personalBanner, systemImage: "iphone", style: .footnote)
                     .foregroundStyle(.secondary)
             }
         } else if syncsHousehold && isOffline {
             Section {
-                Label(PantryCopy.offline, systemImage: "wifi.slash")
-                    .font(.footnote)
+                symbolNote(PantryCopy.offline, systemImage: "wifi.slash", style: .footnote)
                     .foregroundStyle(.secondary)
             }
         }
         ForEach(conflicts) { conflict in
             Section {
                 VStack(alignment: .leading, spacing: 6) {
-                    Label(PantryCopy.conflict, systemImage: "exclamationmark.arrow.triangle.2.circlepath")
-                        .font(.subheadline.weight(.semibold))
-                    Text(conflict.name).font(.headline)
-                    Text(conflict.serverLine).font(.footnote).foregroundStyle(.secondary)
-                    Text(conflict.mineLine).font(.footnote).foregroundStyle(.secondary)
+                    symbolNote(PantryCopy.conflict, systemImage: "exclamationmark.arrow.triangle.2.circlepath", style: .subheadline, weight: .semibold)
+                    Text(conflict.name).font(MealFont.text(.headline))
+                    Text(conflict.serverLine).font(MealFont.text(.footnote)).foregroundStyle(.secondary)
+                    Text(conflict.mineLine).font(MealFont.text(.footnote)).foregroundStyle(.secondary)
                 }
                 .accessibilityElement(children: .combine)
                 Button(PantryCopy.useServer) {
@@ -235,8 +241,7 @@ struct PantryView: View {
         }
         if hasFailed {
             Section {
-                Label(PantryCopy.failedMessage, systemImage: "xmark.icloud")
-                    .font(.subheadline)
+                symbolNote(PantryCopy.failedMessage, systemImage: "xmark.icloud", style: .subheadline)
                 Button(PantryCopy.retry) {
                     PantryOutbox.retryFailed(in: modelContext)
                     flush()
@@ -249,8 +254,7 @@ struct PantryView: View {
         }
         if loadFailed && !scoped.isEmpty {
             Section {
-                Label(PantryCopy.refreshFailed, systemImage: "exclamationmark.triangle")
-                    .font(.footnote)
+                symbolNote(PantryCopy.refreshFailed, systemImage: "exclamationmark.triangle", style: .footnote)
                 Button(PantryCopy.retry) { Task { await refreshFromServer() } }
             }
         }
@@ -863,13 +867,13 @@ private struct PantryRow: View {
     private var actions: some View {
         HStack(spacing: 16) {
             Button("Düzenle", action: onEdit)
-                .font(.footnote.weight(.semibold))
+                .font(MealFont.text(.footnote, weight: .semibold))
                 .buttonStyle(.borderless)
                 .fixedSize(horizontal: true, vertical: true)
                 .accessibilityIdentifier(editIdentifier)
                 .accessibilityHint("Açılır. Miktar ancak Kaydet ile yazılır.")
             Button("Bitti", action: onFinish)
-                .font(.footnote.weight(.semibold))
+                .font(MealFont.text(.footnote, weight: .semibold))
                 .buttonStyle(.borderless)
                 .fixedSize(horizontal: true, vertical: true)
                 .accessibilityHint("Seçenekleri gösterir. İptal miktarı değiştirmez.")
@@ -945,32 +949,40 @@ struct PantryIngredientPicker: View {
     }
 
     var body: some View {
-        List {
-            Section {
-                TextField("Malzeme adı", text: $query)
-                    .textInputAutocapitalization(.words)
-                    .accessibilityIdentifier("pantry.ingredient.name")
-            } footer: {
-                Text(PantryCopy.ingredientFooter)
-            }
-            if !suggestions.isEmpty {
-                Section("Öneriler") {
-                    ForEach(suggestions) { entry in
-                        Button { pick(entry, isNew: false) } label: {
-                            PantryIngredientSuggestionLabel(entry: entry)
+        ScrollView {
+            VStack(alignment: .leading, spacing: Theme.gutterMD) {
+                MRSettingsSection {
+                    TextField("Malzeme adı", text: $query)
+                        .textInputAutocapitalization(.words)
+                        .themeText(.bodyMd)
+                        .accessibilityIdentifier("pantry.ingredient.name")
+                    Text(PantryCopy.ingredientFooter)
+                        .themeText(.bodySm)
+                        .foregroundStyle(Theme.onSurfaceVariant)
+                    Button("Kaydet") { commitTyped() }
+                        .buttonStyle(.mr(.primary, expands: true))
+                        .disabled(trimmed.isEmpty)
+                        .accessibilityIdentifier("pantry.ingredient.save")
+                }
+                if !suggestions.isEmpty {
+                    MRSettingsSection("Öneriler", padding: 0) {
+                        ForEach(suggestions) { entry in
+                            Button { pick(entry, isNew: false) } label: {
+                                PantryIngredientSuggestionLabel(entry: entry)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .padding(.horizontal, Theme.gutterLG)
+                                    .padding(.vertical, Theme.gutterSM)
+                            }
+                            .buttonStyle(.borderless)
                         }
                     }
                 }
             }
+            .padding(Theme.pageMargin)
         }
+        .background(Theme.background)
         .mrLeadingTitle(PantryCopy.whichIngredient)
-        .toolbar {
-            ToolbarItem(placement: .confirmationAction) {
-                Button("Kaydet") { commitTyped() }
-                    .disabled(trimmed.isEmpty)
-                    .accessibilityIdentifier("pantry.ingredient.save")
-            }
-        }
+        .navigationBarBackButtonHidden(true)
     }
 
     private func commitTyped() {
@@ -996,10 +1008,10 @@ private struct PantryIngredientSuggestionLabel: View {
         VStack(alignment: .leading, spacing: 2) {
             Text(entry.name).foregroundStyle(.primary)
             if IngredientDictionary.isCustom(entry.id) {
-                Text("Eklenen malzeme").font(.caption).foregroundStyle(.secondary)
+                Text("Eklenen malzeme").font(MealFont.text(.caption)).foregroundStyle(.secondary)
             } else if !entry.synonyms.isEmpty {
                 Text(entry.synonyms.joined(separator: ", "))
-                    .font(.caption)
+                    .font(MealFont.text(.caption))
                     .foregroundStyle(.secondary)
                     .lineLimit(2)
             }
@@ -1016,7 +1028,7 @@ struct PantryTransferSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     Text(PantryCopy.transferMessage)
-                        .font(.body)
+                        .font(MealFont.text(.body))
                         .fixedSize(horizontal: false, vertical: true)
                     Button(PantryCopy.transferMove) { choose(.move) }
                         .buttonStyle(.borderedProminent)
@@ -1098,83 +1110,102 @@ private struct PantryForm: View {
 
     var body: some View {
         NavigationStack {
-            Form {
-                Section {
-                    TextField("Malzeme adı", text: $draft.name)
-                        .textInputAutocapitalization(.words)
-                        .accessibilityIdentifier("pantry.form.ingredient")
-                    ForEach(suggestions) { entry in
-                        Button {
-                            draft.choose(entry, isNewCustom: false)
-                            prefillFromSiblings()
-                        } label: {
-                            PantryIngredientSuggestionLabel(entry: entry)
-                        }
-                        .accessibilityIdentifier("pantry.suggestion.\(entry.id)")
-                    }
-                } header: {
-                    Text("Malzeme")
-                } footer: {
-                    Text(PantryCopy.ingredientFooter)
-                }
-                Section("Miktar") {
-                    TextField("Miktar", text: $draft.quantityText)
-                        .keyboardType(.decimalPad)
-                        .accessibilityIdentifier("pantry.form.quantity")
-                    Picker("Birim", selection: $draft.unit) {
-                        if draft.unit.isEmpty { Text("Birim seç").tag("") }
-                        ForEach(PantryUnitPolicy.pickerUnits, id: \.self) { code in
-                            Text(UnitLabels.turkish(code)).tag(code)
+            ScrollView {
+                VStack(alignment: .leading, spacing: Theme.gutterMD) {
+                    MRCard {
+                        VStack(alignment: .leading, spacing: Theme.gutterSM) {
+                            Text("Malzeme")
+                                .themeText(.titleMd)
+                            TextField("Malzeme adı", text: $draft.name)
+                                .textInputAutocapitalization(.words)
+                                .themeText(.bodyMd)
+                                .accessibilityIdentifier("pantry.form.ingredient")
+                            ForEach(suggestions) { entry in
+                                Button {
+                                    draft.choose(entry, isNewCustom: false)
+                                    prefillFromSiblings()
+                                } label: {
+                                    PantryIngredientSuggestionLabel(entry: entry)
+                                }
+                                .buttonStyle(.borderless)
+                                .accessibilityIdentifier("pantry.suggestion.\(entry.id)")
+                            }
+                            Text(PantryCopy.ingredientFooter)
+                                .themeText(.bodySm)
+                                .foregroundStyle(Theme.onSurfaceVariant)
                         }
                     }
-                    .onChange(of: draft.unit) { _, _ in prefillFromSiblings() }
-                    if let legacy = draft.legacyUnit, draft.unit.isEmpty {
-                        Text("Kayıtlı birim “\(legacy)” tanınmıyor. Listeden bilinen bir birim seç.")
-                            .font(.footnote)
-                            .foregroundStyle(.orange)
-                    }
-                    Picker("Konum", selection: $draft.location) {
-                        ForEach(PantryLocation.allCases) { Text($0.title).tag($0) }
-                    }
-                }
-                Section {
-                    Toggle("Minimum miktar", isOn: $draft.hasMinimum)
-                    if draft.hasMinimum {
-                        TextField("Minimum (\(UnitLabels.turkish(draft.unit)))", text: $draft.minimumText)
-                            .keyboardType(.decimalPad)
-                            .accessibilityIdentifier("pantry.form.minimum")
-                        Toggle(PantryCopy.autoAddToggle, isOn: $draft.autoAddToGrocery)
-                    }
-                } footer: {
-                    Text(draft.hasMinimum ? PantryCopy.autoAddFooter : PantryCopy.minimumFooter)
-                }
-                Section {
-                    Toggle("Tarih ekle", isOn: $draft.hasDate)
-                    if draft.hasDate {
-                        Picker("Tarih türü", selection: $draft.dateType) {
-                            ForEach(PantryDateType.allCases) { Text($0.title).tag($0) }
+                    MRCard {
+                        VStack(alignment: .leading, spacing: Theme.gutterSM) {
+                            Text("Miktar")
+                                .themeText(.titleMd)
+                            TextField("Miktar", text: $draft.quantityText)
+                                .keyboardType(.decimalPad)
+                                .themeText(.bodyMd)
+                                .accessibilityIdentifier("pantry.form.quantity")
+                            Picker("Birim", selection: $draft.unit) {
+                                if draft.unit.isEmpty { Text("Birim seç").tag("") }
+                                ForEach(PantryUnitPolicy.pickerUnits, id: \.self) { code in
+                                    Text(UnitLabels.turkish(code)).tag(code)
+                                }
+                            }
+                            .onChange(of: draft.unit) { _, _ in prefillFromSiblings() }
+                            if let legacy = draft.legacyUnit, draft.unit.isEmpty {
+                                Text("Kayıtlı birim “\(legacy)” tanınmıyor. Listeden bilinen bir birim seç.")
+                                    .themeText(.bodySm)
+                                    .foregroundStyle(Theme.error)
+                            }
+                            Picker("Konum", selection: $draft.location) {
+                                ForEach(PantryLocation.allCases) { Text($0.title).tag($0) }
+                            }
                         }
-                        .pickerStyle(.inline)
-                        DatePicker("Tarih", selection: $draft.date, displayedComponents: .date)
-                            .environment(\.locale, Locale(identifier: "tr_TR"))
                     }
-                } header: {
-                    Text(PantryCopy.dateSection)
-                } footer: {
-                    Text(PantryCopy.dateFooter)
-                }
-            }
-            .mrLeadingTitle(item == nil ? "Malzeme ekle" : "Malzemeyi düzenle")
-            .mealDismissKeyboardOnScroll()
-            .mealKeyboardDoneButton()
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("İptal") { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) {
+                    MRCard {
+                        VStack(alignment: .leading, spacing: Theme.gutterSM) {
+                            Toggle("Minimum miktar", isOn: $draft.hasMinimum)
+                                .tint(Theme.primary)
+                            if draft.hasMinimum {
+                                TextField("Minimum (\(UnitLabels.turkish(draft.unit)))", text: $draft.minimumText)
+                                    .keyboardType(.decimalPad)
+                                    .accessibilityIdentifier("pantry.form.minimum")
+                                Toggle(PantryCopy.autoAddToggle, isOn: $draft.autoAddToGrocery)
+                                    .tint(Theme.primary)
+                            }
+                            Text(draft.hasMinimum ? PantryCopy.autoAddFooter : PantryCopy.minimumFooter)
+                                .themeText(.bodySm)
+                                .foregroundStyle(Theme.onSurfaceVariant)
+                        }
+                    }
+                    MRCard {
+                        VStack(alignment: .leading, spacing: Theme.gutterSM) {
+                            Text(PantryCopy.dateSection)
+                                .themeText(.titleMd)
+                            Toggle("Tarih ekle", isOn: $draft.hasDate)
+                                .tint(Theme.primary)
+                            if draft.hasDate {
+                                Picker("Tarih türü", selection: $draft.dateType) {
+                                    ForEach(PantryDateType.allCases) { Text($0.title).tag($0) }
+                                }
+                                DatePicker("Tarih", selection: $draft.date, displayedComponents: .date)
+                                    .environment(\.locale, Locale(identifier: "tr_TR"))
+                            }
+                            Text(PantryCopy.dateFooter)
+                                .themeText(.bodySm)
+                                .foregroundStyle(Theme.onSurfaceVariant)
+                        }
+                    }
                     Button(item == nil ? "Ekle" : "Kaydet") { save() }
+                        .buttonStyle(.mr(.primary, expands: true))
                         .disabled(!draft.canSave)
                         .accessibilityIdentifier("pantry.form.save")
                 }
+                .padding(Theme.pageMargin)
             }
+            .background(Theme.background)
+            .mrLeadingTitle(item == nil ? "Malzeme ekle" : "Malzemeyi düzenle")
+            .navigationBarBackButtonHidden(true)
+            .mealDismissKeyboardOnScroll()
+            .mealKeyboardDoneButton()
         }
     }
 

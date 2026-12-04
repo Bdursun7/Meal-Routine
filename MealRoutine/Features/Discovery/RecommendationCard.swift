@@ -28,7 +28,7 @@ struct RecommendationCard: View {
             VStack(alignment: .leading, spacing: 4) {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     Text(name)
-                        .font(.headline)
+                        .font(MealFont.text(.headline))
                         .foregroundStyle(Theme.textCharcoal)
                         .fixedSize(horizontal: false, vertical: true)
                     if let badgeTitle {
@@ -36,7 +36,7 @@ struct RecommendationCard: View {
                     }
                 }
                 Text("\(minutes) dk")
-                    .font(.footnote)
+                    .font(MealFont.text(.footnote))
                     .foregroundStyle(Theme.secondaryText)
                 RecommendationReasonView(text: reason)
                 if isPhotoShown {

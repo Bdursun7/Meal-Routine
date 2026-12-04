@@ -35,7 +35,7 @@ struct RecipeListView: View {
                         showsFilters = true
                     } label: {
                         Text(viewModel.activeFilterCount == 0 ? "Filtreler" : "Filtreler (\(viewModel.activeFilterCount))")
-                            .themeText(.labelSm)
+                            .font(MealFont.sans(size: 20, relativeTo: .body, weight: .semibold))
                             .foregroundStyle(Theme.primary)
                     }
                     .accessibilityLabel(
@@ -54,6 +54,7 @@ struct RecipeListView: View {
                         }
                     } label: {
                         Image(systemName: "arrow.up.arrow.down")
+                            .font(.system(size: 20, weight: .semibold))
                     }
                     .accessibilityLabel("Sıralama")
                 }
@@ -62,6 +63,7 @@ struct RecipeListView: View {
                         router.editor = .newRecipe
                     } label: {
                         Image(systemName: "plus")
+                            .font(.system(size: 20, weight: .semibold))
                     }
                     .accessibilityLabel("Yeni tarif")
                 }
@@ -149,12 +151,12 @@ struct RecipeListView: View {
                             Section {
                                 HStack(alignment: .center, spacing: 12) {
                                     Text(viewModel.activeFilterSummary)
-                                        .font(.subheadline)
+                                        .font(MealFont.text(.subheadline))
                                         .foregroundStyle(Theme.textCharcoal)
                                         .fixedSize(horizontal: false, vertical: true)
                                     Spacer(minLength: 8)
                                     Button("Temizle", action: viewModel.clearChipFilters)
-                                        .font(.subheadline.weight(.semibold))
+                                        .font(MealFont.text(.subheadline, weight: .semibold))
                                         .foregroundStyle(Theme.accentText)
                                         .accessibilityHint("Kategori, koleksiyon, süre ve Sevdiklerim filtresini sıfırlar")
                                 }
@@ -173,6 +175,8 @@ struct RecipeListView: View {
                             recipeSections(visible, ratings: ratings, memoryBySlug: memoryBySlug)
                         }
                     }
+                    .listSectionSpacing(Theme.gutterSM)
+                    .listRowSpacing(4)
                     .mealCanvas()
                     .mealDismissKeyboardOnScroll()
                     .scrollPosition(id: $scrolledSlug)
@@ -232,9 +236,9 @@ struct RecipeListView: View {
                     ForEach(shared) { projection in
                         VStack(alignment: .leading, spacing: 4) {
                             Text(projection.title)
-                                .font(.body.weight(.semibold))
+                                .font(MealFont.text(.body, weight: .semibold))
                             Text("Planlamada kullanılabilir. Sahiplik eşinde kalır.")
-                                .font(.footnote)
+                                .font(MealFont.text(.footnote))
                                 .foregroundStyle(Theme.secondaryText)
                         }
                         .accessibilityElement(children: .combine)
@@ -348,57 +352,65 @@ private struct RecipeFilterSheet: View {
     @Binding var lovedOnly: Bool
     @Binding var library: RecipeLibraryScope
     var onClear: () -> Void
-    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
-            Form {
-                Section("Kategori") {
-                    chipRow(RecipeBrowseCategory.allCases) { item in
-                        FilterChip(title: item.title, isSelected: category == item, hint: "Kategoriye göre süzer") {
-                            category = item
+            ScrollView {
+                VStack(alignment: .leading, spacing: Theme.gutterMD) {
+                    filterCard("Kategori") {
+                        chipRow(RecipeBrowseCategory.allCases) { item in
+                            FilterChip(title: item.title, isSelected: category == item, hint: "Kategoriye göre süzer") {
+                                category = item
+                            }
                         }
                     }
-                }
-                Section("Koleksiyon") {
-                    chipRow(RecipeLibraryScope.allCases) { item in
-                        FilterChip(title: item.title, isSelected: library == item, hint: "Koleksiyona göre süzer") {
-                            library = item
+                    filterCard("Koleksiyon") {
+                        chipRow(RecipeLibraryScope.allCases) { item in
+                            FilterChip(title: item.title, isSelected: library == item, hint: "Koleksiyona göre süzer") {
+                                library = item
+                            }
                         }
                     }
-                }
-                Section("Süre") {
-                    chipRow(RecipeCookTimeFilter.allCases) { item in
-                        FilterChip(
-                            title: item.title,
-                            isSelected: cookTime == item,
-                            accessibilityTitle: item.accessibilityTitle,
-                            hint: "Pişirme süresine göre süzer"
-                        ) {
-                            cookTime = item
+                    filterCard("Süre") {
+                        chipRow(RecipeCookTimeFilter.allCases) { item in
+                            FilterChip(
+                                title: item.title,
+                                isSelected: cookTime == item,
+                                accessibilityTitle: item.accessibilityTitle,
+                                hint: "Pişirme süresine göre süzer"
+                            ) {
+                                cookTime = item
+                            }
                         }
                     }
+                    MRCard {
+                        Toggle("Sevdiklerim", isOn: $lovedOnly)
+                            .tint(Theme.primary)
+                            .accessibilityHint("Yalnızca sevdiğin tarifleri gösterir")
+                    }
+                    Button("Temizle", action: onClear)
+                        .buttonStyle(.mr(.secondary, expands: true))
                 }
-                Section {
-                    Toggle("Sevdiklerim", isOn: $lovedOnly)
-                        .accessibilityHint("Yalnızca sevdiğin tarifleri gösterir")
-                }
+                .padding(Theme.pageMargin)
             }
+            .background(Theme.background)
             .mealDismissKeyboardOnScroll()
             .mrLeadingTitle("Filtreler")
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Temizle", action: onClear)
-                        .foregroundStyle(Theme.accentText)
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Bitti") { dismiss() }
-                        .fontWeight(.semibold)
-                }
-            }
+            .navigationBarBackButtonHidden(true)
         }
         .presentationBackground(Theme.canvas)
         .mealAppearance()
+    }
+
+    private func filterCard<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
+        MRCard {
+            VStack(alignment: .leading, spacing: Theme.gutterSM) {
+                Text(title)
+                    .themeText(.titleMd)
+                    .foregroundStyle(Theme.onSurface)
+                content()
+            }
+        }
     }
 
     private func chipRow<Item: Identifiable>(_ items: [Item], chip: @escaping (Item) -> FilterChip) -> some View {
@@ -477,7 +489,7 @@ private struct RecipeListRow: View {
 
             Button(action: onToggleFavorite) {
                 Image(systemName: isLoved ? "heart.fill" : "heart")
-                    .font(.title3)
+                    .font(.system(.title3))
                     .foregroundStyle(isLoved ? Theme.primary : Theme.onSurfaceVariant)
                     .frame(minWidth: 44, minHeight: 44)
             }

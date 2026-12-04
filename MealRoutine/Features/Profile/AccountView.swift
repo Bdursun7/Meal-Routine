@@ -120,7 +120,7 @@ struct AccountView: View {
             VStack(alignment: .leading, spacing: Theme.gutterMD) {
                 HStack(spacing: Theme.gutterMD) {
                     Image(systemName: syncIsBroken ? "icloud.slash" : "checkmark.icloud.fill")
-                        .font(.body.weight(.semibold))
+                        .font(.system(.body, weight: .semibold))
                         .foregroundStyle(syncIsBroken ? Theme.error : Theme.onSuccessContainer)
                         .frame(width: 44, height: 44)
                         .background(
@@ -231,7 +231,7 @@ struct AccountView: View {
         VStack(alignment: .leading, spacing: Theme.gutterSM) {
             HStack(spacing: Theme.gutterMD) {
                 Image(systemName: identity.provider == "apple" ? "apple.logo" : "person.crop.circle")
-                    .font(.body.weight(.semibold))
+                    .font(.system(.body, weight: .semibold))
                     .foregroundStyle(identity.provider == "apple" ? Theme.inverseOnSurface : Theme.onSurface)
                     .frame(width: 36, height: 36)
                     .background(

@@ -1,5 +1,7 @@
+import AudioToolbox
 import SwiftUI
 import UIKit
+import UserNotifications
 
 /// One cook step. `id` is the position in the recipe, not the stored sort index.
 struct CookingModeStep: Identifiable, Equatable, Sendable {
@@ -78,6 +80,7 @@ struct CookingModeView: View {
             UIApplication.shared.isIdleTimerDisabled = false
             timerRunning = false
             timerEnd = nil
+            CookingTimerAlert.cancel()
         }
         .onChange(of: index) { _, newIndex in
             loadTimer(for: newIndex, animated: true)
@@ -105,7 +108,7 @@ struct CookingModeView: View {
                     dismiss()
                 } label: {
                     Image(systemName: "xmark")
-                        .font(.body.weight(.semibold))
+                        .font(.system(.body, weight: .semibold))
                         .frame(width: 40, height: 40)
                         .background(Theme.surfaceContainerLowest, in: Circle())
                         .overlay { Circle().strokeBorder(Theme.outlineVariant, lineWidth: 1) }
@@ -271,7 +274,7 @@ struct CookingModeView: View {
             }
             HStack(alignment: .center, spacing: Theme.gutterMD) {
                 Image(systemName: "timer")
-                    .font(.title2.weight(.semibold))
+                    .font(.system(.title2, weight: .semibold))
                     .foregroundStyle(Theme.primary)
                     .frame(width: 44, height: 44)
                     .background(Theme.primaryContainer, in: RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous))
@@ -356,11 +359,7 @@ struct CookingModeView: View {
             }
             .background(Theme.background)
             .mrLeadingTitle("Malzemeler")
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Kapat") { showsIngredients = false }
-                }
-            }
+            .navigationBarBackButtonHidden(true)
         }
     }
 
@@ -446,6 +445,7 @@ struct CookingModeView: View {
         timerRunning = false
         timerEnd = nil
         didCompleteHaptic = false
+        CookingTimerAlert.cancel()
         let seconds = steps.indices.contains(stepIndex) ? (timerChoices(for: steps[stepIndex]).first?.seconds ?? 0) : 0
         selectedSeconds = seconds
         if animated && !reduceMotion {
@@ -478,9 +478,11 @@ struct CookingModeView: View {
         guard remaining > 0 else { return }
         didCompleteHaptic = false
         timerSeconds = remaining
-        timerEnd = Date().addingTimeInterval(TimeInterval(remaining))
+        let end = Date().addingTimeInterval(TimeInterval(remaining))
+        timerEnd = end
         timerRunning = true
         runToken += 1
+        CookingTimerAlert.schedule(recipeTitle: title, fireAt: end)
         UIImpactFeedbackGenerator(style: .soft).prepare()
     }
 
@@ -488,6 +490,7 @@ struct CookingModeView: View {
         timerSeconds = displayedSeconds
         timerRunning = false
         timerEnd = nil
+        CookingTimerAlert.cancel()
     }
 
     private func resetTimer() {
@@ -495,6 +498,7 @@ struct CookingModeView: View {
         timerEnd = nil
         didCompleteHaptic = false
         timerSeconds = selectedSeconds
+        CookingTimerAlert.cancel()
     }
 
     private func addMinute() {
@@ -502,6 +506,7 @@ struct CookingModeView: View {
             let updated = timerEnd.addingTimeInterval(60)
             self.timerEnd = updated
             timerSeconds = max(0, Int(updated.timeIntervalSinceNow.rounded(.up)))
+            CookingTimerAlert.schedule(recipeTitle: title, fireAt: updated)
         } else {
             timerSeconds = displayedSeconds + 60
             if selectedSeconds == 0 { selectedSeconds = timerSeconds }
@@ -519,16 +524,19 @@ struct CookingModeView: View {
                 timerRunning = false
                 self.timerEnd = nil
                 timerSeconds = 0
-                completeTimer()
+                completeTimer(playChime: true)
                 return
             }
         }
     }
 
-    private func completeTimer() {
+    private func completeTimer(playChime: Bool) {
         guard !didCompleteHaptic else { return }
         didCompleteHaptic = true
-        UIImpactFeedbackGenerator(style: .soft).impactOccurred(intensity: 0.7)
+        CookingTimerAlert.cancel()
+        if playChime {
+            CookingTimerAlert.playForegroundChime()
+        }
     }
 
     private func clock(_ seconds: Int) -> String {
@@ -548,5 +556,56 @@ struct CookingModeView: View {
         let minutes = safe / 60
         let secs = safe % 60
         return "Kalan süre \(minutes) dakika \(secs) saniye"
+    }
+}
+
+/// The in-app timer sleeps with the app. A local notification carries the chime
+/// into the background. In the foreground, the system alert sound follows the
+/// silent switch: a tone when the ringer is on, a vibration when it is off.
+enum CookingTimerAlert {
+    static let notificationID = "cooking.timer.finished"
+
+    static func content(recipeTitle: String) -> UNMutableNotificationContent {
+        let content = UNMutableNotificationContent()
+        content.title = "Süre doldu"
+        content.body = recipeTitle.isEmpty ? "Zamanlayıcı bitti." : "\(recipeTitle) için süre doldu."
+        content.sound = .default
+        return content
+    }
+
+    static func request(recipeTitle: String, fireAt date: Date, now: Date = .now) -> UNNotificationRequest? {
+        let interval = date.timeIntervalSince(now)
+        guard interval > 0.2 else { return nil }
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: interval, repeats: false)
+        return UNNotificationRequest(
+            identifier: notificationID,
+            content: content(recipeTitle: recipeTitle),
+            trigger: trigger
+        )
+    }
+
+    @MainActor
+    static func schedule(recipeTitle: String, fireAt date: Date) {
+        guard let request = request(recipeTitle: recipeTitle, fireAt: date) else { return }
+        let center = UNUserNotificationCenter.current()
+        center.removePendingNotificationRequests(withIdentifiers: [notificationID])
+        Task {
+            let settings = await center.notificationSettings()
+            if settings.authorizationStatus == .notDetermined {
+                _ = try? await center.requestAuthorization(options: [.alert, .sound])
+            }
+            try? await center.add(request)
+        }
+    }
+
+    @MainActor
+    static func cancel() {
+        let center = UNUserNotificationCenter.current()
+        center.removePendingNotificationRequests(withIdentifiers: [notificationID])
+        center.removeDeliveredNotifications(withIdentifiers: [notificationID])
+    }
+
+    static func playForegroundChime() {
+        AudioServicesPlayAlertSound(SystemSoundID(1005))
     }
 }

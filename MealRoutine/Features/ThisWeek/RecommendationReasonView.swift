@@ -7,7 +7,7 @@ struct RecommendationReasonView: View {
     var body: some View {
         if !text.isEmpty {
             Text(text)
-                .font(.footnote)
+                .font(MealFont.text(.footnote))
                 .foregroundStyle(Theme.accent)
                 .fixedSize(horizontal: false, vertical: true)
         }

@@ -50,7 +50,7 @@ struct MemberAvatarView: View {
                 .scaledToFill()
         } else {
             Text(initialsOverride ?? Self.initials(name))
-                .font(.system(size: size * 0.34, weight: .semibold, design: .rounded))
+                .font(MealFont.sans(size: size * 0.34, relativeTo: .body, weight: .semibold))
                 .minimumScaleFactor(0.5)
                 .lineLimit(1)
                 .foregroundStyle(swatch.foreground)
@@ -95,17 +95,18 @@ struct HouseholdMemberAvatar: View {
     @State private var library = AvatarLibrary.shared
 
     var body: some View {
+        let resolved = library.profileVersion(accountId: accountId, serverVersion: avatarVersion)
         MemberAvatarView(
             name: name,
-            photo: library.cachedImage(accountId: accountId, version: avatarVersion),
+            photo: library.cachedImage(accountId: accountId, version: resolved),
             isOwner: isOwner,
             badge: badge,
             size: size,
             initialsOverride: initialsOverride,
             colorIndex: colorIndex
         )
-        .task(id: "\(accountId.lowercased())-\(avatarVersion)") {
-            await library.ensureLoaded(accountId: accountId, version: avatarVersion)
+        .task(id: "\(accountId.lowercased())-\(resolved)") {
+            await library.ensureLoaded(accountId: accountId, version: resolved)
         }
     }
 }

@@ -15,19 +15,33 @@ struct MealHistoryView: View {
                     Text("Pişirme, değiştirme ve puanlar burada birikir.")
                 }
             } else {
-                List(Array(events.prefix(40)), id: \.uuid) { event in
-                    NavigationLink {
-                        RecipeDetailView(route: RecipeRoute(slug: event.recipeSlug), allowsCookBar: false)
-                    } label: {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(name(event.recipeSlug))
-                                .font(.headline)
-                                .foregroundStyle(Theme.textCharcoal)
-                            Text("\(title(event.eventType)) · \(Self.mediumDate(event.createdAt))")
-                                .font(.subheadline)
-                                .foregroundStyle(Theme.secondaryText)
+                ScrollView {
+                    VStack(alignment: .leading, spacing: Theme.gutterMD) {
+                        ForEach(Array(events.prefix(40)), id: \.uuid) { event in
+                            NavigationLink {
+                                RecipeDetailView(route: RecipeRoute(slug: event.recipeSlug), allowsCookBar: false)
+                            } label: {
+                                MRCard {
+                                    HStack(spacing: Theme.gutterSM) {
+                                        VStack(alignment: .leading, spacing: 4) {
+                                            Text(name(event.recipeSlug))
+                                                .themeText(.titleMd)
+                                                .foregroundStyle(Theme.onSurface)
+                                            Text("\(title(event.eventType)) · \(Self.mediumDate(event.createdAt))")
+                                                .themeText(.bodySm)
+                                                .foregroundStyle(Theme.onSurfaceVariant)
+                                        }
+                                        Spacer(minLength: Theme.gutterSM)
+                                        Image(systemName: "chevron.right")
+                                            .font(.system(size: 13, weight: .semibold))
+                                            .foregroundStyle(Theme.onSurfaceVariant)
+                                    }
+                                }
+                            }
+                            .buttonStyle(.plain)
                         }
                     }
+                    .padding(Theme.pageMargin)
                 }
             }
         }

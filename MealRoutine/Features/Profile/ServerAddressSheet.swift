@@ -2,70 +2,71 @@ import Foundation
 import SwiftUI
 
 struct ServerAddressSheet: View {
-    @Environment(\.dismiss) private var dismiss
     @State private var draft = ""
     @State private var note = ""
     @State private var probing = false
 
     var body: some View {
         NavigationStack {
-            Form {
+            ScrollView {
                 let resolution = MealRoutineConfig.currentResolution()
-                Section {
+                VStack(alignment: .leading, spacing: Theme.gutterMD) {
+                MRSettingsSection("Etkin adres") {
                     Text(resolution.url?.absoluteString ?? APIBaseURLResolver.missingServerMessage)
-                        .font(.footnote)
+                        .themeText(.bodySm)
                         .textSelection(.enabled)
                     Text("Kaynak: \(resolution.source.title)")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .themeText(.bodySm)
+                        .foregroundStyle(Theme.onSurfaceVariant)
                     if UserDefaults.standard.bool(forKey: APIBaseURLResolver.manualSuspendedKey) {
                         Text("Elle adres yanıt vermedi. Uzak adres kullanılıyor.")
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .themeText(.bodySm)
+                            .foregroundStyle(Theme.onSurfaceVariant)
                     }
                     if let remote = MealRoutineConfig.remoteConfigURL {
                         Text("Uzak yapılandırma: \(remote.absoluteString)")
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .themeText(.bodySm)
+                            .foregroundStyle(Theme.onSurfaceVariant)
                             .textSelection(.enabled)
                     } else {
                         Text("Uzak yapılandırma yok. Elle adres çalışır.")
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .themeText(.bodySm)
+                            .foregroundStyle(Theme.onSurfaceVariant)
                     }
-                } header: {
-                    Text("Etkin adres")
                 }
-                Section {
+                MRSettingsSection("Elle adres") {
                     TextField("https://….trycloudflare.com", text: $draft)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                         .accessibilityIdentifier("serverAddress.field")
                     Button("Kaydet") { save() }
+                        .buttonStyle(.mr(.primary, expands: true))
                         .accessibilityIdentifier("serverAddress.save")
                     Button("Elle adresi sil") { clearManual() }
+                        .buttonStyle(.mr(.secondary, expands: true))
                     Button("Son iyi adresi sil") { clearCache() }
+                        .buttonStyle(.mr(.secondary, expands: true))
                     Button(probing ? "Deneniyor…" : "Bağlantıyı dene") { Task { await probe() } }
+                        .buttonStyle(.mr(.secondary, expands: true))
                         .disabled(probing)
                     Button("Uzak adresi yenile") { Task { await refreshRemote() } }
-                } header: {
-                    Text("Elle adres")
-                } footer: {
+                        .buttonStyle(.mr(.secondary, expands: true))
                     Text("Elle adres uzak JSON’dan önce gelir. Tünel yeniden başlayınca yeni https adresini yapıştır veya Gist güncellendikten sonra uzak adresi yenile. Oturum jetonu adrese bağlı değildir.")
+                        .themeText(.bodySm)
+                        .foregroundStyle(Theme.onSurfaceVariant)
                 }
                 if !note.isEmpty {
-                    Section {
+                    MRSettingsSection {
                         Text(note)
-                            .font(.footnote)
+                            .themeText(.bodySm)
                     }
                 }
-            }
-            .mrLeadingTitle("Sunucu adresi")
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Kapat") { dismiss() }
                 }
+                .padding(Theme.pageMargin)
             }
+            .background(Theme.background)
+            .mrLeadingTitle("Sunucu adresi")
+            .navigationBarBackButtonHidden(true)
             .onAppear {
                 draft = UserDefaults.standard.string(forKey: APIBaseURLResolver.manualKey) ?? ""
             }

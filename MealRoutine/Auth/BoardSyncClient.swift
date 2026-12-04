@@ -9,12 +9,14 @@ enum BoardSyncFailure: Error, Equatable {
     case throttled(retryAfter: TimeInterval?)
     /// The server refused the request for good.
     case rejected(code: String?)
+    /// The Swift task was cancelled. The edit stays queued and the screen does not flip to unreachable.
+    case cancelled
 
     /// The server or the path is down. Nothing is wrong with the edit.
     var isTemporary: Bool {
         switch self {
         case .offline, .unreachable, .throttled: true
-        case .conflict, .retry, .rejected: false
+        case .conflict, .retry, .rejected, .cancelled: false
         }
     }
 
@@ -199,6 +201,8 @@ struct BoardSyncClient: Sendable {
             return try await client.request(method: method, path: path, body: body, authenticated: true, headers: headers)
         } catch AuthAPIError.sessionExpired {
             throw HouseholdError.sessionExpired
+        } catch AuthAPIError.cancelled {
+            throw BoardSyncFailure.cancelled
         } catch AuthAPIError.transport {
             throw BoardSyncFailure.offline
         } catch AuthAPIError.rateLimited {
