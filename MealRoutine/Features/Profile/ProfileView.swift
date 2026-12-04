@@ -301,6 +301,21 @@ struct ProfileView: View {
     private var preferencesPage: some View {
         @Bindable var viewModel = self.viewModel
         return Form {
+            if household.isHouseholdMode {
+                Section("Ev halkı") {
+                    Text("Ortak hafta, Ev Halkı > Ev tercihleri'ndeki herkesin tercihleriyle kurulur. Bu sayfadaki ayarlar kişisel planın içindir; ortak haftayı değiştirmez.")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.onSurfaceVariant)
+                    if let userId = household.account?.id {
+                        NavigationLink {
+                            HouseholdMemberPreferenceEditor(memberId: userId)
+                        } label: {
+                            Label("Ev tercihlerimi düzenle", systemImage: "person.2")
+                        }
+                        .accessibilityIdentifier("profile.householdPreferences")
+                    }
+                }
+            }
             Section("Sevmediğin malzemeler") {
                 IngredientChipPicker(
                     selectedIds: dislikedBinding,
@@ -338,15 +353,21 @@ struct ProfileView: View {
                 Button("Porsiyonu kaydet") {
                     viewModel.savePortions(in: modelContext)
                 }
-                Text("Kişi sayısını kaydetmek bu haftanın her akşamını aynı porsiyona çeker. Tarif detayı ve market aynı sayıyı kullanır. Miktarı değişen satırın işareti kalkar; aynı miktar işaretli kalır.")
-                    .font(.footnote)
-                    .foregroundStyle(Theme.onSurfaceVariant)
-                Button("Bu haftayı yeniden kur", role: .destructive) {
-                    confirmsWeekRebuild = true
+                if household.isHouseholdMode {
+                    Text("Ortak haftanın porsiyonu ev halkındaki kişi sayısından gelir. Buradaki sayı kişisel planın için saklanır.")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.onSurfaceVariant)
+                } else {
+                    Text("Kişi sayısını kaydetmek bu haftanın her akşamını aynı porsiyona çeker. Tarif detayı ve market aynı sayıyı kullanır. Miktarı değişen satırın işareti kalkar; aynı miktar işaretli kalır.")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.onSurfaceVariant)
+                    Button("Bu haftayı yeniden kur", role: .destructive) {
+                        confirmsWeekRebuild = true
+                    }
+                    Text("Yeniden kurmak bu haftanın yemeklerini ve market listesini baştan yazar. Az önce planlanan tarifler bir sonraki kurulumda geride kalır.")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.onSurfaceVariant)
                 }
-                Text("Yeniden kurmak bu haftanın yemeklerini ve market listesini baştan yazar. Az önce planlanan tarifler bir sonraki kurulumda geride kalır.")
-                    .font(.footnote)
-                    .foregroundStyle(Theme.onSurfaceVariant)
             }
             Section("Sonraki plan") {
                 Picker("Keşif", selection: $viewModel.discovery) {

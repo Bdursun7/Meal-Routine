@@ -170,6 +170,9 @@
 		V4B0000000000000000004 /* CloudKitHouseholdSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = V4F0000000000000000004 /* CloudKitHouseholdSync.swift */; };
 		V4B0000000000000000005 /* HouseholdSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = V4F0000000000000000005 /* HouseholdSession.swift */; };
 		V4B0000000000000000006 /* HouseholdSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = V4F0000000000000000006 /* HouseholdSettingsView.swift */; };
+		F2A0F2A0000000000000B003 /* HouseholdMemberPreferenceEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A0F2A0000000000000F003 /* HouseholdMemberPreferenceEditor.swift */; };
+		F2A0F2A0000000000000B002 /* MemberAvatarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A0F2A0000000000000F002 /* MemberAvatarView.swift */; };
+		F2A0F2A0000000000000B001 /* HouseholdMemberPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A0F2A0000000000000F001 /* HouseholdMemberPreferences.swift */; };
 		V4B0000000000000000007 /* HouseholdPlanningTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = V4F0000000000000000007 /* HouseholdPlanningTests.swift */; };
 		V4B0000000000000000008 /* HouseholdBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = V4F0000000000000000008 /* HouseholdBackend.swift */; };
 		V4B0000000000000000009 /* FakeHouseholdBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = V4F0000000000000000009 /* FakeHouseholdBackend.swift */; };
@@ -374,6 +377,9 @@
 		V4F0000000000000000004 /* CloudKitHouseholdSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudKitHouseholdSync.swift; sourceTree = "<group>"; };
 		V4F0000000000000000005 /* HouseholdSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HouseholdSession.swift; sourceTree = "<group>"; };
 		V4F0000000000000000006 /* HouseholdSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HouseholdSettingsView.swift; sourceTree = "<group>"; };
+		F2A0F2A0000000000000F003 /* HouseholdMemberPreferenceEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HouseholdMemberPreferenceEditor.swift; sourceTree = "<group>"; };
+		F2A0F2A0000000000000F002 /* MemberAvatarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemberAvatarView.swift; sourceTree = "<group>"; };
+		F2A0F2A0000000000000F001 /* HouseholdMemberPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HouseholdMemberPreferences.swift; sourceTree = "<group>"; };
 		V4F0000000000000000007 /* HouseholdPlanningTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HouseholdPlanningTests.swift; sourceTree = "<group>"; };
 		V4F0000000000000000008 /* HouseholdBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HouseholdBackend.swift; sourceTree = "<group>"; };
 		V4F0000000000000000009 /* FakeHouseholdBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FakeHouseholdBackend.swift; sourceTree = "<group>"; };
@@ -795,6 +801,7 @@
 			isa = PBXGroup;
 			children = (
 				V4F0000000000000000001 /* HouseholdDomain.swift */,
+				F2A0F2A0000000000000F001 /* HouseholdMemberPreferences.swift */,
 				V4F0000000000000000002 /* HouseholdLogicChecks.swift */,
 				V4F0000000000000000003 /* HouseholdPersistence.swift */,
 				V43F43A0000000000000001 /* SyncEngine.swift */,
@@ -814,6 +821,8 @@
 			isa = PBXGroup;
 			children = (
 				V4F0000000000000000006 /* HouseholdSettingsView.swift */,
+				F2A0F2A0000000000000F003 /* HouseholdMemberPreferenceEditor.swift */,
+				F2A0F2A0000000000000F002 /* MemberAvatarView.swift */,
 				V4F000000000000000000B /* HouseholdTestControls.swift */,
 			);
 			path = Household;
@@ -1112,6 +1121,9 @@
 				V4B0000000000000000004 /* CloudKitHouseholdSync.swift in Sources */,
 				V4B0000000000000000005 /* HouseholdSession.swift in Sources */,
 				V4B0000000000000000006 /* HouseholdSettingsView.swift in Sources */,
+				F2A0F2A0000000000000B003 /* HouseholdMemberPreferenceEditor.swift in Sources */,
+				F2A0F2A0000000000000B002 /* MemberAvatarView.swift in Sources */,
+				F2A0F2A0000000000000B001 /* HouseholdMemberPreferences.swift in Sources */,
 				V4B0000000000000000008 /* HouseholdBackend.swift in Sources */,
 				V4B0000000000000000009 /* FakeHouseholdBackend.swift in Sources */,
 				V4B000000000000000000A /* HouseholdTestMode.swift in Sources */,

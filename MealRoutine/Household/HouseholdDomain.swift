@@ -467,6 +467,8 @@ struct HouseholdSnapshot: Codable, Equatable, Sendable {
     var revision: Int
     var baseRevision: Int
     var updatedAt: Date
+    /// Per-member household preferences. `nil` until a server sends them (older caches and servers).
+    var memberPreferences: [HouseholdMemberPreference]? = nil
 
     static func empty(now: Date = .now) -> HouseholdSnapshot {
         HouseholdSnapshot(
@@ -1578,6 +1580,12 @@ enum HouseholdReducer {
         for index in snapshot.tasteProjections.indices {
             snapshot.tasteProjections[index].baseRevision = snapshot.tasteProjections[index].revision
         }
+        if var rows = snapshot.memberPreferences {
+            for index in rows.indices {
+                rows[index].baseRevision = rows[index].revision
+            }
+            snapshot.memberPreferences = rows
+        }
     }
 
     static func displayName(_ user: HouseholdUser) -> String {
@@ -1701,6 +1709,7 @@ enum HouseholdConflictResolver {
         result.memory = mergeMemory(local: local.memory, server: server.memory)
         result.recipeProjections = mergeRecipes(local: local.recipeProjections, server: server.recipeProjections)
         result.tasteProjections = mergeTastes(local: local.tasteProjections, server: server.tasteProjections)
+        result.memberPreferences = mergeMemberPreferences(local: local.memberPreferences, server: server.memberPreferences)
         result.activities = mergeActivities(local: local.activities, server: server.activities)
         let pending = hasPending(result)
         result.revision = max(local.revision, server.revision)
@@ -1725,6 +1734,7 @@ enum HouseholdConflictResolver {
         if snapshot.memory.contains(where: { $0.revision != $0.baseRevision }) { return true }
         if snapshot.recipeProjections.contains(where: { $0.revision != $0.baseRevision }) { return true }
         if snapshot.tasteProjections.contains(where: { $0.revision != $0.baseRevision }) { return true }
+        if snapshot.memberPreferences?.contains(where: \.hasPendingUpload) == true { return true }
         return false
     }
 
@@ -1857,6 +1867,18 @@ enum HouseholdConflictResolver {
         server: [MemberTasteProjection]
     ) -> [MemberTasteProjection] {
         mergeRows(local: local, server: server, id: \.userId, revision: \.revision, base: \.baseRevision) { server in
+            var copy = server
+            copy.baseRevision = server.revision
+            return copy
+        }
+    }
+
+    private static func mergeMemberPreferences(
+        local: [HouseholdMemberPreference]?,
+        server: [HouseholdMemberPreference]?
+    ) -> [HouseholdMemberPreference]? {
+        guard local != nil || server != nil else { return nil }
+        return mergeRows(local: local ?? [], server: server ?? [], id: { $0.userId.lowercased() }, revision: \.revision, base: \.baseRevision) { server in
             var copy = server
             copy.baseRevision = server.revision
             return copy
@@ -2177,6 +2199,7 @@ enum HouseholdPlanner {
         preferredCategories: Set<String> = [],
         preferredProteins: Set<String> = [],
         allowsHard: Bool = true,
+        difficulty: DifficultyPreference? = nil,
         wizard: WeekWizardOptions? = nil,
         pantryStock: [PantryPlanningStock] = [],
         now: Date = .now,
@@ -2194,6 +2217,7 @@ enum HouseholdPlanner {
                 .filter { candidate in
                     !blocked.contains(candidate.slug)
                         && (allowsHard || candidate.difficulty.lowercased() != "hard")
+                        && difficulty.map { HouseholdMemberPreferenceMerge.allows(recipeDifficulty: candidate.difficulty, preference: $0) } != false
                         && HouseholdRecommendation.exclusion(
                             for: candidate,
                             tastes: tastes,
@@ -2680,6 +2704,7 @@ enum BoardSyncCopy {
     private static let discardedTail = "değişiklik sunucuda kabul edilmedi. Sunucudaki hali gösteriliyor."
     static let failed = "Bazı değişiklikler gönderilemedi. Yeniden dene."
     static let unreadable = "Sunucu yanıtı okunamadı. Biraz sonra yeniden denenecek."
+    static let planKeptOnServer = "Bu haftanın ortak planı zaten kurulmuş. Sunucudaki plan gösteriliyor."
 
     static func discarded(_ count: Int) -> String {
         count == 1 ? "Bir \(discardedTail)" : "\(count) \(discardedTail)"
@@ -2688,6 +2713,7 @@ enum BoardSyncCopy {
     /// Messages This Week shows under the status line.
     static func isBoardNotice(_ message: String) -> Bool {
         message == SharedConflictNotice.mealUpdated || message.hasSuffix(discardedTail) || message == failed
+            || message == planKeptOnServer
     }
 }
 
@@ -2869,7 +2895,10 @@ enum HouseholdBoardMerge {
         guard let weekStart = BoardClock.civilDate(chosen.weekStart) ?? snapshot.plan?.weekStart else { return }
         let localPlan = snapshot.plan
         let remoteIsNewer = localPlan.map { chosen.revision > $0.revision } ?? true
-        let serverWonPlan = rejectedPlan && !openPlan
+        // A local plan under another id for the server's week is a second install the server refused
+        // (or never saw). Once nothing is in flight for it, the canonical server plan replaces it.
+        let foreignLocal = localPlan.map { $0.id != chosen.id && BoardClock.civilString($0.weekStart) == chosen.weekStart } ?? false
+        let serverWonPlan = (rejectedPlan || foreignLocal) && !openPlan
         if let localPlan, !remoteIsNewer, !serverWonPlan, openPlan || localPlan.revision != localPlan.baseRevision {
             mergeMealsInPlace(chosen, into: &snapshot, pending: pending, now: now)
             return
@@ -2889,7 +2918,7 @@ enum HouseholdBoardMerge {
                 meals.append(created)
             }
         }
-        if let localPlan {
+        if let localPlan, !foreignLocal {
             for local in localPlan.meals where !seen.contains(local.id) && !openEdits(pending, mealID: local.id).isEmpty {
                 meals.append(local)
             }

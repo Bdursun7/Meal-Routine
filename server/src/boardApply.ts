@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { AppError } from './errors.js'
 import { isoTimestamp } from './householdTypes.js'
-import type { ActivityRow, BoardDocument, ChangeRow, GroceryRow, MealRow, PlanRow } from './boardTypes.js'
+import { publicBoard, type ActivityRow, type BoardDocument, type ChangeRow, type GroceryRow, type MealRow, type PlanRow } from './boardTypes.js'
 
 const PLAN_STATUS = new Set(['draft', 'needsDecisions', 'ready', 'inProgress', 'completed'])
 const MEAL_STATUS = new Set(['proposed', 'accepted', 'vetoed', 'replaced', 'cooked', 'skipped'])
@@ -15,6 +15,13 @@ export interface MutationInput {
   payload: Record<string, unknown>
 }
 
+export interface BoardActor {
+  accountId: string
+  displayName: string
+  /** Missing means owner, for callers that predate F2 roles. */
+  role?: 'owner' | 'member'
+}
+
 export interface MutationResult {
   cursor: number
   entityType: string
@@ -26,7 +33,7 @@ export interface MutationResult {
 export function applyMutation(
   document: BoardDocument,
   input: MutationInput,
-  actor: { accountId: string; displayName: string },
+  actor: BoardActor,
   now: Date,
 ): { document: BoardDocument; result: MutationResult; change: ChangeRow } {
   const next = structuredClone(document)
@@ -195,7 +202,11 @@ export function applyMutation(
   } else if (input.entityType === 'preference' && input.operationType === 'update') {
     const preference = next.preference
     if (preference.revision !== input.baseRevision) conflict('preference', preference.householdId, publicPreference(preference))
-    if (input.payload.cookingDays !== undefined) preference.cookingDays = intList(input.payload.cookingDays)
+    if (input.payload.cookingDays !== undefined) {
+      const cookingDays = intList(input.payload.cookingDays)
+      if (!sameDays(preference.cookingDays, cookingDays)) requireOwner(actor)
+      preference.cookingDays = cookingDays
+    }
     if (input.payload.maxWeekdayMinutes !== undefined) {
       preference.maxWeekdayMinutes = positiveInt(input.payload.maxWeekdayMinutes, 'maxWeekdayMinutes')
     }
@@ -214,12 +225,17 @@ export function applyMutation(
     if (!plan) {
       const sameWeek = next.plans.find((row) => row.weekStart === weekStart)
       if (sameWeek) {
-        if (!canRevisePlan(sameWeek, input.baseRevision)) conflict('plan', sameWeek.id, publicPlan(sameWeek))
+        // One canonical plan per week. A second install is refused with the
+        // board so the phone adopts the server plan. Only an explicit owner
+        // replace with the current revision may rebuild it under its own id.
+        if (!isExplicitReplace(input.payload, sameWeek)) planExists(sameWeek, next)
+        requireOwner(actor)
         plan = sameWeek
       }
     }
     if (!plan) {
       if (input.baseRevision !== 0) conflict('plan', input.entityId, null)
+      requireOwner(actor)
       const createdId = uuid(input.entityId)
       plan = {
         id: createdId,
@@ -233,9 +249,12 @@ export function applyMutation(
       next.plans.push(plan)
       pushActivity(next, actor, now, 'planGenerated', 'Bu hafta', 'Ortak plan kuruldu')
     } else {
-      if (!canRevisePlan(plan, input.baseRevision)) conflict('plan', plan.id, publicPlan(plan))
+      const replacing = plan.id !== input.entityId
+      if (!replacing && !canRevisePlan(plan, input.baseRevision)) conflict('plan', plan.id, publicPlan(plan))
       const incoming = input.payload.meals === undefined ? null : stampMeals(mealsFrom(input.payload.meals, plan.id), now)
       const mealsChanged = incoming !== null && !sameMeals(plan.meals, incoming)
+      // Status-only upserts (finalize, statuses) stay open to every member.
+      if (incoming !== null && !sameDishes(plan.meals, incoming)) requireOwner(actor)
       plan.weekStart = weekStart
       plan.status = status as PlanRow['status']
       plan.isFinalized = bool(input.payload.isFinalized ?? plan.isFinalized, 'isFinalized')
@@ -295,6 +314,46 @@ function mealsFrom(value: unknown, planId: string): MealRow[] {
       replacedAt: null,
       skippedAt: null,
     }
+  })
+}
+
+/** `replace: true` plus the server's current revision. Anything else is a second install. */
+function isExplicitReplace(payload: Record<string, unknown>, plan: PlanRow): boolean {
+  if (payload.replace !== true) return false
+  const expected = payload.expectedRevision
+  return typeof expected === 'number' && Number.isInteger(expected) && expected === plan.revision
+}
+
+function planExists(plan: PlanRow, document: BoardDocument): never {
+  throw new AppError('version_conflict', 409, undefined, {
+    entityType: 'plan',
+    entityId: plan.id,
+    reason: 'plan_exists',
+    server: publicPlan(plan),
+    board: publicBoard(document),
+  })
+}
+
+function requireOwner(actor: BoardActor) {
+  if ((actor.role ?? 'owner') !== 'owner') throw new AppError('owner_only', 403)
+}
+
+function sameDays(current: number[], incoming: number[]): boolean {
+  const left = [...new Set(current)].sort((a, b) => a - b)
+  const right = [...new Set(incoming)].sort((a, b) => a - b)
+  return left.length === right.length && left.every((day, index) => day === right[index])
+}
+
+/** Same evenings and dishes. Meal statuses may differ. */
+function sameDishes(current: MealRow[], incoming: MealRow[]): boolean {
+  if (current.length !== incoming.length) return false
+  const byId = new Map(current.map((meal) => [meal.id, meal]))
+  return incoming.every((meal) => {
+    const existing = byId.get(meal.id)
+    return existing !== undefined
+      && existing.dayOffset === meal.dayOffset
+      && existing.recipeSlug === meal.recipeSlug
+      && existing.title === meal.title
   })
 }
 
@@ -377,7 +436,7 @@ function reactionDetail(reactionName: string): string {
 
 function pushActivity(
   document: BoardDocument,
-  actor: { accountId: string; displayName: string },
+  actor: BoardActor,
   now: Date,
   kind: string,
   mealTitle: string,

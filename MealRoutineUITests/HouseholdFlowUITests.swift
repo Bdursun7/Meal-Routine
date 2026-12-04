@@ -45,6 +45,14 @@ final class HouseholdFlowUITests: XCTestCase {
         // Join is async. Generating first races the partner's push and can leave the house without a partner.
         XCTAssertTrue(waitForDisappearance(partnerJoin, timeout: 15), "Test Partner did not join")
         reveal(app.buttons["household.generateWeek"], in: app).tap()
+        // The owner builds the shared week through the wizard: draft first, then confirm.
+        let draft = app.buttons["weekWizard.generate"]
+        XCTAssertTrue(draft.waitForExistence(timeout: 10), "Shared week wizard did not open")
+        draft.tap()
+        let confirm = app.buttons["weekWizard.confirm"]
+        XCTAssertTrue(confirm.waitForExistence(timeout: 20), "Shared week draft did not appear")
+        confirm.tap()
+        XCTAssertTrue(waitForDisappearance(confirm, timeout: 10), "Shared week wizard did not close")
         dismissTestBanner(in: app)
 
         // Bu Hafta builds every card eagerly. The Household form is lazy, so its rows can be missing until scrolled.

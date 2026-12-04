@@ -111,19 +111,30 @@ final class ProfileViewModel {
             guard let prefs = try UserPrefsStore.existing(in: context) else { return }
             prefs.eveningsPerWeek = min(max(evenings, 1), MealRecommender.eveningCap)
             prefs.maxCookMinutes = CookTimeOptions.resolved(maxCookMinutes)
-            try PortionSaveService.saveHouseholdSize(householdSize, in: context)
+            let shared = HouseholdSession.shared.isHouseholdMode
+            if shared {
+                prefs.householdSize = HouseholdSizeLimits.clamped(householdSize)
+                try context.save()
+            } else {
+                try PortionSaveService.saveHouseholdSize(householdSize, in: context)
+            }
             householdSize = HouseholdSizeLimits.clamped(prefs.householdSize)
             evenings = min(max(prefs.eveningsPerWeek, 1), MealRecommender.eveningCap)
             maxCookMinutes = CookTimeOptions.resolved(prefs.maxCookMinutes)
             loadedHousehold = householdSize
             loadedEvenings = evenings
             loadedMinutes = maxCookMinutes
-            statusMessage = "Porsiyon ve market listesi güncellendi."
+            statusMessage = shared
+                ? "Kişisel ayarların kaydedildi. Ortak haftanın porsiyonu ev halkındaki kişi sayısından gelir."
+                : "Porsiyon ve market listesi güncellendi."
         } catch {
             errorMessage = error.localizedDescription
         }
     }
 
+    static let sharedWeekLivesInHousehold = "Ortak hafta Tercihlerim'den kurulmaz. Ev yöneticisi Bu Hafta ekranından yeniden kurar."
+
+    /// Personal weeks only. A shared week is built by the household owner through the week wizard.
     func rebuildWeek(in context: ModelContext) {
         do {
             guard let prefs = try UserPrefsStore.existing(in: context) else { return }
@@ -138,8 +149,7 @@ final class ProfileViewModel {
             loadedMinutes = maxCookMinutes
             try context.save()
             if HouseholdSession.shared.isHouseholdMode {
-                HouseholdSession.shared.generateSharedWeek(in: context)
-                statusMessage = "Ortak hafta yeniden kuruldu."
+                statusMessage = Self.sharedWeekLivesInHousehold
             } else {
                 let request = WeekPlanService.planRequest(from: prefs)
                 _ = try WeekPlanService.replaceCurrentWeek(in: context, request: request)

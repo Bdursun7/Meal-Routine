@@ -66,7 +66,7 @@ async function authorize(households: HouseholdStore, householdId: string, accoun
     const members = await tx.members(householdId)
     const me = members.find((member) => member.accountId === accountId)
     if (!me) throw new AppError('forbidden', 403)
-    return { accountId, displayName: me.displayName }
+    return { accountId, displayName: me.displayName, role: me.role }
   })
 }
 

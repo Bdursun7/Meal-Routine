@@ -78,7 +78,7 @@ describe.skipIf(!databaseUrl)('postgres pantry', () => {
     )).rows[0]
     const beforeRow = await readKept()
     const located = await migrate(pool)
-    expect(located).toEqual(['0015_pantry_location', '0016_shared_meal_skip'])
+    expect(located).toEqual(['0015_pantry_location', '0016_shared_meal_skip', '0017_member_preferences'])
     expect(await readKept()).toEqual(beforeRow)
     await pool.query(
       `INSERT INTO pantry_items (id, household_id, ingredient_id, display_name, quantity, unit, location)

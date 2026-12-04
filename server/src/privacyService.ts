@@ -3,6 +3,7 @@ import type { HouseholdStore } from './householdTypes.js'
 import { AppError } from './errors.js'
 import type { MigrationStore } from './migrationService.js'
 import type { NotificationStore } from './notifications.js'
+import type { MemberPreferenceStore } from './memberPreferences.js'
 import type { PantryStore } from './pantryTypes.js'
 import type { AuthRepository } from './repository.js'
 
@@ -19,6 +20,7 @@ export function createPrivacyService(input: {
   migration: MigrationStore
   notifications: NotificationStore
   pantry: PantryStore
+  memberPreferences: MemberPreferenceStore
   now?: () => Date
 }): PrivacyService {
   const now = input.now ?? (() => new Date())
@@ -56,6 +58,11 @@ export function createPrivacyService(input: {
         notificationPreferences: preferences,
         pantry: membership && household ? await input.pantry.listPantry(membership.householdId) : [],
         pantryIngredients: membership && household ? await input.pantry.listIngredients(membership.householdId) : [],
+        householdPreferences: membership && household
+          ? (await input.memberPreferences.listMemberPreferences(membership.householdId))
+            .filter((row) => row.accountId === accountId)
+            .map(({ householdId: _householdId, accountId: _accountId, updatedAt, ...fields }) => ({ ...fields, updatedAt: updatedAt.toISOString() }))
+          : [],
       }
     },
 
@@ -87,6 +94,7 @@ export function createPrivacyService(input: {
       await input.migration.erase(accountId)
       await input.notifications.revokeAllTokens(accountId)
       await input.pantry.clearAccountPantry(accountId)
+      await input.memberPreferences.deleteMemberPreferences(accountId)
       if (household === 'deleted' && householdId) await input.pantry.deleteHouseholdPantry(householdId)
       await input.repo.closeAccount(accountId, household, now())
       return { deleted: true, household }
