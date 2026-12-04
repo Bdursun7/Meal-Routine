@@ -10,12 +10,16 @@ struct HouseholdRemoteBody: Decodable, Equatable, Sendable {
     var role: String
     var members: [HouseholdRemoteMember]
     var invites: [HouseholdRemoteInvite]
+    /// Missing on servers from before the cap could be raised. Those homes stay at 2.
+    var memberLimit: Int? = nil
 }
 
 struct HouseholdRemoteMember: Decodable, Equatable, Sendable {
     var accountId: String
     var displayName: String
     var role: String
+    /// 0, or missing, means this person has no photo yet.
+    var avatarVersion: Int? = nil
 }
 
 struct HouseholdRemoteInvite: Decodable, Equatable, Sendable {
@@ -96,6 +100,14 @@ struct HouseholdLifecycleAPI: Sendable {
         try await send(method: "DELETE", path: "/v1/households/\(householdId.uuidString)", body: nil)
     }
 
+    func setMemberLimit(householdId: UUID, memberLimit: Int) async throws -> HouseholdRemoteState {
+        try await send(
+            method: "PATCH",
+            path: "/v1/households/\(householdId.uuidString)/member-limit",
+            body: try JSONEncoder().encode(MemberLimitBody(memberLimit: memberLimit))
+        )
+    }
+
     private func send(method: String, path: String, body: Data?) async throws -> HouseholdRemoteState {
         let (data, http) = try await perform(method: method, path: path, body: body)
         guard (200..<300).contains(http.statusCode) else {
@@ -130,10 +142,12 @@ struct HouseholdLifecycleAPI: Sendable {
             return .nameEmpty
         case "not_member":
             return .notMember
-        case "forbidden":
+        case "forbidden", "owner_only":
             return .notOwner
         case "household_full":
             return .householdFull
+        case "limit_too_low":
+            return .memberLimitTooLow
         case "duplicate_invite":
             return .duplicateInvite
         case "invite_expired":
@@ -192,6 +206,11 @@ enum HouseholdRemoteMerge {
             revision: (next.household?.revision ?? 0) + 1,
             baseRevision: next.household?.baseRevision ?? 0
         )
+        if let limit = body.memberLimit {
+            next.memberLimit = HouseholdLimits.clamped(limit)
+        } else if next.memberLimit == nil {
+            next.memberLimit = HouseholdLimits.defaultLimit
+        }
         next.members = body.members.map { member in
             let existing = snapshot.members.first { $0.userId == member.accountId }
             return HouseholdMember(
@@ -202,7 +221,8 @@ enum HouseholdRemoteMerge {
                 role: member.role == "owner" ? .owner : .member,
                 joinedAt: existing?.joinedAt ?? now,
                 revision: (existing?.revision ?? 0) + 1,
-                baseRevision: existing?.baseRevision ?? 0
+                baseRevision: existing?.baseRevision ?? 0,
+                avatarVersion: member.avatarVersion ?? existing?.avatarVersion
             )
         }
         if body.role == "owner" {
@@ -312,6 +332,10 @@ private struct NameBody: Encodable {
 
 private struct TransferBody: Encodable {
     var accountId: String
+}
+
+private struct MemberLimitBody: Encodable {
+    var memberLimit: Int
 }
 
 private struct APIErrorBody: Decodable {

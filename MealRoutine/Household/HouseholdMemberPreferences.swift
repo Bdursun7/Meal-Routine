@@ -177,6 +177,10 @@ enum HouseholdPermissions {
         snapshot.hasHousehold && isOwner(snapshot, userId: userId)
     }
 
+    static func canEditMemberLimit(_ snapshot: HouseholdSnapshot, userId: String?) -> Bool {
+        snapshot.hasHousehold && isOwner(snapshot, userId: userId)
+    }
+
     static func canEditPreferences(of memberId: String, userId: String?) -> Bool {
         guard let userId else { return false }
         return memberId.caseInsensitiveCompare(userId) == .orderedSame

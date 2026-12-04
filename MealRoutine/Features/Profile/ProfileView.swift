@@ -20,6 +20,7 @@ struct ProfileView: View {
     @State private var showsServerAddress = false
     @State private var confirmsWeekRebuild = false
     @State private var weekRebuildPulse = 0
+    @State private var avatars = AvatarLibrary.shared
     @AppStorage("mealroutine.analyticsOptOut") private var analyticsOptOut = false
     @AppStorage("mealroutine.crashReportsOptIn") private var crashReports = false
 
@@ -137,12 +138,13 @@ struct ProfileView: View {
         MRCard {
             VStack(alignment: .leading, spacing: Theme.gutterMD) {
                 HStack(spacing: 14) {
-                    Text(profileInitials)
-                        .themeText(.headlineMd)
-                        .foregroundStyle(Theme.onPrimary)
-                        .frame(width: 48, height: 48)
-                        .background(Theme.primary, in: Circle())
-                        .accessibilityHidden(true)
+                    ProfileAvatarControl(
+                        name: profileName,
+                        accountId: profileAccountId,
+                        serverVersion: ownAvatarVersion
+                    ) { version in
+                        household.applyOwnAvatarVersion(version, in: modelContext)
+                    }
                     VStack(alignment: .leading, spacing: 2) {
                         Text(profileName)
                             .themeText(.headlineMd)
@@ -152,6 +154,12 @@ struct ProfileView: View {
                             .themeText(.bodySm)
                             .foregroundStyle(Theme.onSurfaceVariant)
                             .lineLimit(2)
+                        if let notice = avatars.notice, !notice.isEmpty {
+                            Text(notice)
+                                .themeText(.bodySm)
+                                .foregroundStyle(Theme.error)
+                                .lineLimit(2)
+                        }
                     }
                     if HouseholdTestLaunch.showsTestModeControls, testMode.isEnabled {
                         HouseholdTestBadge()
@@ -513,6 +521,15 @@ struct ProfileView: View {
         )
     }
 
+    private var profileAccountId: String? {
+        auth.account?.id ?? household.account?.id
+    }
+
+    private var ownAvatarVersion: Int? {
+        guard let id = profileAccountId else { return nil }
+        return household.snapshot.member(id)?.avatarVersion
+    }
+
     private var profileName: String {
         if let account = auth.account {
             let title = AccountDisplayName.title(displayName: account.displayName, identities: auth.identities)
@@ -521,14 +538,6 @@ struct ProfileView: View {
         let householdName = household.account?.displayName.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         if !householdName.isEmpty { return householdName }
         return "Misafir"
-    }
-
-    private var profileInitials: String {
-        if profileName == "Misafir" { return "?" }
-        let parts = profileName.split(whereSeparator: \.isWhitespace)
-        let letters = parts.prefix(2).compactMap(\.first)
-        if letters.isEmpty { return "?" }
-        return String(letters).uppercased(with: Locale(identifier: "tr_TR"))
     }
 
     private var profileSubtitle: String {

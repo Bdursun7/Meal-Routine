@@ -40,7 +40,7 @@ describe.skipIf(!databaseUrl)('postgres pantry foundation repair', () => {
       ('33333333-3333-4333-8333-333333333331', '22222222-2222-4222-8222-222222222222', 'tomato', 'Domates', 2, 'kg', 'refrigerator', 0.5, '2030-01-01', 3),
       ('33333333-3333-4333-8333-333333333333', '22222222-2222-4222-8222-222222222222', 'not-in-dictionary', 'X', 1, 'piece', 'pantry', NULL, NULL, 1)`)
 
-    expect(await migrate(pool)).toEqual(['0012_pantry', '0013_pantry_auto_add', '0015_pantry_location', '0016_shared_meal_skip', '0017_member_preferences'])
+    expect(await migrate(pool)).toEqual(['0012_pantry', '0013_pantry_auto_add', '0015_pantry_location', '0016_shared_meal_skip', '0017_member_preferences', '0018_household_member_limit', '0019_user_avatars'])
     const rows = (await pool.query(`SELECT id::text, unit_bucket, date_type, to_char(date_value, 'YYYY-MM-DD') AS date_value, version, auto_add_to_grocery FROM pantry_items`)).rows
     expect(rows).toEqual([{ id: '33333333-3333-4333-8333-333333333331', unit_bucket: 'mass', date_type: 'bestBefore', date_value: '2030-01-01', version: 3, auto_add_to_grocery: false }])
     const kept = await pool.query<{ count: string }>('SELECT count(*) FROM pantry_items_foundation_0012')

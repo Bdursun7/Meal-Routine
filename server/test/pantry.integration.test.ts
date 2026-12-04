@@ -26,7 +26,7 @@ describe.skipIf(!databaseUrl)('postgres pantry', () => {
     pool = new Pool({ connectionString: databaseUrl, options: `-c search_path=${schema}` })
     legacyDir = await mkdtemp(path.join(tmpdir(), 'mr-v41-'))
     const files = await listMigrationFiles(migrationsDirectory())
-    for (const file of files.filter((name) => name < '0012')) {
+    for (const file of files.filter((name) => name < '0012' || name >= '0018')) {
       await copyFile(path.join(migrationsDirectory(), file), path.join(legacyDir, file))
     }
     await migrate(pool, legacyDir)

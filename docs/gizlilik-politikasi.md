@@ -19,8 +19,9 @@ Apple veya Google ile giriş yaptığında sunucu şunları saklar:
 - Kişisel tarifler, yemek hafızası, favoriler, pişirme geçmişi, geri bildirim ve plan tercihleri
 - Bildirim tercihleri ve cihazın anlık bildirim jetonu
 - Üye olduğun ev halkının kimliği, adı ve rolün
+- Profil fotoğrafın, eklersen. Aynı evin üyeleri görür; evin dışındaki hesaplar görmez
 
-Ortak evde partnerin gördüğü veri ortak plandır: haftalık plan, yemek tepkileri, market işaretleri ve planlama için gereken kısa sinyaller. Partnerinin kişisel tarifleri, yemek hafızası ve giriş bilgileri senin dışa aktarımına girmez. Senin kişisel hafızan da ona kopyalanmaz.
+Ortak evde üyelerin gördüğü veri ortak plandır: haftalık plan, yemek tepkileri, market işaretleri, profil fotoğrafları ve planlama için gereken kısa sinyaller. Başka üyelerin kişisel tarifleri, yemek hafızası ve giriş bilgileri senin dışa aktarımına girmez. Senin kişisel hafızan da onlara kopyalanmaz.
 
 Konum istenmez. Reklam kimliği toplanmaz. Veri satılmaz ve reklam ağlarıyla paylaşılmaz.
 

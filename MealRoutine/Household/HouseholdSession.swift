@@ -258,7 +258,7 @@ final class HouseholdSession {
         if refuseMissingServer() { return }
         do {
             snapshot = try HouseholdReducer.createHousehold(user: account, name: name, now: .now)
-            statusMessage = "Ev halkı kuruldu. Partnerini davet edebilirsin."
+            statusMessage = HouseholdWeekCopy.householdCreated
             Analytics.track(.householdCreated)
             persist(in: context)
             offerPantryTransferIfNeeded(in: context)
@@ -702,10 +702,10 @@ final class HouseholdSession {
             } else if slugs.count < openOffsets.count {
                 statusMessage = PlanExplanationBuilder.shortPool(filled: drafts.count, requested: requestedOffsets.count)
             } else {
-                statusMessage = "Ortak plan hazır. İkiniz de bakabilirsiniz."
+                statusMessage = HouseholdWeekCopy.planReady
             }
             if let message = statusMessage,
-               message != "Ortak plan hazır. İkiniz de bakabilirsiniz.",
+               message != HouseholdWeekCopy.planReady,
                let week = try WeekPlanService.currentWeek(in: context, now: now) {
                 week.explanation = message
                 try context.save()
@@ -2209,7 +2209,7 @@ final class HouseholdSession {
     }
 
     private func createRemote(name: String, in context: ModelContext) async {
-        await performRemote(in: context, success: "Ev halkı kuruldu. Partnerini davet edebilirsin.", event: .householdCreated) {
+        await performRemote(in: context, success: HouseholdWeekCopy.householdCreated, event: .householdCreated) {
             try await self.lifecycleAPI().create(name: name)
         }
         if snapshot.hasHousehold { offerPantryTransferIfNeeded(in: context) }
@@ -2242,6 +2242,44 @@ final class HouseholdSession {
         await performRemote(in: context, success: "Ev halkının adı güncellendi.") {
             try await self.lifecycleAPI().rename(householdId: householdId, name: name)
         }
+    }
+
+    /// Returns false when the change was rejected locally. A server save returns true and reports failure on `syncState`.
+    @discardableResult
+    func setMemberLimit(_ limit: Int, in context: ModelContext) -> Bool {
+        guard let account else {
+            statusMessage = signedInRequired
+            return false
+        }
+        if usesHouseholdAPI {
+            Task { await self.setMemberLimitRemote(limit, in: context) }
+            return true
+        }
+        if refuseMissingServer() { return false }
+        do {
+            try HouseholdReducer.setMemberLimit(snapshot: &snapshot, userId: account.id, limit: limit, now: .now)
+            statusMessage = "Üye sınırı \(snapshot.effectiveMemberLimit) kişi."
+            persist(in: context)
+            return true
+        } catch {
+            statusMessage = error.localizedDescription
+            return false
+        }
+    }
+
+    private func setMemberLimitRemote(_ limit: Int, in context: ModelContext) async {
+        guard let householdId = snapshot.household?.id else { return }
+        await performRemote(in: context, success: "Üye sınırı \(limit) kişi.") {
+            try await self.lifecycleAPI().setMemberLimit(householdId: householdId, memberLimit: limit)
+        }
+    }
+
+    /// Shows a photo this phone just uploaded before the next household refresh.
+    func applyOwnAvatarVersion(_ version: Int, in context: ModelContext) {
+        guard let account else { return }
+        guard let index = snapshot.members.firstIndex(where: { $0.userId.caseInsensitiveCompare(account.id) == .orderedSame }) else { return }
+        snapshot.members[index].avatarVersion = version
+        persist(in: context)
     }
 
     private func inviteRemote(in context: ModelContext) async {

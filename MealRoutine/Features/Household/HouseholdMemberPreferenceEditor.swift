@@ -42,7 +42,9 @@ struct HouseholdMemberPreferenceEditor: View {
         Form {
             Section {
                 HStack(spacing: Theme.gutterMD) {
-                    MemberAvatarView(
+                    HouseholdMemberAvatar(
+                        accountId: memberId,
+                        avatarVersion: member?.avatarVersion ?? 0,
                         name: memberName,
                         isOwner: member?.role == .owner,
                         badge: isSelf ? .edit : .view,

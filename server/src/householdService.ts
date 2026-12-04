@@ -3,6 +3,8 @@ import { AppError } from './errors.js'
 import {
   INVITE_ALPHABET,
   INVITE_LIFETIME_MS,
+  MEMBER_LIMIT_MAX,
+  MEMBER_LIMIT_MIN,
   isoTimestamp,
   normalizeInviteCode,
   type HouseholdBody,
@@ -28,6 +30,9 @@ export interface HouseholdService {
   leave(accountId: string, householdId: string): Promise<HouseholdBody>
   transfer(accountId: string, householdId: string, memberAccountId: string): Promise<HouseholdBody>
   deleteHousehold(accountId: string, householdId: string): Promise<HouseholdBody>
+  setMemberLimit(accountId: string, householdId: string, memberLimit: number): Promise<HouseholdBody>
+  /** True for the account itself or an active co-member. Strangers get no avatar. */
+  canSeeAvatar(accountId: string, targetAccountId: string): Promise<boolean>
 }
 
 export function createHouseholdService(store: HouseholdStore, now: () => Date = () => new Date()): HouseholdService {
@@ -75,7 +80,9 @@ export function createHouseholdService(store: HouseholdStore, now: () => Date = 
         await tx.lockHousehold(householdId)
         await requireOwner(tx, householdId, accountId)
         const members = await tx.members(householdId)
-        if (members.length >= 2) throw new AppError('household_full', 409)
+        const household = await tx.household(householdId)
+        if (!household || household.deletedAt) throw new AppError('not_found', 404)
+        if (members.length >= household.memberLimit) throw new AppError('household_full', 409)
         const clock = now()
         await tx.expireInvites(householdId, clock)
         const pending = await tx.pendingInvites(householdId)
@@ -143,7 +150,7 @@ export function createHouseholdService(store: HouseholdStore, now: () => Date = 
         const household = await tx.household(invite.householdId)
         if (!household || household.deletedAt) throw new AppError('invite_not_found', 404)
         const members = await tx.members(invite.householdId)
-        if (members.length >= 2) throw new AppError('household_full', 409)
+        if (members.length >= household.memberLimit) throw new AppError('household_full', 409)
         await tx.insertMember({
           id: randomUUID(),
           householdId: invite.householdId,
@@ -241,6 +248,31 @@ export function createHouseholdService(store: HouseholdStore, now: () => Date = 
         return { household: null }
       })
     },
+
+    async setMemberLimit(accountId, householdId, memberLimit) {
+      if (!Number.isInteger(memberLimit) || memberLimit < MEMBER_LIMIT_MIN || memberLimit > MEMBER_LIMIT_MAX) {
+        throw new AppError('invalid_request', 400)
+      }
+      return store.transaction(async (tx) => {
+        await tx.lockHousehold(householdId)
+        const membership = await requireMember(tx, householdId, accountId)
+        if (membership.role !== 'owner') throw new AppError('owner_only', 403)
+        const members = await tx.members(householdId)
+        if (memberLimit < members.length) throw new AppError('limit_too_low', 409)
+        await tx.setMemberLimit(householdId, memberLimit, now())
+        return present(tx, householdId, accountId, now())
+      })
+    },
+
+    async canSeeAvatar(accountId, targetAccountId) {
+      if (sameId(accountId, targetAccountId)) return true
+      return store.transaction(async (tx) => {
+        const membership = await tx.activeMembership(accountId)
+        if (!membership) return false
+        const members = await tx.members(membership.householdId)
+        return members.some((member) => sameId(member.accountId, targetAccountId))
+      })
+    },
   }
 }
 
@@ -333,14 +365,17 @@ async function present(tx: HouseholdTx, householdId: string, accountId: string, 
   if (!me) return { household: null }
   await tx.expireInvites(householdId, now)
   const invites = me.role === 'owner' ? await tx.pendingInvites(householdId) : []
+  const versions = await tx.avatarVersions(members.map((member) => member.accountId))
   const body: PublicHousehold = {
     id: household.id,
     name: household.name,
     role: me.role,
+    memberLimit: household.memberLimit,
     members: members.map((member) => ({
       accountId: member.accountId,
       displayName: member.displayName,
       role: member.role,
+      avatarVersion: versions.get(member.accountId.toLowerCase()) ?? 0,
     })),
     invites: invites.map((invite) => ({
       id: invite.id,

@@ -125,7 +125,7 @@ enum MRBadgeTone {
     case fresh
     /// Success container. "Kiler eşleşme" and pantry-ready lines.
     case pantryMatch
-    /// Outlined status pill, optionally with a live dot. "Berkay + Berra · Taslak".
+    /// Outlined status pill, optionally with a live dot. "Berkay + Berra · Taslak", or a shorter count when the home is larger.
     case status
     case warning
     case neutral
