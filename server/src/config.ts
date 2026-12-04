@@ -9,8 +9,16 @@ export interface AppConfig {
   accessTtlSeconds: number
   refreshTtlSeconds: number
   port: number
+  /** Unauthenticated auth calls per client IP in one window. Also the cap for account-sensitive auth writes. */
   rateLimitMax: number
+  /** Signed-in writes per account and scope in one window. Two phones on one Wi-Fi do not share it. */
+  rateLimitAccountMax: number
   rateLimitWindowMs: number
+  /**
+   * Proxies whose X-Forwarded-For is believed, as Fastify `trustProxy`. Defaults to loopback, where
+   * cloudflared connects from. `false` trusts nobody. Never `true` on a host that is reachable directly.
+   */
+  trustProxy: boolean | string
   apiVersion: string
   /** Exact browser origin allowed to call the API. Empty disables CORS. */
   corsOrigin: string
@@ -26,6 +34,21 @@ function numberOr(raw: string | undefined, fallback: number): number {
   return Number.isFinite(value) ? value : fallback
 }
 
+export const defaultTrustProxy = 'loopback'
+
+/** A hop count is refused: Fastify 5 treats it as trust-nobody because the peer cannot be checked. */
+export function parseTrustProxy(raw: string | undefined): boolean | string {
+  const value = raw?.trim() ?? ''
+  if (value === '') return defaultTrustProxy
+  const lower = value.toLowerCase()
+  if (lower === 'false' || lower === 'off' || lower === 'none') return false
+  if (lower === 'true') return true
+  if (/^\d+$/.test(value)) {
+    throw new Error('TRUST_PROXY must be an IP, a CIDR list, loopback, true or false. A hop count is not supported.')
+  }
+  return value
+}
+
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   return {
     nodeEnv: env.NODE_ENV?.trim() || 'development',
@@ -37,7 +60,9 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     refreshTtlSeconds: numberOr(env.REFRESH_TTL_SECONDS, 60 * 60 * 24 * 30),
     port: numberOr(env.PORT, 8080),
     rateLimitMax: numberOr(env.RATE_LIMIT_AUTH_MAX, 30),
+    rateLimitAccountMax: numberOr(env.RATE_LIMIT_ACCOUNT_MAX, 120),
     rateLimitWindowMs: numberOr(env.RATE_LIMIT_WINDOW_MS, 60_000),
+    trustProxy: parseTrustProxy(env.TRUST_PROXY),
     apiVersion: 'v1',
     corsOrigin: env.CORS_ORIGIN?.trim() ?? '',
     sentryDsn: env.SENTRY_DSN?.trim() ?? '',

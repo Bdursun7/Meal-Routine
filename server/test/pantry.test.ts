@@ -488,7 +488,7 @@ describe('pantry', () => {
   })
 
   it('rate limits pantry writes', async () => {
-    const { app, auth, householdId } = await setup(memoryRepo(), testConfig({ rateLimitMax: 3 }))
+    const { app, auth, householdId } = await setup(memoryRepo(), testConfig({ rateLimitAccountMax: 3 }))
     const statuses: number[] = []
     for (let index = 0; index < 4; index += 1) {
       statuses.push((await create(app, auth, householdId, `pantry-rate-${index}-key`, tomato)).statusCode)

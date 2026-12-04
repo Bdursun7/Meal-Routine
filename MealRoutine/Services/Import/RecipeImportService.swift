@@ -55,7 +55,7 @@ enum RecipeValidationService {
         if missingUnit { issues.append(.missingUnit) }
         if ingredientNameTooLong { issues.append(.ingredientNameTooLong) }
         if noteTooLong { issues.append(.preparationNoteTooLong) }
-        issues.append(contentsOf: stepIssues(form.steps))
+        issues.append(contentsOf: stepIssues(form.stepTexts))
         if let issue = minutesIssue(form.prepMinutesText) { issues.append(issue) }
         if let cook = minutesIssue(form.cookMinutesText), !issues.contains(cook) { issues.append(cook) }
         if let total = minutesIssue(form.totalMinutesText), !issues.contains(total) { issues.append(total) }
@@ -97,7 +97,7 @@ enum RecipeValidationService {
                 }
             }
         }
-        let steps = form.steps.map(trimmed)
+        let steps = form.stepTexts.map(trimmed)
         let filled = steps.contains { !$0.isEmpty }
         if !filled {
             if steps.indices.contains(0) {
@@ -138,11 +138,11 @@ enum RecipeValidationService {
         case .ingredientNote:
             return RecipeValidationIssue.preparationNoteTooLong.message
         case .step(let index):
-            let text = form.steps.indices.contains(index) ? trimmed(form.steps[index]) : ""
+            let text = form.steps.indices.contains(index) ? trimmed(form.steps[index].text) : ""
             if text.count > RecipeFieldLimits.step {
                 return RecipeValidationIssue.stepTooLong.message
             }
-            let hasText = form.steps.contains { !trimmed($0).isEmpty }
+            let hasText = form.steps.contains { !trimmed($0.text).isEmpty }
             return hasText
                 ? RecipeValidationIssue.emptyInstruction.message
                 : RecipeValidationIssue.missingInstruction.message
@@ -237,7 +237,7 @@ enum RecipeValidationService {
             difficulty: recipe.difficulty == "unknown" ? "" : recipe.difficulty,
             notes: recipe.userNotes,
             ingredients: ingredients.isEmpty ? [RecipeFormIngredient()] : ingredients,
-            steps: steps.isEmpty ? [""] : steps,
+            steps: steps.isEmpty ? [RecipeFormStep()] : steps.map { RecipeFormStep(text: $0) },
             sourceURL: recipe.sourceURL,
             sourceTitle: recipe.sourceTitle,
             sourcePlatform: recipe.sourcePlatform ?? .unknown,
@@ -649,7 +649,7 @@ enum RecipeCollectionService {
             context.delete(step)
         }
         recipe.steps = []
-        let texts = form.steps.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
+        let texts = form.stepTexts.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
         for (index, text) in texts.enumerated() {
             let step = RecipeStep(textEN: "", textTR: text, minutes: nil, sortIndex: index)
             step.recipe = recipe

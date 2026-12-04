@@ -23,19 +23,30 @@ enum MealRoutineConfig {
     }
 
     static func currentResolution(defaults: UserDefaults = .standard) -> APIBaseURLResolver.Resolution {
+        APIBaseURLResolver.resolve(resolverInput(defaults: defaults))
+    }
+
+    /// Called after the current address failed with a working network. Returns true when routing moved to the gist address.
+    @discardableResult
+    static func suspendStaleManualAddress(defaults: UserDefaults = .standard) -> Bool {
+        guard APIBaseURLResolver.shouldSuspendManual(resolverInput(defaults: defaults)) else { return false }
+        defaults.set(true, forKey: APIBaseURLResolver.manualSuspendedKey)
+        return true
+    }
+
+    private static func resolverInput(defaults: UserDefaults) -> APIBaseURLResolver.Input {
         #if HOUSEHOLD_LOCAL
         let localFallback = "http://localhost:8080"
         #else
         let localFallback: String? = nil
         #endif
-        return APIBaseURLResolver.resolve(
-            APIBaseURLResolver.Input(
-                manual: defaults.string(forKey: APIBaseURLResolver.manualKey),
-                cached: defaults.string(forKey: APIBaseURLResolver.cacheKey),
-                remote: nil,
-                plist: Bundle.main.object(forInfoDictionaryKey: "MealRoutineAPIBaseURL") as? String,
-                localFallback: localFallback
-            )
+        return APIBaseURLResolver.Input(
+            manual: defaults.string(forKey: APIBaseURLResolver.manualKey),
+            cached: defaults.string(forKey: APIBaseURLResolver.cacheKey),
+            remote: nil,
+            plist: Bundle.main.object(forInfoDictionaryKey: "MealRoutineAPIBaseURL") as? String,
+            localFallback: localFallback,
+            manualSuspended: defaults.bool(forKey: APIBaseURLResolver.manualSuspendedKey)
         )
     }
 

@@ -8,13 +8,6 @@ import UIKit
 import UserNotifications
 #endif
 
-enum HouseholdSyncState: Equatable, Sendable {
-    case idle
-    case syncing
-    case offline
-    case failed
-}
-
 /// In-memory household board plus the local cache.
 /// CloudKit is the store when test mode is off and this build can sign iCloud.
 /// Test mode uses FakeHouseholdBackend and never calls CloudKit, Apple sign-in, or push.
@@ -35,8 +28,23 @@ final class HouseholdSession {
     private var isStarted = false
     /// Keeps test-mode pushes in order so a later invite is not overwritten by an earlier save.
     private var testSyncChain: Task<Void, Never>?
+    /// One drain at a time. A drain stores the whole outbox, so two at once would drop each other's edits.
+    private var drainTask: Task<Void, Never>?
+    private var drainRequested = false
+    private var boardGate = HouseholdSyncGate()
+    private var redrainTask: Task<Void, Never>?
+    private var pollTask: Task<Void, Never>?
+    private var lastAddressRecovery: Date?
+    /// Auth found the session gone before the cached household was loaded.
+    private var expiredBeforeStart = false
+    /// The main context from `start`, used to resume after a sign-in that happens outside a view's context.
+    private var startedContext: ModelContext?
 
     var hasHousehold: Bool { snapshot.hasHousehold }
+
+    var syncStatus: HouseholdSyncStatus {
+        HouseholdSyncStatus(state: syncState, lastSyncedAt: lastSyncedAt, pendingCount: pendingOutboxCount)
+    }
 
     var isTestMode: Bool { HouseholdTestMode.shared.isEnabled }
 
@@ -69,11 +77,52 @@ final class HouseholdSession {
                 }
             }
             isStarted = true
+            if expiredBeforeStart {
+                expiredBeforeStart = false
+                if !noteSessionExpired() {
+                    dropAccount(message: HouseholdError.sessionExpired.errorDescription ?? "")
+                }
+            }
         }
+        startedContext = context
+        resetFailedEdits(in: context)
         await refresh(in: context)
         await consumePendingInvite(in: context)
         await drainPending(in: context)
         refreshPendingOutboxCount(in: context)
+    }
+
+    /// Manual retry and pull-to-refresh: resend failed edits now, then pull everything.
+    func syncNow(in context: ModelContext) async {
+        resetFailedEdits(in: context)
+        boardGate.reset()
+        await refresh(in: context)
+        await drainPending(in: context)
+    }
+
+    /// Polls the board while the app is on screen. Members and invites come with a full refresh every few ticks.
+    func setForegroundActive(_ active: Bool, in context: ModelContext) {
+        pollTask?.cancel()
+        pollTask = nil
+        guard active, !UITestLaunch.isEnabled else { return }
+        pollTask = Task { @MainActor [weak self] in
+            var tick = 0
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(HouseholdSyncPoll.interval))
+                guard let self, !Task.isCancelled else { return }
+                guard HouseholdSyncPoll.shouldPoll(
+                    householdMode: self.isHouseholdMode,
+                    remoteAPI: self.usesHouseholdAPI,
+                    online: SyncEngine.shared.online,
+                    state: self.syncState
+                ) else { continue }
+                tick += 1
+                if tick % HouseholdSyncPoll.fullRefreshEvery == 0 {
+                    await self.refresh(in: context)
+                }
+                await self.drainPending(in: context)
+            }
+        }
     }
 
     func adoptAccount(id: String, displayName: String?) {
@@ -89,9 +138,33 @@ final class HouseholdSession {
             displayName: name,
             createdAt: account?.createdAt ?? .now
         )
+        let resumes = syncState == .sessionExpired
         account = user
         HouseholdAccountStore.save(user, testMode: isTestMode)
         statusMessage = nil
+        guard resumes else { return }
+        syncState = .idle
+        if let context = startedContext {
+            Task { await self.syncNow(in: context) }
+        }
+    }
+
+    /// The refresh token is gone. A household member keeps the shared week on screen and queues edits until sign-in.
+    /// Returns false when there is no household to keep, so the caller signs the account out as before.
+    @discardableResult
+    func noteSessionExpired() -> Bool {
+        guard !isTestMode else { return false }
+        if !isStarted {
+            guard HouseholdAccountStore.load(testMode: false) != nil else { return false }
+            expiredBeforeStart = true
+            return true
+        }
+        guard account != nil, snapshot.hasHousehold else { return false }
+        syncState = .sessionExpired
+        statusMessage = HouseholdError.sessionExpired.errorDescription
+        redrainTask?.cancel()
+        redrainTask = nil
+        return true
     }
 
     func signInForTest() {
@@ -106,6 +179,7 @@ final class HouseholdSession {
     func signOut(in context: ModelContext) {
         account = nil
         HouseholdAccountStore.clear(testMode: isTestMode)
+        if syncState == .sessionExpired { syncState = .idle }
         if !isTestMode {
             Task { await AuthSession.shared.signOutTokensOnly() }
         }
@@ -118,6 +192,7 @@ final class HouseholdSession {
         account = nil
         HouseholdAccountStore.clear(testMode: isTestMode)
         statusMessage = message
+        if syncState == .sessionExpired { syncState = .idle }
     }
 
     func setTestMode(_ enabled: Bool, in context: ModelContext) async {
@@ -1450,6 +1525,23 @@ final class HouseholdSession {
     }
 
     func drainPending(in context: ModelContext) async {
+        if let running = drainTask {
+            drainRequested = true
+            await running.value
+            return
+        }
+        let task = Task { @MainActor in
+            repeat {
+                self.drainRequested = false
+                await self.drainOnce(in: context)
+            } while self.drainRequested
+            self.drainTask = nil
+        }
+        drainTask = task
+        await task.value
+    }
+
+    private func drainOnce(in context: ModelContext) async {
         let simulatedOffline = isTestMode && HouseholdTestMode.shared.simulateOffline
         if simulatedOffline || (usesHouseholdAPI && !SyncEngine.shared.online) {
             syncState = .offline
@@ -1458,33 +1550,7 @@ final class HouseholdSession {
         let now = Date()
         let queued = PendingOperationStore.items(in: context)
         if isTestMode {
-            let rest = queued.filter { !PantrySync.isPantry($0) }
-            let ready = rest.contains { SyncQueueMachine.isReady($0, now: now) }
-            guard ready else { return }
-            syncState = .syncing
-            do {
-                _ = try await pushThrowing()
-                let updated = await SyncDrainer.drain(items: rest, online: true, now: now.addingTimeInterval(120)) { _ in
-                    .applied
-                }
-                PendingOperationStore.replace(updated, keeping: PantrySync.entityType, in: context)
-                markSyncIdle(in: context, serverConfirmed: true)
-            } catch HouseholdError.offline {
-                syncState = .offline
-            } catch is HouseholdServerConflict {
-                let updated = rest.map { item -> SyncWorkItem in
-                    if item.status == .pending || item.status == .syncing {
-                        return SyncQueueMachine.markConflict(item)
-                    }
-                    return item
-                }
-                PendingOperationStore.replace(updated, keeping: PantrySync.entityType, in: context)
-                statusMessage = SharedConflictNotice.mealUpdated
-                syncState = .failed
-            } catch {
-                syncState = .failed
-                statusMessage = error.localizedDescription
-            }
+            await drainTestBoard(queued, now: now, in: context)
             return
         }
         let personal = queued.filter { PersonalRecipeSync.isPersonal($0) }
@@ -1492,9 +1558,8 @@ final class HouseholdSession {
         let drainedPersonal = await PersonalRecipeSync.send(personal)
         var pantryConflicted = false
         if usesHouseholdAPI { pantryConflicted = await PantryOutbox.flush(in: context) }
-        let preserved = drainedPersonal
         func storeBoard(_ items: [SyncWorkItem]) {
-            PendingOperationStore.replace(items + preserved, keeping: PantrySync.entityType, in: context)
+            storeDrained(items + drainedPersonal, snapshot: board + personal, in: context)
         }
         func notePantryConflict() {
             guard pantryConflicted else { return }
@@ -1505,103 +1570,175 @@ final class HouseholdSession {
             }
             syncState = .failed
         }
-        guard usesHouseholdAPI, let householdId = snapshot.household?.id else {
+        guard usesHouseholdAPI, let householdId = snapshot.household?.id, boardGate.allows(now: now) else {
             if drainedPersonal != personal {
                 storeBoard(board)
             }
-            return
-        }
-        let ready = board.contains { SyncQueueMachine.isReady($0, now: now) }
-        guard ready else {
-            let pulled = await pullBoardChanges(
-                householdId: householdId,
-                pending: board,
-                preserving: preserved,
-                in: context
-            )
-            if !pulled && (drainedPersonal != personal) {
-                storeBoard(board)
-            }
             notePantryConflict()
             return
         }
-        syncState = .syncing
-        let api = BoardSyncClient(client: lifecycleAPI().client)
-        let jitter = Double.random(in: 0...1)
-        let updated = await SyncDrainer.drain(items: board, online: true, now: now, jitterUnit: jitter) { item in
-            do {
-                let result = try await api.mutate(householdId: householdId, idempotencyKey: item.idempotencyKey, body: item.payload)
-                if let plan = result.plan {
-                    HouseholdBoardMerge.acknowledge(plan, to: &self.snapshot)
-                    self.persist(in: context)
-                }
-                if let meal = result.meal {
-                    BoardReactionSync.apply(meal, to: &self.snapshot)
-                    self.persist(in: context)
-                }
-                if item.operationType == "cook" {
-                    PantryCookClaimStore.mark(item.entityId, .accepted)
-                    if let mealUUID = UUID(uuidString: item.entityId) {
-                        PantryStockSideEffects.flushHeldCook(mealId: mealUUID, in: context)
+        var halt: Error?
+        var discarded = 0
+        var updated = board
+        if board.contains(where: { SyncQueueMachine.isReady($0, now: now) }) {
+            syncState = .syncing
+            let api = BoardSyncClient(client: lifecycleAPI().client)
+            let jitter = Double.random(in: 0...1)
+            updated = await SyncDrainer.drain(items: board, online: true, now: now, jitterUnit: jitter) { item in
+                do {
+                    let result = try await api.mutate(householdId: householdId, idempotencyKey: item.idempotencyKey, body: item.payload)
+                    if let plan = result.plan {
+                        HouseholdBoardMerge.acknowledge(plan, to: &self.snapshot)
+                        self.persist(in: context)
                     }
+                    if let meal = result.meal {
+                        BoardReactionSync.apply(meal, to: &self.snapshot)
+                        self.persist(in: context)
+                    }
+                    if item.operationType == "cook" {
+                        PantryCookClaimStore.mark(item.entityId, .accepted)
+                        if let mealUUID = UUID(uuidString: item.entityId) {
+                            PantryStockSideEffects.flushHeldCook(mealId: mealUUID, in: context)
+                        }
+                    }
+                    return .applied
+                } catch BoardSyncFailure.conflict(let meal) {
+                    if let meal {
+                        BoardReactionSync.apply(meal, to: &self.snapshot)
+                        self.persist(in: context)
+                    }
+                    if item.operationType == "cook" {
+                        PantryCookClaimStore.mark(item.entityId, .rejected)
+                        PantryCookClaimStore.dropHeld(item.entityId)
+                    }
+                    return .conflict
+                } catch BoardSyncFailure.rejected(_) {
+                    discarded += 1
+                    if item.operationType == "cook" {
+                        PantryCookClaimStore.mark(item.entityId, .rejected)
+                        PantryCookClaimStore.dropHeld(item.entityId)
+                    }
+                    return .discard
+                } catch let failure as BoardSyncFailure where failure.isTemporary {
+                    halt = failure
+                    return .deferred
+                } catch HouseholdError.sessionExpired {
+                    halt = HouseholdError.sessionExpired
+                    return .deferred
+                } catch {
+                    return .retry
                 }
-                return .applied
-            } catch BoardSyncFailure.conflict(let meal) {
-                if let meal {
-                    BoardReactionSync.apply(meal, to: &self.snapshot)
-                    self.persist(in: context)
-                }
-                if item.operationType == "cook" {
-                    PantryCookClaimStore.mark(item.entityId, .rejected)
-                    PantryCookClaimStore.dropHeld(item.entityId)
-                }
-                return .conflict
-            } catch {
-                return .retry
             }
+            storeBoard(updated)
+        } else if drainedPersonal != personal {
+            storeBoard(board)
         }
-        storeBoard(updated)
-        if await pullBoardChanges(
-            householdId: householdId,
-            pending: updated,
-            preserving: preserved,
-            in: context
-        ) {
+        if let halt {
+            settleSyncFailure(halt, in: context)
             notePantryConflict()
             return
         }
-        let conflicted = updated.contains { item in
-            item.status == .requiresResolution && queued.first { $0.id == item.id }?.status != .requiresResolution
+        let pull = await pullBoardChanges(householdId: householdId, in: context)
+        if case .failed(let error) = pull {
+            settleSyncFailure(error, in: context)
+            notePantryConflict()
+            return
         }
-        let retried = updated.contains { item in
-            item.retryCount > (queued.first { $0.id == item.id }?.retryCount ?? 0)
+        if PendingOperationStore.items(in: context).contains(where: { SyncOutbox.isBoard($0) && $0.isSettledByServer }) {
+            do {
+                try await reloadBoard(householdId: householdId, in: context)
+            } catch {
+                settleSyncFailure(error, in: context)
+                notePantryConflict()
+                return
+            }
         }
-        if conflicted {
+        boardGate.reset()
+        let previous = Dictionary(queued.map { ($0.id, $0.status) }, uniquingKeysWith: { first, _ in first })
+        var conflicted = updated.contains { item in
+            item.status == .requiresResolution && previous[item.id] != .requiresResolution
+        }
+        if case .conflicted = pull { conflicted = true }
+        let newlyFailed = updated.contains { item in
+            item.status == .failed && previous[item.id] != .failed
+        }
+        if discarded > 0 {
+            statusMessage = BoardSyncCopy.discarded(discarded)
+        } else if conflicted {
             statusMessage = SharedConflictNotice.mealUpdated
+        } else {
+            clearTransientSyncMessage()
+        }
+        if newlyFailed {
+            refreshPendingOutboxCount(in: context)
             syncState = .failed
-        } else if updated.contains(where: { $0.status == .failed }) {
-            syncState = .failed
-        } else if retried {
-            syncState = .offline
+            statusMessage = BoardSyncCopy.failed
         } else {
             markSyncIdle(in: context, serverConfirmed: true)
+        }
+        if let wait = SyncOutbox.nextRetryDelay(PendingOperationStore.items(in: context), now: Date()) {
+            scheduleRedrain(after: wait, in: context)
         }
         notePantryConflict()
     }
 
+    /// Test mode pushes the whole snapshot to the fake backend. Queued rows only mark what is waiting.
+    private func drainTestBoard(_ queued: [SyncWorkItem], now: Date, in context: ModelContext) async {
+        let rest = queued.filter { !PantrySync.isPantry($0) }
+        let ready = rest.contains { SyncQueueMachine.isReady($0, now: now) }
+        guard ready else { return }
+        syncState = .syncing
+        do {
+            _ = try await pushThrowing()
+            let updated = await SyncDrainer.drain(items: rest, online: true, now: now.addingTimeInterval(120)) { _ in
+                .applied
+            }
+            storeDrained(updated, snapshot: rest, in: context)
+            markSyncIdle(in: context, serverConfirmed: true)
+        } catch HouseholdError.offline {
+            syncState = .offline
+        } catch is HouseholdServerConflict {
+            let updated = rest.map { item -> SyncWorkItem in
+                if item.status == .pending || item.status == .syncing {
+                    return SyncQueueMachine.markConflict(item)
+                }
+                return item
+            }
+            storeDrained(updated, snapshot: rest, in: context)
+            statusMessage = SharedConflictNotice.mealUpdated
+            syncState = .failed
+        } catch {
+            syncState = .failed
+            statusMessage = error.localizedDescription
+        }
+    }
+
+    /// Stores what a drain produced without dropping rows queued while it waited on the network.
+    private func storeDrained(_ items: [SyncWorkItem], snapshot drainedFrom: [SyncWorkItem], in context: ModelContext) {
+        let stored = PendingOperationStore.items(in: context).filter { !PantrySync.isPantry($0) }
+        let merged = SyncOutbox.merging(items, snapshot: drainedFrom, stored: stored)
+        PendingOperationStore.replace(merged, keeping: PantrySync.entityType, in: context)
+    }
+
+    private enum BoardPullResult {
+        case current
+        case conflicted
+        case failed(Error)
+    }
+
     /// Pulls the household delta and keeps a pending meal edit when the server revision moved.
-    private func pullBoardChanges(
-        householdId: UUID,
-        pending: [SyncWorkItem],
-        preserving personal: [SyncWorkItem] = [],
-        in context: ModelContext
-    ) async -> Bool {
+    private func pullBoardChanges(householdId: UUID, in context: ModelContext) async -> BoardPullResult {
         let api = BoardSyncClient(client: lifecycleAPI().client)
-        guard let page = try? await api.changes(
-            householdId: householdId,
-            cursor: BoardSyncCursor.load(householdId: householdId)
-        ) else { return false }
-        BoardSyncCursor.save(page.cursor, householdId: householdId)
+        let page: BoardChangePage
+        do {
+            page = try await api.changes(
+                householdId: householdId,
+                cursor: BoardSyncCursor.load(householdId: householdId)
+            )
+        } catch {
+            return .failed(error)
+        }
+        let pending = PendingOperationStore.items(in: context).filter(SyncOutbox.isBoard)
         var revisions: [String: Int] = [:]
         let edits = pending.map {
             PendingBoardEdit(entityType: $0.entityType, entityId: $0.entityId, baseRevision: BoardDeltaMerge.mealRevision(in: $0.payload), status: $0.status.rawValue)
@@ -1621,40 +1758,158 @@ final class HouseholdSession {
                 appliedMeal = true
             }
         }
-        var appliedBoard = false
-        if page.changes.contains(where: { ["grocery", "plan", "meal", "reaction", "preference"].contains($0.entityType) }) {
-            if let board = try? await api.board(householdId: householdId) {
-                applyBoardPage(board, pending: edits, in: context)
-                appliedMeal = true
-                appliedBoard = true
+        if page.changes.contains(where: { SyncOutbox.boardEntityTypes.contains($0.entityType) }) {
+            let board: BoardPage
+            do {
+                board = try await api.board(householdId: householdId)
+            } catch {
+                if appliedMeal || snapshot.plan != planBefore {
+                    if snapshot.plan != planBefore { try? HouseholdPlanBridge.apply(snapshot: snapshot, in: context) }
+                    persist(in: context)
+                }
+                return .failed(error)
             }
-        }
-        if !appliedBoard, snapshot.plan != planBefore {
-            try? HouseholdPlanBridge.apply(snapshot: snapshot, in: context)
-        }
-        if appliedMeal || snapshot.plan != planBefore {
+            applyBoardPage(board, pending: edits, planBefore: planBefore, in: context)
+            persist(in: context)
+        } else if appliedMeal || snapshot.plan != planBefore {
+            if snapshot.plan != planBefore { try? HouseholdPlanBridge.apply(snapshot: snapshot, in: context) }
             persist(in: context)
         }
+        BoardSyncCursor.save(page.cursor, householdId: householdId)
         let overridden = Set(BoardDeltaMerge.overriddenMealIDs(pending: pending, remoteRevisions: revisions))
-        guard !overridden.isEmpty else {
-            if HouseholdSyncClock.shouldAdvanceLastSyncedAt(
-                serverConfirmed: true,
-                pendingOutboxCount: pending.filter { hasOutstandingLocalEdits([$0]) }.count
-            ) {
-                lastSyncedAt = .now
-            }
-            return false
+        guard !overridden.isEmpty else { return .current }
+        let resolved = PendingOperationStore.items(in: context).map { item -> SyncWorkItem in
+            guard SyncOutbox.isBoard(item), overridden.contains(item.entityId) else { return item }
+            guard item.status == .pending || item.status == .syncing else { return item }
+            return SyncQueueMachine.markConflict(item)
         }
-        let resolved = pending.map { item -> SyncWorkItem in
-            if overridden.contains(item.entityId) && (item.status == .pending || item.status == .syncing) {
-                return SyncQueueMachine.markConflict(item)
+        PendingOperationStore.replace(resolved, in: context)
+        return .conflicted
+    }
+
+    /// Full board pull after a conflict or a refused edit. The server rows win, then the settled rows are dropped.
+    private func reloadBoard(householdId: UUID, in context: ModelContext) async throws {
+        let page = try await BoardSyncClient(client: lifecycleAPI().client).board(householdId: householdId)
+        applyBoardPage(page, pending: boardEdits(in: context), planBefore: snapshot.plan, in: context)
+        persist(in: context)
+        resolveSettledEdits(in: context)
+    }
+
+    private func resolveSettledEdits(in context: ModelContext) {
+        let stored = PendingOperationStore.items(in: context)
+        let kept = SyncOutbox.resolvingSettled(stored)
+        guard kept.count != stored.count else { return }
+        PendingOperationStore.replace(kept, in: context)
+        refreshPendingOutboxCount(in: context)
+    }
+
+    /// Failed edits are still the user's changes. Foreground, reconnect, and manual retry send them again.
+    func resetFailedEdits(in context: ModelContext) {
+        let stored = PendingOperationStore.items(in: context)
+        let reset = stored.map { PantrySync.isPantry($0) ? $0 : SyncQueueMachine.resetFailed($0) }
+        guard reset != stored else { return }
+        PendingOperationStore.replace(reset, in: context)
+        refreshPendingOutboxCount(in: context)
+    }
+
+    private func clearTransientSyncMessage() {
+        guard let message = statusMessage, Self.isTransientSyncMessage(message) else { return }
+        statusMessage = nil
+    }
+
+    private static func isTransientSyncMessage(_ message: String) -> Bool {
+        message == BoardSyncCopy.failed
+            || message == BoardSyncCopy.unreadable
+            || message == HouseholdError.serverBusy.errorDescription
+            || message == HouseholdError.serverUnreachable.errorDescription
+            || message == HouseholdError.sessionExpired.errorDescription
+            || message.hasPrefix("Sunucuya ulaşılamıyor")
+    }
+
+    /// Picks the state a failed server call leaves behind, and when to try again.
+    private func settleSyncFailure(_ error: Error, in context: ModelContext) {
+        refreshPendingOutboxCount(in: context)
+        if let failure = error as? BoardSyncFailure {
+            switch failure {
+            case .offline:
+                syncState = HouseholdSyncState.transportFailure(pathSatisfied: SyncEngine.shared.online, remoteAPI: usesHouseholdAPI)
+                if syncState == .unreachable { noteUnreachable(in: context) }
+            case .unreachable:
+                syncState = .unreachable
+                noteUnreachable(in: context)
+            case .throttled(let wait):
+                syncState = .failed
+                statusMessage = HouseholdError.serverBusy.errorDescription
+                postponeBoard(retryAfter: wait, in: context)
+            case .conflict, .retry, .rejected:
+                syncState = .failed
+                statusMessage = BoardSyncCopy.unreadable
+                postponeBoard(retryAfter: nil, in: context)
             }
-            return item
+            return
         }
-        PendingOperationStore.replace(resolved + personal, keeping: PantrySync.entityType, in: context)
-        statusMessage = SharedConflictNotice.mealUpdated
-        syncState = .failed
-        return true
+        guard let household = error as? HouseholdError else {
+            syncState = .failed
+            statusMessage = BoardSyncCopy.unreadable
+            postponeBoard(retryAfter: nil, in: context)
+            return
+        }
+        switch household {
+        case .sessionExpired:
+            if !noteSessionExpired() {
+                syncState = .failed
+                statusMessage = household.errorDescription
+            }
+        case .offline:
+            syncState = HouseholdSyncState.transportFailure(pathSatisfied: SyncEngine.shared.online, remoteAPI: usesHouseholdAPI)
+            if syncState == .unreachable { noteUnreachable(in: context) }
+        case .serverUnreachable:
+            syncState = .unreachable
+            noteUnreachable(in: context)
+        case .serverBusy:
+            syncState = .failed
+            statusMessage = household.errorDescription
+            postponeBoard(retryAfter: nil, in: context)
+        default:
+            syncState = .failed
+            statusMessage = household.errorDescription
+        }
+    }
+
+    private func noteUnreachable(in context: ModelContext) {
+        statusMessage = unreachableMessage
+        postponeBoard(retryAfter: nil, in: context)
+        recoverServerAddress(in: context)
+    }
+
+    private func postponeBoard(retryAfter: TimeInterval?, in context: ModelContext) {
+        let wait = boardGate.postpone(now: Date(), retryAfter: retryAfter, jitterUnit: Double.random(in: 0...1))
+        scheduleRedrain(after: wait, in: context)
+    }
+
+    private func scheduleRedrain(after delay: TimeInterval, in context: ModelContext) {
+        redrainTask?.cancel()
+        redrainTask = Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .seconds(max(1, delay)))
+            guard let self, !Task.isCancelled else { return }
+            self.redrainTask = nil
+            await self.drainPending(in: context)
+        }
+    }
+
+    /// A dead manual or cached address after a tunnel restart. Re-read the gist now and step off a manual
+    /// address the gist no longer agrees with. At most once a minute.
+    private func recoverServerAddress(in context: ModelContext) {
+        let now = Date()
+        if let last = lastAddressRecovery, now.timeIntervalSince(last) < APIBaseURLResolver.recoveryInterval { return }
+        lastAddressRecovery = now
+        let before = MealRoutineConfig.apiBaseURL
+        Task { @MainActor in
+            await RemoteAPIConfigRefresher.refresh(force: true)
+            MealRoutineConfig.suspendStaleManualAddress()
+            guard MealRoutineConfig.apiBaseURL != before else { return }
+            await self.syncNow(in: context)
+        }
     }
 
     private var queuesSharedEdits: Bool {
@@ -1684,6 +1939,7 @@ final class HouseholdSession {
             status: .pending
         )
         PendingOperationStore.upsert(item, in: context)
+        refreshPendingOutboxCount(in: context)
         if isTestMode && HouseholdTestMode.shared.simulateOffline {
             syncState = .offline
             return
@@ -1753,11 +2009,11 @@ final class HouseholdSession {
         do {
             let state = try await work()
             snapshot = HouseholdRemoteMerge.apply(state, to: snapshot, now: .now)
-            let wires = await groceryWires(in: context)
-            try? HouseholdPlanBridge.apply(snapshot: snapshot, wires: wires, in: context)
+            let wires = try? await groceryWires(in: context)
+            try? HouseholdPlanBridge.apply(snapshot: snapshot, wires: wires ?? [], in: context)
             persist(in: context)
             statusMessage = success
-            markSyncIdle(in: context, serverConfirmed: true)
+            markSyncIdle(in: context, serverConfirmed: wires != nil)
             if let event {
                 Analytics.track(event)
                 if event == .householdJoined {
@@ -1768,16 +2024,37 @@ final class HouseholdSession {
                 Analytics.track(.syncRecovered)
             }
         } catch let error as HouseholdError {
-            syncState = error == .offline ? .offline : .failed
+            syncState = lifecycleState(after: error)
             if error != .offline {
                 Analytics.track(.syncFailed)
             }
-            statusMessage = error.errorDescription
+            statusMessage = error == .offline && syncState == .unreachable
+                ? unreachableMessage
+                : error.errorDescription
         } catch {
             syncState = .failed
             Analytics.track(.syncFailed)
             statusMessage = error.localizedDescription
         }
+    }
+
+    /// A household action that failed. Connection problems keep their own state; anything else the server said is an error.
+    private func lifecycleState(after error: HouseholdError) -> HouseholdSyncState {
+        switch error {
+        case .offline:
+            return HouseholdSyncState.transportFailure(pathSatisfied: SyncEngine.shared.online, remoteAPI: usesHouseholdAPI)
+        case .serverUnreachable:
+            return .unreachable
+        case .sessionExpired:
+            return snapshot.hasHousehold && account != nil ? .sessionExpired : .failed
+        default:
+            return .failed
+        }
+    }
+
+    private var unreachableMessage: String {
+        let host = MealRoutineConfig.apiBaseURL?.host() ?? APIBaseURLResolver.missingServerMessage
+        return "Sunucuya ulaşılamıyor (\(host)). Değişiklik bu telefonda duruyor."
     }
 
     private func createRemote(name: String, in context: ModelContext) async {
@@ -1880,7 +2157,7 @@ final class HouseholdSession {
             statusMessage = "Davet reddedildi."
             syncState = .idle
         } catch let error as HouseholdError {
-            syncState = error == .offline ? .offline : .failed
+            syncState = lifecycleState(after: error)
             statusMessage = error.errorDescription
         } catch {
             syncState = .failed
@@ -1912,16 +2189,29 @@ final class HouseholdSession {
 
     private func refreshFromAPI(in context: ModelContext) async {
         guard AuthServices.sharedTokens.load() != nil else {
-            syncState = .idle
+            if !noteSessionExpired() { syncState = .idle }
             return
         }
         syncState = .syncing
         do {
             let state = try await lifecycleAPI().current()
             snapshot = HouseholdRemoteMerge.apply(state, to: snapshot, now: .now)
-            let wires = await groceryWires(in: context)
+            var boardFailure: Error?
+            var wires: [SharedGroceryWire] = []
+            do {
+                wires = try await groceryWires(in: context)
+            } catch {
+                boardFailure = error
+            }
             try? HouseholdPlanBridge.apply(snapshot: snapshot, wires: wires, in: context)
             persist(in: context)
+            if let boardFailure {
+                settleSyncFailure(boardFailure, in: context)
+                return
+            }
+            resolveSettledEdits(in: context)
+            boardGate.reset()
+            clearTransientSyncMessage()
             markSyncIdle(in: context, serverConfirmed: true)
         } catch let error as HouseholdError where error == .notMember {
             let previous = snapshot.household?.id
@@ -1929,11 +2219,8 @@ final class HouseholdSession {
             persist(in: context)
             if let previous { PantryAccountPrivacy.dropHouseholdCache(householdID: previous, in: context) }
             syncState = .idle
-        } catch HouseholdError.offline {
-            syncState = .offline
         } catch {
-            syncState = .failed
-            statusMessage = (error as? HouseholdError)?.errorDescription ?? error.localizedDescription
+            settleSyncFailure(error, in: context)
         }
     }
 
@@ -1945,23 +2232,47 @@ final class HouseholdSession {
         isTestMode ? "Test modunda önce Test olarak gir." : (HouseholdError.notSignedIn.errorDescription ?? "")
     }
 
-    private func groceryWires(in context: ModelContext) async -> [SharedGroceryWire] {
+    /// Throws when `/board` fails, so a refresh that missed the plan and grocery list is not reported as current.
+    private func groceryWires(in context: ModelContext) async throws -> [SharedGroceryWire] {
         guard usesHouseholdAPI, let householdId = snapshot.household?.id else { return [] }
-        guard let page = try? await BoardSyncClient(client: lifecycleAPI().client).board(householdId: householdId) else {
-            return []
-        }
-        HouseholdRemoteMerge.applyBoardPreference(page.preference, householdId: householdId, to: &snapshot)
-        let edits = PendingOperationStore.items(in: context).map {
-            PendingBoardEdit(entityType: $0.entityType, entityId: $0.entityId, baseRevision: BoardDeltaMerge.mealRevision(in: $0.payload), status: $0.status.rawValue)
-        }
+        let page = try await BoardSyncClient(client: lifecycleAPI().client).board(householdId: householdId)
+        let edits = boardEdits(in: context)
+        HouseholdRemoteMerge.applyBoardPreference(
+            page.preference,
+            householdId: householdId,
+            to: &snapshot,
+            serverWins: Self.serverWinsPreference(edits)
+        )
         HouseholdBoardMerge.apply(plans: page.plans, activity: page.activity, to: &snapshot, pending: edits, now: .now)
         return page.grocery
     }
 
-    private func applyBoardPage(_ page: BoardPage, pending: [PendingBoardEdit], in context: ModelContext) {
+    private func boardEdits(in context: ModelContext) -> [PendingBoardEdit] {
+        PendingOperationStore.items(in: context).map {
+            PendingBoardEdit(entityType: $0.entityType, entityId: $0.entityId, baseRevision: BoardDeltaMerge.mealRevision(in: $0.payload), status: $0.status.rawValue)
+        }
+    }
+
+    /// A refused preference edit leaves a local revision ahead of the server. The server copy replaces it.
+    private static func serverWinsPreference(_ edits: [PendingBoardEdit]) -> Bool {
+        let preference = edits.filter { $0.entityType == "preference" }
+        return preference.contains(where: \.isRejected) && !preference.contains(where: \.isOpen)
+    }
+
+    /// `planBefore` is the plan before this pull started, so a plan the delta already moved still rewrites the local week.
+    private func applyBoardPage(
+        _ page: BoardPage,
+        pending: [PendingBoardEdit],
+        planBefore before: SharedMealPlan?,
+        in context: ModelContext
+    ) {
         guard let householdId = snapshot.household?.id else { return }
-        HouseholdRemoteMerge.applyBoardPreference(page.preference, householdId: householdId, to: &snapshot)
-        let before = snapshot.plan
+        HouseholdRemoteMerge.applyBoardPreference(
+            page.preference,
+            householdId: householdId,
+            to: &snapshot,
+            serverWins: Self.serverWinsPreference(pending)
+        )
         HouseholdBoardMerge.apply(
             plans: page.plans,
             activity: page.activity,
@@ -2004,10 +2315,12 @@ final class HouseholdSession {
         HouseholdCacheStore.saveData(data, in: context, key: HouseholdCacheBox.testServerKey)
     }
 
+    /// Server-settled conflicts and refused edits are not waiting on anything, so they do not hold the counter or the clock.
     func refreshPendingOutboxCount(in context: ModelContext) {
-        pendingOutboxCount = PendingOperationStore.items(in: context).filter { item in
-            item.status == .pending || item.status == .syncing || item.status == .requiresResolution
-        }.count
+        pendingOutboxCount = SyncOutbox.outstandingCount(
+            PendingOperationStore.items(in: context),
+            pantryEntityType: PantrySync.entityType
+        )
     }
 
     /// `serverConfirmed` is a pull or push the server accepted. A local edit that is still queued does not move the clock.
@@ -2017,12 +2330,6 @@ final class HouseholdSession {
             lastSyncedAt = .now
         }
         syncState = .idle
-    }
-
-    private func hasOutstandingLocalEdits(_ pending: [SyncWorkItem]) -> Bool {
-        pending.contains { item in
-            item.status == .pending || item.status == .syncing || item.status == .requiresResolution
-        }
     }
 
     private func notifyPartners() {

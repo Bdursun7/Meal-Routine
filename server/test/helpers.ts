@@ -1,4 +1,4 @@
-import type { AppConfig } from '../src/config.js'
+import { defaultTrustProxy, type AppConfig } from '../src/config.js'
 import { AppError } from '../src/errors.js'
 import type { IdentityVerifier } from '../src/jwks.js'
 import type { VerifiedIdentity } from '../src/authService.js'
@@ -15,7 +15,9 @@ export function testConfig(overrides: Partial<AppConfig> = {}): AppConfig {
     refreshTtlSeconds: 1000,
     port: 8080,
     rateLimitMax: 100,
+    rateLimitAccountMax: 1000,
     rateLimitWindowMs: 60_000,
+    trustProxy: defaultTrustProxy,
     apiVersion: 'v1',
     corsOrigin: '',
     sentryDsn: '',

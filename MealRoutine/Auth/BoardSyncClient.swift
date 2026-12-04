@@ -3,7 +3,38 @@ import Foundation
 enum BoardSyncFailure: Error, Equatable {
     case conflict(BoardMealEntity?)
     case retry
+    /// The request never reached a server: no path, DNS, TLS, or a refused connection.
     case offline
+    case unreachable
+    case throttled(retryAfter: TimeInterval?)
+    /// The server refused the request for good.
+    case rejected(code: String?)
+
+    /// The server or the path is down. Nothing is wrong with the edit.
+    var isTemporary: Bool {
+        switch self {
+        case .offline, .unreachable, .throttled: true
+        case .conflict, .retry, .rejected: false
+        }
+    }
+
+    static func from(status: Int, data: Data, retryAfter: String?) -> Error {
+        let code = (try? JSONDecoder().decode(BoardErrorBody.self, from: data))?.error
+        switch BoardResponseClass.classify(status: status, errorCode: code, retryAfter: retryAfter) {
+        case .applied, .retry:
+            return BoardSyncFailure.retry
+        case .conflict:
+            return BoardSyncFailure.conflict((try? JSONDecoder().decode(BoardConflictEnvelope.self, from: data))?.server)
+        case .throttled(let wait):
+            return BoardSyncFailure.throttled(retryAfter: wait)
+        case .unreachable:
+            return BoardSyncFailure.unreachable
+        case .sessionExpired:
+            return HouseholdError.sessionExpired
+        case .rejected(let code):
+            return BoardSyncFailure.rejected(code: code)
+        }
+    }
 }
 
 struct BoardMealEntity: Decodable, Equatable, Sendable {
@@ -129,14 +160,7 @@ struct BoardSyncClient: Sendable {
             }
             return result
         }
-        if http.statusCode == 409 {
-            let code = (try? JSONDecoder().decode(BoardErrorBody.self, from: data))?.error
-            if code == "version_conflict" {
-                let meal = (try? JSONDecoder().decode(BoardConflictEnvelope.self, from: data))?.server
-                throw BoardSyncFailure.conflict(meal)
-            }
-        }
-        throw BoardSyncFailure.retry
+        throw failure(http, data)
     }
 
     func changes(householdId: UUID, cursor: Int) async throws -> BoardChangePage {
@@ -146,7 +170,7 @@ struct BoardSyncClient: Sendable {
             body: nil,
             headers: [:]
         )
-        guard (200..<300).contains(http.statusCode) else { throw BoardSyncFailure.retry }
+        guard (200..<300).contains(http.statusCode) else { throw failure(http, data) }
         return try JSONDecoder().decode(BoardChangePage.self, from: data)
     }
 
@@ -157,8 +181,12 @@ struct BoardSyncClient: Sendable {
             body: nil,
             headers: [:]
         )
-        guard (200..<300).contains(http.statusCode) else { throw BoardSyncFailure.retry }
+        guard (200..<300).contains(http.statusCode) else { throw failure(http, data) }
         return try JSONDecoder().decode(BoardPage.self, from: data)
+    }
+
+    private func failure(_ http: HTTPURLResponse, _ data: Data) -> Error {
+        BoardSyncFailure.from(status: http.statusCode, data: data, retryAfter: http.value(forHTTPHeaderField: "Retry-After"))
     }
 
     private func perform(
@@ -173,6 +201,8 @@ struct BoardSyncClient: Sendable {
             throw HouseholdError.sessionExpired
         } catch AuthAPIError.transport {
             throw BoardSyncFailure.offline
+        } catch AuthAPIError.rateLimited {
+            throw BoardSyncFailure.throttled(retryAfter: nil)
         } catch let error as BoardSyncFailure {
             throw error
         } catch {

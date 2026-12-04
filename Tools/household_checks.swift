@@ -297,12 +297,43 @@ private func checkWeekWizard() {
     }
 }
 
+private func checkSyncDrainer() async {
+    func fail(_ message: String) -> Never {
+        fputs("sync drainer: \(message)\n", stderr)
+        exit(1)
+    }
+    let now = Date(timeIntervalSince1970: 1_700_000_000)
+    func item(_ name: String) -> SyncWorkItem {
+        SyncWorkItem(id: UUID(), entityType: "meal", entityId: name, operationType: "replace", payload: Data(name.utf8), createdAt: now, retryCount: 0, status: .pending)
+    }
+    let refused = item("refused")
+    let busy = item("busy")
+    let after = item("after")
+    var sent: [String] = []
+    let drained = await SyncDrainer.drain(items: [refused, busy, after], online: true, now: now) { work in
+        sent.append(work.entityId)
+        return work.entityId == "refused" ? .discard : .deferred
+    }
+    if sent != ["refused", "busy"] { fail("a deferral must stop the rest of the queue, sent \(sent)") }
+    if drained.map(\.id) != [refused.id, busy.id, after.id] { fail("order changed") }
+    if drained[0].status != .discarded { fail("4xx edit is discarded") }
+    if drained[1].status != .pending || drained[1].retryCount != 0 || drained[1].lastAttemptAt != now { fail("deferred edit keeps its budget") }
+    if drained[2] != after { fail("untouched edit changed") }
+
+    let pantry = await SyncDrainer.drain(items: [item("pantry")], online: true, now: now) { _ in .rejected }
+    if pantry.first?.status != .failed { fail("pantry refusals stay failed for the pantry screen") }
+
+    let retried = await SyncDrainer.drain(items: [item("retry")], online: true, now: now) { _ in .retry }
+    if retried.first?.lastAttemptAt != now || retried.first?.retryCount != 1 { fail("retry is stamped with the drain time") }
+}
+
 @main
 struct HouseholdChecks {
-    static func main() {
+    static func main() async {
         checkPlanKeys()
         checkCookingStepText()
         checkWeekWizard()
+        await checkSyncDrainer()
         let failures = HouseholdLogicChecks.runAll()
         if failures.isEmpty {
             print("household checks passed")

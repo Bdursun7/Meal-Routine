@@ -26,7 +26,144 @@ enum HouseholdLogicChecks {
         check("plan status") { try assertPlanStatus() }
         check("replacement log") { try assertReplacementLog() }
         check("two member board sync") { try assertTwoMemberBoardSync() }
+        check("board response classes") { try assertBoardResponseClasses() }
+        check("sync queue retry and reset") { try assertSyncQueueRetryAndReset() }
+        check("sync outbox settles and merges") { try assertSyncOutbox() }
+        check("sync status and gate") { try assertSyncStatusAndGate() }
         return failures
+    }
+
+    private static func assertBoardResponseClasses() throws {
+        try expect(BoardResponseClass.classify(status: 200, errorCode: nil) == .applied, "2xx applied")
+        try expect(BoardResponseClass.classify(status: 409, errorCode: "version_conflict") == .conflict, "version conflict")
+        try expect(BoardResponseClass.classify(status: 409, errorCode: "idempotency_key_reused") == .rejected(code: "idempotency_key_reused"), "other 409 refused")
+        try expect(BoardResponseClass.classify(status: 400, errorCode: "invalid_request") == .rejected(code: "invalid_request"), "400 refused")
+        try expect(BoardResponseClass.classify(status: 403, errorCode: "forbidden") == .rejected(code: "forbidden"), "403 refused")
+        try expect(BoardResponseClass.classify(status: 404, errorCode: "not_found") == .rejected(code: "not_found"), "404 refused")
+        try expect(BoardResponseClass.classify(status: 401, errorCode: "session_expired") == .sessionExpired, "401 session")
+        try expect(BoardResponseClass.classify(status: 429, errorCode: "rate_limited", retryAfter: "17") == .throttled(retryAfter: 17), "429 honours Retry-After")
+        try expect(BoardResponseClass.classify(status: 429, errorCode: nil, retryAfter: "9999") == .throttled(retryAfter: BoardResponseClass.maxRetryAfter), "Retry-After capped")
+        try expect(BoardResponseClass.classify(status: 429, errorCode: nil, retryAfter: "soon") == .throttled(retryAfter: nil), "bad Retry-After ignored")
+        try expect(BoardResponseClass.classify(status: 408, errorCode: nil) == .throttled(retryAfter: nil), "408 waits")
+        try expect(BoardResponseClass.classify(status: 500, errorCode: "internal") == .retry, "500 retries the item")
+        for status in [502, 503, 504, 520, 524, 530] {
+            try expect(BoardResponseClass.classify(status: status, errorCode: nil) == .unreachable, "\(status) unreachable")
+        }
+        try expect(HouseholdSyncState.transportFailure(pathSatisfied: true, remoteAPI: true) == .unreachable, "online host failure")
+        try expect(HouseholdSyncState.transportFailure(pathSatisfied: false, remoteAPI: true) == .offline, "no path is offline")
+        try expect(HouseholdSyncState.transportFailure(pathSatisfied: true, remoteAPI: false) == .offline, "test mode stays offline")
+    }
+
+    private static func assertSyncQueueRetryAndReset() throws {
+        let created = Date(timeIntervalSince1970: 1_700_000_000)
+        let item = syncItem(entityType: "meal", status: .pending, createdAt: created)
+        let later = created.addingTimeInterval(600)
+        let retried = SyncQueueMachine.markRetry(SyncQueueMachine.markSyncing(item), now: later)
+        try expect(retried.lastAttemptAt == later, "retry stamps the attempt")
+        try expect(!SyncQueueMachine.isReady(retried, now: later.addingTimeInterval(0.5)), "backoff runs from the last attempt, not createdAt")
+        try expect(SyncQueueMachine.isReady(retried, now: later.addingTimeInterval(SyncBackoff.delay(retryCount: 0, jitterUnit: 0))), "ready after backoff")
+        let deferred = SyncQueueMachine.markDeferred(SyncQueueMachine.markSyncing(item), now: later)
+        try expect(deferred.status == .pending && deferred.retryCount == 0, "deferral keeps the retry budget")
+        var exhausted = item
+        for _ in 0..<SyncQueueMachine.maxRetries {
+            exhausted = SyncQueueMachine.markRetry(SyncQueueMachine.markSyncing(exhausted), now: later)
+        }
+        try expect(exhausted.status == .failed, "budget spent")
+        try expect(exhausted.isOutstanding, "a failed edit still counts as unsent")
+        let reset = SyncQueueMachine.resetFailed(exhausted)
+        try expect(reset.status == .pending && reset.retryCount == 0 && reset.lastAttemptAt == nil, "reset sends it again")
+        try expect(SyncQueueMachine.isReady(reset, now: later), "reset item is ready at once")
+        try expect(reset.id == item.id, "reset keeps the idempotency key")
+        let discarded = SyncQueueMachine.markDiscarded(item, now: later)
+        try expect(discarded.status == .discarded && discarded.isSettledByServer && !discarded.isOutstanding, "refused edit is settled")
+        try expect(SyncQueueMachine.resetFailed(discarded) == discarded, "reset leaves refused edits alone")
+    }
+
+    private static func assertSyncOutbox() throws {
+        let now = Date(timeIntervalSince1970: 1_700_000_000)
+        let pending = syncItem(entityType: "meal", status: .pending, createdAt: now)
+        let completed = syncItem(entityType: "grocery", status: .completed, createdAt: now)
+        let freshConflict = syncItem(entityType: "meal", status: .requiresResolution, createdAt: now)
+        let staleConflict = syncItem(entityType: "reaction", status: .requiresResolution, createdAt: now.addingTimeInterval(-2 * SyncOutbox.settledRetention))
+        let pantryConflict = syncItem(entityType: "pantry", status: .requiresResolution, createdAt: now.addingTimeInterval(-2 * SyncOutbox.settledRetention))
+        let pantryFailed = syncItem(entityType: "pantry", status: .failed, createdAt: now)
+        let boardFailed = syncItem(entityType: "plan", status: .failed, createdAt: now)
+        let all = [pending, completed, freshConflict, staleConflict, pantryConflict, pantryFailed, boardFailed]
+        let kept = SyncOutbox.retained(all, now: now).map(\.id)
+        try expect(kept == [pending.id, freshConflict.id, pantryConflict.id, pantryFailed.id, boardFailed.id], "drops sent rows and day-old board conflicts, keeps pantry conflicts")
+        try expect(SyncOutbox.resolvingSettled(all).map(\.id) == [pending.id, completed.id, pantryConflict.id, pantryFailed.id, boardFailed.id], "board pull resolves board conflicts only")
+        try expect(SyncOutbox.outstandingCount(all, pantryEntityType: "pantry") == 2, "conflicts and pantry failures do not hold the counter")
+
+        let queuedMeanwhile = syncItem(entityType: "grocery", status: .pending, createdAt: now.addingTimeInterval(5))
+        var rewritten = pending
+        rewritten.payload = Data("newer".utf8)
+        let drained = [SyncQueueMachine.markCompleted(pending), freshConflict]
+        let merged = SyncOutbox.merging(drained, snapshot: [pending, freshConflict], stored: [pending, freshConflict, queuedMeanwhile])
+        try expect(merged.map(\.id) == [pending.id, freshConflict.id, queuedMeanwhile.id], "an edit queued during the drain survives")
+        let mergedRewrite = SyncOutbox.merging(drained, snapshot: [pending, freshConflict], stored: [rewritten, freshConflict])
+        try expect(mergedRewrite.first { $0.id == pending.id }?.payload == rewritten.payload, "a newer body under the same id wins")
+        try expect(mergedRewrite.first { $0.id == pending.id }?.status == .pending, "the newer body is still sent")
+
+        let waiting = SyncQueueMachine.markRetry(pending, now: now)
+        let delay = try unwrap(SyncOutbox.nextRetryDelay([waiting, completed], now: now.addingTimeInterval(0.25)), "a retry is scheduled")
+        try expect(abs(delay - 0.75) < 0.001, "re-drain when the first backoff ends")
+        try expect(SyncOutbox.nextRetryDelay([pending], now: now) == nil, "nothing waiting")
+
+        try expect(PendingBoardEdit(entityType: "meal", entityId: "m", baseRevision: nil, status: "discarded").isRejected, "refused edit lets the server row win")
+        try expect(!PendingBoardEdit(entityType: "meal", entityId: "m", baseRevision: nil, status: "discarded").isOpen, "refused edit is not open")
+    }
+
+    private static func assertSyncStatusAndGate() throws {
+        let now = Date(timeIntervalSince1970: 1_700_000_000)
+        let relative: (Date) -> String = { _ in "şimdi" }
+        try expect(HouseholdSyncStatus(state: .idle, lastSyncedAt: now, pendingCount: 0).title(relative: relative) == "Güncellendi · şimdi", "connected title")
+        try expect(HouseholdSyncStatus(state: .idle, lastSyncedAt: now, pendingCount: 2).title(relative: relative) == "Kaydedildi · 2 değişiklik gönderilecek", "pending title")
+        let unreachable = HouseholdSyncStatus(state: .unreachable, lastSyncedAt: now, pendingCount: 1)
+        try expect(unreachable.title(relative: relative) == "Sunucuya ulaşılamıyor · 1 değişiklik bekliyor", "unreachable is not offline")
+        try expect(!unreachable.isHealthy && unreachable.offersRetry, "unreachable is red and retryable")
+        try expect(HouseholdSyncStatus(state: .offline, lastSyncedAt: nil, pendingCount: 0).title(relative: relative) == "Çevrimdışı", "offline title")
+        try expect(!HouseholdSyncStatus(state: .offline, lastSyncedAt: nil, pendingCount: 0).offersRetry, "offline waits for the network")
+        try expect(HouseholdSyncStatus(state: .sessionExpired, lastSyncedAt: nil, pendingCount: 0).phase == .sessionExpired, "expired phase")
+        try expect(HouseholdSyncStatus(state: .syncing, lastSyncedAt: nil, pendingCount: 0).isHealthy, "syncing is healthy")
+        try expect(HouseholdSyncStatus(state: .failed, lastSyncedAt: nil, pendingCount: 0).phase == .error, "failed is error")
+
+        var gate = HouseholdSyncGate()
+        try expect(gate.allows(now: now), "open by default")
+        let first = gate.postpone(now: now, retryAfter: nil)
+        try expect(first == SyncBackoff.delay(retryCount: 0, jitterUnit: 0), "first wait is the base backoff")
+        try expect(!gate.allows(now: now.addingTimeInterval(first / 2)) && gate.allows(now: now.addingTimeInterval(first)), "closed until the wait ends")
+        let second = gate.postpone(now: now, retryAfter: nil)
+        try expect(second > first, "grows")
+        let honoured = gate.postpone(now: now, retryAfter: 45)
+        try expect(honoured == 45, "Retry-After wins when longer")
+        for _ in 0..<12 { _ = gate.postpone(now: now, retryAfter: nil) }
+        try expect(gate.postpone(now: now, retryAfter: nil) <= SyncBackoff.cap, "capped")
+        gate.reset()
+        try expect(gate.allows(now: now) && gate.deferrals == 0, "reset opens the gate")
+
+        try expect(HouseholdSyncPoll.shouldPoll(householdMode: true, remoteAPI: true, online: true, state: .idle), "polls in a household")
+        try expect(!HouseholdSyncPoll.shouldPoll(householdMode: true, remoteAPI: true, online: true, state: .sessionExpired), "no poll while signed out")
+        try expect(!HouseholdSyncPoll.shouldPoll(householdMode: false, remoteAPI: true, online: true, state: .idle), "no poll without a household")
+        try expect(!HouseholdSyncPoll.shouldPoll(householdMode: true, remoteAPI: false, online: true, state: .idle), "no poll in test mode")
+        try expect(BoardSyncCopy.isBoardNotice(BoardSyncCopy.discarded(2)) && BoardSyncCopy.isBoardNotice(SharedConflictNotice.mealUpdated), "This Week shows sync notices")
+    }
+
+    private static func syncItem(entityType: String, status: PendingOperationStatus, createdAt: Date) -> SyncWorkItem {
+        SyncWorkItem(
+            id: UUID(),
+            entityType: entityType,
+            entityId: UUID().uuidString,
+            operationType: "set",
+            payload: Data("{}".utf8),
+            createdAt: createdAt,
+            retryCount: 0,
+            status: status
+        )
+    }
+
+    private static func unwrap<T>(_ value: T?, _ message: String) throws -> T {
+        guard let value else { throw CheckError(message) }
+        return value
     }
 
     private static func assertCreateInviteAccept() throws {

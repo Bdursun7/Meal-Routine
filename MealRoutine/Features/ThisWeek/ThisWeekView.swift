@@ -118,6 +118,7 @@ struct ThisWeekView: View {
             guard !Task.isCancelled else { return }
             if household.isHouseholdMode {
                 await household.refresh(in: modelContext)
+                await household.drainPending(in: modelContext)
             } else {
                 viewModel.ensureWeek(in: modelContext)
             }
@@ -147,21 +148,27 @@ struct ThisWeekView: View {
 
         Group {
             if meals.isEmpty {
-                    VStack(alignment: .leading, spacing: Theme.cardGap) {
-                        syncBanner
-                        WarmEmptyState(
-                        title: household.isHouseholdMode ? "Ortak hafta henüz yok" : "Bu hafta henüz kurulmadı",
-                        message: household.isHouseholdMode
-                            ? "İkiniz de bakabileceğiniz bir plan kuralım. Kişisel hafızanız yerinde kalır."
-                            : "Akşamlarını birlikte seçelim. Süre sınırını yükseltmek veya sevmediğin malzemeleri azaltmak yeni tarifler açar.",
-                        symbolName: "calendar",
-                        accentSymbolName: "fork.knife",
-                        actionTitle: "Yeni haftayı kur",
-                        action: {
-                            planPulse += 1
-                            showsWeekWizard = true
+                    // A scroll view, so pull-to-refresh can fetch a partner's new week.
+                    GeometryReader { proxy in
+                        ScrollView {
+                            VStack(alignment: .leading, spacing: Theme.cardGap) {
+                                syncBanner
+                                WarmEmptyState(
+                                title: household.isHouseholdMode ? "Ortak hafta henüz yok" : "Bu hafta henüz kurulmadı",
+                                message: household.isHouseholdMode
+                                    ? "İkiniz de bakabileceğiniz bir plan kuralım. Kişisel hafızanız yerinde kalır."
+                                    : "Akşamlarını birlikte seçelim. Süre sınırını yükseltmek veya sevmediğin malzemeleri azaltmak yeni tarifler açar.",
+                                symbolName: "calendar",
+                                accentSymbolName: "fork.knife",
+                                actionTitle: "Yeni haftayı kur",
+                                action: {
+                                    planPulse += 1
+                                    showsWeekWizard = true
+                                }
+                            )
+                            }
+                            .frame(maxWidth: .infinity, minHeight: proxy.size.height)
                         }
-                    )
                     }
                 } else {
                     let focused = focusedMeal(in: meals, featured: featured)
@@ -200,8 +207,12 @@ struct ThisWeekView: View {
                 }
         }
         .refreshable {
-            await household.refresh(in: modelContext)
-            await household.drainPending(in: modelContext)
+            if household.isHouseholdMode {
+                await household.syncNow(in: modelContext)
+            } else {
+                await household.refresh(in: modelContext)
+                await household.drainPending(in: modelContext)
+            }
         }
     }
 
@@ -209,15 +220,13 @@ struct ThisWeekView: View {
     private var syncBanner: some View {
         if household.isHouseholdMode {
             HouseholdSyncStatusLine(
-                state: household.syncState,
-                lastSyncedAt: household.lastSyncedAt,
-                pendingCount: household.pendingOutboxCount,
+                status: household.syncStatus,
                 onRetry: {
-                    Task { await household.refresh(in: modelContext) }
+                    Task { await household.syncNow(in: modelContext) }
                 }
             )
         }
-        if let message = household.statusMessage, message == SharedConflictNotice.mealUpdated {
+        if let message = household.statusMessage, BoardSyncCopy.isBoardNotice(message) {
             Text(message)
                 .font(.footnote)
                 .foregroundStyle(Theme.secondaryText)
@@ -240,7 +249,7 @@ struct ThisWeekView: View {
                     MRBadge(
                         title: label,
                         tone: .status,
-                        showsStatusDot: household.syncState == .idle && household.pendingOutboxCount == 0
+                        showsStatusDot: household.syncStatus.phase == .connected && household.pendingOutboxCount == 0
                     )
                     .accessibilityIdentifier("household.planStatus")
                     if HouseholdTestLaunch.showsTestModeControls, testMode.isEnabled {
