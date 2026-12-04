@@ -100,14 +100,14 @@ extension ButtonStyle where Self == MRButtonStyle {
 
 /// A titled settings block: heading plus a borderless card.
 struct MRSettingsSection<Content: View>: View {
-    var title: String = ""
-    var padding: CGFloat = Theme.gutterLG
-    @ViewBuilder var content: () -> Content
+    var title: String
+    var padding: CGFloat
+    var content: Content
 
-    init(_ title: String = "", padding: CGFloat = Theme.gutterLG, @ViewBuilder content: @escaping () -> Content) {
+    init(_ title: String = "", padding: CGFloat = Theme.gutterLG, @ViewBuilder content: () -> Content) {
         self.title = title
         self.padding = padding
-        self.content = content
+        self.content = content()
     }
 
     var body: some View {
@@ -120,7 +120,7 @@ struct MRSettingsSection<Content: View>: View {
             }
             MRCard(padding: padding) {
                 VStack(alignment: .leading, spacing: Theme.gutterSM) {
-                    content()
+                    content
                 }
             }
         }
@@ -129,12 +129,18 @@ struct MRSettingsSection<Content: View>: View {
 
 /// White (or lowest) surface. Recipe cards use the 20pt radius.
 struct MRCard<Content: View>: View {
-    var padding: CGFloat = Theme.gutterLG
-    var radius: CGFloat = Theme.radiusXl
-    @ViewBuilder var content: () -> Content
+    var padding: CGFloat
+    var radius: CGFloat
+    var content: Content
+
+    init(padding: CGFloat = Theme.gutterLG, radius: CGFloat = Theme.radiusXl, @ViewBuilder content: () -> Content) {
+        self.padding = padding
+        self.radius = radius
+        self.content = content()
+    }
 
     var body: some View {
-        content()
+        content
             .padding(padding)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Theme.surfaceContainerLowest)
