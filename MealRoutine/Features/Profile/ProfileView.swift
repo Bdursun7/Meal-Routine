@@ -32,7 +32,7 @@ struct ProfileView: View {
                     Theme.canvas
                 }
             }
-            .navigationTitle("Profil")
+            .mrLeadingTitle("Profil")
         }
         .task(id: isTabSelected) {
             if !isTabSelected {
@@ -71,30 +71,11 @@ struct ProfileView: View {
         )
     }
 
-    private var migrationHoldsHousehold: Bool {
-        LocalMigrationGate.blocksHousehold(
-            testMode: testMode.isEnabled,
-            apiConfigured: MealRoutineConfig.apiBaseURL != nil,
-            signedIn: AuthSession.shared.account != nil,
-            phase: migration.record.phase,
-            hasEligibleData: migration.hasEligibleData
-        )
-    }
-
     private var profileForm: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.gutterXL) {
                 identityCard
-                profileCard {
-                    profileDestination(
-                        title: "Hesap & Senkronizasyon",
-                        subtitle: accountSubtitle,
-                        systemImage: "cloud",
-                        identifier: "account.open",
-                        hint: "Bağlı girişler, çıkış ve oturum"
-                    ) {
-                        AccountView()
-                    }
+                profileSection(title: "Tercihlerim") {
                     profileDestination(
                         title: "Yemek Hafızam",
                         subtitle: "Puanlar ve sevdiğin lezzetler",
@@ -112,26 +93,22 @@ struct ProfileView: View {
                         NotificationsView()
                     }
                     profileDestination(
-                        title: "Ev Halkı",
-                        subtitle: migrationHoldsHousehold
-                            ? "Kişisel veriler aktarılınca açılır"
-                            : "Davet ve ortak hafta",
-                        systemImage: "person.2",
-                        identifier: "household.open",
-                        hint: "Ev halkı, davet ve ortak hafta"
-                    ) {
-                        if migrationHoldsHousehold {
-                            LocalMigrationView()
-                        } else {
-                            HouseholdSettingsView()
-                        }
-                    }
-                    profileDestination(
                         title: "Tercihlerim",
                         subtitle: "Sevmediğin malzemeler ve plan",
                         systemImage: "slider.horizontal.3"
                     ) {
                         preferencesPage
+                    }
+                }
+                profileSection(title: "Hesap ve uygulama") {
+                    profileDestination(
+                        title: "Hesap & Senkronizasyon",
+                        subtitle: accountSubtitle,
+                        systemImage: "cloud",
+                        identifier: "account.open",
+                        hint: "Bağlı girişler, çıkış ve oturum"
+                    ) {
+                        AccountView()
                     }
                     profileDestination(
                         title: "Uygulama Ayarları",
@@ -145,7 +122,7 @@ struct ProfileView: View {
             }
             .padding(Theme.pageMargin)
         }
-        .navigationTitle("Profil")
+        .mrLeadingTitle("Profil")
         .mealCanvas()
         .mealDismissKeyboardOnScroll()
         .profileAlerts(
@@ -181,8 +158,22 @@ struct ProfileView: View {
                     }
                 }
                 HStack(spacing: 10) {
-                    statTile(value: "\(cookedThisMonth) tarif", caption: "Bu ay pişirildi", emphasize: true)
-                    statTile(value: "\(lovedCount) favori", caption: "Yemek hafızanda", emphasize: false)
+                    NavigationLink {
+                        CookingHistoryView(thisMonthOnly: true)
+                    } label: {
+                        statTile(value: "\(cookedThisMonth) tarif", caption: "Bu ay pişirildi", emphasize: true)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("profile.stat.cooked")
+                    .accessibilityHint("Bu ay pişirilen tarifleri açar")
+                    NavigationLink {
+                        MealMemoryView(initialBucket: .loved)
+                    } label: {
+                        statTile(value: "\(lovedCount) favori", caption: "Yemek hafızanda", emphasize: false)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("profile.stat.favorites")
+                    .accessibilityHint("Sevdiğin tarifleri açar")
                 }
             }
         }
@@ -200,6 +191,20 @@ struct ProfileView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(10)
         .background(Theme.surfaceContainerLow, in: RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous))
+    }
+
+    private func profileSection<Content: View>(
+        title: String,
+        @ViewBuilder content: () -> Content
+    ) -> some View {
+        VStack(alignment: .leading, spacing: Theme.gutterSM) {
+            Text(title)
+                .themeText(.titleMd)
+                .foregroundStyle(Theme.onSurface)
+                .padding(.horizontal, 4)
+                .accessibilityAddTraits(.isHeader)
+            profileCard(content: content)
+        }
     }
 
     private func profileCard<Content: View>(@ViewBuilder content: () -> Content) -> some View {
@@ -293,8 +298,7 @@ struct ProfileView: View {
                 }
             }
         }
-        .navigationTitle("Yemek Hafızam")
-        .navigationBarTitleDisplayMode(.inline)
+        .mrLeadingTitle("Yemek Hafızam")
         .mealCanvas()
     }
 
@@ -419,8 +423,7 @@ struct ProfileView: View {
                 viewModel.savePlanning(in: modelContext)
             }
         }
-        .navigationTitle("Tercihlerim")
-        .navigationBarTitleDisplayMode(.inline)
+        .mrLeadingTitle("Tercihlerim")
         .mealCanvas()
         .mealDismissKeyboardOnScroll()
         .profileAlerts(
@@ -453,7 +456,7 @@ struct ProfileView: View {
                     Label(PantryCopy.screenTitle, systemImage: "shippingbox")
                 }
                 .accessibilityIdentifier("pantry.open")
-                Text("Evde bulunan malzemeleri, miktarlarını ve son kullanma tarihlerini takip et. SKT hatırlatması da burada.")
+                Text("Evde bulunan malzemeleri, miktarlarını ve son kullanma tarihlerini takip et. Hatırlatmalar Bildirimler ve SKT'de.")
                     .font(.footnote)
                     .foregroundStyle(Theme.onSurfaceVariant)
             }
@@ -500,8 +503,7 @@ struct ProfileView: View {
                     #endif
             }
         }
-        .navigationTitle("Uygulama Ayarları")
-        .navigationBarTitleDisplayMode(.inline)
+        .mrLeadingTitle("Uygulama Ayarları")
         .mealCanvas()
         .profileAlerts(
             viewModel: viewModel,
@@ -718,12 +720,18 @@ private enum RecipeLibraryKind {
 }
 
 private struct CookingHistoryView: View {
+    var thisMonthOnly = false
     @Query private var feedback: [RecipeFeedback]
     @Query private var recipes: [Recipe]
 
     private var rows: [RecipeFeedback] {
-        feedback
+        let calendar = Calendar.current
+        let now = Date()
+        return feedback
             .filter(\.cooked)
+            .filter { item in
+                !thisMonthOnly || calendar.isDate(item.createdAt, equalTo: now, toGranularity: .month)
+            }
             .sorted { $0.createdAt > $1.createdAt }
     }
 
@@ -751,8 +759,7 @@ private struct CookingHistoryView: View {
                 }
             }
         }
-        .navigationTitle("Pişirme geçmişi")
-        .navigationBarTitleDisplayMode(.inline)
+        .mrLeadingTitle(thisMonthOnly ? "Bu ay pişirilenler" : "Pişirme geçmişi")
     }
 
     private func recipeName(_ slug: String) -> String {
@@ -801,8 +808,7 @@ private struct RatedRecipesView: View {
                 }
             }
         }
-        .navigationTitle(kind.title)
-        .navigationBarTitleDisplayMode(.inline)
+        .mrLeadingTitle(kind.title)
     }
 
     private func recipeName(_ slug: String) -> String {

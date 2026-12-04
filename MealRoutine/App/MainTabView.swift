@@ -46,10 +46,7 @@ struct MainTabView: View {
         @Bindable var router = router
         TabView(selection: $selectedTab) {
             tabRoot(.week, title: "Bu Hafta", symbol: "calendar", selectedSymbol: "calendar") {
-                ThisWeekView(
-                    isTabSelected: selectedTab == .week,
-                    onOpenGrocery: { selectedTab = .grocery }
-                )
+                ThisWeekView(isTabSelected: selectedTab == .week)
             }
             tabRoot(.recipes, title: "Tarifler", symbol: "book.closed", selectedSymbol: "book.closed.fill") {
                 RecipeListView(isTabSelected: selectedTab == .recipes)

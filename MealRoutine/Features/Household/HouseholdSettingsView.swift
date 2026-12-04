@@ -89,16 +89,8 @@ struct HouseholdSettingsView: View {
                 session.resolvePantryTransfer()
             }
         }
-        .navigationTitle("Ev Halkı")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(Theme.background, for: .navigationBar)
+        .mrLeadingTitle("Ev Halkı")
         .toolbar {
-            ToolbarItem(placement: .principal) {
-                Text("Ev Halkı")
-                    .themeText(.headlineLg)
-                    .foregroundStyle(Theme.onSurface)
-                    .accessibilityAddTraits(.isHeader)
-            }
             if canInvite {
                 ToolbarItem(placement: .topBarTrailing) {
                     inviteToolbarButton
@@ -299,7 +291,7 @@ struct HouseholdSettingsView: View {
             VStack(alignment: .leading, spacing: Theme.gutterMD) {
                 sectionTitle("Hesap", subtitle: session.isTestMode
                     ? "Test modunda Apple kimliği yok. Bu oturum yalnızca bu telefonda durur."
-                    : "Apple veya Google ile giriş. Ev halkı en fazla iki kişidir.")
+                    : "Apple veya Google ile giriş.")
                 if session.isTestMode {
                     Button("Test olarak gir") {
                         session.signInForTest()
@@ -318,7 +310,7 @@ struct HouseholdSettingsView: View {
         VStack(alignment: .leading, spacing: Theme.gutterXL) {
             MRCard {
                 VStack(alignment: .leading, spacing: Theme.gutterMD) {
-                    sectionTitle("Yeni ev", subtitle: "En fazla iki kişi. Amaç birlikte akşam yemeğini seçmek.")
+                    sectionTitle("Yeni ev", subtitle: "Amaç birlikte akşam yemeğini seçmek.")
                     MRTextField(
                         title: "Ev halkının adı",
                         prompt: "Örneğin Akşam ekibi",
@@ -464,8 +456,7 @@ struct HouseholdSettingsView: View {
     }
 
     private func memberCountLine(_ count: Int) -> String {
-        let people = count == 1 ? "1 üye" : "\(count) üye"
-        return "\(people) · en fazla \(HouseholdLimits.maxMembers)"
+        count == 1 ? "1 üye" : "\(count) üye"
     }
 
     private var householdInfoCard: some View {
@@ -507,26 +498,39 @@ struct HouseholdSettingsView: View {
     private var membersCard: some View {
         let selfId = session.account?.id ?? ""
         let isOwner = session.snapshot.role(of: selfId) == .owner
+        let names = session.snapshot.members.map { memberTitle($0) }
+        let initials = MemberInitials.labels(for: names)
         return VStack(alignment: .leading, spacing: Theme.gutterSM) {
-            sectionTitle("Üyeler", subtitle: "Ev en fazla \(HouseholdLimits.maxMembers) kişidir.")
+            sectionTitle("Üyeler")
             MRCard(padding: 0) {
                 VStack(spacing: 0) {
                     ForEach(Array(session.snapshot.members.enumerated()), id: \.element.id) { index, member in
                         if index > 0 {
                             Divider().overlay(Theme.outlineVariant.opacity(0.5))
                         }
-                        memberRow(member, isOwner: isOwner)
+                        memberRow(
+                            member,
+                            isOwner: isOwner,
+                            initials: initials[index],
+                            colorIndex: index
+                        )
                     }
                 }
             }
         }
     }
 
-    private func memberRow(_ member: HouseholdMember, isOwner: Bool) -> some View {
+    private func memberRow(_ member: HouseholdMember, isOwner: Bool, initials: String, colorIndex: Int) -> some View {
         let title = memberTitle(member)
         let role = member.role == .owner ? "Ev sahibi" : "Üye"
         return HStack(spacing: Theme.gutterMD) {
-            MemberAvatarView(name: title, isOwner: member.role == .owner, size: 40)
+            MemberAvatarView(
+                name: title,
+                isOwner: member.role == .owner,
+                size: 40,
+                initialsOverride: initials,
+                colorIndex: colorIndex
+            )
             VStack(alignment: .leading, spacing: 4) {
                 Text(title)
                     .themeText(.titleMd)
@@ -571,7 +575,7 @@ struct HouseholdSettingsView: View {
     private var inviteCard: some View {
         if canInvite {
             VStack(alignment: .leading, spacing: Theme.gutterSM) {
-                sectionTitle("Davet", subtitle: "Partner kodu ya da bağlantıyı kendi hesabıyla açar. İkinci kişiden sonra davet kapanır.")
+                sectionTitle("Davet", subtitle: "Partner kodu ya da bağlantıyı kendi hesabıyla açar. Ev dolunca davet kapanır.")
                 MRCard {
                     VStack(alignment: .leading, spacing: Theme.gutterMD) {
                         if HouseholdTestLaunch.showsTestModeControls, testMode.isEnabled, !session.showsPartnerControls {
@@ -708,14 +712,21 @@ struct HouseholdSettingsView: View {
     private var preferenceCard: some View {
         let selfId = session.account?.id
         let canEditDays = HouseholdPermissions.canEditCookingDays(session.snapshot, userId: selfId)
+        let names = session.snapshot.members.map { memberTitle($0) }
+        let initials = MemberInitials.labels(for: names)
         return VStack(alignment: .leading, spacing: Theme.gutterSM) {
             sectionTitle("Ev tercihleri", subtitle: "Herkes kendi tercihini girer. Ortak hafta hepsini birleştirir.")
             MRCard {
                 VStack(alignment: .leading, spacing: Theme.gutterLG) {
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(alignment: .top, spacing: Theme.gutterLG) {
-                            ForEach(session.snapshot.members) { member in
-                                memberPreferenceLink(member, selfId: selfId)
+                            ForEach(Array(session.snapshot.members.enumerated()), id: \.element.id) { index, member in
+                                memberPreferenceLink(
+                                    member,
+                                    selfId: selfId,
+                                    initials: initials[index],
+                                    colorIndex: index
+                                )
                             }
                         }
                         .padding(.vertical, 2)
@@ -764,7 +775,12 @@ struct HouseholdSettingsView: View {
         }
     }
 
-    private func memberPreferenceLink(_ member: HouseholdMember, selfId: String?) -> some View {
+    private func memberPreferenceLink(
+        _ member: HouseholdMember,
+        selfId: String?,
+        initials: String,
+        colorIndex: Int
+    ) -> some View {
         let title = memberTitle(member)
         let isSelf = HouseholdPermissions.canEditPreferences(of: member.userId, userId: selfId)
         let saved = session.memberPreference(for: member.userId)?.isSaved == true
@@ -775,7 +791,9 @@ struct HouseholdSettingsView: View {
                 MemberAvatarView(
                     name: title,
                     isOwner: member.role == .owner,
-                    badge: isSelf ? .edit : .view
+                    badge: isSelf ? .edit : .view,
+                    initialsOverride: initials,
+                    colorIndex: colorIndex
                 )
                 Text(isSelf ? "Sen" : title)
                     .themeText(.labelLg)
@@ -988,25 +1006,33 @@ struct HouseholdReactionBar: View {
     var isWorking: Bool
     var onReact: (MealReactionKind) -> Void
 
+    private var initials: [String] {
+        MemberInitials.labels(for: chrome.rows.map(\.name))
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            ForEach(chrome.rows) { row in
-                HStack(spacing: 6) {
-                    Text(initials(row.name))
-                        .themeText(.labelSm)
-                        .foregroundStyle(Theme.onPrimaryContainer)
-                        .frame(width: 24, height: 24)
-                        .background(Theme.primaryContainer, in: Circle())
-                        .accessibilityHidden(true)
-                    Text(row.name)
-                        .themeText(.bodySm)
-                        .foregroundStyle(Theme.onSurface)
-                    Text(row.spoken)
-                        .themeText(.bodySm)
-                        .foregroundStyle(voteColor(row.spoken))
+            FlowLayout(spacing: 10) {
+                ForEach(Array(chrome.rows.enumerated()), id: \.element.id) { index, row in
+                    HStack(spacing: 6) {
+                        MemberAvatarView(
+                            name: row.name,
+                            size: 24,
+                            initialsOverride: initials[index],
+                            colorIndex: index
+                        )
+                        Text(row.name)
+                            .themeText(.bodySm)
+                            .foregroundStyle(Theme.onSurface)
+                            .lineLimit(1)
+                        Text(shortSpoken(row.spoken))
+                            .themeText(.bodySm)
+                            .foregroundStyle(voteColor(row.spoken))
+                            .lineLimit(1)
+                    }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel("\(row.name), \(row.spoken)")
                 }
-                .accessibilityElement(children: .combine)
-                .accessibilityLabel("\(row.name), \(row.spoken)")
             }
             HouseholdReactionStatusLine(chrome: chrome)
             HStack(spacing: Theme.gutterSM) {
@@ -1014,22 +1040,22 @@ struct HouseholdReactionBar: View {
                     Button {
                         onReact(kind)
                     } label: {
-                        Label(kind.title, systemImage: symbol(kind))
+                        Label(kind.buttonTitle, systemImage: symbol(kind))
                             .themeText(.labelSm)
                             .lineLimit(1)
-                            .minimumScaleFactor(0.7)
+                            .minimumScaleFactor(0.65)
                             .frame(maxWidth: .infinity, minHeight: Theme.touchRegular)
                             .foregroundStyle(chrome.myReaction == kind ? Theme.onPrimaryContainer : Theme.onSurface)
                             .background(chrome.myReaction == kind ? Theme.primaryContainer : Theme.surfaceContainerLowest)
                             .clipShape(RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous))
                             .overlay {
                                 RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous)
-                                    .strokeBorder(chrome.myReaction == kind ? Theme.primary : Theme.outlineVariant, lineWidth: 1)
+                                    .strokeBorder(chrome.myReaction == kind ? iconColor(kind) : Theme.outlineVariant, lineWidth: 1)
                             }
                     }
                     .buttonStyle(.plain)
                     .disabled(isWorking)
-                    .accessibilityLabel(kind.title)
+                    .accessibilityLabel(kind.buttonTitle)
                     .accessibilityAddTraits(chrome.myReaction == kind ? .isSelected : [])
                 }
             }
@@ -1037,11 +1063,16 @@ struct HouseholdReactionBar: View {
         .accessibilityElement(children: .contain)
     }
 
-    private func initials(_ name: String) -> String {
-        let parts = name.split(whereSeparator: { $0.isWhitespace })
-        let letters = parts.prefix(2).compactMap { $0.first }
-        if letters.isEmpty { return "?" }
-        return String(letters).uppercased(with: Locale(identifier: "tr_TR"))
+    private func shortSpoken(_ spoken: String) -> String {
+        spoken == MealReactionKind.veto.title ? MealReactionKind.veto.buttonTitle : spoken
+    }
+
+    private func iconColor(_ kind: MealReactionKind) -> Color {
+        switch kind {
+        case .want: Theme.primary
+        case .okay: Theme.success
+        case .veto: Theme.error
+        }
     }
 
     private func voteColor(_ spoken: String) -> Color {

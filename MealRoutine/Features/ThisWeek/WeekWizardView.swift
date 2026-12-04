@@ -51,7 +51,6 @@ struct WeekWizardView: View {
             Button("Vazgeç") { dismiss() }
                 .buttonStyle(.mr(.outline, shape: .pill))
                 .accessibilityIdentifier("weekWizard.dismiss")
-            Spacer(minLength: Theme.gutterSM)
             Text("Yeni Haftayı Kur")
                 .themeText(.titleMd)
                 .foregroundStyle(Theme.onSurface)

@@ -355,8 +355,7 @@ struct CookingModeView: View {
                 .padding(Theme.pageMargin)
             }
             .background(Theme.background)
-            .navigationTitle("Malzemeler")
-            .navigationBarTitleDisplayMode(.inline)
+            .mrLeadingTitle("Malzemeler")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Kapat") { showsIngredients = false }

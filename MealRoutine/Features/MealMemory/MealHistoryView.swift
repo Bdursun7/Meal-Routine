@@ -31,7 +31,7 @@ struct MealHistoryView: View {
                 }
             }
         }
-        .navigationTitle("Hafıza günlüğü")
+        .mrLeadingTitle("Hafıza günlüğü")
         .navigationBarTitleDisplayMode(.inline)
         .mealCanvas()
     }

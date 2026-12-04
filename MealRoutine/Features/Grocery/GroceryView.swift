@@ -25,7 +25,7 @@ struct GroceryView: View {
                     Theme.canvas
                 }
             }
-            .navigationTitle(showsPantry ? "Kiler" : "Market")
+            .mrLeadingTitle(showsPantry ? "Kiler" : "Market")
             .toolbar {
                 if !showsPantry {
                     ToolbarItem(placement: .topBarTrailing) {
@@ -547,8 +547,7 @@ struct GroceryView: View {
                     }
                 }
             }
-            .navigationTitle("Malzeme ekle")
-            .navigationBarTitleDisplayMode(.inline)
+            .mrLeadingTitle("Malzeme ekle")
             .mealKeyboardDoneButton()
             .mealDismissKeyboardOnScroll()
             .toolbar {
@@ -694,16 +693,8 @@ private struct GroceryToPantrySheet: View {
                 .padding(.bottom, 88)
             }
             .background(Theme.background.ignoresSafeArea())
-            .navigationTitle("Alışverişi Kilere Aktar")
-            .navigationBarTitleDisplayMode(.inline)
+            .mrLeadingTitle("Alışverişi Kilere Aktar")
             .toolbar {
-                ToolbarItem(placement: .principal) {
-                    Text("Alışverişi Kilere Aktar")
-                        .themeText(.headlineMd)
-                        .foregroundStyle(Theme.onSurface)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.7)
-                }
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Vazgeç") { dismiss() }
                 }

@@ -23,6 +23,10 @@ struct RecipeEditorView: View {
     @State private var didLoad = false
     @State private var focusToken = 0
     @FocusState private var focusedField: RecipeEditorField?
+    @State private var ingredientDrag: EditorRowDrag?
+    @State private var stepDrag: EditorRowDrag?
+    @State private var ingredientHeights: [UUID: CGFloat] = [:]
+    @State private var stepHeights: [UUID: CGFloat] = [:]
 
     private var existing: Recipe? {
         guard let slug = launch.slug else { return nil }
@@ -107,7 +111,7 @@ struct RecipeEditorView: View {
                 .foregroundStyle(Theme.onSurface)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
-                .frame(maxWidth: .infinity)
+            Spacer(minLength: Theme.gutterSM)
             Button("Kaydet", action: save)
                 .buttonStyle(.mr(.primary, shape: .pill))
                 .accessibilityIdentifier("editor.save")
@@ -283,9 +287,12 @@ struct RecipeEditorView: View {
             }
             .padding(.horizontal, 4)
             MRCard {
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 12) {
                     ForEach(form.ingredients) { ingredient in
                         ingredientEditorRow(ingredient.id)
+                            .offset(y: rowShift(id: ingredient.id, drag: ingredientDrag, count: form.ingredients.count))
+                            .zIndex(ingredientDrag?.id == ingredient.id ? 1 : 0)
+                            .animation(ingredientDrag?.id == ingredient.id ? nil : .spring(duration: 0.22), value: rowShift(id: ingredient.id, drag: ingredientDrag, count: form.ingredients.count))
                     }
                 }
             }
@@ -296,11 +303,11 @@ struct RecipeEditorView: View {
     /// tearing down after a delete reads a default instead of trapping on a stale index.
     private func ingredientEditorRow(_ id: UUID) -> some View {
         let index = form.ingredientIndex(id) ?? form.ingredients.count
-        return VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .center, spacing: 8) {
-                reorderHandle(label: "Malzeme sırası") { offset in
+        return VStack(alignment: .leading, spacing: 6) {
+            HStack(alignment: .center, spacing: 6) {
+                reorderHandle(label: "Malzeme sırası", move: { offset in
                     moveIngredient(id, by: offset)
-                }
+                }, drag: ingredientDragGesture(id))
                 validatedField(.ingredientName(index)) {
                     MRTextField(
                         title: "",
@@ -323,19 +330,15 @@ struct RecipeEditorView: View {
                         tag: RecipeEditorField.ingredientQuantity(index)
                     )
                 }
-                .frame(width: 88)
+                .frame(width: 72)
+                validatedField(.ingredientUnit(index), bindsFocus: true) {
+                    unitPicker(id)
+                }
+                .frame(maxWidth: 92)
                 deleteButton(label: "Sil") {
                     deleteIngredient(id)
                 }
                 .accessibilityIdentifier("editor.ingredient.delete.\(index)")
-            }
-            HStack(alignment: .top, spacing: 8) {
-                validatedField(.ingredientUnit(index), bindsFocus: true) {
-                    unitPicker(id)
-                }
-                Toggle("İsteğe bağlı", isOn: ingredientIsOptional(id))
-                    .themeText(.labelSm)
-                    .tint(Theme.primary)
             }
             validatedField(.ingredientNote(index)) {
                 MRTextField(
@@ -345,6 +348,21 @@ struct RecipeEditorView: View {
                     focus: $focusedField,
                     tag: RecipeEditorField.ingredientNote(index)
                 )
+            }
+        }
+        .padding(ingredientDrag?.id == id ? 4 : 0)
+        .background(
+            ingredientDrag?.id == id ? Theme.surfaceContainerLow : Color.clear,
+            in: RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous)
+        )
+        .shadow(color: ingredientDrag?.id == id ? Theme.elevatedShadow : .clear, radius: 8, y: 3)
+        .background {
+            GeometryReader { proxy in
+                Color.clear
+                    .onAppear { ingredientHeights[id] = proxy.size.height }
+                    .onChange(of: proxy.size.height) { _, height in
+                        if ingredientDrag?.id != id { ingredientHeights[id] = height }
+                    }
             }
         }
         .accessibilityElement(children: .contain)
@@ -368,9 +386,12 @@ struct RecipeEditorView: View {
             }
             .padding(.horizontal, 4)
             MRCard {
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 12) {
                     ForEach(form.steps) { step in
                         stepEditorRow(step.id)
+                            .offset(y: rowShift(id: step.id, drag: stepDrag, count: form.steps.count))
+                            .zIndex(stepDrag?.id == step.id ? 1 : 0)
+                            .animation(stepDrag?.id == step.id ? nil : .spring(duration: 0.22), value: rowShift(id: step.id, drag: stepDrag, count: form.steps.count))
                     }
                 }
             }
@@ -380,9 +401,9 @@ struct RecipeEditorView: View {
     private func stepEditorRow(_ id: UUID) -> some View {
         let index = form.stepIndex(id) ?? form.steps.count
         return HStack(alignment: .top, spacing: 8) {
-            reorderHandle(label: "Adım sırası") { offset in
+            reorderHandle(label: "Adım sırası", move: { offset in
                 moveStep(id, by: offset)
-            }
+            }, drag: stepDragGesture(id))
             .padding(.top, 8)
             Text("\(index + 1)")
                 .themeText(.monoSm)
@@ -405,6 +426,20 @@ struct RecipeEditorView: View {
             }
             .accessibilityIdentifier("editor.step.delete.\(index)")
             .padding(.top, 6)
+        }
+        .padding(stepDrag?.id == id ? 4 : 0)
+        .background(
+            stepDrag?.id == id ? Theme.surfaceContainerLow : Color.clear,
+            in: RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous)
+        )
+        .background {
+            GeometryReader { proxy in
+                Color.clear
+                    .onAppear { stepHeights[id] = proxy.size.height }
+                    .onChange(of: proxy.size.height) { _, height in
+                        if stepDrag?.id != id { stepHeights[id] = height }
+                    }
+            }
         }
     }
 
@@ -532,23 +567,93 @@ struct RecipeEditorView: View {
         }
     }
 
-    private func reorderHandle(label: String, move: @escaping (Int) -> Void) -> some View {
+    private func reorderHandle(
+        label: String,
+        move: @escaping (Int) -> Void,
+        drag: some Gesture
+    ) -> some View {
         Image(systemName: "line.3.horizontal")
             .font(.body.weight(.semibold))
             .foregroundStyle(Theme.outline)
             .frame(width: 32, height: 44)
             .contentShape(Rectangle())
             .accessibilityLabel(label)
-            .accessibilityHint("Yukarı veya aşağı sürükle")
+            .accessibilityHint("Basılı tutup yukarı veya aşağı sürükle")
             .accessibilityAction(named: "Yukarı") { move(-1) }
             .accessibilityAction(named: "Aşağı") { move(1) }
-            .highPriorityGesture(
-                DragGesture(minimumDistance: 16)
-                    .onEnded { value in
-                        if value.translation.height <= -24 { move(-1) }
-                        else if value.translation.height >= 24 { move(1) }
-                    }
-            )
+            .gesture(drag)
+    }
+
+    private func ingredientDragGesture(_ id: UUID) -> some Gesture {
+        rowDragGesture(id, heights: ingredientHeights, drag: $ingredientDrag) { drag in
+            commit(drag, count: form.ingredients.count) { offset in
+                focusedField = nil
+                form.moveIngredient(id: id, by: offset)
+            }
+        }
+    }
+
+    private func stepDragGesture(_ id: UUID) -> some Gesture {
+        rowDragGesture(id, heights: stepHeights, drag: $stepDrag) { drag in
+            commit(drag, count: form.steps.count) { offset in
+                focusedField = nil
+                form.moveStep(id: id, by: offset)
+            }
+        }
+    }
+
+    private func rowDragGesture(
+        _ id: UUID,
+        heights: [UUID: CGFloat],
+        drag: Binding<EditorRowDrag?>,
+        commit: @escaping (EditorRowDrag) -> Void
+    ) -> some Gesture {
+        LongPressGesture(minimumDuration: 0.25)
+            .sequenced(before: DragGesture(minimumDistance: 0))
+            .onChanged { value in
+                switch value {
+                case .first(true):
+                    guard drag.wrappedValue?.id != id else { return }
+                    let origin = form.ingredientIndex(id) ?? form.stepIndex(id) ?? 0
+                    drag.wrappedValue = EditorRowDrag(
+                        id: id,
+                        origin: origin,
+                        translation: 0,
+                        rowHeight: heights[id] ?? 56
+                    )
+                case .second(true, let update?):
+                    guard drag.wrappedValue?.id == id else { return }
+                    drag.wrappedValue?.translation = update.translation.height
+                default:
+                    break
+                }
+            }
+            .onEnded { _ in
+                guard let current = drag.wrappedValue, current.id == id else { return }
+                commit(current)
+            }
+    }
+
+    private func commit(_ drag: EditorRowDrag, count: Int, move: (Int) -> Void) {
+        let offset = drag.target(count: count) - drag.origin
+        var transaction = Transaction()
+        transaction.disablesAnimations = true
+        withTransaction(transaction) {
+            if offset != 0 { move(offset) }
+            if ingredientDrag?.id == drag.id { ingredientDrag = nil }
+            if stepDrag?.id == drag.id { stepDrag = nil }
+        }
+    }
+
+    private func rowShift(id: UUID, drag: EditorRowDrag?, count: Int) -> CGFloat {
+        guard let drag else { return 0 }
+        let target = drag.target(count: count)
+        if id == drag.id { return drag.translation }
+        guard let index = form.ingredientIndex(id) ?? form.stepIndex(id) else { return 0 }
+        let height = drag.rowHeight
+        if drag.origin < target, index > drag.origin, index <= target { return -height }
+        if drag.origin > target, index < drag.origin, index >= target { return height }
+        return 0
     }
 
     private func deleteButton(label: String, action: @escaping () -> Void) -> some View {
@@ -603,16 +708,6 @@ struct RecipeEditorView: View {
                     text,
                     maxCharacters: RecipeFieldLimits.preparationNote
                 )
-            }
-        )
-    }
-
-    private func ingredientIsOptional(_ id: UUID) -> Binding<Bool> {
-        Binding(
-            get: { form.ingredientIndex(id).map { form.ingredients[$0].isOptional } ?? false },
-            set: { value in
-                guard let index = form.ingredientIndex(id) else { return }
-                form.ingredients[index].isOptional = value
             }
         )
     }
@@ -915,6 +1010,19 @@ struct RecipeEditorView: View {
             get: { errorMessage != nil },
             set: { if !$0 { errorMessage = nil } }
         )
+    }
+}
+
+private struct EditorRowDrag: Equatable {
+    var id: UUID
+    var origin: Int
+    var translation: CGFloat
+    var rowHeight: CGFloat
+
+    func target(count: Int) -> Int {
+        let height = max(rowHeight, 1)
+        let delta = Int((translation / height).rounded())
+        return min(max(0, origin + delta), max(0, count - 1))
     }
 }
 

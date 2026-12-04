@@ -14,6 +14,10 @@ struct MemberAvatarView: View {
     var isOwner = false
     var badge: Badge = .none
     var size: CGFloat = 56
+    /// Precomputed label from `MemberInitials`, so two people who share a letter stay distinct.
+    var initialsOverride: String? = nil
+    /// Index into the household palette. Nil keeps the owner / member colors.
+    var colorIndex: Int? = nil
 
     var body: some View {
         ZStack(alignment: .bottomTrailing) {
@@ -45,12 +49,23 @@ struct MemberAvatarView: View {
                 .resizable()
                 .scaledToFill()
         } else {
-            Text(Self.initials(name))
+            Text(initialsOverride ?? Self.initials(name))
                 .font(.system(size: size * 0.34, weight: .semibold, design: .rounded))
-                .foregroundStyle(isOwner ? Theme.onSecondaryContainer : Theme.onPrimaryContainer)
+                .minimumScaleFactor(0.5)
+                .lineLimit(1)
+                .foregroundStyle(swatch.foreground)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(isOwner ? Theme.secondaryContainer : Theme.primaryContainer)
+                .background(swatch.background)
         }
+    }
+
+    private var swatch: MemberAvatarPalette.Swatch {
+        if let colorIndex {
+            return MemberAvatarPalette.swatch(at: colorIndex)
+        }
+        return isOwner
+            ? MemberAvatarPalette.Swatch(background: Theme.secondaryContainer, foreground: Theme.onSecondaryContainer)
+            : MemberAvatarPalette.Swatch(background: Theme.primaryContainer, foreground: Theme.onPrimaryContainer)
     }
 
     private var badgeSymbol: String? {
@@ -62,9 +77,27 @@ struct MemberAvatarView: View {
     }
 
     static func initials(_ name: String) -> String {
-        let parts = name.split(whereSeparator: { $0.isWhitespace })
-        let letters = parts.prefix(2).compactMap { $0.first }
-        if letters.isEmpty { return "?" }
-        return String(letters).uppercased(with: Locale(identifier: "tr_TR"))
+        MemberInitials.labels(for: [name]).first ?? "?"
+    }
+}
+
+/// Cycles past two people. Index 0 is the green chip, index 1 the terracotta chip, then further tokens.
+enum MemberAvatarPalette {
+    struct Swatch {
+        var background: Color
+        var foreground: Color
+    }
+
+    static func swatch(at index: Int) -> Swatch {
+        let palette = [
+            Swatch(background: Theme.secondaryContainer, foreground: Theme.onSecondaryContainer),
+            Swatch(background: Theme.primaryContainer, foreground: Theme.onPrimaryContainer),
+            Swatch(background: Theme.tertiaryContainer, foreground: Theme.onTertiaryContainer),
+            Swatch(background: Theme.successContainer, foreground: Theme.onSuccessContainer),
+            Swatch(background: Theme.warningContainer, foreground: Theme.onWarningContainer),
+            Swatch(background: Theme.surfaceContainerHigh, foreground: Theme.onSurface),
+        ]
+        let slot = ((index % palette.count) + palette.count) % palette.count
+        return palette[slot]
     }
 }

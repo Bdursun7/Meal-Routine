@@ -36,6 +36,7 @@ enum HouseholdLogicChecks {
         check("owner only permissions") { try assertOwnerOnlyPermissions() }
         check("server plan wins second install") { try assertServerPlanWinsSecondInstall() }
         check("member preference sync") { try assertMemberPreferenceSync() }
+        check("unique member initials") { try assertUniqueMemberInitials() }
         return failures
     }
 
@@ -1178,6 +1179,15 @@ enum HouseholdLogicChecks {
             tags: [],
             protein: protein
         )
+    }
+
+    private static func assertUniqueMemberInitials() throws {
+        try expect(MemberInitials.labels(for: ["Berkay", "Berra"]) == ["B", "Be"], "Berkay keeps B, Berra becomes Be")
+        try expect(MemberInitials.labels(for: ["Berra", "Berkay"]) == ["B", "Be"], "the first name keeps the short form")
+        try expect(MemberInitials.labels(for: ["Ali", "Ayşe", "Ahmet"]) == ["A", "Ay", "Ah"], "three shared prefixes stay distinct")
+        try expect(MemberInitials.labels(for: ["Ali", "Ali"]) == ["A", "Al"], "identical names grow")
+        try expect(MemberInitials.labels(for: ["  ", "Berkay"]) == ["?", "B"], "a blank name is a question mark")
+        try expect(MemberInitials.labels(for: ["ışık"]) == ["I"] || MemberInitials.labels(for: ["ışık"]) == ["İ"], "a single name still shortens")
     }
 
     private static func expect(_ condition: Bool, _ message: String) throws {

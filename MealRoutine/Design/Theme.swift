@@ -341,6 +341,17 @@ extension View {
             .background(Theme.bgCream.ignoresSafeArea())
     }
 
+    /// Title on the leading edge of the bar, on the same row as trailing buttons.
+    /// `navigationTitle` stays so UI tests can still find the bar by name.
+    func mrLeadingTitle(_ title: String) -> some View {
+        self
+            .navigationTitle(title)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbarRole(.editor)
+            .toolbarBackground(Theme.background, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
+    }
+
     /// Sheets do not always inherit the root color scheme, so presented screens apply it too.
     func mealAppearance() -> some View {
         modifier(MealAppearanceModifier())

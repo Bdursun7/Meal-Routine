@@ -52,8 +52,7 @@ struct MealReplacementSheet: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             .background(Theme.bgCream)
-            .navigationTitle("Değiştir")
-            .navigationBarTitleDisplayMode(.inline)
+            .mrLeadingTitle("Değiştir")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Kapat") { dismiss() }
