@@ -301,6 +301,90 @@ describe.skipIf(!databaseUrl)('postgres integration', () => {
     expect(left.rowCount).toBe(0)
     await app.close()
   })
+
+  it('follows the household member_limit in the trigger and keeps avatars to co-members', async () => {
+    const app = buildApp({ repo: createPgRepository(pool), config: testConfig(), verifier: testVerifier() })
+    const ada = await devSignIn(app, 'f5-ada', 'Ada')
+    const bea = await devSignIn(app, 'f5-bea', 'Bea')
+    const cem = await devSignIn(app, 'f5-cem', 'Cem')
+    const stranger = await devSignIn(app, 'f5-stranger', 'Deniz')
+    const created = await app.inject({
+      method: 'POST',
+      url: '/v1/households',
+      headers: ada.auth,
+      payload: { name: 'Ev' },
+    })
+    expect(created.json().household.memberLimit).toBe(2)
+    const householdId = created.json().household.id as string
+    const invited = await app.inject({ method: 'POST', url: `/v1/households/${householdId}/invites`, headers: ada.auth })
+    const code = invited.json().household.invites[0].code as string
+    expect((await app.inject({ method: 'POST', url: `/v1/invites/${code}/accept`, headers: bea.auth })).statusCode).toBe(200)
+
+    const memberRaises = await app.inject({
+      method: 'PATCH',
+      url: `/v1/households/${householdId}/member-limit`,
+      headers: bea.auth,
+      payload: { memberLimit: 3 },
+    })
+    expect(memberRaises.statusCode).toBe(403)
+    expect(memberRaises.json().error).toBe('owner_only')
+
+    const raised = await app.inject({
+      method: 'PATCH',
+      url: `/v1/households/${householdId}/member-limit`,
+      headers: ada.auth,
+      payload: { memberLimit: 3 },
+    })
+    expect(raised.statusCode).toBe(200)
+    const again = await app.inject({ method: 'POST', url: `/v1/households/${householdId}/invites`, headers: ada.auth })
+    const second = again.json().household.invites[0].code as string
+    expect((await app.inject({ method: 'POST', url: `/v1/invites/${second}/accept`, headers: cem.auth })).statusCode).toBe(200)
+
+    const tooLow = await app.inject({
+      method: 'PATCH',
+      url: `/v1/households/${householdId}/member-limit`,
+      headers: ada.auth,
+      payload: { memberLimit: 2 },
+    })
+    expect(tooLow.statusCode).toBe(409)
+    expect(tooLow.json().error).toBe('limit_too_low')
+
+    await expect(
+      pool.query(
+        `INSERT INTO household_members (id, household_id, account_id, role, display_name)
+         VALUES ($1, $2, $3, 'member', 'Deniz')`,
+        ['66666666-6666-4666-8666-666666666666', householdId, stranger.accountId],
+      ),
+    ).rejects.toMatchObject({ code: '23514' })
+
+    const jpeg = Buffer.alloc(48, 0x11)
+    jpeg[0] = 0xff
+    jpeg[1] = 0xd8
+    jpeg[2] = 0xff
+    const uploaded = await app.inject({
+      method: 'PUT',
+      url: '/v1/me/avatar',
+      headers: { ...ada.auth, 'content-type': 'image/jpeg' },
+      payload: jpeg,
+    })
+    expect(uploaded.json().avatarVersion).toBe(1)
+    const seen = await app.inject({
+      method: 'GET',
+      url: `/v1/accounts/${ada.accountId}/avatar`,
+      headers: bea.auth,
+    })
+    expect(seen.statusCode).toBe(200)
+    expect(seen.rawPayload.equals(jpeg)).toBe(true)
+    const hidden = await app.inject({
+      method: 'GET',
+      url: `/v1/accounts/${ada.accountId}/avatar`,
+      headers: stranger.auth,
+    })
+    expect(hidden.statusCode).toBe(404)
+    const stored = await pool.query<{ avatar_version: number }>('SELECT avatar_version FROM user_avatars WHERE account_id = $1', [ada.accountId])
+    expect(stored.rows[0]?.avatar_version).toBe(1)
+    await app.close()
+  })
 })
 
 async function devSignIn(app: FastifyInstance, subject: string, displayName: string) {

@@ -3,9 +3,17 @@ import Foundation
 /// V4 household planning. Personal meal memory stays on the device.
 /// These types are the shared plan, not a copy of anyone's private history.
 enum HouseholdLimits {
-    static let maxMembers = 2
+    static let defaultLimit = 2
+    static let minimumLimit = 2
+    static let absoluteMax = 8
+    /// Default cap for a new home. A live home uses `HouseholdSnapshot.effectiveMemberLimit`.
+    static let maxMembers = defaultLimit
     static let inviteLifetime: TimeInterval = 7 * 24 * 60 * 60
     static let activityCap = 40
+
+    static func clamped(_ value: Int) -> Int {
+        min(absoluteMax, max(minimumLimit, value))
+    }
 }
 
 enum HouseholdRole: String, Codable, Sendable {
@@ -186,6 +194,7 @@ enum HouseholdError: Error, Equatable, LocalizedError, Sendable {
     case notOwner
     case notMember
     case householdFull
+    case memberLimitTooLow
     case inviteNotFound
     case inviteExpired
     case inviteRevoked
@@ -214,7 +223,9 @@ enum HouseholdError: Error, Equatable, LocalizedError, Sendable {
         case .notMember:
             "Bu ev halkının üyesi değilsin."
         case .householdFull:
-            "Bu ev iki kişiyle dolu."
+            "Bu ev dolu."
+        case .memberLimitTooLow:
+            "Üye sınırı, evdeki kişi sayısından az olamaz."
         case .inviteNotFound:
             "Davet kodu bulunamadı."
         case .inviteExpired:
@@ -273,6 +284,8 @@ struct HouseholdMember: Codable, Equatable, Sendable, Identifiable {
     var joinedAt: Date
     var revision: Int
     var baseRevision: Int
+    /// Missing on snapshots saved before photos. Nil and 0 both mean initials.
+    var avatarVersion: Int? = nil
 }
 
 struct HouseholdInvite: Codable, Equatable, Sendable, Identifiable {
@@ -536,6 +549,12 @@ struct HouseholdSnapshot: Codable, Equatable, Sendable {
     var updatedAt: Date
     /// Per-member household preferences. `nil` until a server sends them (older caches and servers).
     var memberPreferences: [HouseholdMemberPreference]? = nil
+    /// Owner-chosen cap, from 2 to 8. Nil on homes saved before the cap could change; those stay at 2.
+    var memberLimit: Int? = nil
+
+    var effectiveMemberLimit: Int {
+        HouseholdLimits.clamped(memberLimit ?? HouseholdLimits.defaultLimit)
+    }
 
     static func empty(now: Date = .now) -> HouseholdSnapshot {
         HouseholdSnapshot(
@@ -843,9 +862,9 @@ enum HouseholdCompatibilityLabel: String, Codable, Sendable {
 
     var title: String {
         switch self {
-        case .greatMatch: "İkiniz için de uyumlu"
+        case .greatMatch: "Herkes için uyumlu"
         case .goodMatch: "İyi uyum"
-        case .unsure: "Biri henüz emin değil"
+        case .unsure: "Henüz herkes emin değil"
         case .needsDecision: "Karar gerekiyor"
         }
     }
@@ -991,6 +1010,7 @@ enum HouseholdReducer {
             revision: 1,
             baseRevision: 0
         )
+        snapshot.memberLimit = HouseholdLimits.defaultLimit
         snapshot.revision = 1
         snapshot.baseRevision = 0
         snapshot.updatedAt = now
@@ -1014,7 +1034,7 @@ enum HouseholdReducer {
     ) throws -> HouseholdInvite {
         guard let household = snapshot.household else { throw HouseholdError.notMember }
         guard snapshot.role(of: user.id) == .owner else { throw HouseholdError.notOwner }
-        guard snapshot.members.count < HouseholdLimits.maxMembers else { throw HouseholdError.householdFull }
+        guard snapshot.members.count < snapshot.effectiveMemberLimit else { throw HouseholdError.householdFull }
         expireStaleInvites(&snapshot, now: now)
         if snapshot.invites.contains(where: { $0.status == .pending && $0.expiresAt > now }) {
             throw HouseholdError.duplicateInvite
@@ -1127,6 +1147,20 @@ enum HouseholdReducer {
         touch(&snapshot, now: now)
     }
 
+    static func setMemberLimit(
+        snapshot: inout HouseholdSnapshot,
+        userId: String,
+        limit: Int,
+        now: Date
+    ) throws {
+        guard snapshot.role(of: userId) == .owner else { throw HouseholdError.notOwner }
+        guard snapshot.household != nil else { throw HouseholdError.notMember }
+        let clamped = HouseholdLimits.clamped(limit)
+        guard clamped >= snapshot.members.count else { throw HouseholdError.memberLimitTooLow }
+        snapshot.memberLimit = clamped
+        touch(&snapshot, now: now)
+    }
+
     static func transferOwnership(
         snapshot: inout HouseholdSnapshot,
         actorId: String,
@@ -1158,7 +1192,7 @@ enum HouseholdReducer {
     ) throws {
         guard let household = snapshot.household else { throw HouseholdError.inviteNotFound }
         if snapshot.member(user.id) != nil { throw HouseholdError.alreadyMember }
-        guard snapshot.members.count < HouseholdLimits.maxMembers else { throw HouseholdError.householdFull }
+        guard snapshot.members.count < snapshot.effectiveMemberLimit else { throw HouseholdError.householdFull }
         let normalized = HouseholdInviteCode.normalize(code)
         guard let index = snapshot.invites.firstIndex(where: {
             HouseholdInviteCode.normalize($0.inviteCode) == normalized
@@ -2342,7 +2376,7 @@ enum HouseholdReplacementIntent: String, CaseIterable, Identifiable, Sendable {
 
     var title: String {
         switch self {
-        case .bothWillLike: "İkiniz de seversiniz"
+        case .bothWillLike: "Herkesin seveceği"
         case .faster: "Daha hızlı"
         case .favorite: "Bir favori kullan"
         case .different: "Bundan farklı"
@@ -2481,7 +2515,7 @@ enum HouseholdReplacement {
         let mine = HouseholdRecommendation.affinity(tastes.first { $0.userId == currentUserId }?.memories[candidate.slug])
         let others = tastes.filter { $0.userId != currentUserId }.map { HouseholdRecommendation.affinity($0.memories[candidate.slug]) }
         if mine >= 3, !others.isEmpty, others.allSatisfy({ $0 >= 3 }) {
-            return "İkiniz de sever"
+            return others.count == 1 ? "İkiniz de sever" : "Herkes sever"
         }
         if (memory.first { $0.recipeSlug == candidate.slug }?.bothLiked ?? 0) > 0 || (mine >= 2 && others.allSatisfy { $0 >= 2 } && !others.isEmpty) {
             return "Ev uyumu"
@@ -2506,6 +2540,10 @@ enum HouseholdReplacement {
 }
 
 enum HouseholdWeekCopy {
+    static let planReady = "Ortak plan hazır. Herkes bakabilir."
+    static let householdCreated = "Ev halkı kuruldu. Davet gönderebilirsin."
+
+    /// One to three names stay in full. A larger home keeps the first two and a count so the chip still fits.
     static func headline(members: [HouseholdMember], selfUserId: String = "") -> String {
         let names = members
             .sorted { lhs, rhs in
@@ -2520,7 +2558,15 @@ enum HouseholdWeekCopy {
                 }
                 return nil
             }
-        return names.joined(separator: " + ")
+        switch names.count {
+        case 0:
+            return "Ev halkı"
+        case 1, 2, 3:
+            return names.joined(separator: " + ")
+        default:
+            let shown = names.prefix(2).joined(separator: " + ")
+            return "\(shown) + \(names.count - 2) kişi"
+        }
     }
 }
 

@@ -39,6 +39,7 @@ import type { AuthRepository } from './repository.js'
 import { createPantryService, pantryRecovery, type PantryService } from './pantryService.js'
 import { createMemberPreferenceService, DIFFICULTIES, type MemberPreferenceService, type MemberPreferenceStore } from './memberPreferences.js'
 import { pantryTimestamp, type PantryStore } from './pantryTypes.js'
+import { avatarBytesMatch, avatarContentType } from './avatars.js'
 import { verifyAccessToken } from './tokens.js'
 
 const appleBody = z.object({
@@ -85,6 +86,10 @@ const memberParams = householdParams.extend({
 
 const nameBody = z.object({
   name: z.string().min(1).max(80),
+})
+
+const memberLimitBody = z.object({
+  memberLimit: z.number().int().min(2).max(8),
 })
 
 const profileNameBody = z.object({
@@ -226,6 +231,12 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
       ;(err as Error & { statusCode?: number }).statusCode = 400
       done(err)
     }
+  })
+
+  // Profile photos are raw JPEG or PNG, resized on the phone. The global body
+  // limit (1 MB) is the size cap. Other image types reach the route and fail there.
+  app.addContentTypeParser(/^image\/[\w.+-]+$/, { parseAs: 'buffer' }, (_request, payload, done) => {
+    done(null, payload)
   })
 
   if (options.dispatchIntervalMs && options.dispatchIntervalMs > 0) {
@@ -388,6 +399,36 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
     return privacy.exportAccount(accountId)
   })
 
+  app.put('/v1/me/avatar', async (request) => {
+    const accountId = await requireWriter(request, options, accountLimiter, 'avatar')
+    const type = avatarContentType(headerValue(request.headers['content-type']))
+    const bytes = request.body
+    if (!type || !Buffer.isBuffer(bytes) || !avatarBytesMatch(type, bytes)) {
+      throw new AppError('invalid_request', 400)
+    }
+    const avatarVersion = await options.repo.saveAvatar(accountId, bytes, type, clock())
+    return { avatarVersion }
+  })
+
+  app.delete('/v1/me/avatar', async (request) => {
+    const accountId = await requireAccount(request, options)
+    await options.repo.deleteAvatar(accountId)
+    return { avatarVersion: 0 }
+  })
+
+  app.get('/v1/accounts/:accountId/avatar', async (request, reply) => {
+    const accountId = await requireAccount(request, options)
+    const params = parse(z.object({ accountId: uuidId }), request.params)
+    if (!(await households.canSeeAvatar(accountId, params.accountId))) throw new AppError('not_found', 404)
+    const avatar = await options.repo.getAvatar(params.accountId)
+    if (!avatar) throw new AppError('not_found', 404)
+    return reply
+      .header('Content-Type', avatar.contentType)
+      .header('X-Avatar-Version', String(avatar.version))
+      .header('ETag', `"${avatar.version}"`)
+      .send(avatar.bytes)
+  })
+
   app.delete('/v1/account', async (request) => {
     const accountId = await requireWriter(request, options, limiter, 'auth')
     const result = await privacy.deleteAccount(accountId)
@@ -460,6 +501,13 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
     const params = parse(householdParams, request.params)
     const body = parse(nameBody, request.body)
     return households.rename(accountId, params.householdId, body.name)
+  })
+
+  app.patch('/v1/households/:householdId/member-limit', async (request) => {
+    const accountId = await requireWriter(request, options, accountLimiter, 'household')
+    const params = parse(householdParams, request.params)
+    const body = parse(memberLimitBody, request.body)
+    return households.setMemberLimit(accountId, params.householdId, body.memberLimit)
   })
 
   app.post('/v1/households/:householdId/invites', async (request) => {

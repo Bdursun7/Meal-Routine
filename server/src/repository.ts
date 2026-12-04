@@ -205,6 +205,7 @@ export function createMemoryRepository(): MemoryRepository {
         account.familyName = ''
         account.deletedAt = now
       }
+      await household.deleteAvatar(accountId)
       deletions.push({ accountId, householdOutcome })
     },
     deletionAudits() {
@@ -218,6 +219,9 @@ export function createMemoryRepository(): MemoryRepository {
     transaction: household.transaction,
     preferenceRetained: household.preferenceRetained,
     setMemberDisplayName: household.setMemberDisplayName,
+    getAvatar: household.getAvatar,
+    saveAvatar: household.saveAvatar,
+    deleteAvatar: household.deleteAvatar,
     boardTransaction: board.boardTransaction,
     ...pantry,
     ...memberPreferences,

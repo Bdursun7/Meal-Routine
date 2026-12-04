@@ -9,6 +9,7 @@ import type {
   MemberRecord,
   MembershipRef,
 } from './householdTypes.js'
+import type { AvatarContentType } from './avatars.js'
 import type { MemberRole } from './repository.js'
 
 export function createPgHouseholdStore(pool: Pool): HouseholdStore {
@@ -41,6 +42,32 @@ export function createPgHouseholdStore(pool: Pool): HouseholdStore {
         [accountId, name],
       )
     },
+    async getAvatar(accountId) {
+      const result = await pool.query<{ bytes: Buffer; content_type: AvatarContentType; avatar_version: number }>(
+        'SELECT bytes, content_type, avatar_version FROM user_avatars WHERE account_id = $1',
+        [accountId],
+      )
+      const row = result.rows[0]
+      if (!row) return null
+      return { bytes: row.bytes, contentType: row.content_type, version: row.avatar_version }
+    },
+    async saveAvatar(accountId, bytes, contentType, now) {
+      const result = await pool.query<{ avatar_version: number }>(
+        `INSERT INTO user_avatars (account_id, bytes, content_type, avatar_version, updated_at)
+         VALUES ($1, $2, $3, 1, $4)
+         ON CONFLICT (account_id) DO UPDATE
+           SET bytes = EXCLUDED.bytes,
+               content_type = EXCLUDED.content_type,
+               avatar_version = user_avatars.avatar_version + 1,
+               updated_at = EXCLUDED.updated_at
+         RETURNING avatar_version`,
+        [accountId, bytes, contentType, now],
+      )
+      return result.rows[0]?.avatar_version ?? 1
+    },
+    async deleteAvatar(accountId) {
+      await pool.query('DELETE FROM user_avatars WHERE account_id = $1', [accountId])
+    },
   }
 }
 
@@ -68,8 +95,14 @@ function pgTx(client: PoolClient): HouseholdTx {
       return membership
     },
     async household(id) {
-      const result = await client.query<{ id: string; name: string; owner_account_id: string; deleted_at: Date | null }>(
-        'SELECT id, name, owner_account_id, deleted_at FROM households WHERE id = $1',
+      const result = await client.query<{
+        id: string
+        name: string
+        owner_account_id: string
+        member_limit: number
+        deleted_at: Date | null
+      }>(
+        'SELECT id, name, owner_account_id, member_limit, deleted_at FROM households WHERE id = $1',
         [id],
       )
       const row = result.rows[0]
@@ -78,6 +111,7 @@ function pgTx(client: PoolClient): HouseholdTx {
         id: row.id,
         name: row.name,
         ownerAccountId: row.owner_account_id,
+        memberLimit: row.member_limit,
         deletedAt: row.deleted_at,
       }
       return household
@@ -134,6 +168,24 @@ function pgTx(client: PoolClient): HouseholdTx {
          VALUES ($1, $2, $3, $4, $5, $6)`,
         [row.id, row.householdId, row.accountId, row.role, row.displayName, row.now],
       )
+    },
+    async setMemberLimit(householdId, memberLimit, now) {
+      await client.query(
+        `UPDATE households
+            SET member_limit = $2, revision = revision + 1, updated_at = $3
+          WHERE id = $1 AND deleted_at IS NULL`,
+        [householdId, memberLimit, now],
+      )
+    },
+    async avatarVersions(accountIds) {
+      const versions = new Map<string, number>()
+      if (accountIds.length === 0) return versions
+      const result = await client.query<{ account_id: string; avatar_version: number }>(
+        'SELECT account_id, avatar_version FROM user_avatars WHERE account_id = ANY($1::uuid[])',
+        [accountIds],
+      )
+      for (const row of result.rows) versions.set(row.account_id.toLowerCase(), row.avatar_version)
+      return versions
     },
     async insertPreference(householdId) {
       await client.query(

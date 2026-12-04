@@ -34,7 +34,7 @@ describe('migrations', () => {
   it('lists versioned SQL files in order and creates the phase-0 tables', async () => {
     const dir = migrationsDirectory()
     const files = await listMigrationFiles(dir)
-    expect(files.map((file) => file.slice(0, 4))).toEqual(['0001', '0002', '0003', '0004', '0005', '0006', '0007', '0008', '0009', '0010', '0011', '0012', '0013', '0014', '0015', '0016', '0017'])
+    expect(files.map((file) => file.slice(0, 4))).toEqual(['0001', '0002', '0003', '0004', '0005', '0006', '0007', '0008', '0009', '0010', '0011', '0012', '0013', '0014', '0015', '0016', '0017', '0018', '0019'])
     const sql = (
       await Promise.all(files.map((file) => readFile(path.join(dir, file), 'utf8')))
     ).join('\n')
@@ -43,6 +43,18 @@ describe('migrations', () => {
     }
     expect(sql).toContain('UNIQUE (provider, subject)')
     expect(sql).toContain('household member limit is 2')
+    const memberLimit = await readFile(path.join(dir, '0018_household_member_limit.sql'), 'utf8')
+    expect(memberLimit).toContain('ADD COLUMN IF NOT EXISTS member_limit INT NOT NULL DEFAULT 2')
+    expect(memberLimit).toContain('CHECK (member_limit BETWEEN 2 AND 8)')
+    expect(memberLimit).toContain('SELECT member_limit INTO member_cap')
+    expect(memberLimit).toContain('household member limit reached')
+    expect(memberLimit).not.toMatch(/\b(DROP TABLE|DELETE FROM|TRUNCATE)\b/i)
+    const avatars = await readFile(path.join(dir, '0019_user_avatars.sql'), 'utf8')
+    expect(avatars).toContain('CREATE TABLE IF NOT EXISTS user_avatars')
+    expect(avatars).toContain('avatar_version')
+    expect(avatars).toContain("content_type IN ('image/jpeg', 'image/png')")
+    expect(avatars).toContain('octet_length(bytes) BETWEEN 32 AND 1048576')
+    expect(avatars).not.toMatch(/\b(DROP TABLE|DELETE FROM|TRUNCATE)\b/i)
     expect(sql).toContain('invites_one_pending')
     expect(sql).toContain('sync_changes')
     expect(sql).toContain('quantity')

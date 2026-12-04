@@ -19,6 +19,7 @@ struct HouseholdSettingsView: View {
     @State private var preferenceRebuildChoiceMade = false
     @State private var showsWeekWizard = false
     @State private var planPulse = 0
+    @State private var memberLimitDraft = HouseholdLimits.defaultLimit
     @FocusState private var focusedField: HouseholdFocus?
 
     private enum HouseholdFocus: Hashable {
@@ -115,6 +116,15 @@ struct HouseholdSettingsView: View {
         .onChange(of: session.snapshot.preference?.revision) { _, _ in
             loadPreference()
         }
+        .onChange(of: session.snapshot.memberLimit) { _, _ in
+            let live = session.snapshot.effectiveMemberLimit
+            if memberLimitDraft != live { memberLimitDraft = live }
+        }
+        .onChange(of: session.syncState) { _, state in
+            guard state != .syncing else { return }
+            let live = session.snapshot.effectiveMemberLimit
+            if memberLimitDraft != live { memberLimitDraft = live }
+        }
         .onChange(of: session.pendingInviteCode) { _, code in
             let current = HouseholdInviteCode.normalize(inviteCode)
             if current.isEmpty, let code, !code.isEmpty {
@@ -208,7 +218,7 @@ struct HouseholdSettingsView: View {
     private var canInvite: Bool {
         session.hasHousehold
             && session.snapshot.role(of: session.account?.id ?? "") == .owner
-            && session.snapshot.members.count < HouseholdLimits.maxMembers
+            && session.snapshot.members.count < session.snapshot.effectiveMemberLimit
     }
 
     @ViewBuilder
@@ -226,7 +236,7 @@ struct HouseholdSettingsView: View {
                 Label("Davet et", systemImage: "person.badge.plus")
                     .themeText(.labelSm)
             }
-            .accessibilityLabel("Partnerini davet et")
+            .accessibilityLabel("Davet et")
         }
     }
 
@@ -490,8 +500,58 @@ struct HouseholdSettingsView: View {
                             .themeText(.bodySm)
                             .foregroundStyle(Theme.onSurfaceVariant)
                     }
+                    Divider().overlay(Theme.outlineVariant.opacity(0.5))
+                    memberLimitControl
                 }
             }
+        }
+    }
+
+    private var memberLimitRange: ClosedRange<Int> {
+        let floor = max(HouseholdLimits.minimumLimit, session.snapshot.members.count)
+        return floor...max(floor, HouseholdLimits.absoluteMax)
+    }
+
+    @ViewBuilder
+    private var memberLimitControl: some View {
+        let canEdit = HouseholdPermissions.canEditMemberLimit(session.snapshot, userId: session.account?.id)
+        if canEdit {
+            Stepper(value: $memberLimitDraft, in: memberLimitRange) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Üye sınırı")
+                        .themeText(.titleMd)
+                        .foregroundStyle(Theme.onSurface)
+                    Text("\(memberLimitDraft) kişi")
+                        .themeText(.bodySm)
+                        .foregroundStyle(Theme.onSurfaceVariant)
+                }
+            }
+            .accessibilityIdentifier("household.memberLimit")
+            .accessibilityLabel("Üye sınırı, \(memberLimitDraft) kişi")
+            .onChange(of: memberLimitDraft) { _, newValue in
+                guard newValue != session.snapshot.effectiveMemberLimit else { return }
+                if !session.setMemberLimit(newValue, in: modelContext) {
+                    memberLimitDraft = session.snapshot.effectiveMemberLimit
+                }
+            }
+        } else {
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Üye sınırı")
+                        .themeText(.titleMd)
+                        .foregroundStyle(Theme.onSurface)
+                    Text("Ev yöneticisi değiştirir.")
+                        .themeText(.bodySm)
+                        .foregroundStyle(Theme.onSurfaceVariant)
+                }
+                Spacer(minLength: 8)
+                Text("\(session.snapshot.effectiveMemberLimit) kişi")
+                    .themeText(.bodySm)
+                    .foregroundStyle(Theme.onSurfaceVariant)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("household.memberLimit.readOnly")
+            .accessibilityLabel("Üye sınırı \(session.snapshot.effectiveMemberLimit) kişi. Ev yöneticisi değiştirir.")
         }
     }
 
@@ -524,7 +584,9 @@ struct HouseholdSettingsView: View {
         let title = memberTitle(member)
         let role = member.role == .owner ? "Ev sahibi" : "Üye"
         return HStack(spacing: Theme.gutterMD) {
-            MemberAvatarView(
+            HouseholdMemberAvatar(
+                accountId: member.userId,
+                avatarVersion: member.avatarVersion ?? 0,
                 name: title,
                 isOwner: member.role == .owner,
                 size: 40,
@@ -575,7 +637,7 @@ struct HouseholdSettingsView: View {
     private var inviteCard: some View {
         if canInvite {
             VStack(alignment: .leading, spacing: Theme.gutterSM) {
-                sectionTitle("Davet", subtitle: "Partner kodu ya da bağlantıyı kendi hesabıyla açar. Ev dolunca davet kapanır.")
+                sectionTitle("Davet", subtitle: "Davet edilen kişi kodu ya da bağlantıyı kendi hesabıyla açar. Ev dolunca davet kapanır.")
                 MRCard {
                     VStack(alignment: .leading, spacing: Theme.gutterMD) {
                         if HouseholdTestLaunch.showsTestModeControls, testMode.isEnabled, !session.showsPartnerControls {
@@ -617,7 +679,7 @@ struct HouseholdSettingsView: View {
                             }
                             .accessibilityIdentifier("household.inviteCancel")
                         } else {
-                            Button("Partnerini davet et") {
+                            Button("Davet gönder") {
                                 session.createInvite(in: modelContext)
                             }
                             .buttonStyle(.mr(.primary, expands: true))
@@ -788,7 +850,9 @@ struct HouseholdSettingsView: View {
             HouseholdMemberPreferenceEditor(memberId: member.userId)
         } label: {
             VStack(spacing: 6) {
-                MemberAvatarView(
+                HouseholdMemberAvatar(
+                    accountId: member.userId,
+                    avatarVersion: member.avatarVersion ?? 0,
                     name: title,
                     isOwner: member.role == .owner,
                     badge: isSelf ? .edit : .view,
@@ -943,6 +1007,7 @@ struct HouseholdSettingsView: View {
     private func loadPreference() {
         renameName = session.snapshot.household?.name ?? ""
         cookingDays = Set(session.snapshot.preference?.cookingDays ?? [])
+        memberLimitDraft = session.snapshot.effectiveMemberLimit
     }
 }
 
@@ -1012,26 +1077,30 @@ struct HouseholdReactionBar: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            FlowLayout(spacing: 10) {
-                ForEach(Array(chrome.rows.enumerated()), id: \.element.id) { index, row in
-                    HStack(spacing: 6) {
-                        MemberAvatarView(
-                            name: row.name,
-                            size: 24,
-                            initialsOverride: initials[index],
-                            colorIndex: index
-                        )
-                        Text(row.name)
-                            .themeText(.bodySm)
-                            .foregroundStyle(Theme.onSurface)
-                            .lineLimit(1)
-                        Text(shortSpoken(row.spoken))
-                            .themeText(.bodySm)
-                            .foregroundStyle(voteColor(row.spoken))
-                            .lineLimit(1)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 10) {
+                    ForEach(Array(chrome.rows.enumerated()), id: \.element.id) { index, row in
+                        HStack(spacing: 6) {
+                            HouseholdMemberAvatar(
+                                accountId: row.id,
+                                avatarVersion: row.avatarVersion,
+                                name: row.name,
+                                size: 24,
+                                initialsOverride: initials[index],
+                                colorIndex: index
+                            )
+                            Text(row.name)
+                                .themeText(.bodySm)
+                                .foregroundStyle(Theme.onSurface)
+                                .lineLimit(1)
+                            Text(shortSpoken(row.spoken))
+                                .themeText(.bodySm)
+                                .foregroundStyle(voteColor(row.spoken))
+                                .lineLimit(1)
+                        }
+                        .accessibilityElement(children: .combine)
+                        .accessibilityLabel("\(row.name), \(row.spoken)")
                     }
-                    .accessibilityElement(children: .combine)
-                    .accessibilityLabel("\(row.name), \(row.spoken)")
                 }
             }
             HouseholdReactionStatusLine(chrome: chrome)
@@ -1125,6 +1194,8 @@ struct HouseholdReactionStatusLine: View {
             let title: String
             if waitingNames.count == 1, let name = waitingNames.first, !name.isEmpty {
                 title = "\(name) henüz emin değil"
+            } else if waitingNames.count > 1 {
+                title = "\(waitingNames.count) kişi henüz emin değil"
             } else {
                 title = label.title
             }

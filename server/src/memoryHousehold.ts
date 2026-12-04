@@ -1,10 +1,12 @@
 import { AppError } from './errors.js'
+import type { AvatarContentType } from './avatars.js'
 import type {
   HouseholdRecord,
   HouseholdStore,
   HouseholdTx,
   InviteRecord,
   MemberRecord,
+  StoredAvatar,
 } from './householdTypes.js'
 import type { AccountRow, MemberRole } from './repository.js'
 
@@ -21,6 +23,11 @@ export function createHouseholdMemory(
   const members: StoredMember[] = []
   const invites: InviteRecord[] = []
   const preferences = new Set<string>()
+  const avatars = new Map<string, StoredAvatar>()
+
+  function avatarKey(accountId: string): string {
+    return accountId.toLowerCase()
+  }
 
   const tx: HouseholdTx = {
     async account(id) {
@@ -63,6 +70,7 @@ export function createHouseholdMemory(
         id: row.id,
         name: row.name,
         ownerAccountId: row.ownerAccountId,
+        memberLimit: 2,
         deletedAt: null,
       })
     },
@@ -70,10 +78,25 @@ export function createHouseholdMemory(
       if (members.some((member) => member.accountId === row.accountId && member.leftAt === null)) {
         throw new AppError('already_in_household', 409)
       }
+      const household = households.get(row.householdId)
+      const cap = household?.memberLimit ?? 2
       const active = members.filter((member) => member.householdId === row.householdId && member.leftAt === null)
-      if (active.length >= 2) throw new AppError('household_full', 409)
+      if (active.length >= cap) throw new AppError('household_full', 409)
       members.push({ ...row, leftAt: null, joinedAt: row.now })
       syncMembership(row.householdId, row.accountId, row.role)
+    },
+    async setMemberLimit(householdId, memberLimit) {
+      const household = households.get(householdId)
+      if (!household || household.deletedAt) throw new AppError('not_found', 404)
+      household.memberLimit = memberLimit
+    },
+    async avatarVersions(accountIds) {
+      const versions = new Map<string, number>()
+      for (const accountId of accountIds) {
+        const avatar = avatars.get(avatarKey(accountId))
+        if (avatar) versions.set(avatarKey(accountId), avatar.version)
+      }
+      return versions
     },
     async insertPreference(householdId) {
       preferences.add(householdId)
@@ -154,6 +177,19 @@ export function createHouseholdMemory(
           member.displayName = name
         }
       }
+    },
+    async getAvatar(accountId) {
+      const avatar = avatars.get(avatarKey(accountId))
+      return avatar ? { bytes: Buffer.from(avatar.bytes), contentType: avatar.contentType, version: avatar.version } : null
+    },
+    async saveAvatar(accountId, bytes, contentType: AvatarContentType) {
+      const key = avatarKey(accountId)
+      const version = (avatars.get(key)?.version ?? 0) + 1
+      avatars.set(key, { bytes: Buffer.from(bytes), contentType, version })
+      return version
+    },
+    async deleteAvatar(accountId) {
+      avatars.delete(avatarKey(accountId))
     },
   }
 }

@@ -37,6 +37,7 @@ enum HouseholdLogicChecks {
         check("server plan wins second install") { try assertServerPlanWinsSecondInstall() }
         check("member preference sync") { try assertMemberPreferenceSync() }
         check("unique member initials") { try assertUniqueMemberInitials() }
+        check("member limit up to eight") { try assertMemberLimitUpToEight() }
         return failures
     }
 
@@ -151,6 +152,7 @@ enum HouseholdLogicChecks {
         try expect(SharedWeekRules.fixedEvenings(cookingDays: [6, 0]) == 2, "fixed count from cooking days")
         try expect(SharedWeekRules.fixedEvenings(cookingDays: []) == nil, "no fixed count without cooking days")
         try expect(SharedWeekRules.servings(memberCount: 2) == 2, "two members cook for two")
+        try expect(SharedWeekRules.servings(memberCount: 8) == 8, "eight members cook for eight")
         try expect(SharedWeekRules.servings(memberCount: 0) == 1 && SharedWeekRules.servings(memberCount: 40) == 12, "servings clamp")
         let kept = UUID()
         let follows = UUID()
@@ -169,6 +171,8 @@ enum HouseholdLogicChecks {
         try expect(!HouseholdPermissions.canEditCookingDays(snapshot, userId: "bea"), "member does not pick days")
         try expect(!HouseholdPermissions.canBuildSharedWeek(snapshot, userId: nil), "signed out does not build")
         try expect(!HouseholdPermissions.canBuildSharedWeek(HouseholdSnapshot.empty(now: Date(timeIntervalSince1970: 1_700_000_000)), userId: "ada"), "no household, no shared build")
+        try expect(HouseholdPermissions.canEditMemberLimit(snapshot, userId: "ada"), "owner raises the cap")
+        try expect(!HouseholdPermissions.canEditMemberLimit(snapshot, userId: "bea"), "member sees the cap read only")
         try expect(HouseholdPermissions.canEditPreferences(of: "BEA", userId: "bea"), "member edits own row")
         try expect(!HouseholdPermissions.canEditPreferences(of: "ada", userId: "bea"), "member only reads others")
     }
@@ -616,6 +620,19 @@ enum HouseholdLogicChecks {
         let both = bothChoices.map(\.slug)
         try expect(both.contains("sis"), "both like sis")
         try expect(bothChoices.contains { $0.slug == "sis" && $0.reason == "İkiniz de sever" }, "both will like reason")
+        let third = MemberTaste(userId: "third", displayName: "Cem", memories: ["sis": loved("sis")], dislikedIngredientIds: [])
+        let everyone = HouseholdReplacement.choices(
+            catalog: catalog,
+            current: current,
+            tastes: [owner, partner, third],
+            memory: [],
+            vetoSlugs: ["beyti"],
+            householdAvoided: [],
+            maxCookMinutes: 60,
+            intent: .bothWillLike,
+            currentUserId: owner.userId
+        )
+        try expect(everyone.contains { $0.slug == "sis" && $0.reason == "Herkes sever" }, "three people who love it")
         try expect(!both.contains("asla"), "never again out")
         try expect(!both.contains("beyti"), "current veto out")
         try expect(!both.contains("mantarli"), "strong dislike out")
@@ -1188,6 +1205,54 @@ enum HouseholdLogicChecks {
         try expect(MemberInitials.labels(for: ["Ali", "Ali"]) == ["A", "Al"], "identical names grow")
         try expect(MemberInitials.labels(for: ["  ", "Berkay"]) == ["?", "B"], "a blank name is a question mark")
         try expect(MemberInitials.labels(for: ["ışık"]) == ["I"] || MemberInitials.labels(for: ["ışık"]) == ["İ"], "a single name still shortens")
+        let eight = ["Ada", "Bea", "Cem", "Deniz", "Ece", "Ferhat", "Gül", "Hakan"]
+        let labels = MemberInitials.labels(for: eight)
+        try expect(labels.count == 8 && Set(labels).count == 8, "eight names stay distinct")
+    }
+
+    private static func assertMemberLimitUpToEight() throws {
+        let now = Date(timeIntervalSince1970: 1_700_000_000)
+        let owner = HouseholdUser(id: "owner", displayName: "Ada", createdAt: now)
+        var snapshot = try HouseholdReducer.createHousehold(user: owner, name: "Ev", now: now)
+        try expect(snapshot.effectiveMemberLimit == 2, "a new home starts at two")
+        let names = ["Bea", "Cem", "Deniz", "Ece", "Ferhat", "Gül", "Hakan"]
+        try expectThrows(HouseholdError.householdFull) {
+            _ = try HouseholdReducer.createInvite(snapshot: &snapshot, user: owner, now: now, seed: 1)
+            try HouseholdReducer.acceptInvite(
+                snapshot: &snapshot,
+                user: HouseholdUser(id: "bea", displayName: "Bea", createdAt: now),
+                code: snapshot.invites[0].inviteCode,
+                now: now
+            )
+            _ = try HouseholdReducer.createInvite(snapshot: &snapshot, user: owner, now: now, seed: 2)
+        }
+        try expectThrows(HouseholdError.notOwner) {
+            try HouseholdReducer.setMemberLimit(snapshot: &snapshot, userId: "bea", limit: 8, now: now)
+        }
+        try HouseholdReducer.setMemberLimit(snapshot: &snapshot, userId: owner.id, limit: 8, now: now)
+        try expect(snapshot.effectiveMemberLimit == 8, "owner can raise the cap to eight")
+        for (index, name) in names.dropFirst().enumerated() {
+            let invite = try HouseholdReducer.createInvite(snapshot: &snapshot, user: owner, now: now, seed: UInt64(index + 3))
+            try HouseholdReducer.acceptInvite(
+                snapshot: &snapshot,
+                user: HouseholdUser(id: name.lowercased(), displayName: name, createdAt: now),
+                code: invite.inviteCode,
+                now: now.addingTimeInterval(TimeInterval(index + 1))
+            )
+        }
+        try expect(snapshot.members.count == 8, "eight members fit")
+        try expect(HouseholdWeekCopy.headline(members: snapshot.members).hasPrefix("Ada + Bea + "), "a large home keeps two names and a count")
+        try expectThrows(HouseholdError.householdFull) {
+            _ = try HouseholdReducer.createInvite(snapshot: &snapshot, user: owner, now: now, seed: 99)
+        }
+        try expectThrows(HouseholdError.memberLimitTooLow) {
+            try HouseholdReducer.setMemberLimit(snapshot: &snapshot, userId: owner.id, limit: 4, now: now)
+        }
+        let rows = (0..<8).map { memberRow("m\($0)", avoided: $0 == 3 ? ["soğan"] : [], minutes: 20 + $0) }
+        let merged = HouseholdMemberPreferenceMerge.merge(rows, memberIds: rows.map(\.userId))
+        try expect(merged.contributors.count == 8 && merged.maxCookMinutes == 20 && merged.avoidedIngredients == Set(["soğan"]), "eight preference rows still merge")
+        try expect(HouseholdConflict.label(reactions: [], memberIds: snapshot.members.map(\.userId)) == .unsure, "waiting still covers every member")
+        try expect(HouseholdCompatibilityLabel.greatMatch.title == "Herkes için uyumlu", "match copy is not a pair")
     }
 
     private static func expect(_ condition: Bool, _ message: String) throws {

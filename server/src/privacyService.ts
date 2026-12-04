@@ -63,6 +63,7 @@ export function createPrivacyService(input: {
             .filter((row) => row.accountId === accountId)
             .map(({ householdId: _householdId, accountId: _accountId, updatedAt, ...fields }) => ({ ...fields, updatedAt: updatedAt.toISOString() }))
           : [],
+        avatar: await avatarExport(input.repo, accountId),
       }
     },
 
@@ -96,8 +97,23 @@ export function createPrivacyService(input: {
       await input.pantry.clearAccountPantry(accountId)
       await input.memberPreferences.deleteMemberPreferences(accountId)
       if (household === 'deleted' && householdId) await input.pantry.deleteHouseholdPantry(householdId)
+      await input.repo.deleteAvatar(accountId)
       await input.repo.closeAccount(accountId, household, now())
       return { deleted: true, household }
     },
+  }
+}
+
+async function avatarExport(
+  repo: { getAvatar(accountId: string): Promise<{ contentType: string; version: number; bytes: Buffer } | null> },
+  accountId: string,
+) {
+  const avatar = await repo.getAvatar(accountId)
+  if (!avatar) return null
+  return {
+    contentType: avatar.contentType,
+    avatarVersion: avatar.version,
+    byteLength: avatar.bytes.length,
+    bytesBase64: avatar.bytes.toString('base64'),
   }
 }

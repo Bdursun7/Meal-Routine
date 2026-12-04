@@ -144,6 +144,7 @@
 		V41B41A0000000000000002 /* AuthModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = V41F41A0000000000000002 /* AuthModels.swift */; };
 		V41B41A0000000000000003 /* TokenStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = V41F41A0000000000000003 /* TokenStore.swift */; };
 		V41B41A0000000000000004 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = V41F41A0000000000000004 /* APIClient.swift */; };
+		F5AVATAR00000000000001 /* AvatarLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5AVATAR00000000000002 /* AvatarLibrary.swift */; };
 		V41B41A0000000000000005 /* AuthSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = V41F41A0000000000000005 /* AuthSession.swift */; };
 		V41B41A0000000000000006 /* GoogleSignInCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = V41F41A0000000000000006 /* GoogleSignInCoordinator.swift */; };
 		TFBURL0000000000000001 /* APIBaseURLResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = TFFURL0000000000000001 /* APIBaseURLResolver.swift */; };
@@ -353,6 +354,7 @@
 		V41F41A0000000000000002 /* AuthModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthModels.swift; sourceTree = "<group>"; };
 		V41F41A0000000000000003 /* TokenStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokenStore.swift; sourceTree = "<group>"; };
 		V41F41A0000000000000004 /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		F5AVATAR00000000000002 /* AvatarLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarLibrary.swift; sourceTree = "<group>"; };
 		V41F41A0000000000000005 /* AuthSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthSession.swift; sourceTree = "<group>"; };
 		V41F41A0000000000000006 /* GoogleSignInCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleSignInCoordinator.swift; sourceTree = "<group>"; };
 		TFFURL0000000000000001 /* APIBaseURLResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIBaseURLResolver.swift; sourceTree = "<group>"; };
@@ -791,6 +793,7 @@
 				V41F41A0000000000000002 /* AuthModels.swift */,
 				V41F41A0000000000000003 /* TokenStore.swift */,
 				V41F41A0000000000000004 /* APIClient.swift */,
+				F5AVATAR00000000000002 /* AvatarLibrary.swift */,
 				V41F41A0000000000000005 /* AuthSession.swift */,
 				V41F41A0000000000000006 /* GoogleSignInCoordinator.swift */,
 				V41F41A0000000000000007 /* HTTPHouseholdTransport.swift */,
@@ -1145,6 +1148,7 @@
 				V41B41A0000000000000002 /* AuthModels.swift in Sources */,
 				V41B41A0000000000000003 /* TokenStore.swift in Sources */,
 				V41B41A0000000000000004 /* APIClient.swift in Sources */,
+				F5AVATAR00000000000001 /* AvatarLibrary.swift in Sources */,
 				V41B41A0000000000000005 /* AuthSession.swift in Sources */,
 				V41B41A0000000000000006 /* GoogleSignInCoordinator.swift in Sources */,
 				V41B41A0000000000000007 /* HTTPHouseholdTransport.swift in Sources */,

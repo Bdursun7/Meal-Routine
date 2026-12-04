@@ -81,6 +81,35 @@ struct MemberAvatarView: View {
     }
 }
 
+/// Member face that loads a cached photo when `avatarVersion` is greater than zero.
+struct HouseholdMemberAvatar: View {
+    var accountId: String
+    var avatarVersion: Int
+    var name: String
+    var isOwner = false
+    var badge: MemberAvatarView.Badge = .none
+    var size: CGFloat = 56
+    var initialsOverride: String? = nil
+    var colorIndex: Int? = nil
+
+    @State private var library = AvatarLibrary.shared
+
+    var body: some View {
+        MemberAvatarView(
+            name: name,
+            photo: library.cachedImage(accountId: accountId, version: avatarVersion),
+            isOwner: isOwner,
+            badge: badge,
+            size: size,
+            initialsOverride: initialsOverride,
+            colorIndex: colorIndex
+        )
+        .task(id: "\(accountId.lowercased())-\(avatarVersion)") {
+            await library.ensureLoaded(accountId: accountId, version: avatarVersion)
+        }
+    }
+}
+
 /// Cycles past two people. Index 0 is the green chip, index 1 the terracotta chip, then further tokens.
 enum MemberAvatarPalette {
     struct Swatch {

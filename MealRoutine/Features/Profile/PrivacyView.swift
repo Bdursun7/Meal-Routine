@@ -16,13 +16,13 @@ struct PrivacyView: View {
 
                 section("Gizlilik") {
                     Text("Kişisel plan, puanlar ve yemek hafızan bu telefonda durur. Ev halkına katılmazsan buluta çıkmaz.")
-                    Text("Tek başına kullanırken haftan, tercihlerin, puanların, yemek hafızan, market listen ve kaydettiğin tarifler cihazdan çıkmaz. Ev halkı kurarsan ortak plan, tepkiler, market işaretleri ve planlama için gereken kısa sinyaller iCloud üzerinden yalnızca o iki kişiye gider. Kişisel hafıza kopyalanmaz. Konum istenmez.")
+                    Text("Tek başına kullanırken haftan, tercihlerin, puanların, yemek hafızan, market listen ve kaydettiğin tarifler cihazdan çıkmaz. Ev halkı kurarsan ortak plan, tepkiler, market işaretleri, profil fotoğrafları ve planlama için gereken kısa sinyaller yalnızca o evin üyelerine gider. Kişisel hafıza kopyalanmaz. Konum istenmez.")
                         .foregroundStyle(.secondary)
                     Text("Tarif kataloğu uygulamayla birlikte gelir. Bir tarif fotoğrafı yalnızca önbellekte yoksa indirilir ve telefonda kalır.")
                         .foregroundStyle(.secondary)
                     Text("Kullanım olayları, örneğin planın oluşması, yalnızca bu cihazdaki günlüğe yazılır. Apple kimliği yalnızca ev halkı açıldığında saklanır ve reklam için kullanılmaz.")
                         .foregroundStyle(.secondary)
-                    Text("Hesabınla giriş yaptığında adın, e-postan, kişisel tariflerin ve yemek hafızan sunucuda durur. Verilerimi indir kendi JSON kopyanı verir. Hesabımı sil kişisel veriyi, girişleri ve cihaz jetonlarını kaldırır. Ortak evde bir partner kalırsa ev ona kalır. Son üye ev halkını da kapatır. Telefondaki plan, sunucu silinse de yerel sıfırlamaya kadar durur. Oturum jetonları yalnızca anahtar zincirinde tutulur.")
+                    Text("Hesabınla giriş yaptığında adın, e-postan, kişisel tariflerin, profil fotoğrafın ve yemek hafızan sunucuda durur. Verilerimi indir kendi JSON kopyanı verir. Hesabımı sil kişisel veriyi, fotoğrafı, girişleri ve cihaz jetonlarını kaldırır. Ortak evde başka üyeler kalırsa ev onlara kalır. Son üye ev halkını da kapatır. Telefondaki plan, sunucu silinse de yerel sıfırlamaya kadar durur. Oturum jetonları yalnızca anahtar zincirinde tutulur.")
                         .foregroundStyle(.secondary)
                     Text("Profildeki ürün istatistikleri açıkken kurulum, plan, pişirme, hızlı kayıt, ev ve aktarım sayıları kendi sunucumuza gider. Tarif adı gitmez. Çökme raporları kapalı başlar. Açılırsa yalnızca sayı ve hata türü gider.")
                         .foregroundStyle(.secondary)
