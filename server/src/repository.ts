@@ -4,6 +4,7 @@ import type { HouseholdStore } from './householdTypes.js'
 import { createMemoryBoard } from './memoryBoard.js'
 import { createHouseholdMemory } from './memoryHousehold.js'
 import { createMemoryPantry } from './memoryPantry.js'
+import { createMemoryMemberPreferences, type MemberPreferenceStore } from './memberPreferences.js'
 import type { PantryStore } from './pantryTypes.js'
 
 export type ProviderName = 'apple' | 'google' | 'dev'
@@ -72,7 +73,7 @@ export interface AuthRepository {
   closeAccount(accountId: string, householdOutcome: 'none' | 'left' | 'deleted', now: Date): Promise<void>
 }
 
-export interface MemoryRepository extends AuthRepository, HouseholdStore, BoardStore, PantryStore {
+export interface MemoryRepository extends AuthRepository, HouseholdStore, BoardStore, PantryStore, MemberPreferenceStore {
   seedMember(householdId: string, accountId: string, role: MemberRole): void
   deletionAudits(): { accountId: string; householdOutcome: 'none' | 'left' | 'deleted' }[]
 }
@@ -94,6 +95,7 @@ export function createMemoryRepository(): MemoryRepository {
     members.set(householdId, rows)
   })
   const board = createMemoryBoard()
+  const memberPreferences = createMemoryMemberPreferences()
   const pantry = createMemoryPantry(members, (accountId) => [...members.entries()].filter(([, rows]) => rows.has(accountId)).map(([id]) => id))
 
   function requireAccount(id: string): AccountRow {
@@ -218,5 +220,6 @@ export function createMemoryRepository(): MemoryRepository {
     setMemberDisplayName: household.setMemberDisplayName,
     boardTransaction: board.boardTransaction,
     ...pantry,
+    ...memberPreferences,
   }
 }

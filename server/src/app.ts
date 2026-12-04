@@ -37,6 +37,7 @@ import {
 import { createRateLimiter, retryAfterSeconds, type RateLimiter } from './rateLimit.js'
 import type { AuthRepository } from './repository.js'
 import { createPantryService, pantryRecovery, type PantryService } from './pantryService.js'
+import { createMemberPreferenceService, DIFFICULTIES, type MemberPreferenceService, type MemberPreferenceStore } from './memberPreferences.js'
 import { pantryTimestamp, type PantryStore } from './pantryTypes.js'
 import { verifyAccessToken } from './tokens.js'
 
@@ -137,7 +138,7 @@ const mutationBody = z.object({
 })
 
 export interface BuildAppOptions {
-  repo: AuthRepository & HouseholdStore & BoardStore & PantryStore
+  repo: AuthRepository & HouseholdStore & BoardStore & PantryStore & MemberPreferenceStore
   config: AppConfig
   verifier: IdentityVerifier
   now?: () => Date
@@ -180,6 +181,7 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
   const households = createHouseholdService(options.repo, options.householdNow ?? options.now ?? (() => new Date()))
   const board = createBoardService(options.repo, options.repo, options.householdNow ?? options.now ?? (() => new Date()))
   const pantry = createPantryService(options.repo, options.repo)
+  const memberPreferences = createMemberPreferenceService(options.repo, options.repo, options.householdNow ?? options.now ?? (() => new Date()))
   const migrationStore = options.migration ?? createMemoryMigration()
   const migration = createMigrationService(migrationStore)
   const clock = options.now ?? (() => new Date())
@@ -192,6 +194,7 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
     migration: migrationStore,
     notifications: notificationStore,
     pantry: options.repo,
+    memberPreferences: options.repo,
     now: clock,
   })
   const observability = options.observability ?? createMemoryObservability()
@@ -495,13 +498,16 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
   app.delete('/v1/households/:householdId/members/:accountId', async (request) => {
     const accountId = await requireWriter(request, options, accountLimiter, 'household')
     const params = parse(memberParams, request.params)
-    return households.removeMember(accountId, params.householdId, params.accountId)
+    const result = await households.removeMember(accountId, params.householdId, params.accountId)
+    await options.repo.deleteMemberPreferences(params.accountId, params.householdId)
+    return result
   })
 
   app.post('/v1/households/:householdId/leave', async (request) => {
     const accountId = await requireWriter(request, options, accountLimiter, 'household')
     const params = parse(householdParams, request.params)
     const result = await households.leave(accountId, params.householdId)
+    await options.repo.deleteMemberPreferences(accountId, params.householdId)
     const remaining = await options.repo.transaction(async (tx) => tx.household(params.householdId))
     if (!remaining || remaining.deletedAt) await pantry.deleteHousehold(params.householdId)
     return result
@@ -622,6 +628,7 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
   })
 
   registerPantryRoutes(app, options, pantry, accountLimiter, clock)
+  registerMemberPreferenceRoutes(app, options, memberPreferences, accountLimiter)
 
   return app
 }
@@ -788,6 +795,44 @@ const ingredientBody = z.object({
   id: z.string().min(1).max(120),
   displayName: z.string().min(1).max(160),
 }).strict()
+
+const preferenceList = z.array(z.string().trim().min(1).max(120)).max(200)
+
+const memberPreferenceBody = z.object({
+  baseRevision: z.number().int().nonnegative(),
+  avoidedIngredients: preferenceList,
+  maxCookMinutes: z.number().int().min(10).max(240),
+  difficulty: z.enum(DIFFICULTIES),
+  preferredCategories: preferenceList.max(30).default([]),
+  preferredProteins: preferenceList.max(30).default([]),
+}).strict()
+
+/** Additive F2 routes. Every active member reads all rows; each member writes only their own. */
+function registerMemberPreferenceRoutes(
+  app: FastifyInstance,
+  options: BuildAppOptions,
+  service: MemberPreferenceService,
+  accountLimiter: RateLimiter,
+): void {
+  app.get('/v1/households/:householdId/member-preferences', async (request) => {
+    const accountId = await requireAccount(request, options)
+    const params = parse(householdParams, request.params)
+    return service.list(accountId, params.householdId)
+  })
+
+  app.put('/v1/households/:householdId/member-preferences/:accountId', async (request) => {
+    const accountId = await requireWriter(request, options, accountLimiter, 'household')
+    const params = parse(memberParams, request.params)
+    const body = parse(memberPreferenceBody, request.body)
+    return service.save(accountId, params.householdId, params.accountId, body.baseRevision, {
+      avoidedIngredients: body.avoidedIngredients,
+      maxCookMinutes: body.maxCookMinutes,
+      difficulty: body.difficulty,
+      preferredCategories: body.preferredCategories ?? [],
+      preferredProteins: body.preferredProteins ?? [],
+    })
+  })
+}
 
 function isPantryRoute(url: string): boolean {
   const path = url.split('?')[0] ?? ''

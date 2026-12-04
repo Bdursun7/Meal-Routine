@@ -5,6 +5,8 @@ import { AppError } from './errors.js'
 import { createPgBoard } from './pgBoard.js'
 import { createPgHouseholdStore } from './pgHousehold.js'
 import { createPgPantry } from './pgPantry.js'
+import { createPgMemberPreferences } from './pgMemberPreferences.js'
+import type { MemberPreferenceStore } from './memberPreferences.js'
 import type { PantryStore } from './pantryTypes.js'
 import type {
   AccountRow,
@@ -59,10 +61,11 @@ function identityFrom(row: {
   }
 }
 
-export function createPgRepository(pool: Pool): AuthRepository & HouseholdStore & BoardStore & PantryStore {
+export function createPgRepository(pool: Pool): AuthRepository & HouseholdStore & BoardStore & PantryStore & MemberPreferenceStore {
   const household = createPgHouseholdStore(pool)
   const board = createPgBoard(pool)
   const pantry = createPgPantry(pool)
+  const memberPreferences = createPgMemberPreferences(pool)
   return {
     async countAccounts() {
       const result = await pool.query<{ count: string }>('SELECT COUNT(*)::text AS count FROM accounts')
@@ -318,6 +321,7 @@ export function createPgRepository(pool: Pool): AuthRepository & HouseholdStore 
     setMemberDisplayName: household.setMemberDisplayName,
     boardTransaction: board.boardTransaction,
     ...pantry,
+    ...memberPreferences,
   }
 }
 

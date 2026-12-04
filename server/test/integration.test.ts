@@ -250,6 +250,57 @@ describe.skipIf(!databaseUrl)('postgres integration', () => {
     expect(stored.rows[0]?.deleted_at).toBeTruthy()
     await app.close()
   })
+
+  it('keeps one plan per week and stores member preferences with a revision check', async () => {
+    const app = buildApp({ repo: createPgRepository(pool), config: testConfig(), verifier: testVerifier() })
+    const ada = await devSignIn(app, 'f2-pg-ada', 'Ada')
+    const bea = await devSignIn(app, 'f2-pg-bea', 'Bea')
+    const created = await app.inject({ method: 'POST', url: '/v1/households', headers: ada.auth, payload: { name: 'Ev' } })
+    const householdId = created.json().household.id as string
+    const invited = await app.inject({ method: 'POST', url: `/v1/households/${householdId}/invites`, headers: ada.auth })
+    const code = invited.json().household.invites[0].code as string
+    expect((await app.inject({ method: 'POST', url: `/v1/invites/${code}/accept`, headers: bea.auth })).statusCode).toBe(200)
+
+    const plan = (entityId: string, key: string, auth: { authorization: string }, extra: Record<string, unknown> = {}) => mutate(app, householdId, auth, key, {
+      entityType: 'plan',
+      entityId,
+      operationType: 'upsert',
+      baseRevision: 0,
+      payload: {
+        weekStart: '2030-06-09',
+        status: 'draft',
+        isFinalized: false,
+        meals: [{ id: entityId.replace('aaaaaaaa', 'bbbbbbbb'), dayOffset: 0, recipeSlug: 'corba', title: 'Çorba' }],
+        ...extra,
+      },
+    })
+    expect((await plan('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaf01', 'f2-pg-member', bea.auth)).statusCode).toBe(403)
+    expect((await plan('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaf01', 'f2-pg-owner', ada.auth)).statusCode).toBe(200)
+    const second = await plan('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaf02', 'f2-pg-second', ada.auth)
+    expect(second.statusCode).toBe(409)
+    expect(second.json()).toMatchObject({ reason: 'plan_exists', entityId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaf01' })
+    const replaced = await plan('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaf02', 'f2-pg-replace', ada.auth, { replace: true, expectedRevision: 1 })
+    expect(replaced.statusCode).toBe(200)
+    expect(replaced.json().entityId).toBe('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaf01')
+
+    const put = (auth: { authorization: string }, accountId: string, baseRevision: number, avoided: string[]) => app.inject({
+      method: 'PUT',
+      url: `/v1/households/${householdId}/member-preferences/${accountId}`,
+      headers: auth,
+      payload: { baseRevision, avoidedIngredients: avoided, maxCookMinutes: 40, difficulty: 'easyOnly' },
+    })
+    expect((await put(bea.auth, bea.accountId, 0, ['liver'])).json().revision).toBe(1)
+    expect((await put(bea.auth, bea.accountId, 0, ['liver'])).statusCode).toBe(409)
+    expect((await put(bea.auth, bea.accountId, 1, ['liver', 'okra'])).json().revision).toBe(2)
+    expect((await put(ada.auth, bea.accountId, 2, [])).statusCode).toBe(403)
+    const read = await app.inject({ method: 'GET', url: `/v1/households/${householdId}/member-preferences`, headers: ada.auth })
+    expect(read.json().merged).toMatchObject({ avoidedIngredients: ['liver', 'okra'], maxCookMinutes: 40, difficulty: 'easyOnly' })
+
+    expect((await app.inject({ method: 'DELETE', url: '/v1/account', headers: bea.auth })).statusCode).toBe(200)
+    const left = await pool.query('SELECT 1 FROM household_member_preferences WHERE account_id = $1', [bea.accountId])
+    expect(left.rowCount).toBe(0)
+    await app.close()
+  })
 })
 
 async function devSignIn(app: FastifyInstance, subject: string, displayName: string) {
@@ -261,6 +312,7 @@ async function devSignIn(app: FastifyInstance, subject: string, displayName: str
   expect(response.statusCode).toBe(200)
   const body = response.json()
   return {
+    accountId: body.account.id as string,
     refresh: body.refreshToken as string,
     auth: { authorization: `Bearer ${body.accessToken}` },
   }
