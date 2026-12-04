@@ -34,8 +34,7 @@ struct LocalMigrationView: View {
             }
             .accessibilityIdentifier("migration.progress")
         }
-        .navigationTitle("Aktarım")
-        .navigationBarTitleDisplayMode(.inline)
+        .mrLeadingTitle("Aktarım")
         .task {
             await migration.runIfNeeded(in: modelContext)
         }

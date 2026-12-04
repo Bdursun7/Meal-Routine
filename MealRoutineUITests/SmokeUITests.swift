@@ -209,11 +209,19 @@ final class SmokeUITests: XCTestCase {
 
     func testLowStockThresholdShowsBadgeToggleAndMinimum() {
         let app = launch()
-        openPantry(app)
-
-        let toggle = app.switches["pantry.lowStock"]
+        app.tabBars.buttons["Profil"].tap()
+        let notifications = app.descendants(matching: .any)["notifications.open"]
+        XCTAssertTrue(notifications.waitForExistence(timeout: 8))
+        notifications.tap()
+        let toggle = app.switches["notifications.lowStock"]
         XCTAssertTrue(toggle.waitForExistence(timeout: 8))
         XCTAssertTrue(toggle.label.contains("Düşük stok bildirimi"))
+        let back = app.navigationBars["Bildirimler & SKT"].buttons.firstMatch
+        if back.waitForExistence(timeout: 3) {
+            back.tap()
+        }
+
+        openPantry(app)
 
         let milk = app.descendants(matching: .any)["pantry.row.milk.pantry"]
         XCTAssertTrue(milk.waitForExistence(timeout: 8))

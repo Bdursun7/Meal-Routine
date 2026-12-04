@@ -16,11 +16,8 @@ final class HouseholdFlowUITests: XCTestCase {
             tap("Haftamı oluştur", in: app)
         }
 
-        XCTAssertTrue(app.tabBars.buttons["Profil"].waitForExistence(timeout: 20))
-        app.tabBars.buttons["Profil"].tap()
-        let open = app.buttons["household.open"]
-        XCTAssertTrue(open.waitForExistence(timeout: 10))
-        open.tap()
+        XCTAssertTrue(app.tabBars.buttons["Ev Halkı"].waitForExistence(timeout: 20))
+        app.tabBars.buttons["Ev Halkı"].tap()
 
         let toggle = app.switches["household.testMode.toggle"]
         XCTAssertTrue(toggle.waitForExistence(timeout: 5))
@@ -101,10 +98,7 @@ final class HouseholdFlowUITests: XCTestCase {
         let marketEmpty = app.staticTexts["Market henüz dolmadı"]
         XCTAssertTrue(marketBar.waitForExistence(timeout: 10) || marketEmpty.waitForExistence(timeout: 5))
 
-        app.tabBars.buttons["Profil"].tap()
-        let open = app.buttons["household.open"]
-        XCTAssertTrue(open.waitForExistence(timeout: 10))
-        open.tap()
+        app.tabBars.buttons["Ev Halkı"].tap()
         let toggle = app.switches["household.testMode.toggle"]
         XCTAssertTrue(toggle.waitForExistence(timeout: 5))
         XCTAssertEqual(String(describing: toggle.value ?? ""), "1")

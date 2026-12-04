@@ -149,8 +149,7 @@ struct HouseholdMemberPreferenceEditor: View {
                 }
             }
         }
-        .navigationTitle(isSelf ? "Ev tercihlerim" : memberName)
-        .navigationBarTitleDisplayMode(.inline)
+        .mrLeadingTitle(isSelf ? "Ev tercihlerim" : memberName)
         .mealCanvas()
         .mealDismissKeyboardOnScroll()
         .onAppear(perform: loadIfNeeded)

@@ -60,8 +60,7 @@ struct ServerAddressSheet: View {
                     }
                 }
             }
-            .navigationTitle("Sunucu adresi")
-            .navigationBarTitleDisplayMode(.inline)
+            .mrLeadingTitle("Sunucu adresi")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Kapat") { dismiss() }

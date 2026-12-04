@@ -36,12 +36,79 @@ enum MealReactionKind: String, Codable, CaseIterable, Identifiable, Sendable {
         }
     }
 
+    /// Short label for the evening-card vote buttons. The stored title stays long.
+    var buttonTitle: String {
+        switch self {
+        case .veto: "Olmaz"
+        default: title
+        }
+    }
+
     var symbol: String {
         switch self {
         case .want: "❤️"
         case .okay: "👍"
         case .veto: "❌"
         }
+    }
+}
+
+/// Distinct short labels for a list of people. Earlier names keep the shorter form,
+/// so Berkay then Berra reads B and Be. The list can be any length.
+enum MemberInitials {
+    static func labels(for names: [String]) -> [String] {
+        let locale = Locale(identifier: "tr_TR")
+        var used = Set<String>()
+        var labels: [String] = []
+        labels.reserveCapacity(names.count)
+        for name in names {
+            let candidate = label(for: name, locale: locale, used: used)
+            labels.append(claim(candidate, used: &used))
+        }
+        return labels
+    }
+
+    private static func label(for name: String, locale: Locale, used: Set<String>) -> String {
+        let glyphs = glyphs(in: name)
+        guard !glyphs.isEmpty else { return "?" }
+        var length = 1
+        var candidate = format(glyphs, length: length, locale: locale)
+        while used.contains(candidate), length < glyphs.count {
+            length += 1
+            candidate = format(glyphs, length: length, locale: locale)
+        }
+        return candidate
+    }
+
+    private static func claim(_ candidate: String, used: inout Set<String>) -> String {
+        if !used.contains(candidate) {
+            used.insert(candidate)
+            return candidate
+        }
+        var suffix = 2
+        while used.contains("\(candidate)\(suffix)") { suffix += 1 }
+        let labeled = "\(candidate)\(suffix)"
+        used.insert(labeled)
+        return labeled
+    }
+
+    private static func format(_ glyphs: [String], length: Int, locale: Locale) -> String {
+        let head = glyphs[0].uppercased(with: locale)
+        guard length > 1 else { return head }
+        let tail = glyphs[1..<length].joined().lowercased(with: locale)
+        return head + tail
+    }
+
+    private static func glyphs(in name: String) -> [String] {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        var glyphs: [String] = []
+        var index = trimmed.startIndex
+        while index < trimmed.endIndex {
+            let next = trimmed.index(after: index)
+            glyphs.append(String(trimmed[index..<next]))
+            index = next
+        }
+        return glyphs
     }
 }
 

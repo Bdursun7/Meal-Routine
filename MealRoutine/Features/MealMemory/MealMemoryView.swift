@@ -1,7 +1,7 @@
 import SwiftData
 import SwiftUI
 
-private enum MealMemoryBucket: String, CaseIterable, Identifiable {
+enum MealMemoryBucket: String, CaseIterable, Identifiable {
     case loved
     case okay
     case never
@@ -43,7 +43,11 @@ struct MealMemoryView: View {
     @Query private var memories: [MealMemory]
     @Query private var prefs: [UserPrefs]
     @State private var viewModel = MealMemoryViewModel()
-    @State private var bucket: MealMemoryBucket = .loved
+    @State private var bucket: MealMemoryBucket
+
+    init(initialBucket: MealMemoryBucket = .loved) {
+        _bucket = State(initialValue: initialBucket)
+    }
 
     var body: some View {
         let stored = prefs.min { $0.createdAt < $1.createdAt }
@@ -122,17 +126,7 @@ struct MealMemoryView: View {
             .padding(.bottom, Theme.sectionSpacing)
         }
         .background(Theme.background.ignoresSafeArea())
-        .navigationTitle("Yemek Hafızam")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(Theme.background, for: .navigationBar)
-        .toolbar {
-            ToolbarItem(placement: .principal) {
-                Text("Yemek Hafızam")
-                    .themeText(.headlineMd)
-                    .foregroundStyle(Theme.onSurface)
-                    .accessibilityAddTraits(.isHeader)
-            }
-        }
+        .mrLeadingTitle("Yemek Hafızam")
         .mealDismissKeyboardOnScroll()
         .alert("Yemek hafızasını sıfırla?", isPresented: $viewModel.isConfirmingReset) {
             Button("Sıfırla", role: .destructive) {
@@ -257,10 +251,12 @@ struct MealMemoryView: View {
                                 .foregroundStyle(Theme.onSurfaceVariant)
                             ratingBadge(entry.rating)
                         }
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     }
                 }
                 .buttonStyle(.plain)
                 .accessibilityHint("Tarifi açar")
+                Spacer(minLength: 0)
                 Menu {
                     ForEach(MealRating.allCases) { rating in
                         Button {

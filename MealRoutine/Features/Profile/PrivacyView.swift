@@ -38,8 +38,7 @@ struct PrivacyView: View {
             .padding(20)
         }
         .background(Theme.canvas)
-        .navigationTitle("Hakkında ve Gizlilik")
-        .navigationBarTitleDisplayMode(.inline)
+        .mrLeadingTitle("Hakkında ve Gizlilik")
     }
 
     @ViewBuilder

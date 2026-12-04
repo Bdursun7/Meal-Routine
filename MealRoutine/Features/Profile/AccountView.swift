@@ -56,19 +56,7 @@ struct AccountView: View {
         .background(Theme.background.ignoresSafeArea())
         .mealDismissKeyboardOnScroll()
         .mealKeyboardDoneButton()
-        .navigationTitle("Hesap & Senkronizasyon")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(Theme.background, for: .navigationBar)
-        .toolbar {
-            ToolbarItem(placement: .principal) {
-                Text("Hesap & Senkronizasyon")
-                    .themeText(.headlineMd)
-                    .foregroundStyle(Theme.onSurface)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
-                    .accessibilityAddTraits(.isHeader)
-            }
-        }
+        .mrLeadingTitle("Hesap & Senkronizasyon")
         .alert(
             "Bu girişi kaldırmak istiyor musun?",
             isPresented: Binding(

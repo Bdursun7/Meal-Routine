@@ -3,7 +3,6 @@ import SwiftUI
 
 struct ThisWeekView: View {
     var isTabSelected: Bool
-    var onOpenGrocery: () -> Void
     @Environment(\.modelContext) private var modelContext
     @Query private var weeks: [PlanWeek]
     @Query private var recipes: [Recipe]
@@ -25,20 +24,12 @@ struct ThisWeekView: View {
     @State private var planPulse = 0
     @State private var focusedMealID: UUID?
     @State private var showsWeekWizard = false
-    @State private var confirmsWeekRebuild = false
+    /// 0...1 pull distance, quantized so the sync pill can stretch without redrawing every pixel.
+    @State private var pullStretch: CGFloat = 0
 
     private var pantryStock: [PantryPlanningStock] {
         let householdID = household.snapshot.household?.id
         return pantryItems.filter { $0.householdID == householdID && $0.quantity > 0 }.map { $0.planningStock }
-    }
-
-    private var hasReplaceableWeek: Bool {
-        let start = WeekCalendar.weekStart(containing: .now)
-        if household.isHouseholdMode {
-            guard let plan = household.snapshot.plan, WeekCalendar.isSameDay(plan.weekStart, start) else { return false }
-            return !plan.meals.isEmpty
-        }
-        return weeks.contains { WeekCalendar.isSameDay($0.weekStart, start) && !$0.meals.isEmpty }
     }
 
     private var householdSize: Int {
@@ -63,19 +54,19 @@ struct ThisWeekView: View {
                     Theme.canvas
                 }
             }
-            .navigationTitle("Bu Hafta")
+            .mrLeadingTitle("Bu Hafta")
             .toolbar {
-                if hasReplaceableWeek && canBuildWeek {
+                if household.isHouseholdMode {
                     ToolbarItem(placement: .topBarTrailing) {
-                        Menu {
-                            Button("Bu haftayı yeniden kur", role: .destructive) {
-                                confirmsWeekRebuild = true
-                            }
-                        } label: {
-                            Image(systemName: "ellipsis.circle")
-                        }
-                        .accessibilityLabel("Hafta menüsü")
-                        .accessibilityIdentifier("week.rebuildMenu")
+                        WeekSyncIndicator(
+                            phase: household.syncStatus.phase,
+                            stretch: pullStretch
+                        )
+                    }
+                }
+                if HouseholdTestLaunch.showsTestModeControls, testMode.isEnabled {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        HouseholdTestBadge()
                     }
                 }
             }
@@ -96,14 +87,6 @@ struct ThisWeekView: View {
                 Button("Tamam", role: .cancel) {}
             } message: {
                 Text(viewModel.alertMessage ?? "")
-            }
-            .alert("Bu haftayı yeniden kur?", isPresented: $confirmsWeekRebuild) {
-                Button("Yeniden kur", role: .destructive) {
-                    showsWeekWizard = true
-                }
-                Button("Vazgeç", role: .cancel) {}
-            } message: {
-                Text("Bu haftanın yemekleri ve market listesi baştan yazılır. Az önce planlanan tarifler bir sonraki kurulumda geride kalır. Önce taslağı görürsün.")
             }
             .sheet(isPresented: $showsWeekWizard) {
                 WeekWizardView()
@@ -169,7 +152,8 @@ struct ThisWeekView: View {
                     GeometryReader { proxy in
                         ScrollView {
                             VStack(alignment: .leading, spacing: Theme.cardGap) {
-                                syncBanner
+                                boardNotice
+                                finalizePlanButton
                                 WarmEmptyState(
                                 title: household.isHouseholdMode ? "Ortak hafta henüz yok" : "Bu hafta henüz kurulmadı",
                                 message: emptyWeekMessage,
@@ -189,8 +173,8 @@ struct ThisWeekView: View {
                     let focused = focusedMeal(in: meals, featured: featured)
                     ScrollView {
                         VStack(alignment: .leading, spacing: Theme.gutterXL) {
-                            weekStatus()
-                            syncBanner
+                            boardNotice
+                            finalizePlanButton
                             if let featured {
                                 TonightDinnerCard(
                                     meal: featured,
@@ -222,25 +206,28 @@ struct ThisWeekView: View {
                 }
         }
         .refreshable {
-            if household.isHouseholdMode {
-                await household.syncNow(in: modelContext)
-            } else {
-                await household.refresh(in: modelContext)
-                await household.drainPending(in: modelContext)
-            }
+            await refreshWeek()
+        }
+        .onScrollGeometryChange(for: Int.self) { geometry in
+            let pulled = geometry.contentInsets.top - geometry.contentOffset.y
+            let fraction = min(1, max(0, pulled / 80))
+            return Int((fraction * 8).rounded())
+        } action: { _, step in
+            pullStretch = CGFloat(step) / 8
+        }
+    }
+
+    private func refreshWeek() async {
+        if household.isHouseholdMode {
+            await household.syncNow(in: modelContext)
+        } else {
+            await household.refresh(in: modelContext)
+            await household.drainPending(in: modelContext)
         }
     }
 
     @ViewBuilder
-    private var syncBanner: some View {
-        if household.isHouseholdMode {
-            HouseholdSyncStatusLine(
-                status: household.syncStatus,
-                onRetry: {
-                    Task { await household.syncNow(in: modelContext) }
-                }
-            )
-        }
+    private var boardNotice: some View {
         if let message = household.statusMessage, BoardSyncCopy.isBoardNotice(message) {
             Text(message)
                 .font(.footnote)
@@ -250,52 +237,15 @@ struct ThisWeekView: View {
     }
 
     @ViewBuilder
-    private func weekStatus() -> some View {
-        VStack(alignment: .leading, spacing: Theme.gutterSM) {
-        if household.isHouseholdMode {
-            let names = HouseholdWeekCopy.headline(
-                members: household.snapshot.members,
-                selfUserId: household.account?.id ?? ""
-            )
-            let status = household.snapshot.plan?.status.title
-            let label = [names, status].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
-            if !label.isEmpty {
-                HStack(spacing: Theme.gutterSM) {
-                    MRBadge(
-                        title: label,
-                        tone: .status,
-                        showsStatusDot: household.syncStatus.phase == .connected && household.pendingOutboxCount == 0
-                    )
-                    .accessibilityIdentifier("household.planStatus")
-                    if HouseholdTestLaunch.showsTestModeControls, testMode.isEnabled {
-                        HouseholdTestBadge()
-                    }
-                }
+    private var finalizePlanButton: some View {
+        if household.isHouseholdMode,
+           household.snapshot.plan?.status == .ready,
+           household.snapshot.plan?.isFinalized != true {
+            Button("Planı netleştir") {
+                household.finalize(in: modelContext)
             }
-            if household.snapshot.plan?.status == .ready, household.snapshot.plan?.isFinalized != true {
-                Button("Planı netleştir") {
-                    household.finalize(in: modelContext)
-                }
-                .buttonStyle(.mr(.primary, expands: true))
-                .accessibilityHint("Veto kalmadığında haftayı hazır sayar ve partneri bilgilendirir")
-            }
-            NavigationLink {
-                HouseholdSettingsView()
-            } label: {
-                Text("Ev halkı ayarları")
-                    .themeText(.labelLg)
-                    .foregroundStyle(Theme.primary)
-            }
-            .accessibilityIdentifier("household.settings")
-            .accessibilityHint("Ev halkı, davet ve ortak hafta ayarlarını açar")
-        }
-        Button {
-            onOpenGrocery()
-        } label: {
-            Label("Market listesi", systemImage: "cart")
-        }
-        .buttonStyle(.mr(.tertiary, shape: .pill))
-        .accessibilityHint("Market sekmesini açar")
+            .buttonStyle(.mr(.primary, expands: true))
+            .accessibilityHint("Veto kalmadığında haftayı hazır sayar ve partneri bilgilendirir")
         }
     }
 
@@ -599,26 +549,6 @@ private struct ReplacingMeal: Identifiable {
     var id: UUID
 }
 
-private struct AdaptiveActions<First: View, Second: View>: View {
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @ViewBuilder var first: () -> First
-    @ViewBuilder var second: () -> Second
-
-    var body: some View {
-        if dynamicTypeSize.isAccessibilitySize {
-            VStack(spacing: 8) {
-                first()
-                second()
-            }
-        } else {
-            HStack(spacing: 8) {
-                first()
-                second()
-            }
-        }
-    }
-}
-
 private struct WeekMealCard: View {
     var meal: WeekMealPresentation
     var recipe: Recipe?
@@ -642,7 +572,7 @@ private struct WeekMealCard: View {
                     localImagePath: recipe?.sourceImagePath ?? "",
                     isPhotoShown: $isPhotoShown
                 )
-                .frame(width: 96, height: 96)
+                .frame(width: 120, height: 120)
                 .clipShape(RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous))
 
                 VStack(alignment: .leading, spacing: 4) {
@@ -696,19 +626,9 @@ private struct WeekMealCard: View {
 
             HStack(spacing: Theme.gutterSM) {
                 replaceButton
+                Spacer(minLength: Theme.gutterSM)
                 if meal.showsSkip {
                     skipButton
-                }
-                if !meal.isCooked {
-                    NavigationLink(value: RecipeRoute(slug: meal.slug, plannedMealUUID: meal.id)) {
-                        Text("Pişirdim")
-                            .themeText(.labelSm)
-                            .foregroundStyle(Theme.onPrimaryContainer)
-                            .frame(minHeight: Theme.touchCompact)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Pişirdim")
-                    .accessibilityHint("Pişirme onayını açar")
                 }
             }
             .padding(.horizontal, 14)
@@ -722,14 +642,21 @@ private struct WeekMealCard: View {
         }
     }
 
-    private var replaceTitle: String { "Başka yemek seç" }
+    private var replaceTitle: String { "Başka öner" }
 
     private var replaceButton: some View {
-        Button(replaceTitle, action: onReplace)
-            .buttonStyle(.mr(.tertiary, shape: .pill))
-            .disabled(isWorking)
-            .accessibilityLabel(replaceTitle)
-            .accessibilityHint("Bu akşam için alternatif tarifleri açar")
+        Button(action: onReplace) {
+            Label(replaceTitle, systemImage: "arrow.left.arrow.right")
+                .themeText(.labelSm)
+                .foregroundStyle(Theme.onPrimaryContainer)
+                .padding(.horizontal, 12)
+                .frame(minHeight: 36)
+                .background(Theme.primaryContainer, in: RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .disabled(isWorking)
+        .accessibilityLabel(replaceTitle)
+        .accessibilityHint("Bu akşam için alternatif tarifleri açar")
     }
 
     private var skipButton: some View {
@@ -787,10 +714,12 @@ private struct TonightDinnerCard: View {
             } else {
                 tonightCopy
             }
-            AdaptiveActions {
+            HStack(spacing: 8) {
                 NavigationLink(value: RecipeRoute(slug: meal.slug, plannedMealUUID: meal.id)) {
                     Label("Tarifi aç", systemImage: "book.closed")
                         .themeText(.labelLg)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
                         .foregroundStyle(Theme.primary)
                         .frame(maxWidth: .infinity, minHeight: Theme.touchComfortable)
                         .background(Theme.surfaceContainerLowest)
@@ -800,13 +729,14 @@ private struct TonightDinnerCard: View {
                 .accessibilityIdentifier("week.open.\(meal.slug)")
                 .accessibilityLabel("Tarifi aç")
                 .accessibilityHint("\(meal.recipeName) tarifini açar")
-            } second: {
                 Button(action: onReplace) {
-                    Label("Başka yemek seç", systemImage: "arrow.left.arrow.right")
+                    Label("Değiştir", systemImage: "arrow.left.arrow.right")
                         .themeText(.labelLg)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
                         .foregroundStyle(captionColor)
-                        .padding(.horizontal, 12)
-                        .frame(minHeight: Theme.touchComfortable)
+                        .padding(.horizontal, 10)
+                        .frame(maxWidth: .infinity, minHeight: Theme.touchComfortable)
                         .overlay {
                             RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous)
                                 .strokeBorder(captionColor.opacity(0.85), lineWidth: 1.5)
@@ -814,19 +744,23 @@ private struct TonightDinnerCard: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(isWorking)
-                .accessibilityLabel("Başka yemek seç")
+                .accessibilityLabel("Değiştir")
                 .accessibilityHint("Bu akşam için alternatif tarifleri açar")
-            }
-            if !meal.isCooked {
-                NavigationLink(value: RecipeRoute(slug: meal.slug, plannedMealUUID: meal.id)) {
-                    Text("Pişirdim")
-                        .themeText(.labelLg)
-                        .foregroundStyle(captionColor)
-                        .frame(maxWidth: .infinity, minHeight: Theme.touchRegular)
+                if !meal.isCooked {
+                    NavigationLink(value: RecipeRoute(slug: meal.slug, plannedMealUUID: meal.id)) {
+                        Label("Pişirdim", systemImage: "checkmark")
+                            .themeText(.labelLg)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.7)
+                            .foregroundStyle(captionColor)
+                            .padding(.horizontal, 8)
+                            .frame(maxWidth: .infinity, minHeight: Theme.touchComfortable)
+                            .background(captionColor.opacity(0.16), in: RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Pişirdim")
+                    .accessibilityHint("Pişirme onayını açar")
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Pişirdim")
-                .accessibilityHint("Pişirme onayını açar")
             }
         }
         .padding(Theme.pageMargin)
@@ -849,7 +783,13 @@ private struct TonightDinnerCard: View {
         }
         .overlay(alignment: .top) {
             HStack {
-                MRBadge(title: title, tone: .status, systemImage: "fork.knife")
+                Label(title, systemImage: "fork.knife")
+                    .themeText(.labelSm)
+                    .foregroundStyle(title == "Bu akşam" ? Theme.primary : Theme.onSurfaceVariant)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 5)
+                    .background(Theme.surfaceContainerLowest.opacity(0.95), in: Capsule())
+                    .accessibilityLabel(title)
                 Spacer(minLength: 8)
                 if let badge = meal.badgeTitle {
                     FamiliarityBadgeLabel(title: badge)
@@ -934,5 +874,57 @@ private struct TonightDinnerCard: View {
         .accessibilityLabel(
             "\(title). \(meal.recipeName). \(meal.minutes) dakika. \(meal.servings) kişilik\(meal.showsSkippedChrome ? ". Atlandı" : "")"
         )
+    }
+}
+
+/// Small green or red pill in the Bu Hafta bar. Pulling to refresh stretches it.
+private struct WeekSyncIndicator: View {
+    var phase: HouseholdSyncStatus.Phase
+    var stretch: CGFloat
+
+    var body: some View {
+        let expanded = stretch > 0.2 || phase == .syncing
+        HStack(spacing: 6) {
+            Circle()
+                .fill(dot)
+                .frame(width: 8, height: 8)
+                .accessibilityHidden(true)
+            if expanded {
+                Text(caption)
+                    .themeText(.labelSm)
+                    .foregroundStyle(Theme.onSurfaceVariant)
+                    .lineLimit(1)
+            }
+        }
+        .padding(.horizontal, expanded ? 10 : 8)
+        .padding(.vertical, 6)
+        .background(Theme.surfaceContainerLowest, in: Capsule())
+        .overlay {
+            Capsule().strokeBorder(Theme.outlineVariant, lineWidth: 1)
+        }
+        .scaleEffect(x: 1 + stretch * 0.55, y: 1 + stretch * 0.18, anchor: .trailing)
+        .animation(.spring(duration: 0.22), value: stretch)
+        .animation(.spring(duration: 0.22), value: phase)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(caption)
+        .accessibilityIdentifier("week.syncIndicator")
+    }
+
+    private var dot: Color {
+        switch phase {
+        case .connected, .syncing: Theme.success
+        case .offline, .unreachable, .sessionExpired, .error: Theme.error
+        }
+    }
+
+    private var caption: String {
+        switch phase {
+        case .connected: "Çevrimiçi"
+        case .syncing: "Güncelleniyor"
+        case .offline: "Çevrimdışı"
+        case .unreachable: "Sunucu yok"
+        case .sessionExpired: "Oturum bitti"
+        case .error: "Güncellenemedi"
+        }
     }
 }

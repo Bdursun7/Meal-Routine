@@ -29,17 +29,7 @@ struct NotificationsView: View {
         }
         .background(Theme.background.ignoresSafeArea())
         .mealDismissKeyboardOnScroll()
-        .navigationTitle("Bildirimler & SKT")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(Theme.background, for: .navigationBar)
-        .toolbar {
-            ToolbarItem(placement: .principal) {
-                Text("Bildirimler & SKT")
-                    .themeText(.headlineMd)
-                    .foregroundStyle(Theme.onSurface)
-                    .accessibilityAddTraits(.isHeader)
-            }
-        }
+        .mrLeadingTitle("Bildirimler & SKT")
         .task {
             await sync.load()
             await sync.refreshPermission()

@@ -191,6 +191,14 @@ final class RecipeImportTests: XCTestCase {
         XCTAssertEqual(form.ingredients.map(\.name), ["b", "a"])
         form.moveIngredient(id: first, by: 1)
         XCTAssertEqual(form.ingredients.map(\.name), ["b", "a"])
+        form.ingredients = [
+            RecipeFormIngredient(name: "a"),
+            RecipeFormIngredient(name: "b"),
+            RecipeFormIngredient(name: "c"),
+        ]
+        let head = form.ingredients[0].id
+        form.moveIngredient(id: head, by: 2)
+        XCTAssertEqual(form.ingredients.map(\.name), ["b", "c", "a"])
 
         form.steps = ["Doğra.", "Kavur.", "Pişir."]
         let kavur = form.steps[1].id

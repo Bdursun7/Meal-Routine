@@ -11,6 +11,60 @@ private struct SimilarRecipeLink: Identifiable {
     var id: String { slug }
 }
 
+private struct SimilarRecipeCard: View {
+    var name: String
+    var minutes: Int
+    var timeIsUnknown: Bool
+    var servings: Int?
+    var photoURL: String
+    var localImagePath: String
+    var author: String
+    var license: String
+    @State private var isPhotoShown = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            RecipePhotoView(
+                urlString: photoURL,
+                author: author,
+                license: license,
+                layout: .thumbnail,
+                localImagePath: localImagePath,
+                isPhotoShown: $isPhotoShown
+            )
+            .frame(maxWidth: .infinity)
+            .frame(height: 96)
+            .clipped()
+            VStack(alignment: .leading, spacing: 4) {
+                Text(name)
+                    .themeText(.titleMd)
+                    .foregroundStyle(Theme.onSurface)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.leading)
+                Text(meta)
+                    .themeText(.monoSm)
+                    .foregroundStyle(Theme.onSurfaceVariant)
+                    .lineLimit(1)
+            }
+            .padding(12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .background(Theme.surfaceContainerLowest)
+        .clipShape(RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous)
+                .strokeBorder(Theme.outlineVariant.opacity(0.8), lineWidth: 1)
+        }
+    }
+
+    private var meta: String {
+        var parts: [String] = []
+        if !timeIsUnknown, minutes > 0 { parts.append("\(minutes) dk") }
+        if let servings, servings > 0 { parts.append("\(servings) kişilik") }
+        return parts.isEmpty ? " " : parts.joined(separator: " · ")
+    }
+}
+
 private enum RecipeDetailPanel: Hashable {
     case ingredients
     case steps
@@ -95,11 +149,7 @@ struct RecipeDetailView: View {
 
     private func navigationChrome<Content: View>(_ root: Content) -> some View {
         root
-            .navigationTitle(recipe?.displayName ?? "")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbarRole(.editor)
-            .toolbarBackground(Theme.bgCream, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
+            .mrLeadingTitle(recipe?.displayName ?? "")
             .toolbar(content: favoriteToolbar)
             .overlay { ratingOverlay }
     }
@@ -1104,28 +1154,45 @@ struct RecipeDetailView: View {
             Text("Benzer tarifler")
                 .themeText(.headlineMd)
                 .foregroundStyle(Theme.onSurface)
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
-                ForEach(similarLinks) { item in
-                    NavigationLink(value: RecipeRoute(slug: item.slug)) {
-                        MRCard(padding: 12) {
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(item.name)
-                                    .themeText(.titleMd)
-                                    .foregroundStyle(Theme.onSurface)
-                                    .lineLimit(2)
-                                if !item.timeIsUnknown && item.minutes > 0 {
-                                    Text("\(item.minutes) dk")
-                                        .themeText(.monoSm)
-                                        .foregroundStyle(Theme.onSurfaceVariant)
-                                }
-                            }
+            if similarLinks.count > 2 {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(alignment: .top, spacing: 12) {
+                        ForEach(similarLinks) { item in
+                            similarCard(item)
+                                .frame(width: 168)
                         }
                     }
-                    .buttonStyle(.plain)
+                }
+            } else {
+                LazyVGrid(
+                    columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)],
+                    spacing: 12
+                ) {
+                    ForEach(similarLinks) { item in
+                        similarCard(item)
+                    }
                 }
             }
         }
         .padding(.horizontal, Theme.pageMargin)
+    }
+
+    private func similarCard(_ item: SimilarRecipeLink) -> some View {
+        let recipe = recipes.first { $0.slug == item.slug }
+        let servings = recipe?.servingsUnspecified == true ? nil : recipe?.baseServings
+        return NavigationLink(value: RecipeRoute(slug: item.slug)) {
+            SimilarRecipeCard(
+                name: item.name,
+                minutes: item.minutes,
+                timeIsUnknown: item.timeIsUnknown,
+                servings: servings,
+                photoURL: recipe?.photoURL ?? "",
+                localImagePath: recipe?.sourceImagePath ?? "",
+                author: recipe?.photoAuthor ?? "",
+                license: recipe?.photoLicense ?? ""
+            )
+        }
+        .buttonStyle(.plain)
     }
 
     private func actionBar(_ recipe: Recipe) -> some View {
@@ -1398,8 +1465,7 @@ private struct PantryCookConfirmSheet: View {
             .accessibilityIdentifier("cook.sheet")
             .scrollContentBackground(.hidden)
             .background(Theme.bgCream)
-            .navigationTitle(PantryCopy.cookConfirmTitle)
-            .navigationBarTitleDisplayMode(.inline)
+            .mrLeadingTitle(PantryCopy.cookConfirmTitle)
             .toolbarBackground(Theme.bgCream, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
             .toolbar {

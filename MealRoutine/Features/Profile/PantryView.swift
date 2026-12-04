@@ -46,7 +46,6 @@ struct PantryView: View {
     @State private var editing: PantryItem?
     @State private var separatePrompt: PantryFormResult?
     @State private var session = HouseholdSession.shared
-    @State private var notificationPreferences = PantryNotificationPreferenceStore.load()
     @State private var locationTab = PantryLocationTabSession.selected
     @State private var deletePulse = 0
 
@@ -105,6 +104,7 @@ struct PantryView: View {
             content
         }
         .accessibilityIdentifier("pantry.list")
+        .mealCanvas()
         .modifier(PantryNavigationTitle(embedded: embedded))
         .mealDismissKeyboardOnScroll()
         .sensoryFeedback(.warning, trigger: deletePulse)
@@ -164,49 +164,11 @@ struct PantryView: View {
         .alert(PantryCopy.saveFailedTitle, isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
             Button("Tamam", role: .cancel) {}
         } message: { Text(errorMessage ?? "") }
-        .onAppear {
-            notificationPreferences = PantryNotificationPreferenceStore.load()
-        }
         .task(id: householdID) {
             session.offerPantryTransferIfNeeded(in: modelContext)
             await refreshFromServer()
         }
         .refreshable { await refreshFromServer() }
-    }
-
-    private func preferenceBinding(_ keyPath: WritableKeyPath<PantryNotificationPreferences, Bool>) -> Binding<Bool> {
-        Binding(
-            get: { notificationPreferences[keyPath: keyPath] },
-            set: { value in
-                // Reload first so a toggle here cannot write back a stale reminder clock.
-                var next = PantryNotificationPreferenceStore.load()
-                next[keyPath: keyPath] = value
-                notificationPreferences = next
-                PantryNotificationPreferenceStore.save(next)
-                if value { PantryLocalNotifications.requestAccess() }
-                rescheduleReminders()
-            }
-        )
-    }
-
-    private var scheduleBinding: Binding<Bool> {
-        Binding(
-            get: { notificationPreferences.dateReminderSchedule.enabled },
-            set: { value in
-                var next = PantryNotificationPreferenceStore.load()
-                next.dateReminderSchedule.enabled = value
-                notificationPreferences = next
-                PantryNotificationPreferenceStore.save(next)
-                if value { PantryLocalNotifications.requestAccess() }
-                rescheduleReminders()
-            }
-        )
-    }
-
-    private func rescheduleReminders() {
-        for item in scoped {
-            PantryStockSideEffects.refreshReminders(for: item, preferences: notificationPreferences)
-        }
     }
 
     private var locationTabs: some View {
@@ -238,20 +200,6 @@ struct PantryView: View {
 
     @ViewBuilder
     private var statusSections: some View {
-        Section {
-            Toggle(PantryCopy.lowStockToggle, isOn: preferenceBinding(\.lowStockNotificationsEnabled))
-                .accessibilityIdentifier("pantry.lowStock")
-            Toggle(PantryCopy.dateReminderToggle, isOn: preferenceBinding(\.dateReminderEnabled))
-            Toggle(PantryCopy.dateReminderScheduleToggle, isOn: scheduleBinding)
-                .disabled(!notificationPreferences.dateReminderEnabled)
-        } footer: {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(PantryCopy.dateReminderFooter)
-                if UserDefaults.standard.bool(forKey: PantryEffectLedger.permissionKey) {
-                    Text(PantryCopy.notificationPermissionDenied)
-                }
-            }
-        }
         if householdID == nil {
             Section {
                 Label(PantryCopy.personalBanner, systemImage: "iphone")
@@ -347,9 +295,49 @@ struct PantryView: View {
                 Button(PantryCopy.addIngredient) { showingAdd = true }
             }
         } else {
+            if let urgent = urgentExpiry {
+                Section {
+                    expiryStrip(urgent)
+                }
+                .listRowBackground(Theme.warningContainer)
+            }
             ForEach(visible) { item in row(item) }
                 .onDelete(perform: delete)
+                .listRowBackground(Theme.surfaceContainerLowest)
+                .listRowSeparatorTint(Theme.outlineVariant.opacity(0.55))
         }
+    }
+
+    private var urgentExpiry: PantryItem? {
+        visible.first { item in
+            presentation(item).badges.contains { badge in
+                badge.text == PantryCopy.pastUseBy
+                    || badge.text == PantryCopy.pastBestBefore
+                    || badge.text.contains("yaklaşıyor")
+            }
+        }
+    }
+
+    private func expiryStrip(_ item: PantryItem) -> some View {
+        let shown = presentation(item)
+        return HStack(spacing: 10) {
+            Image(systemName: "clock")
+                .foregroundStyle(Theme.onWarningContainer)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("SKT yaklaşan: \(shown.title)")
+                    .themeText(.labelLg)
+                    .foregroundStyle(Theme.onWarningContainer)
+                    .lineLimit(1)
+                if let date = shown.date {
+                    Text(date)
+                        .themeText(.bodySm)
+                        .foregroundStyle(Theme.onWarningContainer)
+                        .lineLimit(2)
+                }
+            }
+        }
+        .accessibilityElement(children: .combine)
     }
 
     private func presentation(_ item: PantryItem) -> PantryRowPresentation {
@@ -768,47 +756,68 @@ private struct PantryRow: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: stacksControls ? 10 : 4) {
-            details
-                .accessibilityElement(children: .ignore)
-                .accessibilityIdentifier(identifier)
-                .accessibilityLabel(shown.accessibilityLabel)
-                .accessibilityValue(shown.amount)
-            controls
+        Group {
+            if stacksControls {
+                VStack(alignment: .leading, spacing: 10) {
+                    details
+                    stepper
+                    actions
+                }
+            } else {
+                HStack(alignment: .center, spacing: 12) {
+                    details
+                    stepper
+                }
+            }
         }
+        .accessibilityElement(children: .contain)
     }
 
     private var details: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(shown.title)
-                .font(.headline)
-                .lineLimit(stacksControls ? nil : 1)
-            Text("\(shown.amount) · \(shown.location)")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .lineLimit(stacksControls ? nil : 1)
+            HStack(spacing: 6) {
+                Text(shown.title)
+                    .themeText(.titleMd)
+                    .foregroundStyle(Theme.onSurface)
+                    .lineLimit(stacksControls ? nil : 1)
+                if let badge = shown.badges.first {
+                    badgeLabel(badge)
+                        .lineLimit(1)
+                }
+            }
+            Text(shown.location)
+                .themeText(.bodySm)
+                .foregroundStyle(Theme.onSurfaceVariant)
+                .lineLimit(1)
             if let minimum = shown.minimum {
                 Text(minimum)
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .themeText(.labelSm)
+                    .foregroundStyle(Theme.onSurfaceVariant)
                     .fixedSize(horizontal: false, vertical: true)
             }
             if let date = shown.date {
                 Text(date)
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
+                    .themeText(.labelSm)
+                    .foregroundStyle(Theme.onSurfaceVariant)
+                    .lineLimit(2)
             }
-            if !shown.badges.isEmpty {
+            if shown.badges.count > 1 {
                 badges
+            }
+            if !stacksControls {
+                actions
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .ignore)
+        .accessibilityIdentifier(identifier)
+        .accessibilityLabel(shown.accessibilityLabel)
+        .accessibilityValue(shown.amount)
     }
 
     private var badges: some View {
         VStack(alignment: .leading, spacing: 4) {
-            ForEach(shown.badges, id: \.self) { badge in
+            ForEach(Array(shown.badges.dropFirst()), id: \.self) { badge in
                 badgeLabel(badge)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -816,48 +825,38 @@ private struct PantryRow: View {
     }
 
     private func badgeLabel(_ badge: PantryBadge) -> some View {
-        HStack(spacing: 4) {
-            Image(systemName: badge.symbol)
-            Text(badge.text)
-        }
-        .font(.caption.weight(.semibold))
-        .foregroundStyle(color(badge.tone))
-    }
-
-    @ViewBuilder
-    private var controls: some View {
-        if stacksControls {
-            VStack(alignment: .leading, spacing: 8) {
-                stepper
-                actions
-            }
-        } else {
-            HStack(alignment: .center, spacing: 8) {
-                stepper
-                actions
-                    .frame(maxWidth: .infinity, alignment: .trailing)
-            }
-        }
+        Text(badge.text)
+            .themeText(.labelSm)
+            .foregroundStyle(badgeForeground(badge.tone))
+            .padding(.horizontal, 8)
+            .padding(.vertical, 2)
+            .background(badgeBackground(badge.tone), in: Capsule())
+            .lineLimit(1)
     }
 
     private var stepper: some View {
         HStack(spacing: 8) {
             stepButton("−", label: "Miktarı bir azalt", action: onDecrement)
+            Text(shown.amount)
+                .themeText(.monoMd)
+                .foregroundStyle(Theme.onSurface)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .frame(minWidth: 44)
             stepButton("+", label: "Miktarı bir artır", action: onIncrement)
         }
+        .fixedSize(horizontal: true, vertical: true)
     }
 
     private func stepButton(_ title: String, label: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title)
-                .font(.body.weight(.semibold))
-                .frame(minWidth: 28, minHeight: 28)
-                .padding(.horizontal, 8)
-                .padding(.vertical, 4)
-                .background(Color.secondary.opacity(0.15), in: Capsule())
+                .themeText(.titleMd)
+                .foregroundStyle(Theme.onSurface)
+                .frame(width: 32, height: 32)
+                .background(Theme.surfaceContainerLow, in: Circle())
         }
         .buttonStyle(.borderless)
-        .fixedSize(horizontal: true, vertical: true)
         .accessibilityLabel(label)
     }
 
@@ -877,11 +876,19 @@ private struct PantryRow: View {
         }
     }
 
-    private func color(_ tone: PantryBadgeTone) -> Color {
+    private func badgeBackground(_ tone: PantryBadgeTone) -> Color {
         switch tone {
-        case .critical: .red
-        case .warning: .orange
-        case .info: .secondary
+        case .critical: Theme.errorContainer
+        case .warning: Theme.warningContainer
+        case .info: Theme.successContainer
+        }
+    }
+
+    private func badgeForeground(_ tone: PantryBadgeTone) -> Color {
+        switch tone {
+        case .critical: Theme.onErrorContainer
+        case .warning: Theme.onWarningContainer
+        case .info: Theme.onSuccessContainer
         }
     }
 }
@@ -956,8 +963,7 @@ struct PantryIngredientPicker: View {
                 }
             }
         }
-        .navigationTitle(PantryCopy.whichIngredient)
-        .navigationBarTitleDisplayMode(.inline)
+        .mrLeadingTitle(PantryCopy.whichIngredient)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
                 Button("Kaydet") { commitTyped() }
@@ -1021,8 +1027,7 @@ struct PantryTransferSheet: View {
                 }
                 .padding()
             }
-            .navigationTitle(PantryCopy.transferTitle)
-            .navigationBarTitleDisplayMode(.inline)
+            .mrLeadingTitle(PantryCopy.transferTitle)
         }
         .presentationDetents([.medium, .large])
     }
@@ -1042,8 +1047,7 @@ private struct PantryNavigationTitle: ViewModifier {
             content
         } else {
             content
-                .navigationTitle(PantryCopy.screenTitle)
-                .navigationBarTitleDisplayMode(.inline)
+                .mrLeadingTitle(PantryCopy.screenTitle)
         }
     }
 }
@@ -1160,8 +1164,7 @@ private struct PantryForm: View {
                     Text(PantryCopy.dateFooter)
                 }
             }
-            .navigationTitle(item == nil ? "Malzeme ekle" : "Malzemeyi düzenle")
-            .navigationBarTitleDisplayMode(.inline)
+            .mrLeadingTitle(item == nil ? "Malzeme ekle" : "Malzemeyi düzenle")
             .mealDismissKeyboardOnScroll()
             .mealKeyboardDoneButton()
             .toolbar {

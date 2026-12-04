@@ -28,14 +28,15 @@ struct RecipeListView: View {
                     Theme.canvas
                 }
             }
-            .navigationTitle("Tarifler")
+            .mrLeadingTitle("Tarifler")
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
+                ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         showsFilters = true
                     } label: {
                         Text(viewModel.activeFilterCount == 0 ? "Filtreler" : "Filtreler (\(viewModel.activeFilterCount))")
-                            .font(.subheadline.weight(.semibold))
+                            .themeText(.labelSm)
+                            .foregroundStyle(Theme.primary)
                     }
                     .accessibilityLabel(
                         viewModel.activeFilterCount == 0
@@ -384,8 +385,7 @@ private struct RecipeFilterSheet: View {
                 }
             }
             .mealDismissKeyboardOnScroll()
-            .navigationTitle("Filtreler")
-            .navigationBarTitleDisplayMode(.inline)
+            .mrLeadingTitle("Filtreler")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Temizle", action: onClear)
