@@ -163,6 +163,49 @@ final class RecipeImportTests: XCTestCase {
         XCTAssertEqual(RecipeValidationService.validate(form), .valid)
     }
 
+    func testEditorRowsAreRemovedAndMovedByIdentity() {
+        var form = RecipeForm.emptyManual()
+        form.ingredients = [
+            RecipeFormIngredient(name: "kıyma"),
+            RecipeFormIngredient(name: "soğan"),
+            RecipeFormIngredient(name: "tuz"),
+        ]
+        let middle = form.ingredients[1].id
+        let last = form.ingredients[2].id
+        form.removeIngredient(id: middle)
+        XCTAssertEqual(form.ingredients.map(\.name), ["kıyma", "tuz"])
+        form.removeIngredient(id: middle)
+        XCTAssertEqual(form.ingredients.map(\.name), ["kıyma", "tuz"], "a second tap on a removed row is a no-op")
+        form.removeIngredient(id: last)
+        XCTAssertEqual(form.ingredients.map(\.name), ["kıyma"])
+        XCTAssertNil(form.ingredientIndex(last))
+        form.removeIngredient(id: form.ingredients[0].id)
+        XCTAssertEqual(form.ingredients.count, 1)
+        XCTAssertEqual(form.ingredients[0].name, "")
+
+        form.ingredients = [RecipeFormIngredient(name: "a"), RecipeFormIngredient(name: "b")]
+        let first = form.ingredients[0].id
+        form.moveIngredient(id: first, by: -1)
+        XCTAssertEqual(form.ingredients.map(\.name), ["a", "b"])
+        form.moveIngredient(id: first, by: 1)
+        XCTAssertEqual(form.ingredients.map(\.name), ["b", "a"])
+        form.moveIngredient(id: first, by: 1)
+        XCTAssertEqual(form.ingredients.map(\.name), ["b", "a"])
+
+        form.steps = ["Doğra.", "Kavur.", "Pişir."]
+        let kavur = form.steps[1].id
+        form.moveStep(id: kavur, by: -1)
+        XCTAssertEqual(form.stepTexts, ["Kavur.", "Doğra.", "Pişir."])
+        form.moveStep(id: kavur, by: -1)
+        XCTAssertEqual(form.stepTexts, ["Kavur.", "Doğra.", "Pişir."])
+        form.removeStep(id: kavur)
+        form.removeStep(id: kavur)
+        XCTAssertEqual(form.stepTexts, ["Doğra.", "Pişir."])
+        form.removeStep(id: form.steps[0].id)
+        form.removeStep(id: form.steps[0].id)
+        XCTAssertEqual(form.stepTexts, [""])
+    }
+
     func testNumericFieldsRejectJunkAndKeepRealNumbers() {
         var form = readyForm()
         form.servings = 4
@@ -223,7 +266,7 @@ final class RecipeImportTests: XCTestCase {
         form.ingredients[0].preparationNote = String(repeating: "n", count: RecipeFieldLimits.preparationNote + 1)
         XCTAssertTrue(RecipeValidationService.validate(form).issues.contains(.preparationNoteTooLong))
         form.ingredients[0].preparationNote = ""
-        form.steps = [String(repeating: "s", count: RecipeFieldLimits.step + 1)]
+        form.steps = [RecipeFormStep(text: String(repeating: "s", count: RecipeFieldLimits.step + 1))]
         XCTAssertTrue(RecipeValidationService.validate(form).issues.contains(.stepTooLong))
         form.steps = ["Yoğur."]
         form.notes = String(repeating: "n", count: RecipeFieldLimits.notes + 1)

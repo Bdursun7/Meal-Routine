@@ -57,6 +57,43 @@ final class SmokeUITests: XCTestCase {
         XCTAssertNotEqual(hero.label, "Fotoğraf yükleniyor")
     }
 
+    func testRecipeEditorDeletesIngredientRowsWithoutCrashing() {
+        let app = launch()
+        openRecipes(app)
+        app.navigationBars["Tarifler"].buttons["Yeni tarif"].tap()
+        let add = app.buttons["editor.ingredient.add"]
+        XCTAssertTrue(add.waitForExistence(timeout: 10))
+        add.tap()
+        add.tap()
+        for index in 0..<3 {
+            let name = app.textFields["editor.ingredient.name.\(index)"]
+            XCTAssertTrue(name.waitForExistence(timeout: 5), "row \(index)")
+            name.tap()
+            name.typeText("m\(index)")
+        }
+
+        app.buttons["editor.ingredient.delete.1"].tap()
+        XCTAssertTrue(app.textFields["editor.ingredient.name.1"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.textFields["editor.ingredient.name.1"].value as? String, "m2")
+        app.buttons["editor.ingredient.delete.1"].tap()
+        let gone = NSPredicate(format: "exists == false")
+        XCTAssertEqual(
+            XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: gone, object: app.buttons["editor.ingredient.delete.1"])], timeout: 5),
+            .completed
+        )
+
+        add.tap()
+        let quantity = app.textFields["editor.ingredient.quantity.1"]
+        XCTAssertTrue(quantity.waitForExistence(timeout: 5))
+        quantity.tap()
+        quantity.typeText("2")
+        app.buttons["editor.ingredient.delete.1"].tap()
+        app.buttons["editor.ingredient.delete.0"].tap()
+        XCTAssertTrue(app.buttons["editor.save"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.textFields["editor.ingredient.name.0"].exists)
+        XCTAssertFalse(app.textFields["editor.ingredient.name.1"].exists)
+    }
+
     func testCookSheetMovesTheSplitAndDeductsOnlyTheChosenPlace() {
         let app = launch()
         let open = app.descendants(matching: .any)["week.open.ui-aksam"]

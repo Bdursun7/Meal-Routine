@@ -279,29 +279,34 @@ struct RecipeEditorView: View {
                         .foregroundStyle(Theme.primary)
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("editor.ingredient.add")
             }
             .padding(.horizontal, 4)
             MRCard {
                 VStack(alignment: .leading, spacing: 16) {
-                    ForEach(Array(form.ingredients.indices), id: \.self) { index in
-                        ingredientEditorRow(index)
+                    ForEach(form.ingredients) { ingredient in
+                        ingredientEditorRow(ingredient.id)
                     }
                 }
             }
         }
     }
 
-    private func ingredientEditorRow(_ index: Int) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+    /// Bindings resolve the row by id on every read and write, so a row SwiftUI is still
+    /// tearing down after a delete reads a default instead of trapping on a stale index.
+    private func ingredientEditorRow(_ id: UUID) -> some View {
+        let index = form.ingredientIndex(id) ?? form.ingredients.count
+        return VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .center, spacing: 8) {
                 reorderHandle(label: "Malzeme sırası") { offset in
-                    moveIngredient(index, by: offset)
+                    moveIngredient(id, by: offset)
                 }
                 validatedField(.ingredientName(index)) {
                     MRTextField(
                         title: "",
                         prompt: "Malzeme",
-                        text: ingredientName(index),
+                        text: ingredientName(id),
+                        identifier: "editor.ingredient.name.\(index)",
                         focus: $focusedField,
                         tag: RecipeEditorField.ingredientName(index)
                     )
@@ -310,7 +315,8 @@ struct RecipeEditorView: View {
                     MRTextField(
                         title: "",
                         prompt: "Miktar",
-                        text: quantityText(index),
+                        text: quantityText(id),
+                        identifier: "editor.ingredient.quantity.\(index)",
                         keyboard: .decimalPad,
                         monospaced: true,
                         focus: $focusedField,
@@ -319,15 +325,15 @@ struct RecipeEditorView: View {
                 }
                 .frame(width: 88)
                 deleteButton(label: "Sil") {
-                    form.ingredients.remove(at: index)
-                    if form.ingredients.isEmpty { form.ingredients = [RecipeFormIngredient()] }
+                    deleteIngredient(id)
                 }
+                .accessibilityIdentifier("editor.ingredient.delete.\(index)")
             }
             HStack(alignment: .top, spacing: 8) {
                 validatedField(.ingredientUnit(index), bindsFocus: true) {
-                    unitPicker(index)
+                    unitPicker(id)
                 }
-                Toggle("İsteğe bağlı", isOn: $form.ingredients[index].isOptional)
+                Toggle("İsteğe bağlı", isOn: ingredientIsOptional(id))
                     .themeText(.labelSm)
                     .tint(Theme.primary)
             }
@@ -335,7 +341,7 @@ struct RecipeEditorView: View {
                 MRTextField(
                     title: "",
                     prompt: "Hazırlık notu",
-                    text: preparationNote(index),
+                    text: preparationNote(id),
                     focus: $focusedField,
                     tag: RecipeEditorField.ingredientNote(index)
                 )
@@ -352,7 +358,7 @@ struct RecipeEditorView: View {
                     .foregroundStyle(Theme.onSurface)
                 Spacer()
                 Button {
-                    form.steps.append("")
+                    form.steps.append(RecipeFormStep())
                 } label: {
                     Label("Adım ekle", systemImage: "plus")
                         .themeText(.labelSm)
@@ -363,18 +369,19 @@ struct RecipeEditorView: View {
             .padding(.horizontal, 4)
             MRCard {
                 VStack(alignment: .leading, spacing: 16) {
-                    ForEach(Array(form.steps.indices), id: \.self) { index in
-                        stepEditorRow(index)
+                    ForEach(form.steps) { step in
+                        stepEditorRow(step.id)
                     }
                 }
             }
         }
     }
 
-    private func stepEditorRow(_ index: Int) -> some View {
-        HStack(alignment: .top, spacing: 8) {
+    private func stepEditorRow(_ id: UUID) -> some View {
+        let index = form.stepIndex(id) ?? form.steps.count
+        return HStack(alignment: .top, spacing: 8) {
             reorderHandle(label: "Adım sırası") { offset in
-                moveStep(index, by: offset)
+                moveStep(id, by: offset)
             }
             .padding(.top, 8)
             Text("\(index + 1)")
@@ -387,16 +394,16 @@ struct RecipeEditorView: View {
                 MRTextField(
                     title: "",
                     prompt: "Adımı yazın...",
-                    text: stepText(index),
+                    text: stepText(id),
                     axis: .vertical,
                     focus: $focusedField,
                     tag: RecipeEditorField.step(index)
                 )
             }
             deleteButton(label: "Adımı sil") {
-                form.steps.remove(at: index)
-                if form.steps.isEmpty { form.steps = [""] }
+                deleteStep(id)
             }
+            .accessibilityIdentifier("editor.step.delete.\(index)")
             .padding(.top, 6)
         }
     }
@@ -577,27 +584,21 @@ struct RecipeEditorView: View {
         )
     }
 
-    private func ingredientName(_ index: Int) -> Binding<String> {
+    private func ingredientName(_ id: UUID) -> Binding<String> {
         Binding(
-            get: {
-                guard form.ingredients.indices.contains(index) else { return "" }
-                return form.ingredients[index].name
-            },
+            get: { form.ingredientIndex(id).map { form.ingredients[$0].name } ?? "" },
             set: { text in
-                guard form.ingredients.indices.contains(index) else { return }
+                guard let index = form.ingredientIndex(id) else { return }
                 form.ingredients[index].name = RecipeTextLimit.clamp(text, maxCharacters: RecipeFieldLimits.ingredientName)
             }
         )
     }
 
-    private func preparationNote(_ index: Int) -> Binding<String> {
+    private func preparationNote(_ id: UUID) -> Binding<String> {
         Binding(
-            get: {
-                guard form.ingredients.indices.contains(index) else { return "" }
-                return form.ingredients[index].preparationNote
-            },
+            get: { form.ingredientIndex(id).map { form.ingredients[$0].preparationNote } ?? "" },
             set: { text in
-                guard form.ingredients.indices.contains(index) else { return }
+                guard let index = form.ingredientIndex(id) else { return }
                 form.ingredients[index].preparationNote = RecipeTextLimit.clamp(
                     text,
                     maxCharacters: RecipeFieldLimits.preparationNote
@@ -606,15 +607,22 @@ struct RecipeEditorView: View {
         )
     }
 
-    private func stepText(_ index: Int) -> Binding<String> {
+    private func ingredientIsOptional(_ id: UUID) -> Binding<Bool> {
         Binding(
-            get: {
-                guard form.steps.indices.contains(index) else { return "" }
-                return form.steps[index]
-            },
+            get: { form.ingredientIndex(id).map { form.ingredients[$0].isOptional } ?? false },
+            set: { value in
+                guard let index = form.ingredientIndex(id) else { return }
+                form.ingredients[index].isOptional = value
+            }
+        )
+    }
+
+    private func stepText(_ id: UUID) -> Binding<String> {
+        Binding(
+            get: { form.stepIndex(id).map { form.steps[$0].text } ?? "" },
             set: { text in
-                guard form.steps.indices.contains(index) else { return }
-                form.steps[index] = RecipeTextLimit.clamp(text, maxCharacters: RecipeFieldLimits.step)
+                guard let index = form.stepIndex(id) else { return }
+                form.steps[index].text = RecipeTextLimit.clamp(text, maxCharacters: RecipeFieldLimits.step)
             }
         )
     }
@@ -640,16 +648,16 @@ struct RecipeEditorView: View {
         )
     }
 
-    private func quantityText(_ index: Int) -> Binding<String> {
+    private func quantityText(_ id: UUID) -> Binding<String> {
         Binding(
             get: {
-                guard form.ingredients.indices.contains(index) else { return "" }
+                guard let index = form.ingredientIndex(id) else { return "" }
                 let line = form.ingredients[index]
                 if !line.quantityText.isEmpty { return line.quantityText }
                 return line.quantity.map(Self.quantityDisplay) ?? ""
             },
             set: { text in
-                guard form.ingredients.indices.contains(index) else { return }
+                guard let index = form.ingredientIndex(id) else { return }
                 let clamped = RecipeTextLimit.clamp(text, maxCharacters: RecipeFieldLimits.quantityCharacters)
                 form.ingredients[index].quantityText = clamped
                 switch RecipeNumericInput.decimal(clamped) {
@@ -699,16 +707,29 @@ struct RecipeEditorView: View {
         return String(rounded)
     }
 
-    private func moveIngredient(_ index: Int, by offset: Int) {
-        let next = index + offset
-        guard form.ingredients.indices.contains(index), form.ingredients.indices.contains(next) else { return }
-        form.ingredients.swapAt(index, next)
+    /// Focus tags are positional, so focus is dropped before rows shift under it.
+    private func moveIngredient(_ id: UUID, by offset: Int) {
+        focusedField = nil
+        form.moveIngredient(id: id, by: offset)
     }
 
-    private func moveStep(_ index: Int, by offset: Int) {
-        let next = index + offset
-        guard form.steps.indices.contains(next) else { return }
-        form.steps.swapAt(index, next)
+    private func moveStep(_ id: UUID, by offset: Int) {
+        focusedField = nil
+        form.moveStep(id: id, by: offset)
+    }
+
+    private func deleteIngredient(_ id: UUID) {
+        focusedField = nil
+        withAnimation(Theme.surfaceEnter) {
+            form.removeIngredient(id: id)
+        }
+    }
+
+    private func deleteStep(_ id: UUID) {
+        focusedField = nil
+        withAnimation(Theme.surfaceEnter) {
+            form.removeStep(id: id)
+        }
     }
 
     private func load() {
@@ -831,33 +852,28 @@ struct RecipeEditorView: View {
         }
     }
 
-    private func unitSelection(_ index: Int) -> Binding<String> {
+    private func unitSelection(_ id: UUID) -> Binding<String> {
         Binding(
-            get: {
-                guard form.ingredients.indices.contains(index) else { return "" }
-                return RecipeUnitChoices.canonical(form.ingredients[index].unit)
-            },
+            get: { form.ingredientIndex(id).map { RecipeUnitChoices.canonical(form.ingredients[$0].unit) } ?? "" },
             set: { newValue in
-                guard form.ingredients.indices.contains(index) else { return }
+                guard let index = form.ingredientIndex(id) else { return }
                 form.ingredients[index].unit = newValue
             }
         )
     }
 
-    private func unitOptions(_ index: Int) -> [String] {
-        let current = form.ingredients.indices.contains(index)
-            ? RecipeUnitChoices.canonical(form.ingredients[index].unit)
-            : ""
+    private func unitOptions(_ id: UUID) -> [String] {
+        let current = form.ingredientIndex(id).map { RecipeUnitChoices.canonical(form.ingredients[$0].unit) } ?? ""
         if current.isEmpty || RecipeUnitChoices.codes.contains(current) {
             return RecipeUnitChoices.codes
         }
         return RecipeUnitChoices.codes + [current]
     }
 
-    private func unitPicker(_ index: Int) -> some View {
-        Picker("Birim", selection: unitSelection(index)) {
+    private func unitPicker(_ id: UUID) -> some View {
+        Picker("Birim", selection: unitSelection(id)) {
             Text("Birim yok").tag("")
-            ForEach(unitOptions(index), id: \.self) { code in
+            ForEach(unitOptions(id), id: \.self) { code in
                 Text(UnitLabels.turkish(code)).tag(code)
             }
         }

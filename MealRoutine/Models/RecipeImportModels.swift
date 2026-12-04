@@ -253,6 +253,21 @@ struct RecipeFormIngredient: Equatable, Sendable, Identifiable {
     }
 }
 
+/// One instruction line in the editor. `id` keeps the row's identity across add, delete, and move.
+struct RecipeFormStep: Equatable, Sendable, Identifiable, ExpressibleByStringLiteral {
+    var id: UUID
+    var text: String
+
+    init(id: UUID = UUID(), text: String = "") {
+        self.id = id
+        self.text = text
+    }
+
+    init(stringLiteral value: String) {
+        self.init(text: value)
+    }
+}
+
 /// Editor state shared by New Recipe, Complete Recipe, and Edit Recipe.
 struct RecipeForm: Equatable, Sendable {
     var name: String
@@ -270,7 +285,7 @@ struct RecipeForm: Equatable, Sendable {
     var difficulty: String
     var notes: String
     var ingredients: [RecipeFormIngredient]
-    var steps: [String]
+    var steps: [RecipeFormStep]
     var sourceURL: String
     var sourceTitle: String
     var sourcePlatform: RecipeSourcePlatform
@@ -293,13 +308,44 @@ struct RecipeForm: Equatable, Sendable {
             difficulty: "",
             notes: "",
             ingredients: [RecipeFormIngredient()],
-            steps: [""],
+            steps: [RecipeFormStep()],
             sourceURL: "",
             sourceTitle: "",
             sourcePlatform: .unknown,
             sourceImagePath: "",
             origin: .manual
         )
+    }
+
+    var stepTexts: [String] { steps.map(\.text) }
+
+    func ingredientIndex(_ id: UUID) -> Int? {
+        ingredients.firstIndex { $0.id == id }
+    }
+
+    func stepIndex(_ id: UUID) -> Int? {
+        steps.firstIndex { $0.id == id }
+    }
+
+    /// A stale id (a row already gone) is a no-op. The list never ends empty.
+    mutating func removeIngredient(id: UUID) {
+        ingredients.removeAll { $0.id == id }
+        if ingredients.isEmpty { ingredients = [RecipeFormIngredient()] }
+    }
+
+    mutating func moveIngredient(id: UUID, by offset: Int) {
+        guard let index = ingredientIndex(id), ingredients.indices.contains(index + offset) else { return }
+        ingredients.swapAt(index, index + offset)
+    }
+
+    mutating func removeStep(id: UUID) {
+        steps.removeAll { $0.id == id }
+        if steps.isEmpty { steps = [RecipeFormStep()] }
+    }
+
+    mutating func moveStep(id: UUID, by offset: Int) {
+        guard let index = stepIndex(id), steps.indices.contains(index + offset) else { return }
+        steps.swapAt(index, index + offset)
     }
 }
 
