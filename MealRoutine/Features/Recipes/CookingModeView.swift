@@ -108,7 +108,7 @@ struct CookingModeView: View {
                     dismiss()
                 } label: {
                     Image(systemName: "xmark")
-                        .font(.body.weight(.semibold))
+                        .font(.system(.body, weight: .semibold))
                         .frame(width: 40, height: 40)
                         .background(Theme.surfaceContainerLowest, in: Circle())
                         .overlay { Circle().strokeBorder(Theme.outlineVariant, lineWidth: 1) }
@@ -274,7 +274,7 @@ struct CookingModeView: View {
             }
             HStack(alignment: .center, spacing: Theme.gutterMD) {
                 Image(systemName: "timer")
-                    .font(.title2.weight(.semibold))
+                    .font(.system(.title2, weight: .semibold))
                     .foregroundStyle(Theme.primary)
                     .frame(width: 44, height: 44)
                     .background(Theme.primaryContainer, in: RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous))
@@ -360,12 +360,6 @@ struct CookingModeView: View {
             .background(Theme.background)
             .mrLeadingTitle("Malzemeler")
             .navigationBarBackButtonHidden(true)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Kapat") { showsIngredients = false }
-                        .font(MealFont.sans(size: 17, relativeTo: .body, weight: .semibold))
-                }
-            }
         }
     }
 

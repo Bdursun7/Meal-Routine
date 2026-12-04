@@ -230,7 +230,7 @@ struct ThisWeekView: View {
     private var boardNotice: some View {
         if let message = household.statusMessage, BoardSyncCopy.isBoardNotice(message) {
             Text(message)
-                .font(.footnote)
+                .font(MealFont.text(.footnote))
                 .foregroundStyle(Theme.secondaryText)
                 .accessibilityIdentifier("household.syncNotice")
         }
@@ -520,7 +520,7 @@ struct ThisWeekView: View {
     private func insightPill(_ text: String, label: String) -> some View {
         HStack(alignment: .top, spacing: 10) {
             Image(systemName: "sparkles")
-                .font(.body.weight(.semibold))
+                .font(.system(.body, weight: .semibold))
                 .foregroundStyle(Theme.primary)
                 .accessibilityHidden(true)
             Text(text)
@@ -777,7 +777,7 @@ private struct TonightDinnerCard: View {
                 license: recipe?.photoLicense ?? ""
             ), credit != RecipePhoto.bundledCredit {
                 Text(credit)
-                    .font(.caption2)
+                    .font(MealFont.text(.caption2))
                     .foregroundStyle(Color.white.opacity(0.85))
                     .lineLimit(2)
                     .padding(14)

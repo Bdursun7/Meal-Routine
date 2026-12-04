@@ -7,7 +7,7 @@ struct PrivacyView: View {
             VStack(alignment: .leading, spacing: 20) {
                 section("Kaynak ve fotoğraf") {
                     Text(Attribution.mealRoutine)
-                        .font(.body.weight(.semibold))
+                        .font(MealFont.text(.body, weight: .semibold))
                         .textSelection(.enabled)
                     Text("Paket içindeki 325 akşam yemeği MealRoutine özgün metnidir ve CC BY-SA taşımaz. Katalog fotoğrafları da MealRoutine özgün görselleridir; kredi satırı Görsel: MealRoutine olur. İçe aktardığın kişisel tariflerde kaynak ve fotoğraf kredisi tarifin kendi satırında durur.")
                     Text("Açılmış bir fotoğraf cihazda kalır. Fotoğraf yoksa veya henüz indirilmediyse çatal-bıçak görseli durur. Hafta, market ve pişirme fotoğrafsız da çalışır.")
@@ -31,7 +31,7 @@ struct PrivacyView: View {
                 }
 
                 Text("Sürüm \(appVersion)")
-                    .font(.footnote)
+                    .font(MealFont.text(.footnote))
                     .foregroundStyle(.secondary)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -45,9 +45,9 @@ struct PrivacyView: View {
     private func section(_ title: String, @ViewBuilder content: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Text(title)
-                .font(.title3.weight(.semibold))
+                .font(MealFont.text(.title3, weight: .semibold))
             content()
-                .font(.body)
+                .font(MealFont.text(.body))
                 .fixedSize(horizontal: false, vertical: true)
         }
     }

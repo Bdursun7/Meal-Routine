@@ -39,8 +39,9 @@ struct HouseholdMemberPreferenceEditor: View {
     }
 
     var body: some View {
-        Form {
-            Section {
+        ScrollView {
+            VStack(alignment: .leading, spacing: Theme.gutterMD) {
+            MRSettingsSection {
                 HStack(spacing: Theme.gutterMD) {
                     HouseholdMemberAvatar(
                         accountId: memberId,
@@ -68,7 +69,7 @@ struct HouseholdMemberPreferenceEditor: View {
                         .foregroundStyle(Theme.onSurfaceVariant)
                 }
             }
-            Section("Pişirme günleri") {
+            MRSettingsSection("Pişirme günleri") {
                 let days = Set(session.snapshot.preference?.cookingDays ?? [])
                 let canEditDays = HouseholdPermissions.canEditCookingDays(session.snapshot, userId: session.account?.id)
                 Text("Pişirme günleri eve aittir. Ev sahibi belirler; herkes aynı günleri görür.")
@@ -107,7 +108,7 @@ struct HouseholdMemberPreferenceEditor: View {
                         .foregroundStyle(Theme.onSurfaceVariant)
                 }
             }
-            Section("Sevmediği malzemeler") {
+            MRSettingsSection("Sevmediği malzemeler") {
                 if isSelf {
                     IngredientChipPicker(
                         selectedIds: $avoided,
@@ -130,10 +131,10 @@ struct HouseholdMemberPreferenceEditor: View {
                     readOnlyChips(avoided.sorted().map { HouseholdPreferenceChoices.ingredientTitle($0) })
                 }
                 Text("Ortak haftada evdeki herkesin sevmediği malzemeler birlikte elenir.")
-                    .font(.footnote)
+                    .themeText(.bodySm)
                     .foregroundStyle(Theme.onSurfaceVariant)
             }
-            Section("Süre") {
+            MRSettingsSection("Süre") {
                 if isSelf {
                     Picker("En fazla pişirme", selection: $maxCookMinutes) {
                         ForEach(CookTimeOptions.minutes, id: \.self) { minutes in
@@ -145,7 +146,7 @@ struct HouseholdMemberPreferenceEditor: View {
                     LabeledContent("En fazla pişirme", value: CookTimeOptions.label(maxCookMinutes))
                 }
             }
-            Section("Zorluk") {
+            MRSettingsSection("Zorluk") {
                 if isSelf {
                     Picker("Zorluk", selection: $difficulty) {
                         ForEach(DifficultyPreference.allCases) { level in
@@ -157,17 +158,17 @@ struct HouseholdMemberPreferenceEditor: View {
                     LabeledContent("Zorluk", value: difficulty.title)
                 }
                 Text("Süre ve zorlukta evdeki en sıkı seçim geçerli olur. Kimse eleyeceği bir yemekle karşılaşmaz.")
-                    .font(.footnote)
+                    .themeText(.bodySm)
                     .foregroundStyle(Theme.onSurfaceVariant)
             }
-            Section("Tercih edilen türler") {
+            MRSettingsSection("Tercih edilen türler") {
                 choiceChips(
                     keys: HouseholdPreferenceChoices.categories.map(\.rawValue),
                     title: { key in HouseholdPreferenceChoices.categories.first { $0.rawValue == key }?.title ?? key },
                     selection: $categories
                 )
             }
-            Section("Tercih edilen protein") {
+            MRSettingsSection("Tercih edilen protein") {
                 choiceChips(
                     keys: HouseholdPreferenceChoices.proteinKeys,
                     title: HouseholdPreferenceChoices.proteinTitle,
@@ -175,20 +176,23 @@ struct HouseholdMemberPreferenceEditor: View {
                 )
             }
             if isSelf {
-                Section {
+                MRSettingsSection {
                     Button(isSaving ? "Kaydediliyor…" : "Tercihlerimi kaydet") {
                         Task { await save() }
                     }
+                    .buttonStyle(.mr(.primary, expands: true))
                     .disabled(isSaving || !isDirty)
                     .accessibilityIdentifier("memberPreferences.save")
                     InlineSaveFeedback(notice: notice)
                     Text(session.isHouseholdOwner
                          ? "Kaydetmek bu haftanın planını değiştirmez. Haftayı yeniden kurduğunda uygulanır."
                          : "Kaydetmek bu haftanın planını değiştirmez. Ev yöneticisi haftayı yeniden kurduğunda uygulanır.")
-                        .font(.footnote)
+                        .themeText(.bodySm)
                         .foregroundStyle(Theme.onSurfaceVariant)
                 }
             }
+            }
+            .padding(Theme.pageMargin)
         }
         .mrLeadingTitle(isSelf ? "Ev tercihlerim" : memberName)
         .mealCanvas()

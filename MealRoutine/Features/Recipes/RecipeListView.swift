@@ -151,12 +151,12 @@ struct RecipeListView: View {
                             Section {
                                 HStack(alignment: .center, spacing: 12) {
                                     Text(viewModel.activeFilterSummary)
-                                        .font(.subheadline)
+                                        .font(MealFont.text(.subheadline))
                                         .foregroundStyle(Theme.textCharcoal)
                                         .fixedSize(horizontal: false, vertical: true)
                                     Spacer(minLength: 8)
                                     Button("Temizle", action: viewModel.clearChipFilters)
-                                        .font(.subheadline.weight(.semibold))
+                                        .font(MealFont.text(.subheadline, weight: .semibold))
                                         .foregroundStyle(Theme.accentText)
                                         .accessibilityHint("Kategori, koleksiyon, süre ve Sevdiklerim filtresini sıfırlar")
                                 }
@@ -236,9 +236,9 @@ struct RecipeListView: View {
                     ForEach(shared) { projection in
                         VStack(alignment: .leading, spacing: 4) {
                             Text(projection.title)
-                                .font(.body.weight(.semibold))
+                                .font(MealFont.text(.body, weight: .semibold))
                             Text("Planlamada kullanılabilir. Sahiplik eşinde kalır.")
-                                .font(.footnote)
+                                .font(MealFont.text(.footnote))
                                 .foregroundStyle(Theme.secondaryText)
                         }
                         .accessibilityElement(children: .combine)
@@ -489,7 +489,7 @@ private struct RecipeListRow: View {
 
             Button(action: onToggleFavorite) {
                 Image(systemName: isLoved ? "heart.fill" : "heart")
-                    .font(.title3)
+                    .font(.system(.title3))
                     .foregroundStyle(isLoved ? Theme.primary : Theme.onSurfaceVariant)
                     .frame(minWidth: 44, minHeight: 44)
             }

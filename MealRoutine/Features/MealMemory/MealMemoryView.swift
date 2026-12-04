@@ -234,7 +234,7 @@ struct MealMemoryView: View {
     private func habitBanner(_ pattern: MealPattern) -> some View {
         HStack(alignment: .top, spacing: Theme.gutterMD) {
             Image(systemName: "sparkles")
-                .font(.body.weight(.semibold))
+                .font(.system(.body, weight: .semibold))
                 .foregroundStyle(Theme.primary)
                 .frame(width: 40, height: 40)
                 .background(Theme.surfaceContainerLowest, in: RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous))
@@ -304,7 +304,7 @@ struct MealMemoryView: View {
                     }
                 } label: {
                     Image(systemName: "ellipsis")
-                        .font(.body.weight(.semibold))
+                        .font(.system(.body, weight: .semibold))
                         .foregroundStyle(Theme.onSurfaceVariant)
                         .frame(width: 44, height: 44)
                 }

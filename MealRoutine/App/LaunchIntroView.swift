@@ -219,7 +219,7 @@ struct LaunchIntroView: View {
                 .frame(width: subtitleIn || reduceMotion ? 72 : 16, height: 4)
                 .opacity(morphed ? 1 : 0)
             Text(LaunchIntroCopy.subtitle)
-                .font(.subheadline.weight(.medium))
+                .font(MealFont.text(.subheadline, weight: .medium))
                 .foregroundStyle(LaunchIntroPalette.cream.opacity(0.74))
                 .multilineTextAlignment(.center)
                 .opacity(subtitleIn ? 1 : 0)

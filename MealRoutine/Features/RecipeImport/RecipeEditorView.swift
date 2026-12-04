@@ -157,7 +157,7 @@ struct RecipeEditorView: View {
                 } else {
                     VStack(spacing: 8) {
                         Image(systemName: "camera.fill")
-                            .font(.body.weight(.semibold))
+                            .font(.system(.body, weight: .semibold))
                             .foregroundStyle(Theme.primary)
                             .frame(width: 40, height: 40)
                             .background(Theme.primaryContainer, in: Circle())
@@ -522,7 +522,7 @@ struct RecipeEditorView: View {
 
     private func reorderHandle(label: String, move: @escaping (Int) -> Void) -> some View {
         Image(systemName: "line.3.horizontal")
-            .font(.body.weight(.semibold))
+            .font(.system(.body, weight: .semibold))
             .foregroundStyle(Theme.outline)
             .frame(width: 32, height: 44)
             .contentShape(Rectangle())
@@ -542,7 +542,7 @@ struct RecipeEditorView: View {
     private func deleteButton(label: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: "trash")
-                .font(.body.weight(.semibold))
+                .font(.system(.body, weight: .semibold))
                 .foregroundStyle(Theme.onSurfaceVariant)
                 .frame(width: 32, height: 44)
         }
@@ -878,7 +878,7 @@ struct RecipeEditorView: View {
             }
             if invalid {
                 Text(RecipeValidationService.message(for: field, in: form))
-                    .font(.caption)
+                    .font(MealFont.text(.caption))
                     .foregroundStyle(Theme.error)
             }
         }

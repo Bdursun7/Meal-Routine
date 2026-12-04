@@ -31,12 +31,12 @@ struct MealReplacementSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.cardGap) {
                     Text("Bunun yerine ne istersin?")
-                        .font(.title3.bold())
+                        .font(MealFont.text(.title3, weight: .bold))
                         .foregroundStyle(Theme.textCharcoal)
                         .fixedSize(horizontal: false, vertical: true)
                     if !board.currentName.isEmpty {
                         Text(board.currentName)
-                            .font(.subheadline)
+                            .font(MealFont.text(.subheadline))
                             .foregroundStyle(Theme.secondaryText)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -113,7 +113,7 @@ struct MealReplacementSheet: View {
         Group {
             if choices.isEmpty {
                 Text("Bu filtreye uyan tarif kalmadı. Çipleri gevşet.")
-                    .font(.subheadline)
+                    .font(MealFont.text(.subheadline))
                     .foregroundStyle(Theme.secondaryText)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.top, 8)
@@ -250,15 +250,19 @@ private struct ReplacementChoiceRow: View {
             )
             VStack(alignment: .leading, spacing: 4) {
                 Text(choice.name)
-                    .font(.headline)
+                    .font(MealFont.text(.headline))
                     .foregroundStyle(Theme.textCharcoal)
                     .fixedSize(horizontal: false, vertical: true)
-                Label("\(choice.minutes) dk", systemImage: "clock")
-                    .font(.footnote)
-                    .foregroundStyle(Theme.secondaryText)
+                HStack(spacing: 6) {
+                    Image(systemName: "clock")
+                        .font(.system(.footnote))
+                    Text("\(choice.minutes) dk")
+                        .font(MealFont.text(.footnote))
+                }
+                .foregroundStyle(Theme.secondaryText)
                 if !choice.reason.isEmpty {
                     Text(choice.reason)
-                        .font(.footnote)
+                        .font(MealFont.text(.footnote))
                         .foregroundStyle(Theme.accent)
                         .fixedSize(horizontal: false, vertical: true)
                 }

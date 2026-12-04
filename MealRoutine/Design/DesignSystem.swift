@@ -98,7 +98,36 @@ extension ButtonStyle where Self == MRButtonStyle {
     }
 }
 
-/// White (or lowest) surface with a hairline outline. Recipe cards use the 20pt radius.
+/// A titled settings block: heading plus a borderless card.
+struct MRSettingsSection<Content: View>: View {
+    var title: String = ""
+    var padding: CGFloat = Theme.gutterLG
+    @ViewBuilder var content: () -> Content
+
+    init(_ title: String = "", padding: CGFloat = Theme.gutterLG, @ViewBuilder content: @escaping () -> Content) {
+        self.title = title
+        self.padding = padding
+        self.content = content
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Theme.gutterSM) {
+            if !title.isEmpty {
+                Text(title)
+                    .themeText(.titleMd)
+                    .foregroundStyle(Theme.onSurface)
+                    .padding(.horizontal, 4)
+            }
+            MRCard(padding: padding) {
+                VStack(alignment: .leading, spacing: Theme.gutterSM) {
+                    content()
+                }
+            }
+        }
+    }
+}
+
+/// White (or lowest) surface. Recipe cards use the 20pt radius.
 struct MRCard<Content: View>: View {
     var padding: CGFloat = Theme.gutterLG
     var radius: CGFloat = Theme.radiusXl

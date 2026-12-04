@@ -384,7 +384,7 @@ struct RecipePhotoView: View {
                 .foregroundStyle(isLarge ? Color.white : Theme.accent)
             if isLarge {
                 Image(systemName: "leaf.fill")
-                    .font(.title.weight(.semibold))
+                    .font(.system(.title, weight: .semibold))
                     .foregroundStyle(Color.white.opacity(0.92))
                     .offset(x: -58, y: -42)
             }
@@ -545,14 +545,14 @@ struct RecipePhotoCreditText: View {
         switch style {
         case .full:
             Text(credit)
-                .font(.caption)
+                .font(MealFont.text(.caption))
                 .foregroundStyle(.secondary)
                 .textSelection(.enabled)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityLabel(credit)
         case .compact:
             Text(credit)
-                .font(.caption)
+                .font(MealFont.text(.caption))
                 .foregroundStyle(.secondary)
                 .lineLimit(2)
                 .accessibilityLabel(credit)

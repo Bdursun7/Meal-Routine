@@ -24,6 +24,7 @@ struct MealRoutineApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
+                .font(MealFont.text(.body))
                 .onOpenURL { url in
                     if GIDSignIn.sharedInstance.handle(url) {
                         return

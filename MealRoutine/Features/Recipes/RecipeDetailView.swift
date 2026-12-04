@@ -298,7 +298,6 @@ struct RecipeDetailView: View {
                         onConfirm: { needs, excluded, splits in
                             viewModel.confirmCookStock(needs: needs, excluded: excluded, splits: splits, in: modelContext)
                         },
-                        onDecline: viewModel.declineCookStock,
                         onAddMissing: { shortage in
                             viewModel.addCookShortage(shortage, in: modelContext)
                         }
@@ -1322,7 +1321,7 @@ struct RecipeDetailView: View {
             viewModel.toggleDislike(isDisliked: isDisliked, slug: route.slug, in: modelContext)
         } label: {
             Image(systemName: isDisliked ? "hand.thumbsdown.fill" : "hand.thumbsdown")
-                .font(.body.weight(.semibold))
+                .font(.system(.body, weight: .semibold))
                 .foregroundStyle(isDisliked ? Theme.tertiary : Theme.onSurface)
                 .frame(width: 44, height: 44)
                 .contentShape(Rectangle())
@@ -1338,7 +1337,7 @@ struct RecipeDetailView: View {
             viewModel.toggleFavorite(isLoved: isLoved, slug: route.slug, in: modelContext)
         } label: {
             Image(systemName: isLoved ? "heart.fill" : "heart")
-                .font(.body.weight(.semibold))
+                .font(.system(.body, weight: .semibold))
                 .foregroundStyle(isLoved ? Theme.accent : Theme.textCharcoal)
                 .frame(width: 44, height: 44)
                 .contentShape(Rectangle())
@@ -1372,7 +1371,6 @@ private struct PantryCookConfirmSheet: View {
     var needs: [PantryCookNeed]
     var stock: [PantryCookStock]
     var onConfirm: ([PantryCookNeed], Set<Int>, [Int: [String: Double]]) -> Void
-    var onDecline: () -> Void
     var onAddMissing: (PantryCookShortage) -> Void
 
     @State private var excluded: Set<Int> = []
@@ -1396,86 +1394,76 @@ private struct PantryCookConfirmSheet: View {
 
     var body: some View {
         NavigationStack {
-            List {
-                Section {
+            ScrollView {
+                VStack(alignment: .leading, spacing: Theme.gutterMD) {
                     Text(PantryCopy.cookConfirmMessage)
-                        .font(.subheadline)
-                        .foregroundStyle(Theme.secondaryText)
+                        .themeText(.bodySm)
+                        .foregroundStyle(Theme.onSurfaceVariant)
                         .fixedSize(horizontal: false, vertical: true)
-                        .listRowBackground(Theme.cardSurface)
-                }
-                if !matched.isEmpty {
-                    Section(PantryCopy.cookSectionDeduct) {
-                        ForEach(matched) { row in
-                            matchedRow(row)
-                        }
-                    }
-                }
-                if !insufficient.isEmpty {
-                    Section {
-                        ForEach(insufficient) { row in
-                            insufficientRow(row)
-                        }
-                    } header: {
-                        Text(PantryCopy.cookSectionShort)
-                    } footer: {
-                        if pendingShortages.count > 1 {
-                            Button(PantryCopy.cookAddAll) { addAllPending() }
-                                .font(.subheadline.weight(.semibold))
-                                .accessibilityHint("Yetersiz stoktaki eksikleri markete yazar")
-                        }
-                    }
-                }
-                if !missing.isEmpty {
-                    Section(PantryCopy.cookSectionMissing) {
-                        ForEach(missing) { row in
-                            Text(row.displayName)
-                                .font(.body)
-                                .foregroundStyle(Theme.textCharcoal)
-                                .fixedSize(horizontal: false, vertical: true)
-                                .accessibilityLabel(row.displayName)
-                                .listRowBackground(Theme.cardSurface)
-                        }
-                    }
-                }
-                if !mismatched.isEmpty {
-                    Section(PantryCopy.cookSectionMismatch) {
-                        ForEach(mismatched) { row in
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(row.displayName)
-                                    .font(.body.weight(.semibold))
-                                    .foregroundStyle(Theme.textCharcoal)
-                                    .fixedSize(horizontal: false, vertical: true)
-                                Text(row.reason ?? PantryCopy.unitMismatch)
-                                    .font(.subheadline)
-                                    .foregroundStyle(Theme.secondaryText)
-                                    .fixedSize(horizontal: false, vertical: true)
+                    if !matched.isEmpty {
+                        MRSettingsSection(PantryCopy.cookSectionDeduct, padding: 0) {
+                            ForEach(matched) { row in
+                                matchedRow(row)
+                                    .padding(.leading, Theme.gutterLG)
+                                    .padding(.vertical, Theme.gutterSM)
                             }
-                            .accessibilityElement(children: .combine)
-                            .listRowBackground(Theme.cardSurface)
                         }
                     }
-                }
-            }
-            .accessibilityIdentifier("cook.sheet")
-            .scrollContentBackground(.hidden)
-            .background(Theme.bgCream)
-            .mrLeadingTitle(PantryCopy.cookConfirmTitle)
-            .toolbarBackground(Theme.bgCream, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(PantryCopy.cookDecline, action: onDecline)
-                        .accessibilityHint(PantryCopy.cookCancelHint)
-                        .accessibilityIdentifier("cook.cancel")
-                }
-                ToolbarItem(placement: .confirmationAction) {
+                    if !insufficient.isEmpty {
+                        MRSettingsSection(PantryCopy.cookSectionShort, padding: 0) {
+                            ForEach(insufficient) { row in
+                                insufficientRow(row)
+                                    .padding(.leading, Theme.gutterLG)
+                                    .padding(.vertical, Theme.gutterSM)
+                            }
+                            if pendingShortages.count > 1 {
+                                Button(PantryCopy.cookAddAll) { addAllPending() }
+                                    .buttonStyle(.mr(.secondary, expands: true))
+                                    .padding(.horizontal, Theme.gutterLG)
+                                    .padding(.bottom, Theme.gutterMD)
+                                    .accessibilityHint("Yetersiz stoktaki eksikleri markete yazar")
+                            }
+                        }
+                    }
+                    if !missing.isEmpty {
+                        MRSettingsSection(PantryCopy.cookSectionMissing) {
+                            ForEach(missing) { row in
+                                Text(row.displayName)
+                                    .themeText(.bodyMd)
+                                    .foregroundStyle(Theme.onSurface)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                    .accessibilityLabel(row.displayName)
+                            }
+                        }
+                    }
+                    if !mismatched.isEmpty {
+                        MRSettingsSection(PantryCopy.cookSectionMismatch) {
+                            ForEach(mismatched) { row in
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(row.displayName)
+                                        .themeText(.bodyMd)
+                                        .foregroundStyle(Theme.onSurface)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                    Text(row.reason ?? PantryCopy.unitMismatch)
+                                        .themeText(.bodySm)
+                                        .foregroundStyle(Theme.onSurfaceVariant)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }
+                                .accessibilityElement(children: .combine)
+                            }
+                        }
+                    }
                     Button(PantryCopy.cookConfirm) { confirm() }
-                        .fontWeight(.semibold)
+                        .buttonStyle(.mr(.primary, expands: true))
                         .accessibilityHint(PantryCopy.cookDeductHint)
                         .accessibilityIdentifier("cook.deduct")
                 }
+                .padding(Theme.pageMargin)
             }
+            .accessibilityIdentifier("cook.sheet")
+            .background(Theme.background)
+            .mrLeadingTitle(PantryCopy.cookConfirmTitle)
+            .navigationBarBackButtonHidden(true)
         }
         .tint(Theme.accent)
         .presentationDragIndicator(.visible)
@@ -1487,7 +1475,7 @@ private struct PantryCookConfirmSheet: View {
             Toggle(isOn: includedBinding(row)) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(row.displayName)
-                        .font(.body.weight(.semibold))
+                        .font(MealFont.text(.body, weight: .semibold))
                         .foregroundStyle(Theme.textCharcoal)
                         .fixedSize(horizontal: false, vertical: true)
                     amountLine(row)
@@ -1532,7 +1520,7 @@ private struct PantryCookConfirmSheet: View {
                     added.insert(row.needIndex)
                 } label: {
                     Text(already ? PantryCopy.cookAdded : PantryCopy.cookAddNamed(row.displayName))
-                        .font(.subheadline.weight(.semibold))
+                        .font(MealFont.text(.subheadline, weight: .semibold))
                         .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
@@ -1547,7 +1535,7 @@ private struct PantryCookConfirmSheet: View {
     private func insufficientTitle(_ row: PantryCookSheetRow) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(row.displayName)
-                .font(.body.weight(.semibold))
+                .font(MealFont.text(.body, weight: .semibold))
                 .foregroundStyle(Theme.textCharcoal)
                 .fixedSize(horizontal: false, vertical: true)
             amountLine(row)
@@ -1559,7 +1547,7 @@ private struct PantryCookConfirmSheet: View {
     /// `accessibilityValue` is that sentence and nothing else.
     private func cookSummary(_ row: PantryCookSheetRow) -> some View {
         Text(row.summary)
-            .font(.subheadline)
+            .font(MealFont.text(.subheadline))
             .foregroundStyle(row.willDeduct ? Theme.textCharcoal : Theme.secondaryText)
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityElement(children: .ignore)
@@ -1572,16 +1560,16 @@ private struct PantryCookConfirmSheet: View {
     private func amountLine(_ row: PantryCookSheetRow) -> some View {
         if let inventory = row.inventoryLine {
             Text(inventory)
-                .font(.subheadline)
+                .font(MealFont.text(.subheadline))
                 .foregroundStyle(Theme.secondaryText)
                 .fixedSize(horizontal: false, vertical: true)
             Text("Tarif \(row.recipeAmount)")
-                .font(.subheadline)
+                .font(MealFont.text(.subheadline))
                 .foregroundStyle(Theme.secondaryText)
                 .fixedSize(horizontal: false, vertical: true)
         } else {
             Text("Tarif \(row.recipeAmount) · Evdekiler \(row.stockAmount ?? "")")
-                .font(.subheadline)
+                .font(MealFont.text(.subheadline))
                 .foregroundStyle(Theme.secondaryText)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -1600,7 +1588,7 @@ private struct PantryCookConfirmSheet: View {
                 }
             }
             Text(PantryCopy.cookLocationHint)
-                .font(.footnote)
+                .font(MealFont.text(.footnote))
                 .foregroundStyle(Theme.secondaryText)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -1609,7 +1597,7 @@ private struct PantryCookConfirmSheet: View {
     private func locationRow(_ row: PantryCookSheetRow, line: PantryCookLocationLine) -> some View {
         let amount = PantryCookConsumption.formatAmount(line.selected, unit: line.unit)
         let label = Text("\(line.locationTitle): \(amount)")
-            .font(.subheadline)
+            .font(MealFont.text(.subheadline))
             .foregroundStyle(Theme.textCharcoal)
             .fixedSize(horizontal: false, vertical: true)
             .multilineTextAlignment(.leading)
@@ -1673,7 +1661,7 @@ private struct PantryCookConfirmSheet: View {
     private func splitButton(systemName: String, enabled: Bool, identifier: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: systemName)
-                .font(.body.weight(.semibold))
+                .font(.system(.body, weight: .semibold))
                 .frame(minWidth: stepHit, minHeight: stepHit)
                 .contentShape(Rectangle())
         }
@@ -1779,7 +1767,7 @@ private struct CookResultToast: View {
     var body: some View {
         Button(action: onDismiss) {
             Text(message)
-                .font(.subheadline.weight(.semibold))
+                .font(MealFont.text(.subheadline, weight: .semibold))
                 .foregroundStyle(Theme.ink)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)

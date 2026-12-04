@@ -396,7 +396,7 @@ struct FilterChip: View {
     var body: some View {
         Button(action: action) {
             Text(title)
-                .font(.subheadline.weight(.semibold))
+                .font(MealFont.text(.subheadline, weight: .semibold))
                 .multilineTextAlignment(.center)
                 .lineLimit(2)
                 .padding(.horizontal, 14)
@@ -431,10 +431,10 @@ struct RemovableChip: View {
             HStack(spacing: 6) {
                 Text(title)
                 Image(systemName: "xmark")
-                    .font(.caption.weight(.bold))
+                    .font(.system(.caption, weight: .bold))
                     .accessibilityHidden(true)
             }
-            .font(.subheadline.weight(.semibold))
+            .font(MealFont.text(.subheadline, weight: .semibold))
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
             .frame(minHeight: 44)
@@ -460,7 +460,7 @@ struct LabeledTextField: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(title)
-                .font(.subheadline.weight(.semibold))
+                .font(MealFont.text(.subheadline, weight: .semibold))
                 .foregroundStyle(Theme.textCharcoal)
             TextField(prompt, text: $text)
                 .textInputAutocapitalization(capitalization)
@@ -525,13 +525,13 @@ struct InlineSaveFeedback: View {
             switch notice {
             case .success(let message):
                 Text(message)
-                    .font(.footnote)
+                    .font(MealFont.text(.footnote))
                     .foregroundStyle(Theme.positiveText)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityLabel(message)
             case .failure(let message):
                 Text(message)
-                    .font(.footnote)
+                    .font(MealFont.text(.footnote))
                     .foregroundStyle(.red)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityLabel(message)
@@ -609,7 +609,7 @@ struct IngredientChipPicker: View {
                 let matches = IngredientDictionary.shared.search(trimmed, limit: 8)
                 if matches.isEmpty {
                     Text("Eşleşen malzeme yok.")
-                        .font(.footnote)
+                        .font(MealFont.text(.footnote))
                         .foregroundStyle(Theme.secondaryText)
                 } else {
                     // A plain Button inside Form/List fires every row in the section.
@@ -625,7 +625,7 @@ struct IngredientChipPicker: View {
                                     Text(entry.name)
                                     if !entry.synonyms.isEmpty {
                                         Text(entry.synonyms.prefix(3).joined(separator: ", "))
-                                            .font(.caption)
+                                            .font(MealFont.text(.caption))
                                             .foregroundStyle(Theme.secondaryText)
                                     }
                                 }
@@ -722,7 +722,7 @@ struct PrimaryButtonStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.headline)
+            .font(MealFont.text(.headline))
             .frame(maxWidth: .infinity, minHeight: 44)
             .padding(.vertical, 14)
             .background(
@@ -750,11 +750,11 @@ struct MealCheckBox: View {
             .overlay {
                 if isChecked {
                     Image(systemName: "checkmark")
-                        .font(.caption.weight(.bold))
+                        .font(.system(.caption, weight: .bold))
                         .foregroundStyle(Theme.onAccent)
                 } else if isMixed {
                     Image(systemName: "minus")
-                        .font(.caption.weight(.bold))
+                        .font(.system(.caption, weight: .bold))
                         .foregroundStyle(Theme.onAccent)
                 }
             }

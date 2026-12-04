@@ -442,7 +442,7 @@ struct HouseholdSettingsView: View {
         return MRCard {
             HStack(spacing: Theme.gutterMD) {
                 Image(systemName: "house.fill")
-                    .font(.title3.weight(.semibold))
+                    .font(.system(.title3, weight: .semibold))
                     .foregroundStyle(Theme.primary)
                     .frame(width: 48, height: 48)
                     .background(Theme.primaryContainer, in: RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous))
@@ -616,7 +616,7 @@ struct HouseholdSettingsView: View {
                     .accessibilityHint("\(title) ev halkından çıkar")
                 } label: {
                     Image(systemName: "ellipsis")
-                        .font(.body.weight(.semibold))
+                        .font(.system(.body, weight: .semibold))
                         .foregroundStyle(Theme.onSurfaceVariant)
                         .frame(width: 44, height: 44)
                 }
@@ -1180,7 +1180,7 @@ struct HouseholdReactionStatusLine: View {
             Text(status.title)
                 .foregroundStyle(status.tone)
         }
-        .font(.footnote.weight(.semibold))
+        .font(MealFont.text(.footnote, weight: .semibold))
         .accessibilityElement(children: .combine)
         .accessibilityLabel(status.title)
     }

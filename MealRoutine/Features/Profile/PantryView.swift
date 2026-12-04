@@ -198,29 +198,35 @@ struct PantryView: View {
         }
     }
 
+    private func symbolNote(_ title: String, systemImage: String, style: Font.TextStyle, weight: Font.Weight? = nil) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Image(systemName: systemImage)
+                .font(.system(style, weight: weight))
+            Text(title)
+                .font(MealFont.text(style, weight: weight))
+        }
+    }
+
     @ViewBuilder
     private var statusSections: some View {
         if householdID == nil {
             Section {
-                Label(PantryCopy.personalBanner, systemImage: "iphone")
-                    .font(.footnote)
+                symbolNote(PantryCopy.personalBanner, systemImage: "iphone", style: .footnote)
                     .foregroundStyle(.secondary)
             }
         } else if syncsHousehold && isOffline {
             Section {
-                Label(PantryCopy.offline, systemImage: "wifi.slash")
-                    .font(.footnote)
+                symbolNote(PantryCopy.offline, systemImage: "wifi.slash", style: .footnote)
                     .foregroundStyle(.secondary)
             }
         }
         ForEach(conflicts) { conflict in
             Section {
                 VStack(alignment: .leading, spacing: 6) {
-                    Label(PantryCopy.conflict, systemImage: "exclamationmark.arrow.triangle.2.circlepath")
-                        .font(.subheadline.weight(.semibold))
-                    Text(conflict.name).font(.headline)
-                    Text(conflict.serverLine).font(.footnote).foregroundStyle(.secondary)
-                    Text(conflict.mineLine).font(.footnote).foregroundStyle(.secondary)
+                    symbolNote(PantryCopy.conflict, systemImage: "exclamationmark.arrow.triangle.2.circlepath", style: .subheadline, weight: .semibold)
+                    Text(conflict.name).font(MealFont.text(.headline))
+                    Text(conflict.serverLine).font(MealFont.text(.footnote)).foregroundStyle(.secondary)
+                    Text(conflict.mineLine).font(MealFont.text(.footnote)).foregroundStyle(.secondary)
                 }
                 .accessibilityElement(children: .combine)
                 Button(PantryCopy.useServer) {
@@ -235,8 +241,7 @@ struct PantryView: View {
         }
         if hasFailed {
             Section {
-                Label(PantryCopy.failedMessage, systemImage: "xmark.icloud")
-                    .font(.subheadline)
+                symbolNote(PantryCopy.failedMessage, systemImage: "xmark.icloud", style: .subheadline)
                 Button(PantryCopy.retry) {
                     PantryOutbox.retryFailed(in: modelContext)
                     flush()
@@ -249,8 +254,7 @@ struct PantryView: View {
         }
         if loadFailed && !scoped.isEmpty {
             Section {
-                Label(PantryCopy.refreshFailed, systemImage: "exclamationmark.triangle")
-                    .font(.footnote)
+                symbolNote(PantryCopy.refreshFailed, systemImage: "exclamationmark.triangle", style: .footnote)
                 Button(PantryCopy.retry) { Task { await refreshFromServer() } }
             }
         }
@@ -863,13 +867,13 @@ private struct PantryRow: View {
     private var actions: some View {
         HStack(spacing: 16) {
             Button("Düzenle", action: onEdit)
-                .font(.footnote.weight(.semibold))
+                .font(MealFont.text(.footnote, weight: .semibold))
                 .buttonStyle(.borderless)
                 .fixedSize(horizontal: true, vertical: true)
                 .accessibilityIdentifier(editIdentifier)
                 .accessibilityHint("Açılır. Miktar ancak Kaydet ile yazılır.")
             Button("Bitti", action: onFinish)
-                .font(.footnote.weight(.semibold))
+                .font(MealFont.text(.footnote, weight: .semibold))
                 .buttonStyle(.borderless)
                 .fixedSize(horizontal: true, vertical: true)
                 .accessibilityHint("Seçenekleri gösterir. İptal miktarı değiştirmez.")
@@ -945,33 +949,40 @@ struct PantryIngredientPicker: View {
     }
 
     var body: some View {
-        List {
-            Section {
-                TextField("Malzeme adı", text: $query)
-                    .textInputAutocapitalization(.words)
-                    .accessibilityIdentifier("pantry.ingredient.name")
-            } footer: {
-                Text(PantryCopy.ingredientFooter)
-            }
-            if !suggestions.isEmpty {
-                Section("Öneriler") {
-                    ForEach(suggestions) { entry in
-                        Button { pick(entry, isNew: false) } label: {
-                            PantryIngredientSuggestionLabel(entry: entry)
+        ScrollView {
+            VStack(alignment: .leading, spacing: Theme.gutterMD) {
+                MRSettingsSection {
+                    TextField("Malzeme adı", text: $query)
+                        .textInputAutocapitalization(.words)
+                        .themeText(.bodyMd)
+                        .accessibilityIdentifier("pantry.ingredient.name")
+                    Text(PantryCopy.ingredientFooter)
+                        .themeText(.bodySm)
+                        .foregroundStyle(Theme.onSurfaceVariant)
+                    Button("Kaydet") { commitTyped() }
+                        .buttonStyle(.mr(.primary, expands: true))
+                        .disabled(trimmed.isEmpty)
+                        .accessibilityIdentifier("pantry.ingredient.save")
+                }
+                if !suggestions.isEmpty {
+                    MRSettingsSection("Öneriler", padding: 0) {
+                        ForEach(suggestions) { entry in
+                            Button { pick(entry, isNew: false) } label: {
+                                PantryIngredientSuggestionLabel(entry: entry)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .padding(.horizontal, Theme.gutterLG)
+                                    .padding(.vertical, Theme.gutterSM)
+                            }
+                            .buttonStyle(.borderless)
                         }
-                        .buttonStyle(.borderless)
                     }
                 }
             }
+            .padding(Theme.pageMargin)
         }
+        .background(Theme.background)
         .mrLeadingTitle(PantryCopy.whichIngredient)
-        .toolbar {
-            ToolbarItem(placement: .confirmationAction) {
-                Button("Kaydet") { commitTyped() }
-                    .disabled(trimmed.isEmpty)
-                    .accessibilityIdentifier("pantry.ingredient.save")
-            }
-        }
+        .navigationBarBackButtonHidden(true)
     }
 
     private func commitTyped() {
@@ -997,10 +1008,10 @@ private struct PantryIngredientSuggestionLabel: View {
         VStack(alignment: .leading, spacing: 2) {
             Text(entry.name).foregroundStyle(.primary)
             if IngredientDictionary.isCustom(entry.id) {
-                Text("Eklenen malzeme").font(.caption).foregroundStyle(.secondary)
+                Text("Eklenen malzeme").font(MealFont.text(.caption)).foregroundStyle(.secondary)
             } else if !entry.synonyms.isEmpty {
                 Text(entry.synonyms.joined(separator: ", "))
-                    .font(.caption)
+                    .font(MealFont.text(.caption))
                     .foregroundStyle(.secondary)
                     .lineLimit(2)
             }
@@ -1017,7 +1028,7 @@ struct PantryTransferSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     Text(PantryCopy.transferMessage)
-                        .font(.body)
+                        .font(MealFont.text(.body))
                         .fixedSize(horizontal: false, vertical: true)
                     Button(PantryCopy.transferMove) { choose(.move) }
                         .buttonStyle(.borderedProminent)

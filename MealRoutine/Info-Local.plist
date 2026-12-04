@@ -34,11 +34,6 @@
 	</dict>
 	<key>UIAppFonts</key>
 	<array>
-		<string>Fraunces-Bold.ttf</string>
-		<string>Fraunces-Regular.ttf</string>
-		<string>Fraunces-SemiBold.ttf</string>
-		<string>JetBrainsMono-Medium.ttf</string>
-		<string>JetBrainsMono-Regular.ttf</string>
 		<string>PlusJakartaSans-Bold.ttf</string>
 		<string>PlusJakartaSans-Medium.ttf</string>
 		<string>PlusJakartaSans-Regular.ttf</string>

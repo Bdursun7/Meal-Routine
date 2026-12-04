@@ -236,7 +236,7 @@ struct ProfileView: View {
         } label: {
             HStack(spacing: 12) {
                 Image(systemName: systemImage)
-                    .font(.body.weight(.semibold))
+                    .font(.system(.body, weight: .semibold))
                     .foregroundStyle(Theme.primary)
                     .frame(width: 36, height: 36)
                     .background(Theme.primaryContainer, in: RoundedRectangle(cornerRadius: Theme.radiusSm, style: .continuous))
@@ -252,7 +252,7 @@ struct ProfileView: View {
                 }
                 Spacer(minLength: 8)
                 Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.semibold))
+                    .font(.system(.footnote, weight: .semibold))
                     .foregroundStyle(Theme.onSurfaceVariant)
                     .accessibilityHidden(true)
             }
@@ -279,23 +279,25 @@ struct ProfileView: View {
 
     private var preferencesPage: some View {
         @Bindable var viewModel = self.viewModel
-        return Form {
+        return ScrollView {
+            VStack(alignment: .leading, spacing: Theme.gutterMD) {
             if household.isHouseholdMode {
-                Section("Ev halkı") {
+                MRSettingsSection("Ev halkı") {
                     Text("Ortak hafta, Ev Halkı > Ev tercihleri'ndeki herkesin tercihleriyle kurulur. Bu sayfadaki ayarlar kişisel planın içindir; ortak haftayı değiştirmez.")
-                        .font(.footnote)
+                        .themeText(.bodySm)
                         .foregroundStyle(Theme.onSurfaceVariant)
                     if let userId = household.account?.id {
                         NavigationLink {
                             HouseholdMemberPreferenceEditor(memberId: userId)
                         } label: {
-                            Label("Ev tercihlerimi düzenle", systemImage: "person.2")
+                            settingsLink(title: "Ev tercihlerimi düzenle", systemImage: "person.2")
                         }
+                        .buttonStyle(.plain)
                         .accessibilityIdentifier("profile.householdPreferences")
                     }
                 }
             }
-            Section("Sevmediğin malzemeler") {
+            MRSettingsSection("Sevmediğin malzemeler") {
                 IngredientChipPicker(
                     selectedIds: dislikedBinding,
                     searchPrompt: "Malzeme ara",
@@ -306,10 +308,10 @@ struct ProfileView: View {
                     }
                 )
                 Text("Sevmediğin malzemeler sonraki hafta planlarına ve yemek değişimlerine girmez. Bu kesin bir filtredir. Kurulum yeniden açılmaz.")
-                    .font(.footnote)
+                    .font(MealFont.text(.footnote))
                     .foregroundStyle(Theme.onSurfaceVariant)
             }
-            Section("Ev") {
+            MRSettingsSection("Ev") {
                 Stepper(value: $viewModel.householdSize, in: HouseholdSizeLimits.range) {
                     HStack {
                         Text("Kişi sayısı")
@@ -332,30 +334,32 @@ struct ProfileView: View {
                 Button("Porsiyonu kaydet") {
                     viewModel.savePortions(in: modelContext)
                 }
+                .buttonStyle(.mr(.secondary, expands: true))
                 if household.isHouseholdMode {
                     Text("Ortak haftanın porsiyonu ev halkındaki kişi sayısından gelir. Buradaki sayı kişisel planın için saklanır.")
-                        .font(.footnote)
+                        .themeText(.bodySm)
                         .foregroundStyle(Theme.onSurfaceVariant)
                 } else {
                     Text("Kişi sayısını kaydetmek bu haftanın her akşamını aynı porsiyona çeker. Tarif detayı ve market aynı sayıyı kullanır. Miktarı değişen satırın işareti kalkar; aynı miktar işaretli kalır.")
-                        .font(.footnote)
+                        .themeText(.bodySm)
                         .foregroundStyle(Theme.onSurfaceVariant)
                     Button("Bu haftayı yeniden kur", role: .destructive) {
                         confirmsWeekRebuild = true
                     }
+                    .buttonStyle(.mr(.secondary, expands: true))
                     Text("Yeniden kurmak bu haftanın yemeklerini ve market listesini baştan yazar. Az önce planlanan tarifler bir sonraki kurulumda geride kalır.")
-                        .font(.footnote)
+                        .themeText(.bodySm)
                         .foregroundStyle(Theme.onSurfaceVariant)
                 }
             }
-            Section("Sonraki plan") {
+            MRSettingsSection("Sonraki plan") {
                 Picker("Keşif", selection: $viewModel.discovery) {
                     ForEach(DiscoveryLevel.allCases) { level in
                         Text(level.title).tag(level)
                     }
                 }
                 Text(viewModel.discovery.detail)
-                    .font(.footnote)
+                    .themeText(.bodySm)
                     .foregroundStyle(Theme.onSurfaceVariant)
                 Picker("Tekrar", selection: $viewModel.repetition) {
                     ForEach(RepeatPreference.allCases) { level in
@@ -363,7 +367,7 @@ struct ProfileView: View {
                     }
                 }
                 Text(viewModel.repetition.detail)
-                    .font(.footnote)
+                    .themeText(.bodySm)
                     .foregroundStyle(Theme.onSurfaceVariant)
                 Picker("Zorluk", selection: $viewModel.difficultyPreference) {
                     ForEach(DifficultyPreference.allCases) { level in
@@ -371,7 +375,7 @@ struct ProfileView: View {
                     }
                 }
                 Text(viewModel.difficultyPreference.detail)
-                    .font(.footnote)
+                    .themeText(.bodySm)
                     .foregroundStyle(Theme.onSurfaceVariant)
                 Picker("Hafta içi", selection: $viewModel.weekdayStyle) {
                     ForEach(WeekdayStyle.allCases) { level in
@@ -379,12 +383,14 @@ struct ProfileView: View {
                     }
                 }
                 Text(viewModel.weekdayStyle.detail)
-                    .font(.footnote)
+                    .themeText(.bodySm)
                     .foregroundStyle(Theme.onSurfaceVariant)
                 Text("Bu ayarlar bir sonraki plan kurulumunda kullanılır. Bu haftanın yemekleri kendiliğinden silinmez.")
-                    .font(.footnote)
+                    .themeText(.bodySm)
                     .foregroundStyle(Theme.onSurfaceVariant)
             }
+            }
+            .padding(Theme.pageMargin)
             .onChange(of: viewModel.discovery) { _, _ in
                 viewModel.savePlanning(in: modelContext)
             }
@@ -411,8 +417,9 @@ struct ProfileView: View {
 
     private var appSettingsPage: some View {
         @Bindable var viewModel = self.viewModel
-        return Form {
-            Section("Görünüm") {
+        return ScrollView {
+            VStack(alignment: .leading, spacing: Theme.gutterMD) {
+            MRSettingsSection("Görünüm") {
                 Picker("Görünüm", selection: $appearance) {
                     ForEach(AppAppearance.allCases) { item in
                         Text(item.title).tag(item)
@@ -421,55 +428,66 @@ struct ProfileView: View {
                 .pickerStyle(.segmented)
                 .accessibilityHint("Açık, koyu veya sistem görünümünü seçer")
                 Text("Sistem, telefonun açık veya koyu ayarını kullanır.")
-                    .font(.footnote)
+                    .themeText(.bodySm)
                     .foregroundStyle(Theme.onSurfaceVariant)
             }
-            Section(PantryCopy.screenTitle) {
+            MRSettingsSection(PantryCopy.screenTitle) {
                 NavigationLink {
                     PantryView()
                 } label: {
-                    Label(PantryCopy.screenTitle, systemImage: "shippingbox")
+                    settingsLink(title: PantryCopy.screenTitle, systemImage: "shippingbox")
                 }
+                .buttonStyle(.plain)
                 .accessibilityIdentifier("pantry.open")
                 Text("Evde bulunan malzemeleri, miktarlarını ve son kullanma tarihlerini takip et. Hatırlatmalar Bildirimler ve SKT'de.")
-                    .font(.footnote)
+                    .themeText(.bodySm)
                     .foregroundStyle(Theme.onSurfaceVariant)
             }
-            Section("Katalog") {
+            MRSettingsSection("Katalog") {
                 Text("\(recipes.count) akşam tarifi yerelde yüklü.")
+                    .themeText(.bodyMd)
                 Text("Öneri motoru süreye, sevmediğin malzemeye, yemek hafızana ve haftanın çeşitliliğine bakar. Ev halkı isteğe bağlıdır. Giriş Apple veya Google ile yapılır.")
-                    .font(.footnote)
+                    .themeText(.bodySm)
                     .foregroundStyle(Theme.onSurfaceVariant)
             }
-            Section("İstatistik") {
+            MRSettingsSection("İstatistik", padding: 0) {
                 Toggle("Ürün istatistikleri", isOn: analyticsEnabled)
+                    .padding(.leading, Theme.gutterLG)
+                    .padding(.vertical, Theme.gutterSM)
                     .accessibilityIdentifier("analytics.optOut")
                 Text("Açıkken kurulum, plan, pişirme, hızlı kayıt, ev ve aktarım sayıları kendi sunucumuza gider. Tarif adı ve kişisel bilgi gitmez. Kapatınca bekleyen kayıtlar silinir.")
-                    .font(.footnote)
+                    .themeText(.bodySm)
                     .foregroundStyle(Theme.onSurfaceVariant)
+                    .padding(.horizontal, Theme.gutterLG)
                 Toggle("Çökme raporları", isOn: crashReportsEnabled)
+                    .padding(.leading, Theme.gutterLG)
+                    .padding(.vertical, Theme.gutterSM)
                     .accessibilityIdentifier("diagnostics.optIn")
                 Text("Kapalıyken çökme raporu gönderilmez. Açıkken yalnızca sayı ve hata türü gider. Yığın izi ve tarif metni gitmez.")
-                    .font(.footnote)
+                    .themeText(.bodySm)
                     .foregroundStyle(Theme.onSurfaceVariant)
+                    .padding(.horizontal, Theme.gutterLG)
+                    .padding(.bottom, Theme.gutterMD)
             }
-            Section {
+            MRSettingsSection {
                 Button("Yerel veriyi sıfırla", role: .destructive) {
                     viewModel.isConfirmingReset = true
                 }
+                .buttonStyle(.mr(.destructive, expands: true))
                 Text("Tercihler, haftalık plan, market listesi, yemek hafızası ve puanlar silinir. Tarif kataloğu kalır.")
-                    .font(.footnote)
+                    .themeText(.bodySm)
                     .foregroundStyle(Theme.onSurfaceVariant)
             }
-            Section("Hakkında ve Gizlilik") {
+            MRSettingsSection("Hakkında ve Gizlilik") {
                 NavigationLink {
                     PrivacyView()
                 } label: {
-                    Text("Hakkında ve Gizlilik")
+                    settingsLink(title: "Hakkında ve Gizlilik", systemImage: "hand.raised")
                 }
+                .buttonStyle(.plain)
                 .accessibilityHint("Tarif kaynaklarını, fotoğraf kredilerini ve gizliliği açıklar")
                 Text("Sürüm \(appVersion)")
-                    .font(.footnote)
+                    .themeText(.bodySm)
                     .foregroundStyle(Theme.onSurfaceVariant)
                     .onTapGesture(perform: registerVersionTap)
                     .accessibilityIdentifier("profile.version")
@@ -477,6 +495,8 @@ struct ProfileView: View {
                     .accessibilityHint("Sunucu adresini açmak için yedi kez dokun")
                     #endif
             }
+            }
+            .padding(Theme.pageMargin)
         }
         .mrLeadingTitle("Uygulama Ayarları")
         .mealCanvas()
@@ -486,6 +506,21 @@ struct ProfileView: View {
             weekRebuildPulse: $weekRebuildPulse,
             showsServerAddress: $showsServerAddress
         )
+    }
+
+    private func settingsLink(title: String, systemImage: String) -> some View {
+        HStack(spacing: Theme.gutterSM) {
+            Image(systemName: systemImage)
+                .font(.system(.body, weight: .semibold))
+                .foregroundStyle(Theme.onSurface)
+            Text(title)
+                .themeText(.bodyMd)
+                .foregroundStyle(Theme.onSurface)
+            Spacer(minLength: Theme.gutterSM)
+            Image(systemName: "chevron.right")
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(Theme.onSurfaceVariant)
+        }
     }
 
     private var profileAccountId: String? {
@@ -703,21 +738,37 @@ struct CookingHistoryView: View {
                     Text("Bir tarifi pişirdiğinde tarih ve puan burada durur.")
                 }
             } else {
-                List(rows, id: \.uuid) { item in
-                    NavigationLink {
-                        RecipeDetailView(route: RecipeRoute(slug: item.recipeSlug), allowsCookBar: false)
-                    } label: {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(recipeName(item.recipeSlug))
-                                .font(.headline)
-                            Text("\(cookedDate(item.createdAt)) · \(item.rating.title)")
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
+                ScrollView {
+                    VStack(alignment: .leading, spacing: Theme.gutterMD) {
+                        ForEach(rows, id: \.uuid) { item in
+                            NavigationLink {
+                                RecipeDetailView(route: RecipeRoute(slug: item.recipeSlug), allowsCookBar: false)
+                            } label: {
+                                MRCard {
+                                    HStack(spacing: Theme.gutterSM) {
+                                        VStack(alignment: .leading, spacing: 4) {
+                                            Text(recipeName(item.recipeSlug))
+                                                .themeText(.titleMd)
+                                                .foregroundStyle(Theme.onSurface)
+                                            Text("\(cookedDate(item.createdAt)) · \(item.rating.title)")
+                                                .themeText(.bodySm)
+                                                .foregroundStyle(Theme.onSurfaceVariant)
+                                        }
+                                        Spacer(minLength: Theme.gutterSM)
+                                        Image(systemName: "chevron.right")
+                                            .font(.system(size: 13, weight: .semibold))
+                                            .foregroundStyle(Theme.onSurfaceVariant)
+                                    }
+                                }
+                            }
+                            .buttonStyle(.plain)
                         }
                     }
+                    .padding(Theme.pageMargin)
                 }
             }
         }
+        .background(Theme.background)
         .mrLeadingTitle(thisMonthOnly ? "Bu ay pişirilenler" : "Pişirme geçmişi")
     }
 
@@ -758,15 +809,35 @@ private struct RatedRecipesView: View {
                     Text(kind.emptyDetail)
                 }
             } else {
-                List(slugs, id: \.self) { slug in
-                    NavigationLink {
-                        RecipeDetailView(route: RecipeRoute(slug: slug), allowsCookBar: false)
-                    } label: {
-                        Label(recipeName(slug), systemImage: kind.systemImage)
+                ScrollView {
+                    VStack(alignment: .leading, spacing: Theme.gutterMD) {
+                        ForEach(slugs, id: \.self) { slug in
+                            NavigationLink {
+                                RecipeDetailView(route: RecipeRoute(slug: slug), allowsCookBar: false)
+                            } label: {
+                                MRCard {
+                                    HStack(spacing: Theme.gutterSM) {
+                                        Image(systemName: kind.systemImage)
+                                            .font(.system(.body, weight: .semibold))
+                                            .foregroundStyle(Theme.onSurface)
+                                        Text(recipeName(slug))
+                                            .themeText(.bodyMd)
+                                            .foregroundStyle(Theme.onSurface)
+                                        Spacer(minLength: Theme.gutterSM)
+                                        Image(systemName: "chevron.right")
+                                            .font(.system(size: 13, weight: .semibold))
+                                            .foregroundStyle(Theme.onSurfaceVariant)
+                                    }
+                                }
+                            }
+                            .buttonStyle(.plain)
+                        }
                     }
+                    .padding(Theme.pageMargin)
                 }
             }
         }
+        .background(Theme.background)
         .mrLeadingTitle(kind.title)
     }
 

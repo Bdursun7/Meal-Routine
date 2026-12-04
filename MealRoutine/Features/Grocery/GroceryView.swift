@@ -118,11 +118,7 @@ struct GroceryView: View {
                             )
                         }
                     }
-                    .toolbar {
-                        ToolbarItem(placement: .cancellationAction) {
-                            Button("İptal") { viewModel.pantryPrompt = nil }
-                        }
-                    }
+                    .navigationBarBackButtonHidden(true)
                 }
             }
             .alert(
@@ -185,7 +181,7 @@ struct GroceryView: View {
                             HouseholdTestBadge()
                         }
                         Text("Ortak liste. Biri işaretleyince diğerinde de kapanır.")
-                            .font(.footnote)
+                            .font(MealFont.text(.footnote))
                             .foregroundStyle(Theme.secondaryText)
                         if household.showsPartnerControls {
                             Button("Test Partner işaretlesin") {
@@ -242,7 +238,7 @@ struct GroceryView: View {
             MRSearchField(prompt: "Listede ara", text: $viewModel.searchText, identifier: "grocery.search")
             HStack(alignment: .center, spacing: 12) {
                 Image(systemName: "cart.fill")
-                    .font(.body.weight(.semibold))
+                    .font(.system(.body, weight: .semibold))
                     .foregroundStyle(Theme.accent)
                     .frame(width: 44, height: 44)
                     .background(
@@ -275,10 +271,10 @@ struct GroceryView: View {
                     Button(viewModel.usesPantryCoverage ? PantryCopy.showFullNeed : PantryCopy.computeMissing) {
                         viewModel.setPantryCoverage(!viewModel.usesPantryCoverage, in: modelContext)
                     }
-                    .font(.subheadline.weight(.semibold))
+                    .font(MealFont.text(.subheadline, weight: .semibold))
                     if let note = viewModel.pantryNote {
                         Text(note)
-                            .font(.footnote)
+                            .font(MealFont.text(.footnote))
                             .foregroundStyle(.orange)
                     }
                 }
@@ -289,11 +285,12 @@ struct GroceryView: View {
         }
         if list.conflictCount > 0 {
             Section {
-                Label(
-                    "Aynı malzeme uyumsuz birimlerde. Bu satırlar birbirine katılmadı.",
-                    systemImage: "exclamationmark.triangle"
-                )
-                .font(.subheadline)
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Image(systemName: "exclamationmark.triangle")
+                        .font(.system(.subheadline))
+                    Text("Aynı malzeme uyumsuz birimlerde. Bu satırlar birbirine katılmadı.")
+                        .font(MealFont.text(.subheadline))
+                }
                 .foregroundStyle(.orange)
             }
         }
@@ -319,7 +316,7 @@ struct GroceryView: View {
         }
         Section {
             Text("Aynı sözlük kimliği toplanır. Domatesin iki katalog kimliği tek satırdır; görünür ad tek başına birleştirmez. Plan, evdekiler eksiği ve elle eklenen miktar aynı kartta ayrı ayrı durur, toplanmaz. Eş anlamlı birimler birleşir. Alınan ürünler listenin altına iner.")
-                .font(.footnote)
+                .font(MealFont.text(.footnote))
                 .foregroundStyle(.secondary)
         }
     }
@@ -332,7 +329,7 @@ struct GroceryView: View {
             : Theme.sage.opacity(0.22)
         return HStack(alignment: .center, spacing: 12) {
             Image(systemName: section.category.symbolName)
-                .font(.body.weight(.semibold))
+                .font(.system(.body, weight: .semibold))
                 .foregroundStyle(section.category == .produce || section.category == .protein ? Theme.accent : Theme.sage)
                 .frame(width: 36, height: 36)
                 .background(tint, in: Circle())
@@ -340,12 +337,12 @@ struct GroceryView: View {
             VStack(alignment: .leading, spacing: 6) {
                 HStack(alignment: .firstTextBaseline) {
                     Text(section.category.title)
-                        .font(.headline)
+                        .font(MealFont.text(.headline))
                         .foregroundStyle(Theme.textCharcoal)
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: 8)
                     Text("\(done)/\(total)")
-                        .font(.footnote.weight(.semibold))
+                        .font(MealFont.text(.footnote, weight: .semibold))
                         .foregroundStyle(Theme.secondaryText)
                 }
                 ThinSageProgress(value: Double(done), total: Double(max(total, 1)), height: 6)
@@ -472,13 +469,13 @@ struct GroceryView: View {
                 GroceryQuantityControl(row: row, viewModel: viewModel)
                 if let remaining = row.remainingDetail, !row.isChecked {
                     Text(remaining)
-                        .font(.subheadline.weight(.semibold))
+                        .font(MealFont.text(.subheadline, weight: .semibold))
                         .foregroundStyle(Theme.accentText)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 if row.hasUnitConflict {
                     Text("Birim çakışması")
-                        .font(.caption.weight(.semibold))
+                        .font(MealFont.text(.caption, weight: .semibold))
                         .foregroundStyle(.orange)
                 }
                 if let caption = row.sourceCaption {
@@ -493,7 +490,7 @@ struct GroceryView: View {
                 }
                 if showsAisle {
                     Text(row.category.title)
-                        .font(.caption)
+                        .font(MealFont.text(.caption))
                         .foregroundStyle(.secondary)
                 }
             }
@@ -593,14 +590,14 @@ private struct GroceryQuantityControl: View {
                     VStack(alignment: .leading, spacing: 4) {
                         amountField
                         Text(row.unitLabel)
-                            .font(.subheadline)
+                            .font(MealFont.text(.subheadline))
                             .foregroundStyle(.secondary)
                     }
                 } else {
                     HStack(spacing: 8) {
                         amountField
                         Text(row.unitLabel)
-                            .font(.subheadline)
+                            .font(MealFont.text(.subheadline))
                             .foregroundStyle(.secondary)
                     }
                 }
@@ -608,13 +605,13 @@ private struct GroceryQuantityControl: View {
                     Button("Kaydet") {
                         viewModel.commitQuantity(in: modelContext)
                     }
-                    .font(.subheadline.weight(.semibold))
+                    .font(MealFont.text(.subheadline, weight: .semibold))
                     .frame(minHeight: 44)
                     .accessibilityHint("Miktarı kaydeder. Birim aynı kalır.")
                     Button("Vazgeç") {
                         viewModel.cancelQuantityEdit()
                     }
-                    .font(.subheadline)
+                    .font(MealFont.text(.subheadline))
                     .frame(minHeight: 44)
                 }
             }
@@ -623,7 +620,7 @@ private struct GroceryQuantityControl: View {
                 viewModel.beginQuantityEdit(row)
             } label: {
                 Text(row.detail)
-                    .font(.subheadline)
+                    .font(MealFont.text(.subheadline))
                     .foregroundStyle(.secondary)
                     .frame(minHeight: 44, alignment: .leading)
             }
@@ -632,7 +629,7 @@ private struct GroceryQuantityControl: View {
             .accessibilityHint("Miktarı düzenler, birim aynı kalır")
         } else {
             Text(row.detail)
-                .font(.subheadline)
+                .font(MealFont.text(.subheadline))
                 .foregroundStyle(.secondary)
         }
     }
@@ -663,7 +660,7 @@ private struct GroceryToPantrySheet: View {
                 VStack(alignment: .leading, spacing: Theme.gutterXL) {
                     HStack(spacing: Theme.gutterMD) {
                         Image(systemName: "cabinet.fill")
-                            .font(.body.weight(.semibold))
+                            .font(.system(.body, weight: .semibold))
                             .foregroundStyle(Theme.success)
                             .frame(width: 40, height: 40)
                             .background(Theme.surfaceContainerLowest, in: RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous))
@@ -708,11 +705,7 @@ private struct GroceryToPantrySheet: View {
             }
             .background(Theme.background.ignoresSafeArea())
             .mrLeadingTitle("Alışverişi Kilere Aktar")
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Vazgeç") { dismiss() }
-                }
-            }
+            .navigationBarBackButtonHidden(true)
             .safeAreaInset(edge: .bottom) {
                 Button {
                     transfer()

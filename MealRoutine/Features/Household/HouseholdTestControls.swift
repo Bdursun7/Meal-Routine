@@ -4,7 +4,7 @@ import SwiftUI
 struct HouseholdTestBadge: View {
     var body: some View {
         Text("Test modu")
-            .font(.caption.weight(.semibold))
+            .font(MealFont.text(.caption, weight: .semibold))
             .padding(.horizontal, 8)
             .padding(.vertical, 4)
             .foregroundStyle(Theme.textCharcoal)
@@ -29,9 +29,9 @@ struct HouseholdTestBanner: View {
             } label: {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(notice.audience == .partner ? "Test bildirimi" : notice.title)
-                        .font(.subheadline.weight(.semibold))
+                        .font(MealFont.text(.subheadline, weight: .semibold))
                     Text(notice.bannerText)
-                        .font(.footnote)
+                        .font(MealFont.text(.footnote))
                         .foregroundStyle(Theme.secondaryText)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -39,7 +39,7 @@ struct HouseholdTestBanner: View {
             .buttonStyle(.plain)
             .accessibilityIdentifier("notification.banner.open")
             Button("Kapat", action: onDismiss)
-                .font(.caption.weight(.semibold))
+                .font(MealFont.text(.caption, weight: .semibold))
                 .accessibilityIdentifier("household.testBanner.dismiss")
                 .accessibilityLabel("Bildirimi kapat")
         }
@@ -83,15 +83,15 @@ struct HouseholdTestModeSection: View {
                 ))
                 .accessibilityIdentifier("household.simulatePartnerEdit")
                 Text("Tek telefon. Test Partner senin yerine tepki verir. Ortak veri sunucuda durur; test modu ağa çıkmaz, çevrimdışı ve çakışmayı buradan deneyebilirsin.")
-                    .font(.footnote)
+                    .font(MealFont.text(.footnote))
                     .foregroundStyle(Theme.secondaryText)
                 if !testMode.notices.isEmpty {
                     ForEach(testMode.notices.prefix(8)) { notice in
                         VStack(alignment: .leading, spacing: 2) {
                             Text(notice.audience == .partner ? "Test Partner görür" : "Sana")
-                                .font(.caption.weight(.semibold))
+                                .font(MealFont.text(.caption, weight: .semibold))
                             Text(notice.body)
-                                .font(.footnote)
+                                .font(MealFont.text(.footnote))
                                 .foregroundStyle(Theme.secondaryText)
                         }
                         .accessibilityElement(children: .combine)
@@ -125,7 +125,7 @@ struct HouseholdPartnerMealControls: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Test Partner")
-                .font(.caption.weight(.semibold))
+                .font(MealFont.text(.caption, weight: .semibold))
                 .foregroundStyle(Theme.secondaryText)
             FlowLayout(spacing: 8) {
                 ForEach(MealReactionKind.allCases) { kind in
@@ -133,7 +133,7 @@ struct HouseholdPartnerMealControls: View {
                         Task { await session.partnerSetReaction(kind, mealID: mealID, in: modelContext) }
                     }
                     .buttonStyle(.bordered)
-                    .font(.caption.weight(.semibold))
+                    .font(MealFont.text(.caption, weight: .semibold))
                     .accessibilityIdentifier(kind == .veto ? "household.partner.veto" : "household.partner.\(kind.rawValue)")
                     .accessibilityLabel("Test Partner, \(kind.title)")
                 }
