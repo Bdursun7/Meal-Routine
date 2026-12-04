@@ -489,6 +489,20 @@ describe('shared board sync', () => {
     expect(replay.statusCode).toBe(200)
     expect(replay.json()).toEqual(created.json())
 
+    const rebuildMeals = [
+      { id: mealId, dayOffset: 0, recipeSlug: 'pilav', title: 'Pilav', status: 'proposed' },
+      { id: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbd', dayOffset: 3, recipeSlug: 'not-a-real-recipe', title: 'Bilinmeyen' },
+    ]
+    const secondInstall = await mutate(app, householdId, ada.auth, 'plan-second', {
+      entityType: 'plan',
+      entityId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaab',
+      operationType: 'upsert',
+      baseRevision: 0,
+      payload: { weekStart: '2030-06-02', status: 'draft', isFinalized: false, meals: rebuildMeals },
+    })
+    expect(secondInstall.statusCode).toBe(409)
+    expect(secondInstall.json()).toMatchObject({ error: 'version_conflict', reason: 'plan_exists', entityId: planId })
+
     const rebuilt = await mutate(app, householdId, ada.auth, 'plan-rebuild', {
       entityType: 'plan',
       entityId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaab',
@@ -498,6 +512,8 @@ describe('shared board sync', () => {
         weekStart: '2030-06-02',
         status: 'draft',
         isFinalized: false,
+        replace: true,
+        expectedRevision: 1,
         meals: [
           { id: mealId, dayOffset: 0, recipeSlug: 'pilav', title: 'Pilav', status: 'proposed' },
           { id: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbd', dayOffset: 3, recipeSlug: 'not-a-real-recipe', title: 'Bilinmeyen' },
