@@ -34,7 +34,7 @@ import {
   type Metrics,
   type ObservabilityStore,
 } from './observability.js'
-import { createRateLimiter, type RateLimiter } from './rateLimit.js'
+import { createRateLimiter, retryAfterSeconds, type RateLimiter } from './rateLimit.js'
 import type { AuthRepository } from './repository.js'
 import { createPantryService, pantryRecovery, type PantryService } from './pantryService.js'
 import { pantryTimestamp, type PantryStore } from './pantryTypes.js'
@@ -143,6 +143,7 @@ export interface BuildAppOptions {
   now?: () => Date
   householdNow?: () => Date
   rateLimiter?: RateLimiter
+  accountRateLimiter?: RateLimiter
   migration?: MigrationStore
   notifications?: NotificationStore
   sender?: PushSender
@@ -173,6 +174,9 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
   const limiter =
     options.rateLimiter ??
     createRateLimiter({ windowMs: config.rateLimitWindowMs, max: config.rateLimitMax })
+  const accountLimiter =
+    options.accountRateLimiter ??
+    createRateLimiter({ windowMs: config.rateLimitWindowMs, max: config.rateLimitAccountMax })
   const households = createHouseholdService(options.repo, options.householdNow ?? options.now ?? (() => new Date()))
   const board = createBoardService(options.repo, options.repo, options.householdNow ?? options.now ?? (() => new Date()))
   const pantry = createPantryService(options.repo, options.repo)
@@ -200,6 +204,7 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
       : (options.logger ?? false),
     logController: new LogController({ disableRequestLogging: true }),
     bodyLimit: options.bodyLimit ?? 1_048_576,
+    trustProxy: config.trustProxy,
   })
 
   // Fastify 5 rejects an empty application/json body (FST_ERR_CTP_EMPTY_JSON_BODY).
@@ -279,6 +284,7 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
       if (error.existingProviders) body.existingProviders = error.existingProviders
       const recovery = pantryRoute ? pantryRecovery(error.code) : undefined
       if (recovery) body.recovery = recovery
+      if (error.retryAfterSeconds) reply.header('Retry-After', String(error.retryAfterSeconds))
       return reply.code(error.status).send(body)
     }
     const status = statusCode(error)
@@ -367,8 +373,7 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
   })
 
   app.patch('/v1/auth/name', async (request) => {
-    enforceWriteLimit(request, limiter, 'auth')
-    const accountId = await requireAccount(request, options)
+    const accountId = await requireWriter(request, options, limiter, 'auth')
     const body = parse(profileNameBody, request.body)
     const account = await service.setName(accountId, body)
     await options.repo.setMemberDisplayName(accountId, account.displayName)
@@ -376,22 +381,19 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
   })
 
   app.get('/v1/account/export', async (request) => {
-    enforceWriteLimit(request, limiter, 'auth')
-    const accountId = await requireAccount(request, options)
+    const accountId = await requireWriter(request, options, limiter, 'auth')
     return privacy.exportAccount(accountId)
   })
 
   app.delete('/v1/account', async (request) => {
-    enforceWriteLimit(request, limiter, 'auth')
-    const accountId = await requireAccount(request, options)
+    const accountId = await requireWriter(request, options, limiter, 'auth')
     const result = await privacy.deleteAccount(accountId)
     await observability.erase(accountId)
     return result
   })
 
   app.post('/v1/analytics/events', async (request) => {
-    enforceWriteLimit(request, limiter, 'analytics')
-    const accountId = await requireAccount(request, options)
+    const accountId = await requireWriter(request, options, accountLimiter, 'analytics')
     const body = parse(analyticsBatchSchema, request.body)
     const events = body.events.map((event) => ({
       id: event.id,
@@ -405,8 +407,7 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
   })
 
   app.post('/v1/diagnostics', async (request) => {
-    enforceWriteLimit(request, limiter, 'analytics')
-    const accountId = await requireAccount(request, options)
+    const accountId = await requireWriter(request, options, accountLimiter, 'analytics')
     const body = parse(diagnosticBatchSchema, request.body)
     await observability.insertDiagnostics(accountId, body.reports, clock())
     return { accepted: body.reports.length }
@@ -438,8 +439,7 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
   })
 
   app.post('/v1/households', async (request) => {
-    enforceWriteLimit(request, limiter, 'household')
-    const accountId = await requireAccount(request, options)
+    const accountId = await requireWriter(request, options, accountLimiter, 'household')
     const body = parse(nameBody, request.body)
     return households.create(accountId, body.name)
   })
@@ -453,16 +453,14 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
   })
 
   app.patch('/v1/households/:householdId', async (request) => {
-    enforceWriteLimit(request, limiter, 'household')
-    const accountId = await requireAccount(request, options)
+    const accountId = await requireWriter(request, options, accountLimiter, 'household')
     const params = parse(householdParams, request.params)
     const body = parse(nameBody, request.body)
     return households.rename(accountId, params.householdId, body.name)
   })
 
   app.post('/v1/households/:householdId/invites', async (request) => {
-    enforceWriteLimit(request, limiter, 'household')
-    const accountId = await requireAccount(request, options)
+    const accountId = await requireWriter(request, options, accountLimiter, 'household')
     const params = parse(householdParams, request.params)
     const created = await households.createInvite(accountId, params.householdId)
     const code = created.household?.invites[0]?.code ?? ''
@@ -471,43 +469,37 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
   })
 
   app.post('/v1/households/:householdId/invites/:inviteId/resend', async (request) => {
-    enforceWriteLimit(request, limiter, 'household')
-    const accountId = await requireAccount(request, options)
+    const accountId = await requireWriter(request, options, accountLimiter, 'household')
     const params = parse(inviteParams, request.params)
     return households.resendInvite(accountId, params.householdId, params.inviteId)
   })
 
   app.post('/v1/households/:householdId/invites/:inviteId/cancel', async (request) => {
-    enforceWriteLimit(request, limiter, 'household')
-    const accountId = await requireAccount(request, options)
+    const accountId = await requireWriter(request, options, accountLimiter, 'household')
     const params = parse(inviteParams, request.params)
     return households.cancelInvite(accountId, params.householdId, params.inviteId)
   })
 
   app.post('/v1/invites/:code/accept', async (request) => {
-    enforceWriteLimit(request, limiter, 'household')
-    const accountId = await requireAccount(request, options)
+    const accountId = await requireWriter(request, options, accountLimiter, 'household')
     const params = parse(codeParams, request.params)
     return households.acceptInvite(accountId, params.code)
   })
 
   app.post('/v1/invites/:code/reject', async (request) => {
-    enforceWriteLimit(request, limiter, 'household')
-    const accountId = await requireAccount(request, options)
+    const accountId = await requireWriter(request, options, accountLimiter, 'household')
     const params = parse(codeParams, request.params)
     return households.rejectInvite(accountId, params.code)
   })
 
   app.delete('/v1/households/:householdId/members/:accountId', async (request) => {
-    enforceWriteLimit(request, limiter, 'household')
-    const accountId = await requireAccount(request, options)
+    const accountId = await requireWriter(request, options, accountLimiter, 'household')
     const params = parse(memberParams, request.params)
     return households.removeMember(accountId, params.householdId, params.accountId)
   })
 
   app.post('/v1/households/:householdId/leave', async (request) => {
-    enforceWriteLimit(request, limiter, 'household')
-    const accountId = await requireAccount(request, options)
+    const accountId = await requireWriter(request, options, accountLimiter, 'household')
     const params = parse(householdParams, request.params)
     const result = await households.leave(accountId, params.householdId)
     const remaining = await options.repo.transaction(async (tx) => tx.household(params.householdId))
@@ -516,8 +508,7 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
   })
 
   app.post('/v1/households/:householdId/transfer', async (request) => {
-    enforceWriteLimit(request, limiter, 'household')
-    const accountId = await requireAccount(request, options)
+    const accountId = await requireWriter(request, options, accountLimiter, 'household')
     const params = parse(householdParams, request.params)
     const body = parse(transferBody, request.body)
     return households.transfer(accountId, params.householdId, body.accountId)
@@ -529,14 +520,12 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
   })
 
   app.post('/v1/migration/upload', async (request) => {
-    enforceWriteLimit(request, limiter, 'migration')
-    const accountId = await requireAccount(request, options)
+    const accountId = await requireWriter(request, options, accountLimiter, 'migration')
     return migration.upload(accountId, parseUpload(request.body))
   })
 
   app.post('/v1/migration/confirm', async (request) => {
-    enforceWriteLimit(request, limiter, 'migration')
-    const accountId = await requireAccount(request, options)
+    const accountId = await requireWriter(request, options, accountLimiter, 'migration')
     return migration.confirm(accountId)
   })
 
@@ -554,8 +543,7 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
   })
 
   app.post('/v1/households/:householdId/mutations', async (request) => {
-    enforceWriteLimit(request, limiter, 'household')
-    const accountId = await requireAccount(request, options)
+    const accountId = await requireWriter(request, options, accountLimiter, 'household')
     const params = parse(householdParams, request.params)
     const idempotencyKey = headerValue(request.headers['idempotency-key'])
     if (!idempotencyKey || idempotencyKey.length < 8 || idempotencyKey.length > 200) {
@@ -574,8 +562,7 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
   })
 
   app.put('/v1/notifications/preferences', async (request) => {
-    enforceWriteLimit(request, limiter, 'notifications')
-    const accountId = await requireAccount(request, options)
+    const accountId = await requireWriter(request, options, accountLimiter, 'notifications')
     const body = parse(preferenceBody, request.body)
     await notifications.savePreferences(accountId, body)
     return body
@@ -587,8 +574,7 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
   })
 
   app.post('/v1/notifications/tokens', async (request) => {
-    enforceWriteLimit(request, limiter, 'notifications')
-    const accountId = await requireAccount(request, options)
+    const accountId = await requireWriter(request, options, accountLimiter, 'notifications')
     const body = parse(tokenBody, request.body)
     await notifications.registerToken(accountId, body.token, body.platform)
     return { ok: true }
@@ -602,8 +588,7 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
   })
 
   app.post('/v1/households/:householdId/notifications', async (request) => {
-    enforceWriteLimit(request, limiter, 'notifications')
-    const accountId = await requireAccount(request, options)
+    const accountId = await requireWriter(request, options, accountLimiter, 'notifications')
     const params = parse(householdParams, request.params)
     const role = await options.repo.membership(params.householdId, accountId)
     if (!role) throw new AppError('not_found', 404)
@@ -629,15 +614,14 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
   })
 
   app.delete('/v1/households/:householdId', async (request) => {
-    enforceWriteLimit(request, limiter, 'household')
-    const accountId = await requireAccount(request, options)
+    const accountId = await requireWriter(request, options, accountLimiter, 'household')
     const params = parse(householdParams, request.params)
     const result = await households.deleteHousehold(accountId, params.householdId)
     await pantry.deleteHousehold(params.householdId)
     return result
   })
 
-  registerPantryRoutes(app, options, pantry, limiter, clock)
+  registerPantryRoutes(app, options, pantry, accountLimiter, clock)
 
   return app
 }
@@ -657,8 +641,28 @@ function enforceRateLimit(request: FastifyRequest, limiter: RateLimiter): void {
   enforceWriteLimit(request, limiter, 'auth')
 }
 
+/** Keyed by client IP. Behind cloudflared that is the real client only because `trustProxy` believes loopback. */
 function enforceWriteLimit(request: FastifyRequest, limiter: RateLimiter, scope: string): void {
-  if (!limiter.allow(`${request.ip}:${scope}`)) throw new AppError('rate_limited', 429)
+  enforceLimit(limiter, `${request.ip}:${scope}`)
+}
+
+/** Authenticates first so the bucket belongs to the account, not to a shared home or tunnel IP. */
+async function requireWriter(
+  request: FastifyRequest,
+  options: BuildAppOptions,
+  limiter: RateLimiter,
+  scope: string,
+): Promise<string> {
+  const accountId = await requireAccount(request, options)
+  enforceLimit(limiter, `account:${accountId}:${scope}`)
+  return accountId
+}
+
+function enforceLimit(limiter: RateLimiter, key: string): void {
+  if (limiter.allow(key)) return
+  const error = new AppError('rate_limited', 429)
+  error.retryAfterSeconds = retryAfterSeconds(limiter, key)
+  throw error
 }
 
 function enforceClientVersion(request: FastifyRequest): void {
@@ -790,7 +794,7 @@ function isPantryRoute(url: string): boolean {
   return path.startsWith('/v1/ingredients') || /^\/v1\/households\/[^/]+\/(pantry|ingredients)(\/|$)/.test(path)
 }
 
-function registerPantryRoutes(app: FastifyInstance, options: BuildAppOptions, pantry: PantryService, limiter: RateLimiter, clock: () => Date): void {
+function registerPantryRoutes(app: FastifyInstance, options: BuildAppOptions, pantry: PantryService, accountLimiter: RateLimiter, clock: () => Date): void {
   const itemParams = householdParams.extend({ itemId: z.string().uuid().transform((value) => value.toLowerCase()) })
   const idempotencyKey = (request: FastifyRequest) => headerValue(request.headers['idempotency-key'])
   const baseVersion = (request: FastifyRequest) => {
@@ -815,8 +819,7 @@ function registerPantryRoutes(app: FastifyInstance, options: BuildAppOptions, pa
   })
 
   app.post('/v1/households/:householdId/ingredients', async (request) => {
-    enforceWriteLimit(request, limiter, 'pantry')
-    const accountId = await requireAccount(request, options)
+    const accountId = await requireWriter(request, options, accountLimiter, 'pantry')
     const { householdId } = parse(householdParams, request.params)
     const body = parse(ingredientBody, request.body)
     const row = await pantry.registerIngredient(accountId, householdId, body, idempotencyKey(request), clock())
@@ -830,8 +833,7 @@ function registerPantryRoutes(app: FastifyInstance, options: BuildAppOptions, pa
   })
 
   app.post('/v1/households/:householdId/pantry/items', async (request) => {
-    enforceWriteLimit(request, limiter, 'pantry')
-    const accountId = await requireAccount(request, options)
+    const accountId = await requireWriter(request, options, accountLimiter, 'pantry')
     const { householdId } = parse(householdParams, request.params)
     const { confirmSeparate, ...body } = parse(pantryCreateBody, request.body)
     return pantry.create(accountId, householdId, {
@@ -849,24 +851,21 @@ function registerPantryRoutes(app: FastifyInstance, options: BuildAppOptions, pa
   })
 
   app.post('/v1/households/:householdId/pantry/reconcile-grocery', async (request) => {
-    enforceWriteLimit(request, limiter, 'pantry')
-    const accountId = await requireAccount(request, options)
+    const accountId = await requireWriter(request, options, accountLimiter, 'pantry')
     const { householdId } = parse(householdParams, request.params)
     const body = parse(pantryReconcileBody, request.body)
     return pantry.reconcile(accountId, householdId, { operation: body.operation, lines: body.lines, confirmSeparate: body.confirmSeparate === true }, idempotencyKey(request), clock())
   })
 
   app.patch('/v1/households/:householdId/pantry/items/:itemId', async (request) => {
-    enforceWriteLimit(request, limiter, 'pantry')
-    const accountId = await requireAccount(request, options)
+    const accountId = await requireWriter(request, options, accountLimiter, 'pantry')
     const params = parse(itemParams, request.params)
     const { confirmSeparate, ...patch } = parse(pantryPatchBody, request.body)
     return pantry.update(accountId, params.householdId, params.itemId, patch, baseVersion(request), idempotencyKey(request), clock(), { confirmSeparate: confirmSeparate === true })
   })
 
   app.delete('/v1/households/:householdId/pantry/items/:itemId', async (request) => {
-    enforceWriteLimit(request, limiter, 'pantry')
-    const accountId = await requireAccount(request, options)
+    const accountId = await requireWriter(request, options, accountLimiter, 'pantry')
     const params = parse(itemParams, request.params)
     return pantry.remove(accountId, params.householdId, params.itemId, baseVersion(request), idempotencyKey(request), clock())
   })

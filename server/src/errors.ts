@@ -3,6 +3,8 @@ export class AppError extends Error {
   readonly status: number
   readonly existingProviders?: string[]
   readonly details?: Record<string, unknown>
+  /** Sent as the `Retry-After` header. */
+  retryAfterSeconds?: number
 
   constructor(
     code: string,
