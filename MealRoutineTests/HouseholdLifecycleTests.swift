@@ -458,6 +458,7 @@ final class HouseholdLifecycleTests: XCTestCase {
         XCTAssertTrue(SyncCancellation.isCancelled(URLError(.cancelled)))
         XCTAssertTrue(SyncCancellation.isCancelled(AuthAPIError.cancelled))
         XCTAssertTrue(SyncCancellation.isCancelled(HouseholdError.cancelled))
+        XCTAssertNil(HouseholdError.cancelled.errorDescription)
         XCTAssertTrue(SyncCancellation.isCancelled(BoardSyncFailure.cancelled))
         XCTAssertFalse(SyncCancellation.isCancelled(URLError(.timedOut)))
         XCTAssertFalse(SyncCancellation.isCancelled(HouseholdError.offline))

@@ -212,6 +212,7 @@ enum HouseholdError: Error, Equatable, LocalizedError, Sendable {
     case serverBusy
     case syncFailed(String)
     /// The refresh task was cancelled. The previous screen state stays; nothing is shown.
+    case cancelled
 
     var errorDescription: String? {
         switch self {
