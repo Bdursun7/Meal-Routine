@@ -283,7 +283,7 @@ enum GroceryCardGrouper {
                     isManual: row.isManual,
                     hasUnitConflict: row.hasUnitConflict,
                     remainingDetail: row.remainingDetail,
-                    amountText: QuantityFormat.quantityAndUnit(quantity: row.quantity, unit: row.unit)
+                    amountText: KitchenQuantity.format(quantity: row.quantity, unit: row.unit, purpose: .shopping)
                 )
             })
             return GroceryCardModel(
@@ -334,7 +334,7 @@ enum GroceryCardGrouper {
                     isManual: rows.allSatisfy(\.isManual),
                     hasUnitConflict: rows.contains(where: \.hasUnitConflict),
                     remainingDetail: winner.remainingDetail,
-                    amountText: QuantityFormat.quantityAndUnit(quantity: picked.quantity, unit: picked.unit)
+                    amountText: KitchenQuantity.format(quantity: picked.quantity, unit: picked.unit, purpose: .shopping)
                 )
             case .plan, .cookGap, .typed:
                 return GroceryCardPart(

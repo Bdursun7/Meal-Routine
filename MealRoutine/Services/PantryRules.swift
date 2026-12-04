@@ -961,7 +961,9 @@ enum PantryStockSideEffects {
             quantity: item.quantity,
             remindersEnabled: preferences.dateReminderEnabled,
             schedule: preferences.dateReminderSchedule,
-            timeZone: .current
+            timeZone: .current,
+            hour: preferences.reminderHour,
+            minute: preferences.reminderMinute
         )
         if fires.isEmpty {
             PantryLocalNotifications.cancel(itemId: item.uuid.uuidString.lowercased())

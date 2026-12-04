@@ -27,6 +27,7 @@ OUT="${TMPDIR:-/tmp}/meal-memory-checks"
   "$ROOT/MealRoutine/Services/PantryDomain.swift" \
   "$ROOT/MealRoutine/Services/UnitNormalization.swift" \
   "$ROOT/MealRoutine/Support/Formatters.swift" \
+  "$ROOT/MealRoutine/Services/KitchenQuantity.swift" \
   "$ROOT/MealRoutine/Services/GroceryMerger.swift" \
   "$ROOT/MealRoutine/Services/GroceryQuantityEdit.swift" \
   "$ROOT/MealRoutine/Services/GroceryListReconciler.swift" \

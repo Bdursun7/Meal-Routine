@@ -2156,12 +2156,45 @@ struct PantryNotificationPreferences: Equatable, Codable, Sendable {
     var lowStockNotificationsEnabled: Bool
     var dateReminderEnabled: Bool
     var dateReminderSchedule: PantryDateReminderSchedule
+    /// Local clock for date reminders. Missing stored values stay 09:00.
+    var reminderHour: Int = 9
+    var reminderMinute: Int = 0
 
     static let off = PantryNotificationPreferences(
         lowStockNotificationsEnabled: false,
         dateReminderEnabled: false,
         dateReminderSchedule: .standard
     )
+}
+
+extension PantryNotificationPreferences {
+    private enum CodingKeys: String, CodingKey {
+        case lowStockNotificationsEnabled
+        case dateReminderEnabled
+        case dateReminderSchedule
+        case reminderHour
+        case reminderMinute
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        lowStockNotificationsEnabled = try container.decode(Bool.self, forKey: .lowStockNotificationsEnabled)
+        dateReminderEnabled = try container.decode(Bool.self, forKey: .dateReminderEnabled)
+        dateReminderSchedule = try container.decode(PantryDateReminderSchedule.self, forKey: .dateReminderSchedule)
+        let hour = try container.decodeIfPresent(Int.self, forKey: .reminderHour) ?? 9
+        let minute = try container.decodeIfPresent(Int.self, forKey: .reminderMinute) ?? 0
+        reminderHour = min(max(hour, 0), 23)
+        reminderMinute = min(max(minute, 0), 59)
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(lowStockNotificationsEnabled, forKey: .lowStockNotificationsEnabled)
+        try container.encode(dateReminderEnabled, forKey: .dateReminderEnabled)
+        try container.encode(dateReminderSchedule, forKey: .dateReminderSchedule)
+        try container.encode(reminderHour, forKey: .reminderHour)
+        try container.encode(reminderMinute, forKey: .reminderMinute)
+    }
 }
 
 enum PantryNotificationPreferenceStore {
@@ -2217,6 +2250,8 @@ enum PantryDateReminders {
         remindersEnabled: Bool,
         schedule: PantryDateReminderSchedule,
         timeZone: TimeZone,
+        hour: Int = PantryDateReminders.fireHour,
+        minute: Int = PantryDateReminders.fireMinute,
         now: Date = .now
     ) -> [PantryReminderFire] {
         guard remindersEnabled, schedule.enabled, quantity > 0, let dateType, let day = PantryDay.canonical(dateValue) else {
@@ -2236,8 +2271,10 @@ enum PantryDateReminders {
             clock.year = year
             clock.month = month
             clock.day = dayNumber
-            clock.hour = fireHour
-            clock.minute = fireMinute
+            let clockHour = min(max(hour, 0), 23)
+            let clockMinute = min(max(minute, 0), 59)
+            clock.hour = clockHour
+            clock.minute = clockMinute
             guard let fireDate = calendar.date(from: clock), fireDate >= now else { return nil }
             let when = lead == 0 ? "bugün" : (lead == 1 ? "yarın" : "\(lead) gün içinde")
             let body = dateType == .useBy
@@ -2246,7 +2283,7 @@ enum PantryDateReminders {
             return PantryReminderFire(
                 identifier: identifier(itemId: itemId, type: dateType, daysBefore: lead),
                 year: year, month: month, day: dayNumber,
-                hour: fireHour, minute: fireMinute,
+                hour: clockHour, minute: clockMinute,
                 timeZoneIdentifier: zone,
                 title: PantryCopy.lowStockNoticeTitle,
                 body: body
@@ -2518,23 +2555,9 @@ struct PantryCookOutcome: Equatable, Sendable {
 }
 
 enum PantryCookConsumption {
-    /// Spoon and count units. A damped scale such as √½ × 1 tsp is 0,707 and formats as 0,71.
-    /// Those display as the nearest quarter-spoon when that is within 0,06. Mass and volume stay exact.
-    private static let kitchenUnits: Set<String> = ["tsp", "tbsp", "piece", "clove", "slice", "sprig", "pinch"]
-
-    static func displayQuantity(_ quantity: Double, unit: String) -> Double {
-        let snapped = PantryUnitPolicy.snap(quantity)
-        let code = UnitNormalization.parse(unit).code
-        guard kitchenUnits.contains(code), snapped > 0 else { return snapped }
-        let quarter = (snapped * 4).rounded() / 4
-        if quarter > 0, abs(quarter - snapped) <= 0.06 {
-            return quarter
-        }
-        return snapped
-    }
-
+    /// What the cook sheet says. The deducted number stays the exact scaled amount.
     static func formatAmount(_ quantity: Double, unit: String) -> String {
-        QuantityFormat.quantityAndUnit(quantity: displayQuantity(quantity, unit: unit), unit: unit)
+        KitchenQuantity.format(quantity: quantity, unit: unit, purpose: .cooking)
     }
 
     /// Groups recipe lines the way the cook sheet shows them.
@@ -2656,11 +2679,12 @@ enum PantryCookConsumption {
 
     /// Piece counts drop the word "adet" in the inventory line. Other units keep their label.
     private static func inventoryAmount(_ quantity: Double, unit: String) -> String {
-        let shown = displayQuantity(quantity, unit: unit)
-        if UnitNormalization.parse(unit).code == "piece" {
-            return QuantityFormat.string(shown)
+        let formatted = formatAmount(quantity, unit: unit)
+        let suffix = " \(UnitLabels.turkish("piece"))"
+        if UnitNormalization.parse(unit).code == "piece", formatted.hasSuffix(suffix) {
+            return String(formatted.dropLast(suffix.count))
         }
-        return formatAmount(quantity, unit: unit)
+        return formatted
     }
 
     private static func locationLines(_ rows: [PantryCookStock], takes: [String: Double]) -> [PantryCookLocationLine] {

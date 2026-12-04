@@ -7,6 +7,7 @@ OUT="${TMPDIR:-/tmp}/meal-portion-checks"
 "$SWIFTC" -swift-version 5 -o "$OUT" \
   "$ROOT/MealRoutine/Services/PortionScaler.swift" \
   "$ROOT/MealRoutine/Support/Formatters.swift" \
+  "$ROOT/MealRoutine/Services/KitchenQuantity.swift" \
   "$ROOT/MealRoutine/Services/UnitNormalization.swift" \
   "$ROOT/MealRoutine/Services/GroceryMerger.swift" \
   "$ROOT/MealRoutine/Services/GroceryQuantityEdit.swift" \

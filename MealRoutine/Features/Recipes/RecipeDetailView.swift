@@ -687,7 +687,7 @@ struct RecipeDetailView: View {
             quantity: quantity,
             unit: line.unit
         )
-        let amount = QuantityFormat.quantityAndUnit(quantity: quantity, unit: line.unit)
+        let amount = KitchenQuantity.format(quantity: quantity, unit: line.unit, purpose: .cooking)
         let inPantry = showsPantry && PantryCatalogMatch.holds(line.ingredientId, onHand: onHand)
         let missing = showsPantry && !inPantry && IngredientDictionary.shared.canonicalId(line.ingredientId) != nil
         return Button {
@@ -1240,7 +1240,7 @@ struct RecipeDetailView: View {
             return CookingModeIngredient(
                 id: "\(line.ingredientId)#\(line.sortIndex)",
                 name: line.displayName,
-                amount: QuantityFormat.quantityAndUnit(quantity: quantity, unit: line.unit)
+                amount: KitchenQuantity.format(quantity: quantity, unit: line.unit, purpose: .cooking)
             )
         }
     }

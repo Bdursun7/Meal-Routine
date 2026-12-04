@@ -16,10 +16,12 @@ for file in \
   Services/GroceryListReconciler.swift \
   Services/GroceryMerger.swift \
   Support/Formatters.swift \
+  Services/KitchenQuantity.swift \
   Models/MealRating.swift; do
   ln -sf "$ROOT/MealRoutine/$file" "$PKG/Sources/MealRoutine/$(basename "$file")"
 done
 ln -sf "$ROOT/MealRoutineTests/PantryDomainTests.swift" "$PKG/Tests/PantryDomainTests/PantryDomainTests.swift"
+ln -sf "$ROOT/MealRoutineTests/KitchenQuantityTests.swift" "$PKG/Tests/PantryDomainTests/KitchenQuantityTests.swift"
 # The tests look for MealRoutine/Recipes/ingredients.v1.json next to their own path.
 ln -sfn "$ROOT/MealRoutine" "$PKG/MealRoutine"
 cat > "$PKG/Package.swift" <<'SWIFT'
