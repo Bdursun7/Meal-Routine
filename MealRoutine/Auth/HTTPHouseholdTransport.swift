@@ -113,6 +113,8 @@ struct HTTPHouseholdTransport: HouseholdSyncTransport {
             return try await client.request(method: method, path: path, body: body, authenticated: true)
         } catch AuthAPIError.sessionExpired {
             throw HouseholdError.sessionExpired
+        } catch AuthAPIError.cancelled {
+            throw HouseholdError.cancelled
         } catch AuthAPIError.transport {
             throw HouseholdError.offline
         }

@@ -31,6 +31,9 @@ final class HouseholdSession {
     /// One drain at a time. A drain stores the whole outbox, so two at once would drop each other's edits.
     private var drainTask: Task<Void, Never>?
     private var drainRequested = false
+    /// One household pull at a time. Pull-to-refresh and `.task` share it, and the work
+    /// runs on an unstructured task so a cancelled SwiftUI task does not abort the request.
+    private var refreshTask: Task<Void, Never>?
     private var boardGate = HouseholdSyncGate()
     private var redrainTask: Task<Void, Never>?
     private var pollTask: Task<Void, Never>?
@@ -1329,6 +1332,19 @@ final class HouseholdSession {
 
     func refresh(in context: ModelContext) async {
         guard account != nil else { return }
+        if let running = refreshTask {
+            await running.value
+            return
+        }
+        let task = Task { @MainActor in
+            await self.refreshBody(in: context)
+            self.refreshTask = nil
+        }
+        refreshTask = task
+        await task.value
+    }
+
+    private func refreshBody(in context: ModelContext) async {
         publishRecipesIfNeeded(in: context)
         if usesHouseholdAPI {
             await refreshFromAPI(in: context)
@@ -1357,6 +1373,8 @@ final class HouseholdSession {
             notifyPartners()
         } catch HouseholdError.offline {
             syncState = .offline
+        } catch let error where SyncCancellation.isCancelled(error) {
+            if syncState == .syncing { syncState = .idle }
         } catch {
             syncState = .failed
             statusMessage = error.localizedDescription
@@ -1771,6 +1789,10 @@ final class HouseholdSession {
                 } catch let failure as BoardSyncFailure where failure.isTemporary {
                     halt = failure
                     return .deferred
+                } catch BoardSyncFailure.cancelled {
+                    return .deferred
+                } catch HouseholdError.cancelled {
+                    return .deferred
                 } catch HouseholdError.sessionExpired {
                     halt = HouseholdError.sessionExpired
                     return .deferred
@@ -1979,9 +2001,16 @@ final class HouseholdSession {
 
     /// Picks the state a failed server call leaves behind, and when to try again.
     private func settleSyncFailure(_ error: Error, in context: ModelContext) {
+        if SyncCancellation.isCancelled(error) {
+            if syncState == .syncing { syncState = .idle }
+            return
+        }
         refreshPendingOutboxCount(in: context)
         if let failure = error as? BoardSyncFailure {
             switch failure {
+            case .cancelled:
+                if syncState == .syncing { syncState = .idle }
+                return
             case .offline:
                 syncState = HouseholdSyncState.transportFailure(pathSatisfied: SyncEngine.shared.online, remoteAPI: usesHouseholdAPI)
                 if syncState == .unreachable { noteUnreachable(in: context) }
@@ -2006,6 +2035,9 @@ final class HouseholdSession {
             return
         }
         switch household {
+        case .cancelled:
+            if syncState == .syncing { syncState = .idle }
+            return
         case .sessionExpired:
             if !noteSessionExpired() {
                 syncState = .failed
@@ -2175,6 +2207,10 @@ final class HouseholdSession {
                 Analytics.track(.syncRecovered)
             }
         } catch let error as HouseholdError {
+            if error == .cancelled {
+                if syncState == .syncing { syncState = .idle }
+                return
+            }
             syncState = lifecycleState(after: error)
             if error != .offline {
                 Analytics.track(.syncFailed)
@@ -2192,6 +2228,8 @@ final class HouseholdSession {
     /// A household action that failed. Connection problems keep their own state; anything else the server said is an error.
     private func lifecycleState(after error: HouseholdError) -> HouseholdSyncState {
         switch error {
+        case .cancelled:
+            return .idle
         case .offline:
             return HouseholdSyncState.transportFailure(pathSatisfied: SyncEngine.shared.online, remoteAPI: usesHouseholdAPI)
         case .serverUnreachable:
@@ -2405,6 +2443,8 @@ final class HouseholdSession {
             boardGate.reset()
             clearTransientSyncMessage()
             markSyncIdle(in: context, serverConfirmed: true)
+        } catch let error where SyncCancellation.isCancelled(error) {
+            if syncState == .syncing { syncState = .idle }
         } catch let error as HouseholdError where error == .notMember {
             let previous = snapshot.household?.id
             snapshot = .empty(now: .now)

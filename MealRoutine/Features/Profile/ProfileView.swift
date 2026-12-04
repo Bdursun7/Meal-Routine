@@ -221,10 +221,6 @@ struct ProfileView: View {
         }
         .background(Theme.surfaceContainerLowest)
         .clipShape(RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous)
-                .strokeBorder(Theme.outlineVariant.opacity(0.8), lineWidth: 1)
-        }
     }
 
     private func profileDestination<Destination: View>(
@@ -276,38 +272,9 @@ struct ProfileView: View {
     }
 
     private var memoryPage: some View {
-        List {
-            Section {
-                NavigationLink {
-                    MealMemoryView()
-                } label: {
-                    Text("Yemek hafızan")
-                }
-                .accessibilityHint("Favorileri, alışkanlıkları ve kaçınılanları açar")
-                Text("Pişirdiklerin ve puanların bir sonraki planı etkiler. Açık hafta kendiliğinden silinmez.")
-                    .font(.footnote)
-                    .foregroundStyle(Theme.onSurfaceVariant)
-            }
-            Section("Pişirme ve puanlar") {
-                NavigationLink {
-                    CookingHistoryView()
-                } label: {
-                    profileLink("Pişirme geçmişi", detail: "\(cookedCount)")
-                }
-                NavigationLink {
-                    RatedRecipesView(kind: .loved)
-                } label: {
-                    profileLink("Sevdiklerim", detail: "\(lovedCount)")
-                }
-                NavigationLink {
-                    RatedRecipesView(kind: .neverAgain)
-                } label: {
-                    profileLink("Bir daha asla", detail: "\(neverCount)")
-                }
-            }
-        }
-        .mrLeadingTitle("Yemek Hafızam")
-        .mealCanvas()
+        MealMemoryView()
+            .mrLeadingTitle("Yemek Hafızam")
+            .mealCanvas()
     }
 
     private var preferencesPage: some View {
@@ -564,25 +531,8 @@ struct ProfileView: View {
         }.count
     }
 
-    private var cookedCount: Int {
-        feedback.filter(\.cooked).count
-    }
-
     private var lovedCount: Int {
         FeedbackIndex.latestRatings(in: feedback).values.filter { $0 == .loved }.count
-    }
-
-    private var neverCount: Int {
-        FeedbackIndex.latestRatings(in: feedback).values.filter { $0 == .never }.count
-    }
-
-    private func profileLink(_ title: String, detail: String) -> some View {
-        HStack {
-            Text(title)
-            Spacer()
-            Text(detail)
-                .foregroundStyle(.secondary)
-        }
     }
 
     private var appVersion: String {
@@ -728,7 +678,7 @@ private enum RecipeLibraryKind {
     }
 }
 
-private struct CookingHistoryView: View {
+struct CookingHistoryView: View {
     var thisMonthOnly = false
     @Query private var feedback: [RecipeFeedback]
     @Query private var recipes: [Recipe]

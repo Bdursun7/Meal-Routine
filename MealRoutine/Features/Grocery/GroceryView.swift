@@ -534,31 +534,45 @@ struct GroceryView: View {
         }
     }
 
+    private func sheetField(_ title: String, text: Binding<String>, keyboard: UIKeyboardType) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(title)
+                .themeText(.labelSm)
+                .foregroundStyle(Theme.onSurfaceVariant)
+            TextField(title, text: text)
+                .keyboardType(keyboard)
+                .themeText(.bodyMd)
+                .padding(12)
+                .background(Theme.surfaceContainerLow, in: RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous))
+        }
+    }
+
     private var addSheet: some View {
         @Bindable var viewModel = self.viewModel
         return NavigationStack {
-            Form {
-                TextField("Malzeme", text: $viewModel.draftName)
-                TextField("Miktar", text: $viewModel.draftQuantity)
-                    .keyboardType(.decimalPad)
-                Picker("Birim", selection: $viewModel.draftUnit) {
-                    ForEach(GroceryViewModel.manualUnits, id: \.self) { unit in
-                        Text(UnitLabels.turkish(unit)).tag(unit)
+            ScrollView {
+                MRCard {
+                    VStack(alignment: .leading, spacing: Theme.gutterMD) {
+                        sheetField("Malzeme", text: $viewModel.draftName, keyboard: .default)
+                        sheetField("Miktar", text: $viewModel.draftQuantity, keyboard: .decimalPad)
+                        Picker("Birim", selection: $viewModel.draftUnit) {
+                            ForEach(GroceryViewModel.manualUnits, id: \.self) { unit in
+                                Text(UnitLabels.turkish(unit)).tag(unit)
+                            }
+                        }
+                        .pickerStyle(.menu)
+                        Button("Ekle") { viewModel.addManual(in: modelContext) }
+                            .buttonStyle(.mr(.primary, expands: true))
+                            .disabled(viewModel.draftName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                     }
                 }
+                .padding(Theme.pageMargin)
             }
+            .background(Theme.background)
             .mrLeadingTitle("Malzeme ekle")
+            .navigationBarBackButtonHidden(true)
             .mealKeyboardDoneButton()
             .mealDismissKeyboardOnScroll()
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Vazgeç") { viewModel.isPresentingAdd = false }
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Ekle") { viewModel.addManual(in: modelContext) }
-                        .disabled(viewModel.draftName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                }
-            }
         }
         .presentationDetents([.medium])
         .presentationBackground(Theme.canvas)

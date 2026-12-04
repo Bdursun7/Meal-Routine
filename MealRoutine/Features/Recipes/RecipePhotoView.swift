@@ -9,6 +9,8 @@ struct RecipePhotoView: View {
         case thumbnail
         /// Square plate for a replacement card.
         case plate
+        /// Wide photo that fills the parent width. Week cards and similar recipes.
+        case card
         /// Full-bleed photo behind a magazine card. The parent clips and credits it.
         case backdrop
     }
@@ -47,6 +49,7 @@ struct RecipePhotoView: View {
     @State private var plateEpoch = 0
     @State private var loadTask: Task<Void, Never>?
     @State private var settleTask: Task<Void, Never>?
+    @State private var cancelTask: Task<Void, Never>?
     @State private var activeLoadKey = ""
     @Environment(\.displayScale) private var displayScale
 
@@ -85,19 +88,27 @@ struct RecipePhotoView: View {
             .transaction { transaction in
                 transaction.animation = nil
             }
-            .onAppear(perform: startLoad)
+            .onAppear {
+                cancelTask?.cancel()
+                cancelTask = nil
+                startLoad()
+            }
             .onChange(of: loadKey) { _, _ in
                 startLoad()
             }
             .onDisappear {
-                // The detail hero is one image. A list-to-list push can send
-                // onDisappear without a later onAppear; cancelling there left
-                // the spinner on `.loading` forever. Rows still cancel.
+                // A push can send onDisappear and then onAppear again. Cancelling
+                // immediately left similar-recipe cards on `.loading` with no photo.
                 guard layout != .hero else { return }
-                loadTask?.cancel()
-                loadTask = nil
-                settleTask?.cancel()
-                settleTask = nil
+                cancelTask?.cancel()
+                cancelTask = Task { @MainActor in
+                    try? await Task.sleep(for: .milliseconds(400))
+                    guard !Task.isCancelled else { return }
+                    loadTask?.cancel()
+                    loadTask = nil
+                    settleTask?.cancel()
+                    settleTask = nil
+                }
             }
     }
 
@@ -248,7 +259,7 @@ struct RecipePhotoView: View {
     /// so a cut-off measurement never becomes a visible bitmap.
     private var photoPlate: some View {
         ZStack {
-            if layout == .hero || layout == .backdrop {
+            if layout == .hero || layout == .backdrop || layout == .card {
                 LinearGradient(
                     colors: [Theme.accent.opacity(0.92), Theme.accent.opacity(0.55), Theme.sage.opacity(0.85)],
                     startPoint: .topLeading,
@@ -271,11 +282,12 @@ struct RecipePhotoView: View {
     }
 
     private func slotIsReady(_ size: CGSize) -> Bool {
-        RecipePhoto.isReadyPhotoSlot(
+        let floor = layout == .card ? 80.0 : Double(fixedHeight)
+        return RecipePhoto.isReadyPhotoSlot(
             width: Double(size.width),
             height: Double(size.height),
-            minimumWidth: Double(fixedHeight),
-            minimumHeight: Double(fixedHeight),
+            minimumWidth: floor,
+            minimumHeight: floor,
             widerThanTall: layout == .hero
         )
     }
@@ -312,12 +324,12 @@ struct RecipePhotoView: View {
     }
 
     private var fillsWidth: Bool {
-        layout == .hero || layout == .backdrop
+        layout == .hero || layout == .backdrop || layout == .card
     }
 
     private var cornerRadius: CGFloat {
         switch layout {
-        case .hero, .backdrop: 0
+        case .hero, .backdrop, .card: 0
         case .thumbnail: 12
         case .plate: 16
         }
@@ -325,7 +337,7 @@ struct RecipePhotoView: View {
 
     private var side: CGFloat {
         switch layout {
-        case .hero, .backdrop: fixedHeight
+        case .hero, .backdrop, .card: fixedHeight
         case .thumbnail: 64
         case .plate: 72
         }
@@ -337,7 +349,7 @@ struct RecipePhotoView: View {
         case .hero: CGFloat(RecipePhoto.heroPointHeight)
         case .thumbnail: 64
         case .plate: 72
-        case .backdrop: 180
+        case .backdrop, .card: 180
         }
     }
 
@@ -346,7 +358,7 @@ struct RecipePhotoView: View {
     private var displayRole: RecipePhoto.Role {
         switch layout {
         case .hero: .detailHero
-        case .backdrop: .cardBackdrop
+        case .backdrop, .card: .cardBackdrop
         case .thumbnail, .plate: .listThumbnail
         }
     }

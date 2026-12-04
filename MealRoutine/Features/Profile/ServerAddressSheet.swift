@@ -2,7 +2,6 @@ import Foundation
 import SwiftUI
 
 struct ServerAddressSheet: View {
-    @Environment(\.dismiss) private var dismiss
     @State private var draft = ""
     @State private var note = ""
     @State private var probing = false
@@ -61,11 +60,7 @@ struct ServerAddressSheet: View {
                 }
             }
             .mrLeadingTitle("Sunucu adresi")
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Kapat") { dismiss() }
-                }
-            }
+            .navigationBarBackButtonHidden(true)
             .onAppear {
                 draft = UserDefaults.standard.string(forKey: APIBaseURLResolver.manualKey) ?? ""
             }

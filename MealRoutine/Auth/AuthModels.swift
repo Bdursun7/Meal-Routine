@@ -24,6 +24,8 @@ enum AuthAPIError: Error, Equatable {
     case googleClientMissing
     case server(String)
     case transport
+    /// The caller cancelled the task (pull-to-refresh, a disappearing `.task`). Not a network failure.
+    case cancelled
 
     var message: String {
         switch self {
@@ -43,7 +45,18 @@ enum AuthAPIError: Error, Equatable {
             return detail
         case .transport:
             return "Sunucuya ulaşılamadı."
+        case .cancelled:
+            return ""
         }
+    }
+}
+
+/// Maps a thrown URL error onto an auth error. Cancellation must stay distinct from a dead server.
+enum APITransportError {
+    static func classify(_ error: Error) -> AuthAPIError {
+        if error is CancellationError { return .cancelled }
+        if let urlError = error as? URLError, urlError.code == .cancelled { return .cancelled }
+        return .transport
     }
 }
 

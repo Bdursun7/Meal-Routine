@@ -110,10 +110,6 @@ struct MRCard<Content: View>: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Theme.surfaceContainerLowest)
             .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
-            .overlay {
-                RoundedRectangle(cornerRadius: radius, style: .continuous)
-                    .strokeBorder(Theme.outlineVariant.opacity(0.8), lineWidth: 1)
-            }
     }
 }
 

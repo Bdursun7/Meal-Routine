@@ -60,7 +60,7 @@ struct NotificationsView: View {
     private var generalCard: some View {
         VStack(alignment: .leading, spacing: Theme.gutterSM) {
             sectionTitle("Genel")
-            MRCard {
+            MRCard(padding: 0) {
                 toggleRow(
                     title: "Bildirimler",
                     subtitle: "Kapalıyken ev halkı bildirimleri gitmez.",
@@ -205,7 +205,8 @@ struct NotificationsView: View {
             }
         }
         .tint(Theme.primary)
-        .padding(Theme.gutterLG)
+        .padding(.leading, Theme.gutterLG)
+        .padding(.vertical, Theme.gutterMD)
         .accessibilityIdentifier(identifier)
     }
 

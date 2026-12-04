@@ -328,21 +328,19 @@ struct ThisWeekView: View {
                 }
             }
 
-            let others = meals.filter { $0.id != focused?.id }
-            if !others.isEmpty {
-                VStack(spacing: 0) {
-                    ForEach(others) { meal in
-                        compactMealRow(meal)
-                        if household.showsPartnerControls {
-                            HouseholdPartnerMealControls(mealID: meal.id, session: household)
+            if household.isHouseholdMode {
+                let others = meals.filter { $0.id != focused?.id }
+                if !others.isEmpty {
+                    VStack(spacing: 0) {
+                        ForEach(others) { meal in
+                            compactMealRow(meal)
+                            if household.showsPartnerControls {
+                                HouseholdPartnerMealControls(mealID: meal.id, session: household)
+                            }
                         }
                     }
-                }
-                .background(Theme.surfaceContainerLowest)
-                .clipShape(RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous))
-                .overlay {
-                    RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous)
-                        .strokeBorder(Theme.outlineVariant.opacity(0.8), lineWidth: 1)
+                    .background(Theme.surfaceContainerLowest)
+                    .clipShape(RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous))
                 }
             }
         }
@@ -562,20 +560,24 @@ private struct WeekMealCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .center, spacing: Theme.gutterMD) {
+            NavigationLink(value: RecipeRoute(slug: meal.slug, plannedMealUUID: meal.id)) {
                 RecipePhotoView(
                     urlString: recipe?.photoURL ?? "",
                     author: recipe?.photoAuthor ?? "",
                     license: recipe?.photoLicense ?? "",
-                    layout: .thumbnail,
+                    layout: .card,
                     loadsPhoto: loadsPhoto,
                     localImagePath: recipe?.sourceImagePath ?? "",
                     isPhotoShown: $isPhotoShown
                 )
-                .frame(width: 120, height: 120)
-                .clipShape(RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous))
+                .frame(maxWidth: .infinity)
+                .frame(height: 200)
+                .clipped()
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint("Tarif detayını açar")
 
-                VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: 4) {
                     HStack(alignment: .firstTextBaseline) {
                         Text("\(meal.dayTitle) · \(meal.dateTitle)")
                             .themeText(.labelSm)
@@ -614,7 +616,6 @@ private struct WeekMealCard: View {
                         MRBadge(title: SkipControl.title(isSkipped: true), tone: .warning)
                     }
                 }
-            }
             .padding(14)
 
             if let chrome = meal.household {
@@ -637,8 +638,10 @@ private struct WeekMealCard: View {
         .background(Theme.surfaceContainerLowest)
         .clipShape(RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous))
         .overlay {
-            RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous)
-                .strokeBorder(meal.showsSkippedChrome ? Theme.primary : Theme.outlineVariant.opacity(0.8), lineWidth: meal.showsSkippedChrome ? 2 : 1)
+            if meal.showsSkippedChrome {
+                RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous)
+                    .strokeBorder(Theme.primary, lineWidth: 2)
+            }
         }
     }
 
@@ -877,13 +880,18 @@ private struct TonightDinnerCard: View {
     }
 }
 
-/// Small green or red pill in the Bu Hafta bar. Pulling to refresh stretches it.
+/// Collapsed dot. A state change opens the caption, then it closes again.
 private struct WeekSyncIndicator: View {
     var phase: HouseholdSyncStatus.Phase
     var stretch: CGFloat
+    @State private var revealed = false
+    @State private var collapseTask: Task<Void, Never>?
+
+    private var expanded: Bool {
+        revealed || stretch > 0.2 || phase == .syncing
+    }
 
     var body: some View {
-        let expanded = stretch > 0.2 || phase == .syncing
         HStack(spacing: 6) {
             Circle()
                 .fill(dot)
@@ -891,23 +899,32 @@ private struct WeekSyncIndicator: View {
                 .accessibilityHidden(true)
             if expanded {
                 Text(caption)
-                    .themeText(.labelSm)
-                    .foregroundStyle(Theme.onSurfaceVariant)
+                    .font(MealFont.sans(size: 13, relativeTo: .caption, weight: .semibold))
+                    .foregroundStyle(Theme.onSurface)
                     .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
             }
         }
-        .padding(.horizontal, expanded ? 10 : 8)
-        .padding(.vertical, 6)
+        .padding(.horizontal, expanded ? 12 : 7)
+        .padding(.vertical, 7)
         .background(Theme.surfaceContainerLowest, in: Capsule())
-        .overlay {
-            Capsule().strokeBorder(Theme.outlineVariant, lineWidth: 1)
-        }
-        .scaleEffect(x: 1 + stretch * 0.55, y: 1 + stretch * 0.18, anchor: .trailing)
-        .animation(.spring(duration: 0.22), value: stretch)
-        .animation(.spring(duration: 0.22), value: phase)
+        .fixedSize(horizontal: true, vertical: false)
+        .animation(.spring(duration: 0.28), value: expanded)
+        .onAppear(perform: reveal)
+        .onChange(of: phase) { _, _ in reveal() }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(caption)
         .accessibilityIdentifier("week.syncIndicator")
+    }
+
+    private func reveal() {
+        revealed = true
+        collapseTask?.cancel()
+        collapseTask = Task { @MainActor in
+            try? await Task.sleep(for: .seconds(3))
+            guard !Task.isCancelled else { return }
+            if phase != .syncing { revealed = false }
+        }
     }
 
     private var dot: Color {

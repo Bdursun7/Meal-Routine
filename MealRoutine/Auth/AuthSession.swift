@@ -35,6 +35,8 @@ final class AuthSession {
             statusMessage = nil
         } catch AuthAPIError.sessionExpired {
             noteSessionExpired()
+        } catch AuthAPIError.cancelled {
+            return
         } catch {
             statusMessage = AuthAPIError.transport.message
         }
@@ -277,6 +279,9 @@ final class AuthSession {
             }
             if case .sessionExpired = error {
                 noteSessionExpired()
+                return
+            }
+            if case .cancelled = error {
                 return
             }
             statusMessage = error.message

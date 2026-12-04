@@ -173,7 +173,10 @@ struct APIClient: Sendable {
         }
         var request = URLRequest(url: url)
         request.httpMethod = method
-        request.timeoutInterval = 8
+        // A Cloudflare quick tunnel often needs more than 8s. Timing out aborts the
+        // stream, which the tunnel logs as "context canceled" and the app used to
+        // show as an unreachable server.
+        request.timeoutInterval = 20
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         request.setValue(MealRoutineConfig.clientAPIVersion, forHTTPHeaderField: "X-Client-API-Version")
         for (field, value) in headers {
@@ -195,7 +198,7 @@ struct APIClient: Sendable {
         } catch let error as AuthAPIError {
             throw error
         } catch {
-            throw AuthAPIError.transport
+            throw APITransportError.classify(error)
         }
     }
 

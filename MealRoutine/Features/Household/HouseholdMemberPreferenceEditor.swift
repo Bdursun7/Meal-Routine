@@ -68,6 +68,45 @@ struct HouseholdMemberPreferenceEditor: View {
                         .foregroundStyle(Theme.onSurfaceVariant)
                 }
             }
+            Section("Pişirme günleri") {
+                let days = Set(session.snapshot.preference?.cookingDays ?? [])
+                let canEditDays = HouseholdPermissions.canEditCookingDays(session.snapshot, userId: session.account?.id)
+                Text("Pişirme günleri eve aittir. Ev sahibi belirler; herkes aynı günleri görür.")
+                    .themeText(.bodySm)
+                    .foregroundStyle(Theme.onSurfaceVariant)
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(0..<7, id: \.self) { offset in
+                            MRChip(
+                                title: WeekCalendar.dayTitle(offset: offset),
+                                isSelected: days.contains(offset),
+                                hint: canEditDays ? "Bu günü ortak plana alır" : HouseholdPermissions.ownerOnlyDays
+                            ) {
+                                guard canEditDays else { return }
+                                var next = days
+                                if next.contains(offset) {
+                                    next.remove(offset)
+                                } else {
+                                    next.insert(offset)
+                                }
+                                _ = session.updatePreference(
+                                    cookingDays: next.sorted(),
+                                    maxWeekdayMinutes: session.snapshot.preference?.maxWeekdayMinutes ?? HouseholdMemberPreferenceMerge.defaultMaxCookMinutes,
+                                    preferredCategories: session.snapshot.preference?.preferredCategories ?? [],
+                                    preferredProteins: session.snapshot.preference?.preferredProteins ?? [],
+                                    avoidedIngredients: session.snapshot.preference?.avoidedIngredients ?? [],
+                                    in: modelContext
+                                )
+                            }
+                        }
+                    }
+                }
+                if !canEditDays {
+                    Text(HouseholdPermissions.ownerOnlyDays)
+                        .themeText(.bodySm)
+                        .foregroundStyle(Theme.onSurfaceVariant)
+                }
+            }
             Section("Sevmediği malzemeler") {
                 if isSelf {
                     IngredientChipPicker(

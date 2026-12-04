@@ -11,6 +11,7 @@ struct MealRoutineApp: App {
 
     init() {
         UITestLaunch.install()
+        Theme.installNavigationChrome()
         do {
             container = try ModelContainerFactory.make(inMemory: UITestLaunch.isEnabled)
         } catch {

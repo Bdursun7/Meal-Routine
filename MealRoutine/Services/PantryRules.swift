@@ -846,6 +846,7 @@ enum PantryLocalNotifications {
             let content = UNMutableNotificationContent()
             content.title = note.1
             content.body = note.2
+            content.sound = .default
             let request = UNNotificationRequest(identifier: note.0, content: content, trigger: nil)
             try? await center.add(request)
         }
@@ -873,6 +874,7 @@ enum PantryLocalNotifications {
             let content = UNMutableNotificationContent()
             content.title = fire.title
             content.body = fire.body
+            content.sound = .default
             let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: false)
             try? await center.add(UNNotificationRequest(identifier: fire.identifier, content: content, trigger: trigger))
         }

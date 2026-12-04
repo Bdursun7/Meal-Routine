@@ -20,6 +20,8 @@ struct HouseholdSettingsView: View {
     @State private var showsWeekWizard = false
     @State private var planPulse = 0
     @State private var memberLimitDraft = HouseholdLimits.defaultLimit
+    @State private var showsUpdatedToast = false
+    @State private var updatedToastTask: Task<Void, Never>?
     @FocusState private var focusedField: HouseholdFocus?
 
     private enum HouseholdFocus: Hashable {
@@ -70,14 +72,21 @@ struct HouseholdSettingsView: View {
             await session.drainPending(in: modelContext)
         }
         .background(Theme.background.ignoresSafeArea())
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            if session.hasHousehold, !migrationHoldsHousehold {
-                syncCard
-                    .padding(.horizontal, Theme.pageMargin)
-                    .padding(.vertical, Theme.gutterSM)
-                    .background(Theme.background)
+        .overlay(alignment: .top) {
+            if showsUpdatedToast {
+                Text(updatedToastTitle)
+                    .themeText(.labelLg)
+                    .foregroundStyle(Theme.onSurface)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 10)
+                    .background(Theme.surfaceContainerLowest, in: Capsule())
+                    .shadow(color: Theme.elevatedShadow, radius: 8, y: 3)
+                    .padding(.top, 8)
+                    .transition(.move(edge: .top).combined(with: .opacity))
+                    .accessibilityIdentifier("household.sync.toast")
             }
         }
+        .animation(.spring(duration: 0.28), value: showsUpdatedToast)
         .mealDismissKeyboardOnScroll()
         .mealKeyboardDoneButton()
         .sensoryFeedback(.success, trigger: planPulse)
@@ -92,11 +101,6 @@ struct HouseholdSettingsView: View {
         }
         .mrLeadingTitle("Ev Halkı")
         .toolbar {
-            if canInvite {
-                ToolbarItem(placement: .topBarTrailing) {
-                    inviteToolbarButton
-                }
-            }
             if HouseholdTestLaunch.showsTestModeControls, testMode.isEnabled {
                 ToolbarItem(placement: .topBarTrailing) {
                     HouseholdTestBadge()
@@ -124,6 +128,10 @@ struct HouseholdSettingsView: View {
             guard state != .syncing else { return }
             let live = session.snapshot.effectiveMemberLimit
             if memberLimitDraft != live { memberLimitDraft = live }
+        }
+        .onChange(of: session.lastSyncedAt) { _, date in
+            guard date != nil, session.syncStatus.isHealthy else { return }
+            presentUpdatedToast()
         }
         .onChange(of: session.pendingInviteCode) { _, code in
             let current = HouseholdInviteCode.normalize(inviteCode)
@@ -221,25 +229,6 @@ struct HouseholdSettingsView: View {
             && session.snapshot.members.count < session.snapshot.effectiveMemberLimit
     }
 
-    @ViewBuilder
-    private var inviteToolbarButton: some View {
-        if let invite = pendingInvite {
-            ShareLink(item: HouseholdInviteLink.url(for: invite.inviteCode)) {
-                Label("Davet et", systemImage: "person.badge.plus")
-                    .themeText(.labelSm)
-            }
-            .accessibilityLabel("Davet bağlantısını paylaş")
-        } else {
-            Button {
-                session.createInvite(in: modelContext)
-            } label: {
-                Label("Davet et", systemImage: "person.badge.plus")
-                    .themeText(.labelSm)
-            }
-            .accessibilityLabel("Davet et")
-        }
-    }
-
     private var migrationHoldCard: some View {
         MRCard {
             VStack(alignment: .leading, spacing: Theme.gutterMD) {
@@ -255,16 +244,19 @@ struct HouseholdSettingsView: View {
         }
     }
 
-    private var syncCard: some View {
-        MRCard {
-            HouseholdSyncStatusLine(
-                status: session.syncStatus,
-                onRetry: {
-                    Task { await session.syncNow(in: modelContext) }
-                }
-            )
+    private var updatedToastTitle: String {
+        guard let date = session.lastSyncedAt else { return "Güncellendi" }
+        return "Güncellendi · \(HouseholdSyncStatusLine.relativeText(date))"
+    }
+
+    private func presentUpdatedToast() {
+        showsUpdatedToast = true
+        updatedToastTask?.cancel()
+        updatedToastTask = Task { @MainActor in
+            try? await Task.sleep(for: .seconds(2.5))
+            guard !Task.isCancelled else { return }
+            showsUpdatedToast = false
         }
-        .accessibilityIdentifier("household.sync")
     }
 
     private var reauthCard: some View {
@@ -280,11 +272,21 @@ struct HouseholdSettingsView: View {
     @ViewBuilder
     private var statusCopy: some View {
         if let message = session.statusMessage, !message.isEmpty {
-            Text(message)
-                .themeText(.bodySm)
-                .foregroundStyle(session.syncStatus.isHealthy || session.syncState == .offline ? Theme.onSurfaceVariant : Theme.error)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            VStack(alignment: .leading, spacing: Theme.gutterSM) {
+                Text(message)
+                    .themeText(.bodySm)
+                    .foregroundStyle(session.syncStatus.isHealthy || session.syncState == .offline ? Theme.onSurfaceVariant : Theme.error)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                if session.syncStatus.offersRetry {
+                    Button("Yeniden dene") {
+                        Task { await session.syncNow(in: modelContext) }
+                    }
+                    .themeText(.labelSm)
+                    .foregroundStyle(Theme.primary)
+                    .accessibilityIdentifier("household.sync.retry")
+                }
+            }
         } else if !session.hasHousehold, session.syncState == .syncing {
             HStack(spacing: Theme.gutterSM) {
                 ProgressView()

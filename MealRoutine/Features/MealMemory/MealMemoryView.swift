@@ -1,6 +1,20 @@
 import SwiftData
 import SwiftUI
 
+enum MealMemoryScreen: String, CaseIterable, Identifiable {
+    case memory
+    case history
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .memory: "Yemek hafızan"
+        case .history: "Pişirme geçmişi"
+        }
+    }
+}
+
 enum MealMemoryBucket: String, CaseIterable, Identifiable {
     case loved
     case okay
@@ -44,6 +58,7 @@ struct MealMemoryView: View {
     @Query private var prefs: [UserPrefs]
     @State private var viewModel = MealMemoryViewModel()
     @State private var bucket: MealMemoryBucket
+    @State private var screen: MealMemoryScreen = .memory
 
     init(initialBucket: MealMemoryBucket = .loved) {
         _bucket = State(initialValue: initialBucket)
@@ -58,6 +73,45 @@ struct MealMemoryView: View {
             prefs: stored
         )
         let entries = memoryEntries
+        VStack(alignment: .leading, spacing: Theme.gutterMD) {
+            MRSegmentedControl(
+                items: MealMemoryScreen.allCases,
+                selection: $screen,
+                accessibilityLabel: "Yemek hafızası ekranı"
+            ) { $0.title }
+            .padding(.horizontal, Theme.pageMargin)
+            .padding(.top, Theme.gutterSM)
+            if screen == .history {
+                CookingHistoryView()
+            } else {
+                memoryScroll(summary: summary, entries: entries)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .background(Theme.background.ignoresSafeArea())
+        .mrLeadingTitle("Yemek Hafızam")
+        .mealDismissKeyboardOnScroll()
+        .alert("Yemek hafızasını sıfırla?", isPresented: $viewModel.isConfirmingReset) {
+            Button("Sıfırla", role: .destructive) {
+                viewModel.reset(in: modelContext)
+            }
+            Button("Vazgeç", role: .cancel) {}
+        } message: {
+            Text("Öğrenilen kayıtlar silinir. Kurulum tercihlerin kalır.")
+        }
+        .alert("Kaydedilemedi", isPresented: errorIsPresented) {
+            Button("Tamam", role: .cancel) {}
+        } message: {
+            Text(viewModel.errorMessage ?? "")
+        }
+        .onAppear {
+            if !summary.patterns.isEmpty {
+                Analytics.trackOnce(.mealPatternViewed)
+            }
+        }
+    }
+
+    private func memoryScroll(summary: MealMemorySummary, entries: [MealMemoryEntry]) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.gutterXL) {
                 Text("Pişirdiğin ve puanladığın akşamlar burada toplanır.")
@@ -124,27 +178,6 @@ struct MealMemoryView: View {
             }
             .padding(Theme.pageMargin)
             .padding(.bottom, Theme.sectionSpacing)
-        }
-        .background(Theme.background.ignoresSafeArea())
-        .mrLeadingTitle("Yemek Hafızam")
-        .mealDismissKeyboardOnScroll()
-        .alert("Yemek hafızasını sıfırla?", isPresented: $viewModel.isConfirmingReset) {
-            Button("Sıfırla", role: .destructive) {
-                viewModel.reset(in: modelContext)
-            }
-            Button("Vazgeç", role: .cancel) {}
-        } message: {
-            Text("Öğrenilen kayıtlar silinir. Kurulum tercihlerin kalır.")
-        }
-        .alert("Kaydedilemedi", isPresented: errorIsPresented) {
-            Button("Tamam", role: .cancel) {}
-        } message: {
-            Text(viewModel.errorMessage ?? "")
-        }
-        .onAppear {
-            if !summary.patterns.isEmpty {
-                Analytics.trackOnce(.mealPatternViewed)
-            }
         }
     }
 
@@ -345,10 +378,6 @@ struct MealMemoryView: View {
             .padding(Theme.gutterLG)
             .background(Theme.surfaceContainerLowest)
             .clipShape(RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous))
-            .overlay {
-                RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous)
-                    .strokeBorder(Theme.outlineVariant.opacity(0.8), lineWidth: 1)
-            }
         }
         .buttonStyle(.plain)
     }

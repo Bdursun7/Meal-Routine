@@ -118,8 +118,8 @@ enum Theme {
     static let heroCorner: CGFloat = 24
     static let sheetCorner: CGFloat = 28
     static let screenPadding: CGFloat = 20
-    static let cardGap: CGFloat = 16
-    static let sectionGap: CGFloat = 28
+    static let cardGap: CGFloat = 12
+    static let sectionGap: CGFloat = 20
 
     /// Redesign radii. `radiusDefault` is the HTML default (12). Pill is a full capsule corner.
     static let radiusSm: CGFloat = 8
@@ -133,8 +133,8 @@ enum Theme {
     static let gutterSM: CGFloat = 8
     static let gutterMD: CGFloat = 12
     static let gutterLG: CGFloat = 16
-    static let gutterXL: CGFloat = 24
-    static let sectionSpacing: CGFloat = 32
+    static let gutterXL: CGFloat = 16
+    static let sectionSpacing: CGFloat = 24
     static let pageMargin: CGFloat = 16
 
     static let touchCompact: CGFloat = 36
@@ -174,6 +174,30 @@ enum Theme {
         Color(uiColor: UIColor { traits in
             traits.userInterfaceStyle == .dark ? dark : light
         })
+    }
+
+    /// Page titles share the toolbar's point size and Plus Jakarta Sans.
+    static func installNavigationChrome() {
+        let titleFont = UIFont(name: MealFont.jakartaSemibold, size: 22)
+            ?? .systemFont(ofSize: 22, weight: .semibold)
+        let titleColor = UIColor { traits in
+            traits.userInterfaceStyle == .dark ? Self.ui(0xEFE7DC) : Self.ui(0x1F1A17)
+        }
+        let bar = UIColor { traits in
+            traits.userInterfaceStyle == .dark ? Self.ui(0x181411) : Self.ui(0xFAF6F0)
+        }
+        let appearance = UINavigationBarAppearance()
+        appearance.configureWithOpaqueBackground()
+        appearance.backgroundColor = bar
+        appearance.shadowColor = .clear
+        appearance.titleTextAttributes = [.font: titleFont, .foregroundColor: titleColor]
+        let navigationBar = UINavigationBar.appearance()
+        navigationBar.standardAppearance = appearance
+        navigationBar.scrollEdgeAppearance = appearance
+        navigationBar.compactAppearance = appearance
+        navigationBar.tintColor = UIColor { traits in
+            traits.userInterfaceStyle == .dark ? Self.ui(0xF4A277) : Self.ui(0xA84312)
+        }
     }
 }
 
@@ -246,14 +270,12 @@ enum ThemeTextRole {
 
     var font: Font {
         switch self {
-        case .displayLg, .displayLgMobile, .headlineLg, .headlineMd:
-            MealFont.display(size: size, relativeTo: textStyle, weight: .semibold)
-        case .titleMd, .labelLg, .labelSm:
+        case .displayLg, .displayLgMobile, .headlineLg, .headlineMd, .titleMd, .labelLg, .labelSm:
             MealFont.sans(size: size, relativeTo: textStyle, weight: .semibold)
         case .bodyMd, .bodySm:
             MealFont.sans(size: size, relativeTo: textStyle, weight: .regular)
         case .monoMd, .monoSm:
-            MealFont.mono(size: size, relativeTo: textStyle, weight: .medium)
+            MealFont.sans(size: size, relativeTo: textStyle, weight: .medium)
         }
     }
 
@@ -350,6 +372,7 @@ extension View {
             .toolbarRole(.editor)
             .toolbarBackground(Theme.background, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
+            .onAppear { Theme.installNavigationChrome() }
     }
 
     /// Sheets do not always inherit the root color scheme, so presented screens apply it too.
@@ -589,6 +612,9 @@ struct IngredientChipPicker: View {
                         .font(.footnote)
                         .foregroundStyle(Theme.secondaryText)
                 } else {
+                    // A plain Button inside Form/List fires every row in the section.
+                    // One tap then inserted the whole suggestion list and the list
+                    // crashed with an index-out-of-range while it rebuilt.
                     ForEach(matches) { entry in
                         let item = IngredientChipSuggestion(id: entry.id, title: entry.name, memberIds: [entry.id])
                         Button {
@@ -609,7 +635,9 @@ struct IngredientChipPicker: View {
                                         .foregroundStyle(Theme.accent)
                                 }
                             }
+                            .contentShape(Rectangle())
                         }
+                        .buttonStyle(.borderless)
                         .accessibilityIdentifier("ingredient.match.\(entry.id)")
                     }
                 }
@@ -640,12 +668,21 @@ struct IngredientChipPicker: View {
     }
 
     private func toggle(_ item: IngredientChipSuggestion) {
-        let ids = Set(item.memberIds)
-        if ids.isSubset(of: selectedIds) {
-            selectedIds.subtract(ids)
+        selectedIds = IngredientChipSelection.toggled(selectedIds, memberIds: item.memberIds)
+    }
+}
+
+/// One suggestion changes only its own ids. The row action must not walk the list.
+enum IngredientChipSelection {
+    static func toggled(_ selected: Set<String>, memberIds: [String]) -> Set<String> {
+        var next = selected
+        let ids = Set(memberIds)
+        if ids.isSubset(of: next) {
+            next.subtract(ids)
         } else {
-            selectedIds.formUnion(ids)
+            next.formUnion(ids)
         }
+        return next
     }
 }
 

@@ -276,7 +276,7 @@ struct RecipeEditorView: View {
                     .foregroundStyle(Theme.onSurface)
                 Spacer()
                 Button {
-                    form.ingredients.append(RecipeFormIngredient())
+                    form.ingredients.append(RecipeFormIngredient(unit: "g"))
                 } label: {
                     Label("Malzeme ekle", systemImage: "plus")
                         .themeText(.labelSm)
@@ -303,52 +303,44 @@ struct RecipeEditorView: View {
     /// tearing down after a delete reads a default instead of trapping on a stale index.
     private func ingredientEditorRow(_ id: UUID) -> some View {
         let index = form.ingredientIndex(id) ?? form.ingredients.count
-        return VStack(alignment: .leading, spacing: 6) {
-            HStack(alignment: .center, spacing: 6) {
-                reorderHandle(label: "Malzeme sırası", move: { offset in
-                    moveIngredient(id, by: offset)
-                }, drag: ingredientDragGesture(id))
-                validatedField(.ingredientName(index)) {
-                    MRTextField(
-                        title: "",
-                        prompt: "Malzeme",
-                        text: ingredientName(id),
-                        identifier: "editor.ingredient.name.\(index)",
-                        focus: $focusedField,
-                        tag: RecipeEditorField.ingredientName(index)
-                    )
+        return HStack(alignment: .center, spacing: 8) {
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(alignment: .center, spacing: 6) {
+                    reorderHandle(label: "Malzeme sırası", move: { offset in
+                        moveIngredient(id, by: offset)
+                    }, drag: ingredientDragGesture(id))
+                    validatedField(.ingredientName(index)) {
+                        MRTextField(
+                            title: "",
+                            prompt: "Malzeme",
+                            text: ingredientName(id),
+                            identifier: "editor.ingredient.name.\(index)",
+                            focus: $focusedField,
+                            tag: RecipeEditorField.ingredientName(index)
+                        )
+                    }
                 }
-                validatedField(.ingredientQuantity(index)) {
-                    MRTextField(
-                        title: "",
-                        prompt: "Miktar",
-                        text: quantityText(id),
-                        identifier: "editor.ingredient.quantity.\(index)",
-                        keyboard: .decimalPad,
-                        monospaced: true,
-                        focus: $focusedField,
-                        tag: RecipeEditorField.ingredientQuantity(index)
-                    )
+                HStack(alignment: .center, spacing: 6) {
+                    validatedField(.ingredientQuantity(index)) {
+                        MRTextField(
+                            title: "",
+                            prompt: "Miktar",
+                            text: quantityText(id),
+                            identifier: "editor.ingredient.quantity.\(index)",
+                            keyboard: .decimalPad,
+                            focus: $focusedField,
+                            tag: RecipeEditorField.ingredientQuantity(index)
+                        )
+                    }
+                    validatedField(.ingredientUnit(index), bindsFocus: true) {
+                        unitPicker(id)
+                    }
                 }
-                .frame(width: 72)
-                validatedField(.ingredientUnit(index), bindsFocus: true) {
-                    unitPicker(id)
-                }
-                .frame(maxWidth: 92)
-                deleteButton(label: "Sil") {
-                    deleteIngredient(id)
-                }
-                .accessibilityIdentifier("editor.ingredient.delete.\(index)")
             }
-            validatedField(.ingredientNote(index)) {
-                MRTextField(
-                    title: "",
-                    prompt: "Hazırlık notu",
-                    text: preparationNote(id),
-                    focus: $focusedField,
-                    tag: RecipeEditorField.ingredientNote(index)
-                )
+            deleteButton(label: "Sil") {
+                deleteIngredient(id)
             }
+            .accessibilityIdentifier("editor.ingredient.delete.\(index)")
         }
         .padding(ingredientDrag?.id == id ? 4 : 0)
         .background(
@@ -967,7 +959,10 @@ struct RecipeEditorView: View {
 
     private func unitPicker(_ id: UUID) -> some View {
         Picker("Birim", selection: unitSelection(id)) {
-            Text("Birim yok").tag("")
+            let current = form.ingredientIndex(id).map { RecipeUnitChoices.canonical(form.ingredients[$0].unit) } ?? ""
+            if current.isEmpty {
+                Text("Birim yok").tag("")
+            }
             ForEach(unitOptions(id), id: \.self) { code in
                 Text(UnitLabels.turkish(code)).tag(code)
             }

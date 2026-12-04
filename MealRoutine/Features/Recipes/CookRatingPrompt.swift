@@ -35,10 +35,7 @@ struct CookRatingPrompt: View {
     }
 
     private var promptContent: some View {
-        ScrollView {
-            promptStack
-        }
-        .frame(maxHeight: 560)
+        promptStack
     }
 
     private var promptStack: some View {
@@ -67,9 +64,10 @@ struct CookRatingPrompt: View {
 
             VStack(alignment: .leading, spacing: 8) {
                 Text("İstersen bir not ekle")
-                    .font(.caption.weight(.semibold))
+                    .font(MealFont.sans(size: 13, relativeTo: .caption, weight: .semibold))
                     .foregroundStyle(Theme.secondaryText)
-                FlowLayout(spacing: 8) {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
                     ForEach(FeedbackReason.allCases) { reason in
                         FilterChip(
                             title: reason.title,
@@ -81,6 +79,7 @@ struct CookRatingPrompt: View {
                             } else {
                                 reasons.insert(reason)
                             }
+                        }
                         }
                     }
                 }

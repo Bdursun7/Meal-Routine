@@ -210,7 +210,7 @@ struct LaunchIntroView: View {
     private var wordmark: some View {
         VStack(spacing: 10) {
             Text("MealRoutine")
-                .font(.system(size: 34, weight: .bold, design: .rounded))
+                .font(MealFont.sans(size: 34, relativeTo: .largeTitle, weight: .bold))
                 .foregroundStyle(LaunchIntroPalette.cream)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)

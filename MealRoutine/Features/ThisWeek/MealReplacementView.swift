@@ -53,12 +53,7 @@ struct MealReplacementSheet: View {
             }
             .background(Theme.bgCream)
             .mrLeadingTitle("Değiştir")
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Kapat") { dismiss() }
-                        .accessibilityHint("Değiştirme listesini kapatır")
-                }
-            }
+            .navigationBarBackButtonHidden(true)
             .alert("Değiştirilemedi", isPresented: alertIsPresented) {
                 Button("Tamam", role: .cancel) {}
             } message: {
@@ -278,10 +273,6 @@ private struct ReplacementChoiceRow: View {
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            Image(systemName: "chevron.right")
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(Theme.secondaryText)
-                .accessibilityHidden(true)
         }
         .padding(12)
         .background(Theme.cardSurface)

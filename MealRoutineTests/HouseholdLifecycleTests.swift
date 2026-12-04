@@ -1,3 +1,4 @@
+import UserNotifications
 import XCTest
 @testable import MealRoutine
 
@@ -448,6 +449,41 @@ final class HouseholdLifecycleTests: XCTestCase {
 
     private static func errorJSON(_ code: String) -> Data {
         Data(#"{"error":"\#(code)"}"#.utf8)
+    }
+
+    func testCancelledTransportIsNotAnOfflineFailure() {
+        XCTAssertEqual(APITransportError.classify(URLError(.cancelled)), .cancelled)
+        XCTAssertEqual(APITransportError.classify(CancellationError()), .cancelled)
+        XCTAssertEqual(APITransportError.classify(URLError(.timedOut)), .transport)
+        XCTAssertTrue(SyncCancellation.isCancelled(URLError(.cancelled)))
+        XCTAssertTrue(SyncCancellation.isCancelled(AuthAPIError.cancelled))
+        XCTAssertTrue(SyncCancellation.isCancelled(HouseholdError.cancelled))
+        XCTAssertTrue(SyncCancellation.isCancelled(BoardSyncFailure.cancelled))
+        XCTAssertFalse(SyncCancellation.isCancelled(URLError(.timedOut)))
+        XCTAssertFalse(SyncCancellation.isCancelled(HouseholdError.offline))
+    }
+
+    func testOneIngredientSuggestionTogglesOnlyItsOwnIds() {
+        let first = IngredientChipSelection.toggled([], memberIds: ["domates"])
+        XCTAssertEqual(first, ["domates"])
+        let both = IngredientChipSelection.toggled(first, memberIds: ["soğan"])
+        XCTAssertEqual(both, ["domates", "soğan"])
+        let removed = IngredientChipSelection.toggled(both, memberIds: ["domates"])
+        XCTAssertEqual(removed, ["soğan"])
+    }
+
+    func testCookingTimerNotificationCarriesSoundAndAFutureTrigger() {
+        let now = Date(timeIntervalSince1970: 1_700_000_000)
+        let fire = now.addingTimeInterval(90)
+        let request = CookingTimerAlert.request(recipeTitle: "Mercimek", fireAt: fire, now: now)
+        let content = request?.content
+        XCTAssertEqual(request?.identifier, CookingTimerAlert.notificationID)
+        XCTAssertEqual(content?.title, "Süre doldu")
+        XCTAssertEqual(content?.body, "Mercimek için süre doldu.")
+        XCTAssertNotNil(content?.sound)
+        let trigger = request?.trigger as? UNTimeIntervalNotificationTrigger
+        XCTAssertEqual(trigger?.timeInterval, 90, accuracy: 0.01)
+        XCTAssertNil(CookingTimerAlert.request(recipeTitle: "Mercimek", fireAt: now, now: now))
     }
 
     private static func http(_ data: Data, status: Int) -> (HTTPURLResponse, Data) {

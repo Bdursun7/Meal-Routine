@@ -28,12 +28,11 @@ private struct SimilarRecipeCard: View {
                 urlString: photoURL,
                 author: author,
                 license: license,
-                layout: .thumbnail,
+                layout: .card,
                 localImagePath: localImagePath,
                 isPhotoShown: $isPhotoShown
             )
             .frame(maxWidth: .infinity)
-            .frame(height: 96)
             .clipped()
             VStack(alignment: .leading, spacing: 4) {
                 Text(name)
@@ -51,10 +50,6 @@ private struct SimilarRecipeCard: View {
         }
         .background(Theme.surfaceContainerLowest)
         .clipShape(RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: Theme.radiusXl, style: .continuous)
-                .strokeBorder(Theme.outlineVariant.opacity(0.8), lineWidth: 1)
-        }
     }
 
     private var meta: String {

@@ -122,6 +122,8 @@ struct HouseholdLifecycleAPI: Sendable {
             return try await client.request(method: method, path: path, body: body, authenticated: true)
         } catch AuthAPIError.sessionExpired {
             throw HouseholdError.sessionExpired
+        } catch AuthAPIError.cancelled {
+            throw HouseholdError.cancelled
         } catch AuthAPIError.transport {
             throw HouseholdError.offline
         } catch AuthAPIError.rateLimited {
@@ -212,7 +214,9 @@ enum HouseholdRemoteMerge {
             next.memberLimit = HouseholdLimits.defaultLimit
         }
         next.members = body.members.map { member in
-            let existing = snapshot.members.first { $0.userId == member.accountId }
+            let existing = snapshot.members.first {
+                $0.userId.caseInsensitiveCompare(member.accountId) == .orderedSame
+            }
             return HouseholdMember(
                 id: existing?.id ?? UUID(),
                 householdId: body.id,
